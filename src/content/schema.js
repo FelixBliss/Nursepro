@@ -7,19 +7,19 @@ const hasSource = source => isText(source?.title) && isText(source?.organization
 const hasDistinctRationales = options => Array.isArray(options) && options.every(option => isText(option?.rationale)) && new Set(options.map(option => option.rationale.trim().toLowerCase())).size === options.length;
 const hasNumericClaim = question => {
   const text = [question?.stem, question?.explanation, ...(question?.options || []).flatMap(option => [option?.text, option?.rationale])].filter(isText).join(' ');
-  return /(?:^|\\s)\\d+(?:\\.\\d+)?\\s*(?:%|mmhg|mm\\s*hg|bpm|°c|°f|seconds?|secs?|minutes?|mins?|hours?|hrs?|ml|l|mg|mcg|g|kg|cm|mm|\/)\\b/i.test(text) || /\\b(?:less than|greater than|at least|more than|below|above|within)\\s+\\d/i.test(text);
+  return /(?:^|\s)\d+(?:\.\d+)?\s*(?:%|mmhg|mm\s*hg|bpm|°c|°f|seconds?|secs?|minutes?|mins?|hours?|hrs?|ml|l|mg|mcg|g|kg|cm|mm|\/)\b/i.test(text) || /\b(?:less than|greater than|at least|more than|below|above|within)\s+\d/i.test(text);
 };
 const genericStemPatterns = [
-  /^which step comes next\\??$/i,
-  /^what is the nurse'?s role\\??$/i,
-  /^which of the following is important\\??$/i,
-  /^what should the nurse do\\??$/i,
-  /^what is the next step\\??$/i,
-  /^which action is correct\\??$/i,
-  /^what is important when .+\\??$/i
+  /^which step comes next\??$/i,
+  /^what is the nurse'?s role\??$/i,
+  /^which of the following is important\??$/i,
+  /^what should the nurse do\??$/i,
+  /^what is the next step\??$/i,
+  /^which action is correct\??$/i,
+  /^what is important when .+\??$/i
 ];
 function normalizeText(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 }
 function tokenSimilarity(a, b) {
   const left = new Set(normalizeText(a).split(' ').filter(token => token.length > 2));
