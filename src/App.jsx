@@ -24,8 +24,8 @@ const readCatalogue = [...approvedProcedures, ...procedures.filter(item => !appr
 function Brand() {
   return <div className="brand"><div className="brand-mark"><Activity size={19}/></div><span>Nurse<span className="brand-accent">pro</span></span></div>;
 }
-function TrackSwitch({ value, onChange }) {
-  return <div className="track-switch" role="tablist" aria-label="Learning level">{['Basic', 'Advanced'].map(track => <button key={track} role="tab" aria-selected={value === track} className={value === track ? 'active' : ''} onClick={() => onChange(track)}>{track}</button>)}</div>;
+function TrackSwitch({ value, onChange, className = '' }) {
+  return <div className={'track-switch ' + className} role="tablist" aria-label="Learning level">{['Basic', 'Advanced'].map(track => <button key={track} role="tab" aria-selected={value === track} className={value === track ? 'active' : ''} onClick={() => onChange(track)}>{track}</button>)}</div>;
 }
 function StatusPill({ children = 'Awaiting clinical review' }) { return <span className="status-pill"><span/>{children}</span>; }
 
@@ -63,7 +63,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure }) {
   useEffect(() => setActive(0), [level]);
   return <div className="video-screen">
     <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Focused demonstrations connected to reviewed procedure guides.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
-    <TrackSwitch value={level} onChange={setLevel}/>
+    <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
     {items.length ? <div className="video-feed" aria-label={level + ' procedure video feed'}>{items.map((item, index) => {
       const procedure = approvedProcedures.find(p => p.id === item.procedureId);
       return <article className="video-feed-card" key={item.id} onFocus={() => setActive(index)}>
