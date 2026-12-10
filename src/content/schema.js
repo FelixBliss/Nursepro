@@ -7,7 +7,7 @@ const hasSource = source => isText(source?.title) && isText(source?.organization
 const hasDistinctRationales = options => Array.isArray(options) && options.every(option => isText(option?.rationale)) && new Set(options.map(option => option.rationale.trim().toLowerCase())).size === options.length;
 const hasNumericClaim = question => {
   const text = [question?.stem, question?.explanation, ...(question?.options || []).flatMap(option => [option?.text, option?.rationale])].filter(isText).join(' ');
-  return /(?:^|\s)\d+(?:\.\d+)?\s*(?:%|mmhg|mm\s*hg|bpm|°c|°f|seconds?|secs?|minutes?|mins?|hours?|hrs?|ml|l|mg|mcg|g|kg|cm|mm|\/)\b/i.test(text) || /\b(?:less than|greater than|at least|more than|below|above|within)\s+\d/i.test(text);
+  return /(?:^|\s)\d+(?:\.\d+)?\s*(?:%|mmhg|mm\s*hg|bpm|°c|°f|seconds?|secs?|minutes?|mins?|hours?|hrs?|ml|l|mg|mcg|g|kg|cm|mm|\/)(?=\s|$|[),.;])/i.test(text) || /\b(?:less than|greater than|at least|more than|below|above|within)\s+\d/i.test(text);
 };
 const genericStemPatterns = [
   /^which step comes next\??$/i,
