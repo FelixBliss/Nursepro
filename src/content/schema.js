@@ -67,3 +67,23 @@ export function validateContentCollection({ procedures = [], questions = [] } = 
 }
 export function isPublishableProcedure(item) { return validateProcedure(item).length === 0 && item.review.status === 'approved'; }
 export function isPublishableQuestion(item, procedures) { return validateQuizQuestion(item, procedures).length === 0 && item.review.status === 'approved'; }
+const APPROVED_VIDEO_HOSTS = new Set(['www.youtube-nocookie.com', 'youtube-nocookie.com', 'www.youtube.com', 'youtube.com', 'player.vimeo.com', 'video.publications.aap.org']);
+export function validateVideo(video, procedures = []) {
+  const errors = [];
+  if (!video || typeof video !== 'object' || Array.isArray(video)) return ['Video record must be an object.'];
+  for (const field of ['id', 'title', 'procedureId', 'embedUrl']) if (!isText(video[field])) errors.push('Video ' + field + ' is required.');
+  if (!PROCEDURE_LEVELS.has(video.track)) errors.push('Video track must be Basic or Advanced.');
+  if (!procedures.some(item => item.id === video.procedureId)) errors.push('Video must reference an existing procedure.');
+  let host = '';
+  try { const parsed = new URL(video.embedUrl); if (!['https:', 'http:'].includes(parsed.protocol)) errors.push('Video embed URL must use HTTP(S).'); host = parsed.hostname; }
+  catch { errors.push('Video embed URL must be valid.'); }
+  if (host && !APPROVED_VIDEO_HOSTS.has(host)) errors.push('Video embed host is not on the approved publisher allowlist.');
+  if (video.review?.status !== 'approved') errors.push('Video must have approved review status.');
+  if (video.review?.status === 'approved') {
+    if (!isText(video.review.reviewerRole) || !isText(video.review.approvedAt) || !isText(video.review.version)) errors.push('Approved video requires reviewer role, approval date and version.');
+    if (!Array.isArray(video.sources) || video.sources.length === 0 || video.sources.some(source => !isText(source?.title) || !isText(source?.organization) || !isHttpUrl(source?.url) || !isText(source?.accessedAt))) errors.push('Approved video requires complete source attribution.');
+    if (!isText(video.rightsStatus) || video.rightsStatus !== 'cleared') errors.push('Video usage rights must be cleared before publication.');
+  }
+  return errors;
+}
+export function isPublishableVideo(video, procedures) { return validateVideo(video, procedures).length === 0; }
