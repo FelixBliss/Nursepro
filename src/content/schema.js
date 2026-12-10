@@ -10,6 +10,11 @@ export function validateProcedure(procedure) {
   if (!PROCEDURE_LEVELS.has(procedure.level)) errors.push('Procedure level must be Basic or Advanced.');
   if (!REVIEW_STATUSES.has(procedure.review?.status)) errors.push('Procedure review status is invalid.');
   if (procedure.review?.status === 'approved') {
+    for (const field of ['intendedLearner', 'scope', 'indications', 'contraindications', 'equipment', 'preparation', 'infectionPrevention', 'monitoring', 'documentation', 'aftercare', 'complications', 'stopCriteria', 'escalation']) {
+      if (!isText(procedure[field]) && !(Array.isArray(procedure[field]) && procedure[field].length > 0)) errors.push('Approved procedure requires ' + field + '.');
+    }
+    if (!Array.isArray(procedure.steps) || procedure.steps.length === 0) errors.push('Approved procedure requires ordered procedural steps.');
+    if (!isText(procedure.author)) errors.push('Approved procedure requires an author.');
     if (!isText(procedure.review.reviewerRole)) errors.push('Approved content requires a qualified reviewer role.');
     if (!isText(procedure.review.approvedAt)) errors.push('Approved content requires an approval date.');
     if (!isText(procedure.review.version)) errors.push('Approved content requires a content version.');
@@ -43,6 +48,7 @@ export function validateQuizQuestion(question, procedures = []) {
   }
   if (!REVIEW_STATUSES.has(question.review?.status)) errors.push('Quiz review status is invalid.');
   if (question.review?.status === 'approved') {
+    if (!Array.isArray(question.sources) || question.sources.length === 0 || question.sources.some(source => !isText(source?.title) || !isText(source?.organization) || !isHttpUrl(source?.url) || !isText(source?.accessedAt))) errors.push('Approved quiz questions require complete source attribution.');
     if (!isText(question.review.reviewerRole) || !isText(question.review.approvedAt) || !isText(question.review.version)) errors.push('Approved quiz questions require reviewer role, approval date and version.');
     if (!Array.isArray(question.sources) || question.sources.length === 0) errors.push('Approved quiz questions require at least one source.');
   }
