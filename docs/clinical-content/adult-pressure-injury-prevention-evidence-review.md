@@ -1,9 +1,28 @@
 # Adult Pressure-Injury Risk, Skin Assessment and Prevention — Evidence Review
 
 **Status:** Research-only; not an approved clinical procedure, risk tool, repositioning schedule or wound-care protocol.  
-**Jurisdiction:** Ghana. Intended population: adults aged 18 years and over.  
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).ntended population: adults aged 18 years and over.  
 **Review date:** 10 December 2026.  
-**Release decision:** BLOCKED pending current Ghana/facility policy, approved assessment tool, equipment availability and qualified Ghanaian clinical sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding current Ghana/facility policy, approved assessment tool, equipment availability and qualified Ghanaian clinical sign-off.
+
+## International product scope and jurisdiction profiles
+
+**Nursepro product scope:** International. Ghana-specific gaps in this dossier are one jurisdiction profile only; they do not define the evidence available internationally.
+
+### International core
+The 2025/2026 NPIAP/EPUAP/PPPIA *International Guideline*, Fourth Edition, is a major international evidence source for pressure-injury risk, skin/tissue assessment, prevention planning, support surfaces, repositioning and device-related injuries: https://www.internationalguideline.com/the-international-guideline. Review the specific chapter, recommendation strength, certainty, population and current version before extracting any claim. Its 2026 quick-reference guide is identified as a final September 2026 version. Copyright and terms of use must be checked before reproducing tables, figures or text.
+
+### Jurisdiction evidence leads
+- **United States:** NPIAP participation in the international guideline provides an important professional evidence source; US facility policy, nursing scope, CMS requirements where applicable and device IFUs must be assessed separately. Do not assume one US risk scale is mandatory nationally.
+- **United Kingdom:** NICE CG179 provides UK recommendations on adult risk assessment, skin assessment and prevention: https://www.nice.org.uk/guidance/cg179/chapter/recommendations. Confirm current status and local nation/setting implementation before adopting any recommendation or tool.
+- **Canada:** RNAO's *Pressure Injury Management: Risk Assessment, Prevention and Treatment*, Fourth Edition (published November 2024), is a Canadian nursing best-practice guideline: https://rnao.ca/bpg/guidelines/pressure-injuries. It is an important Canada-specific evidence source, but provincial/territorial and facility policy, local scope and equipment still require review.
+- **Ghana:** N&MC scope and Ghana documentation sources are general governance anchors. No Ghana national adult pressure-injury guideline or approved risk tool was verified in the earlier review; facility policy and local sign-off remain essential.
+- **Other countries:** Assess national pressure-injury guidance, professional standards and facility/device resources individually.
+
+### Population, implementation and release boundaries
+Do not assume a single risk scale, classification system, skin-tone assessment aid, repositioning interval, support surface, dressing, topical product or treatment pathway applies everywhere. Adult, paediatric, neonatal, maternity, critical-care, perioperative, community and end-of-life populations/settings may require distinct guidance. International guideline content may be copyrighted; confirm reuse rights before reproducing it in Nursepro.
+
+**International status:** International guideline, UK NICE and Canadian RNAO evidence sources identified. US/local implementation and additional country profiles remain to be completed. No procedure, risk tool, numeric interval, video or quiz is approved.
 
 ## 1. Executive finding
 
