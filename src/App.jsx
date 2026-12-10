@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, HeartPulse, Home, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X } from 'lucide-react';
 import { procedures, videoCollections } from './data';
 
