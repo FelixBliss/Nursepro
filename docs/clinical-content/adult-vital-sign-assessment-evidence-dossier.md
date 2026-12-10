@@ -79,6 +79,21 @@ The sources verified in this pass establish the purpose and documentation contex
 5. **Pulse oximetry:** correct probe/site and signal assessment, perfusion/motion limitations, device limitations, documentation of oxygen delivery, and the known risk that pulse oximeters may overestimate oxygenation in some people with darker skin pigmentation.
 6. **Consciousness:** approved AVPU or other facility-selected scale, definition of a new change, and escalation pathway.
 
+
+### Additional measurement-source findings
+
+**Blood pressure**
+- WHO's 2020 technical specifications address automated upper-arm cuff devices, including validation, calibration, maintenance, procurement, decontamination and training. This supports a device-governance requirement: the app must not imply that any available automated monitor is equally reliable.
+- The AHA 2019 scientific statement provides detailed standardized measurement guidance, including patient positioning, rest, correct cuff size, validated devices, repeat measurements and observer competency. It is a US professional statement and must be reconciled with the actual devices and policy used in Ghana.
+- The AHA statement also identifies measurement errors from miscuffing, talking/movement and nonvalidated or poorly maintained devices. These are suitable competency and quiz domains, but exact technique steps should be reviewed against the local device IFU.
+
+**Pulse oximetry**
+- FDA's Pulse Oximeter Basics identifies poor circulation, skin pigmentation, skin thickness, skin temperature, tobacco use and nail polish among factors that can affect accuracy.
+- FDA's January 2025 announcement describes draft manufacturer guidance intended to improve device performance evaluation across skin tones. It is not a bedside protocol or final binding standard.
+- A low or reassuring SpO₂ value must not be taught as a stand-alone substitute for assessment. The final content should teach signal-quality checks, clinical correlation, oxygen-delivery documentation and escalation when the reading conflicts with the patient's appearance or condition. Exact steps and thresholds remain subject to Ghana/facility review.
+
+**Still not resolved:** this pass did not establish an authoritative Ghana-approved detailed technique for respiratory-rate counting, temperature measurement site/device selection, or a single consciousness scale for all target facilities. Those remain explicit evidence gaps; do not fill them from generic internet summaries.
+
 The final procedure must specify device and infection-prevention requirements only after checking current manufacturer instructions for use (IFUs), local equipment availability and facility policy.
 
 ## 7. Practical competency and quiz blueprint (not questions)
