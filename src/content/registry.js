@@ -88,7 +88,6 @@ export const sourceRegistry = [
 
 
   { id: 'wounds-canada-best-practice-recommendations-2025', title: 'Best Practice Recommendations for Skin Health and Wound Management 2025', organization: 'Wounds Canada', url: 'https://guidelines.woundscanada.ca/health-care-professional/publications/bpr-new', accessedAt: '2026-12-10', publicationDate: '2025', verificationStatus: 'verified_reference', notes: 'Canadian wound-care best-practice resource with wound-type-specific chapters and person-centred assessment. Provincial/territorial and facility policies and product formularies remain necessary; check copyright and reuse permissions.' },
-  { id: 'nice-surgical-site-infection-ng125', title: 'Surgical site infections: prevention and treatment (NG125)', organization: 'National Institute for Health and Care Excellence', url: 'https://www.nice.org.uk/guidance/ng125/chapter/Recommendations', accessedAt: '2026-12-10', publicationDate: '2019; updated 2020', verificationStatus: 'verified_reference', notes: 'UK guidance for surgical-site infection prevention and postoperative wound care. Recommendations on aseptic non-touch dressing technique and cleansing are context-specific to surgical wounds; not a universal wound-care procedure.' },
 
 ];
 export const governedProcedures = [];
