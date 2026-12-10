@@ -202,3 +202,38 @@ Do not move this dossier into `governedProcedures`, `governedQuestions` or `gove
 - NICE — [Acutely ill adults in hospital: recognising and responding to deterioration (CG50)](https://www.nice.org.uk/guidance/cg50/chapter/recommendations).
 - NCBI Bookshelf — [Vital Sign Assessment](https://www.ncbi.nlm.nih.gov/sites/books/NBK553213/), last updated 5 July 2026.
 - RCH Melbourne — [Observation and continuous monitoring](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Observation_and_continuous_monitoring/), paediatric supporting evidence only; not adult reference values.
+
+
+## 11. Additional Ghana-specific evidence review — 10 December 2026
+
+### Ghana MOH A&E policy: national emergency triage context, not routine ward observation policy
+
+The official Ghana MOH *Policy and Guidelines for Hospital Accident and Emergency Services in Ghana* (October 2011) describes a hospital emergency Triage Scale adopted from the South African Triage Scale. Its adult pathway uses a Triage Early Warning Score (TEWS) built from mobility, respiratory rate, heart rate, blood pressure, temperature, AVPU and trauma, followed by a discriminator list and triage colour. The document explicitly describes separate adult, infant and child versions. It also states that the guidelines should be reviewed every five years.
+
+Interpretation and limits:
+- This is Ghana-specific policy evidence for the existence and design of an adult emergency triage pathway at the time of publication.
+- The five-year review statement means the October 2011 document was due for review by approximately 2016. No current replacement or confirmation of continued national adoption has yet been verified in this research pass. Treat the current status as unresolved, not as proof that the tool is withdrawn or still current.
+- TEWS and triage colour are emergency prioritization tools. They must not be repurposed as routine ward observation charts, general normal ranges, or a stand-alone nursing escalation algorithm.
+- The policy's specific score bands, colour rules and intervention triggers remain blocked from Nursepro publication until current national and facility adoption is confirmed by Ghana clinical governance.
+- The document's 2011 emergency assessment form records respiratory rate, blood pressure, heart rate, temperature, oxygen saturation, AVPU and GCS. This supports the historical local relevance of those data fields, not a current universal minimum dataset or a validated measurement technique.
+
+### Ghana/Korle-Bu adult inpatient study: local practice signal, not national standard
+
+Abbey EJ, Mammen JSR, Soghoian SE, Cadorette MAF, Ariyo P. *In-hospital Mortality and the Predictive Ability of the Modified Early Warning Score in Ghana: Single-Center, Retrospective Study*. JMIRx Med. 2021;2(3):e24645. DOI: 10.2196/24645.
+
+The study retrospectively reviewed 112 medical inpatients at Korle-Bu Teaching Hospital, Accra, admitted between January 2017 and March 2019. The cohort was aged 13 years and older; for Nursepro's proposed adult-only record, do not assume that the study's age definition is identical to the proposed 18-years-and-over population. The authors report that the standard inpatient observation charts used in many Ghanaian hospitals commonly had a four-hourly graphic for temperature, pulse, respiratory rate and blood pressure. They also report that MEWS was not standard of care in Ghana at the time of the study. Their analysis found an association between study-defined MEWS/LMEWS categories and mortality in this small, single-centre cohort.
+
+Interpretation and limits:
+- This is useful Ghana-context evidence that routine bedside observations and charting practices have been studied locally, and that observation sets may differ between facilities.
+- It is a single-centre retrospective study with 112 selected medical inpatients and data abstracted at 48 hours after admission. It cannot establish a current nationwide chart, universal observation frequency, or general emergency-department standard.
+- The study's LMEWS threshold (including the analysed value of 4) is a research classification, not a Ghana MOH/N&MC-approved clinical trigger. Do not use it as a Nursepro escalation threshold.
+- The reported four-hourly charting is a description of practice in the study context, not an instruction to observe every adult every four hours. Monitoring frequency must be set by the current patient-specific and facility-approved plan.
+- The article's age inclusion of 13 years and older must not be used to erase Nursepro's explicit population boundary: the proposed first procedure remains adults 18 years and over unless a reviewer approves a different definition.
+
+### Updated decision
+
+The evidence now supports keeping two distinct learning objects:
+1. **Basic adult physiological observations:** measurement quality, contextual assessment, recording, trend awareness and prompt escalation through the local approved pathway. This remains blocked from publication until current facility observation chart, measurement device instructions and escalation pathway are reviewed.
+2. **Advanced emergency triage/TEWS:** a separate competency requiring confirmation of the current Ghana-approved triage tool, training prerequisites, cadre permissions and facility adoption. Do not combine it with routine vital-sign measurement.
+
+No numeric threshold, TEWS score, triage colour, routine monitoring interval or MEWS/LMEWS trigger is approved by this update.
