@@ -117,3 +117,10 @@ No procedure, quiz item, video, numeric reference range, monitoring interval, de
 - Candidate videos from Osmosis and the Royal Marsden Patient Information Library are **not approved clinical demonstrations**. Complete clinical screening, jurisdiction/facility policy reconciliation, adult-population verification, access checks and copyright/embedding review before publication.
 - The Ghana 2015 drainage-bag wording differs from CDC/NICE wording; preserve this as a jurisdiction-specific discrepancy and do not treat either formulation as universal.
 - AB-06 remains research-only. No jurisdiction's procedure, quiz or video is approved for release.
+
+
+## 13. Dedicated adult peripheral IV cannula observation and maintenance dossier
+
+- `adult-peripheral-iv-cannula-maintenance-evidence-review.md` documents WHO 2024 peripheral-catheter guidance, CDC US infection-prevention recommendations, RNAO Canadian vascular-access guidance and jurisdiction-specific gaps.
+- AB-07 is restricted to observation and routine maintenance of an existing adult short PIVC. Insertion, access, flushing, connector disinfection, medication administration, dressing replacement technique, removal and complication treatment are separate competencies.
+- No assessment interval, dressing interval, flush volume, connector scrub time, dwell time or universal removal threshold is approved. The object remains research-only pending current local policy, device IFUs, role authorization and qualified clinical sign-off.
