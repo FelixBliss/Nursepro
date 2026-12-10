@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, HeartPulse, Home, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X } from 'lucide-react';
 import { procedures, videoCollections } from './data';
+import { filterProcedures, findProcedureMatch } from './catalogue';
 
 const navItems = [
   { id:'video', label:'Video', icon:Video },
@@ -56,7 +57,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure }) {
 function ReadScreen({ level,setLevel,onOpenProcedure,saved,onSave }) {
   const [query,setQuery]=useState(''); const [category,setCategory]=useState('All');
   const categories=['All',...new Set(procedures.filter(p=>p.level===level).map(p=>p.category))];
-  const filtered=useMemo(()=>procedures.filter(p=>p.level===level && (category==='All'||p.category===category) && (p.title+' '+p.category).toLowerCase().includes(query.toLowerCase())),[level,category,query]);
+  const filtered=useMemo(()=>filterProcedures(procedures,{level,category,query}),[level,category,query]);
   return <div><div className="page-top"><span className="eyebrow">PROCEDURE LIBRARY</span><h1>Read & revise</h1><p>Find structured learning guides for everyday nursing practice.</p></div>
     <TrackSwitch value={level} onChange={v=>{setLevel(v);setCategory('All')}}/>
     <div className="search-field"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search procedures or topics..." aria-label="Search procedures"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
@@ -107,7 +108,7 @@ function Assistant({ onClose, onOpenProcedure }) {
     e.preventDefault();
     const q=question.trim().toLowerCase();
     if(!q)return;
-    const match=procedures.find(p=>(p.title+' '+p.category).toLowerCase().includes(q));
+    const match=findProcedureMatch(procedures,q);
     setMatchedProcedure(match||null);
     setNotice(match?'I found a matching procedure in the Nursepro catalogue. Its clinical instructions are still under review, so I cannot provide procedural guidance yet.':'I could not find a matching procedure in the current catalogue. I cannot generate an unsupported clinical answer.');
     setQuestion('');
