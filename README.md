@@ -1,26 +1,52 @@
-# Nursepro Skills Pack
+# Nursepro
 
-Reusable project instructions and agent skills for Nursepro.
+Mobile-first practical nursing-procedure learning app built with React and Vite.
 
-## Skills included
-- Figma design extraction
-- Design fidelity verification
-- Nursepro UI/UX
-- React + Vite implementation
-- Capacitor Android engineering
-- Code review and pull-request safety
-- Testing and QA
-- Clinical content governance
+## UI foundation
+- Video, Read, Quiz and More navigation with Basic and Advanced tracks.
+- Procedure video-feed shell with verified-source/unavailable states.
+- Searchable procedure catalogue, category filters, detail views and persistent bookmarks.
+- Saved-procedure library and accessibility preferences (large text, high contrast and reduced motion).
+- Quiz progression interface: 10 levels per track and 10 questions per level planned.
+- Assistant searches the local procedure catalogue and links to matching entries; it does not generate clinical guidance.
+- Responsive desktop, tablet and Android-sized layouts.
 
-## Locations
-- `.agents/skills/` — Codex-compatible project skills.
-- `.claude/skills/` — Claude Code-compatible copies.
-- `PROJECT-INSTRUCTIONS.md` — product and engineering rules for ChatGPT Project instructions.
-- `AGENTS.md` — repository-wide coding-agent guidance.
-- `.claude/CLAUDE.md` — Claude Code project guidance.
+## Run locally
+```bash
+npm install
+npm test
+npm run dev
+npm run build
+```
 
-## ChatGPT setup
-Upload the eight `SKILL.md` files from `.agents/skills/` and `PROJECT-INSTRUCTIONS.md` to a ChatGPT Project. Add the contents of `PROJECT-INSTRUCTIONS.md` to that Project's instructions. Then ask ChatGPT to apply the relevant skill by name. These files provide reference instructions; they do not install executable tools or automatically connect Figma/GitHub.
+## Clinical governance
+Unreviewed procedure steps and quiz answers are not published. Clinical content must be sourced, attributed, jurisdiction-aware and reviewed before publication. The assistant must answer only from approved, versioned app content and abstain when evidence is absent.
 
-## Clinical safety
-These skills are workflow instructions, not clinical approval. Every nursing procedure and associated quiz bank requires qualified clinical review before publication.
+## Status
+UI foundation preview. Verified video publishers, reviewed procedure content, question banks, quiz scoring/progress, AI retrieval backend and Android packaging are not yet integrated.
+
+
+## Governed content architecture
+- Procedure and quiz records are validated by the content schema in src/content/schema.js.
+- The source registry in src/content/registry.js separates research leads from publishable content.
+- User-supplied references are marked pending or not approved; they are not evidence of clinical approval.
+- Approved procedures require attribution, a qualified reviewer role, approval date, content version and next review date.
+- Approved quiz questions require a linked procedure, unique answer options, a defensible answer key, explanation, source attribution and review metadata.
+- Publishable procedure, question and video collections intentionally remain empty until source verification and clinical approval are complete.
+- AI and publication features must consume approved, versioned records only and abstain when evidence is absent.
+
+## Clinical governance
+Nursing content must be sourced, attributed, jurisdiction-aware and clinically reviewed before publication. Verify current NMC Ghana requirements before making Ghana-specific scope claims. App content does not replace institutional policy, supervision or professional judgment.
+
+## Learning UI completion pass
+- Read detail views render structured sections, sources and reviewer metadata only for approved procedure records. Preview catalogue entries show a clear review-required state.
+- Video uses a vertical, snap-scrolling feed. Only approved video records with a linked approved procedure, allowlisted HTTPS embed host, source metadata and cleared usage rights can render.
+- Quiz includes a question session, answer selection, immediate feedback, explanations, source links, scoring, sequential unlocks and locally persisted progress. A level is available only when it contains ten approved questions.
+- More includes About, Clinical references, Privacy & data, Terms of use and Settings, plus the source verification register.
+- Assistant lookup now searches approved procedure records only and abstains when no approved match exists.
+- Local persistence handles unavailable storage without crashing the app.
+
+## Remaining release dependencies
+- The supplied source leads are not yet verified or clinically approved. The approved procedure, question and video collections remain empty; therefore no clinical instructions, scored quizzes or playable procedure videos are currently released.
+- No live AI answer-generation/retrieval service has been connected. The assistant currently performs grounded catalogue lookup only.
+- Manual browser/device visual QA, Android WebView testing, offline testing, accessibility audit and release packaging remain to be completed.

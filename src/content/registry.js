@@ -1,0 +1,11 @@
+// Research leads supplied for Nursepro. Inclusion does not imply verification or approval.
+export const sourceRegistry = [
+  { id: 'who-clinical-nursing-guide', title: 'Clinical Nursing and Midwifery Procedures Guide', organization: 'World Health Organization', url: 'https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/MLT-MN-74-03-GUIDELINE-2013-eng-03-Clinical-Nursing-Midwifery-Procedures-Guide.pdf', accessedAt: null, verificationStatus: 'pending', notes: 'Verify date, currency, jurisdictional applicability and scope.' },
+  { id: 'rch-intramuscular-injections', title: 'Intramuscular Injections', organization: 'The Royal Children’s Hospital Melbourne', url: 'https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Intramuscular_Injections/?hl=en-US', accessedAt: null, verificationStatus: 'pending', notes: 'Pediatric guidance; assess population before adaptation.' },
+  { id: 'hospice-nursing-procedures', title: 'Nursing Procedures Manual', organization: 'Hospice Foundation', url: 'https://hospice.org/wp-content/uploads/2019/06/Nursing-Procedures-Manual.pdf', accessedAt: null, verificationStatus: 'pending', notes: 'Verify date, scope and current validity.' },
+  { id: 'aap-neonatal-procedures', title: 'Neonatal Procedures Video Library', organization: 'American Academy of Pediatrics', url: 'https://video.publications.aap.org/neovideos/category/videos', accessedAt: null, verificationStatus: 'pending', notes: 'Review individual video relevance, access and usage rights.' },
+  { id: 'slideshare-procedure-manual', title: 'Nursing Procedure Manual', organization: 'Uploader not verified', url: 'https://www.slideshare.net/slideshow/nursing-procedure-mannual-book/238402097', accessedAt: null, verificationStatus: 'not_approved', notes: 'Secondary lead only; do not treat as clinical authority without original-source verification.' }
+];
+export const governedProcedures = [];
+export const governedQuestions = [];
+export const governedVideos = [];
