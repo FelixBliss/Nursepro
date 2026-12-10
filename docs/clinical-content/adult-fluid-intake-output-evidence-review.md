@@ -1,9 +1,28 @@
 # Adult Fluid Intake and Output Measurement — Evidence Review
 
 **Status:** Research-only; not an approved clinical procedure or fluid-balance chart.  
-**Jurisdiction:** Ghana. Intended population: adults aged 18 years and over.  
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).ntended population: adults aged 18 years and over.  
 **Review date:** 10 December 2026.  
-**Release decision:** BLOCKED pending facility-approved fluid-balance chart, documentation workflow, local scope and qualified Ghanaian clinical sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding facility-approved fluid-balance chart, documentation workflow, local scope and qualified Ghanaian clinical sign-off.
+
+## International product scope and jurisdiction profiles
+
+**Nursepro product scope:** International. Ghana findings and the conference audit described below are one jurisdiction profile only, not a universal adult fluid-balance standard.
+
+### International core
+Candidate cross-jurisdiction learning concepts include accurate identification of the patient and measurement period; recording measured intake and measurable output in the units required by the chart; distinguishing oral, enteral and parenteral intake categories where the local chart requires; recording relevant urine, gastrointestinal, stoma, drain and other measurable losses; calculating intake minus output over the same defined time window; reconciling totals and documenting omissions/estimates transparently; and communicating incomplete records or concerns through the local pathway. The chart, categories, recording frequency, review/sign-off responsibilities and escalation rules are locally governed.
+
+### Jurisdiction evidence leads
+- **United States:** OpenStax *Clinical Nursing Skills* provides an educational example of adult intake/output categories and charting: https://openstax.org/books/clinical-nursing-skills/pages/19-2-nursing-assessment-for-fluid-and-electrolytes. It is a teaching resource, not a national US chart or policy. No US-wide recording interval or urine-output escalation threshold is adopted here.
+- **United Kingdom:** Published adult NHS trust policies demonstrate local charting and review arrangements but differ by trust and setting. One current comparator reviewed is Worcestershire Acute Hospitals NHS Trust's adult fluid-balance policy (approved 2024, review due 2027): https://apps.worcsacute.nhs.uk/KeyDocumentPortal/Home/DownloadFile/3226. It applies to a defined adult inpatient population and excludes specified groups; its intervals and thresholds must not be exported to other trusts or countries.
+- **Canada:** No Canadian national adult inpatient fluid-balance chart or universal recording interval is established in this dossier. Add provincial/territorial health-authority and facility policy profiles before publishing Canadian workflows.
+- **Ghana:** N&MC scope, Ghana Medical Records Policy and the 2017 Ghana conference audit remain supporting Ghana-specific evidence. They do not establish a national adult chart, indication, frequency or threshold.
+- **Other countries:** Review each ministry/health authority, facility chart and role authorization separately. A Malawi procedure guide is not Ghana or global policy and is not a source for global thresholds.
+
+### Clinical safety boundary
+Do not import sample chart intervals, 24-hour cut-offs, fluid targets, urine-output thresholds, weight-change triggers or escalation algorithms from an educational text or a single hospital policy. The learning object must distinguish recording/measurement from clinical fluid prescribing, IV therapy, catheter management and treatment of fluid/electrolyte disorders.
+
+**International status:** International educational and UK local-policy examples identified; Canadian and additional country profiles remain outstanding. No procedure, chart template, numeric threshold, quiz or video is approved.
 
 ## 1. Executive finding
 
