@@ -47,6 +47,35 @@ RCH states its nursing guidelines are developed by RCH nurses for RCH nurses, ev
 
 **Research decision:** expand the RCH source entry from a single IM injection link to the nursing guideline index and governance/access pages. Prioritize generalizable procedural domains for evidence comparison, while keeping specialist neonatal, paediatric and device-specific content distinctly tagged. No RCH guideline is, by itself, authorization for a Ghanaian nurse to perform the procedure.
 
+## RCH individual guideline records — first detailed batch
+
+The index has been followed to individual guideline pages. These records identify the exact source and its intended evidence use; they are not endorsements or permission to copy the procedure content. Dates below are taken from the page where explicitly found. Where the page did not expose a clear update date in this review, the date remains unconfirmed and must be checked manually before content synthesis.
+
+| Individual guideline | Direct RCH page | Review metadata found | Nursepro evidence classification |
+|---|---|---|---|
+| Management of Midline and Peripheral Intravenous Catheters | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/peripheral_intravenous_iv_device_management/) | Search excerpt references 2024 Infusion Therapy Standards; exact RCH page revision date not confirmed in this pass. | Paediatric vascular-access maintenance; advanced/device-specific. |
+| Nasogastric and Orogastric Tube Insertion and Management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Nasogastric_and_Orogastric_Tube_Insertion_and_Management/) | Exact RCH revision date not found in page text during this pass. | Paediatric tube insertion, management and placement confirmation; advanced. |
+| Indwelling urinary catheter — insertion and ongoing care | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Indwelling_urinary_catheter_insertion_and_ongoing_care/) | Updated October 2024. | Paediatric insertion, closed drainage, maintenance and specimen collection; advanced. |
+| Bedside Transpyloric Tube Insertion and Removal | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Bedside_Transpyloric_Tube_Insertion_and_Removal/) | Exact RCH revision date not found in page text during this pass. | Specialist paediatric NJ/transpyloric placement; restricted specialist training pathway. |
+| Nasopharyngeal Airway Insertion and Management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Nasopharyngeal_Airway_Insertion_and_Management/) | Exact RCH revision date not found in page text during this pass. | Paediatric airway adjunct; advanced/high-risk. |
+| Observation and continuous monitoring | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Observation_and_continuous_monitoring/) | Updated November 2023. | Paediatric observations, monitoring and alarm response; useful evidence comparison, not adult norms. |
+| Oxygen delivery | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Oxygen_delivery/) | Exact RCH revision date not found in page text during this pass. | Paediatric oxygen devices and delivery; advanced; neonatal targets separated. |
+| Pressure injury prevention and management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Pressure_injury_prevention_and_management/) | Updated April 2022. | Paediatric risk assessment and prevention; cross-check current adult standards. |
+| Subcutaneous injections and device management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Subcutaneous_injections_and_device_management/) | Updated April 2024. | Paediatric medication administration and device management; medication-specific review required. |
+| Wound assessment and management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Wound_assessment_and_management/) | Updated February 2023. | Paediatric wound assessment/care; local formulary and adult evidence required. |
+| Chest drain management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Chest_drain_management/) | Updated October 2022. | Paediatric thoracic drain care; specialist/high-risk. |
+| Surgical drains (non cardiac) | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Surgical_drains_(non_cardiac)/) | Updated November 2023. | Paediatric surgical drain care; specialty-specific. |
+| Tracheostomy management | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Tracheostomy_management/) | Updated July 2022. | Paediatric tracheostomy care, suction and tube changes; specialist/high-risk. |
+| Enteral feeding and medication administration | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Enteral_feeding_and_medication_administration/) | Exact RCH revision date not found in page text during this pass. | Paediatric enteral nutrition/medication administration; medication compatibility and authorization required. |
+| Adrenaline and fluid bolus administration in resuscitation | [Open guideline](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Adrenaline_and_fluid_bolus_administration_in_resuscitation/) | Reviewed July 2023. | Paediatric resuscitation medication/fluid preparation and administration; high-risk and order-dependent. Do not transplant RCH doses/concentrations/equipment protocols into Ghana practice. |
+
+### Priority decisions from the detailed batch
+
+- **Good first comparison topics:** observations/continuous monitoring, wound assessment, pressure injury prevention, urinary catheter care, peripheral IV device maintenance and NG/OG tube management. Each still needs current Ghana and adult-specific sources where relevant.
+- **Advanced or specialist-only until dedicated reviewers are available:** chest drains, non-cardiac surgical drains, tracheostomy, nasopharyngeal airway, transpyloric tubes and resuscitation medication/fluid administration.
+- **Do not import medication protocols:** the RCH resuscitation guideline explicitly requires a medical order and double-check by endorsed clinicians within RCH. Its doses, concentrations, preparation methods and equipment are not Ghanaian protocol.
+- **Population separation is mandatory:** RCH is a paediatric hospital. Neonatal, infant, child and adolescent subgroups should remain explicit; no paediatric values or technique should be presented as adult practice.
+
 ## Initial procedure backlog and evidence requirements
 
 | Existing catalogue topic | Candidate track | Evidence required before drafting | Risk / review gate | Current decision |
