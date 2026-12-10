@@ -85,3 +85,9 @@
 .reset-progress{margin-top:14px}
 .more-row button[aria-expanded="true"]{color:var(--teal)}
 @media(max-width:700px){.video-player-wrap{max-height:70vh;aspect-ratio:9/14}.video-feed{gap:13px}.video-empty-art{min-height:220px}.quiz-session{padding:16px}.quiz-session h2{font-size:17px}.source-registry article{gap:8px}.source-status{font-size:8px}}
+
+.video-feed{max-height:calc(100vh - 255px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding-right:3px}
+.video-feed-card{min-height:100%;display:flex;flex-direction:column}
+.video-player-wrap{width:100%;flex:1;min-height:300px}
+.video-feed-meta{flex:none}
+@media(max-width:700px){.video-feed{max-height:calc(100vh - 245px)}.video-feed-card{min-height:100%}.video-player-wrap{min-height:260px}}
