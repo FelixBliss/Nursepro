@@ -91,3 +91,8 @@
 .video-player-wrap{width:100%;flex:1;min-height:300px}
 .video-feed-meta{flex:none}
 @media(max-width:700px){.video-feed{max-height:calc(100vh - 245px)}.video-feed-card{min-height:100%}.video-player-wrap{min-height:260px}}
+
+.video-screen .video-track-switch{background:transparent;border:0;border-radius:0;justify-content:center;gap:26px;margin:10px 0 16px;padding:0}
+.video-screen .video-track-switch button{background:transparent;border:0;border-radius:0;color:#83918e;padding:10px 4px;position:relative;font-size:12px}
+.video-screen .video-track-switch button.active{background:transparent;color:var(--ink);box-shadow:none;font-weight:800}
+.video-screen .video-track-switch button.active:after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:2px;border-radius:2px;background:var(--teal)}
