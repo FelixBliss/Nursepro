@@ -99,11 +99,20 @@ function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange })
   </div>;
 }
 
-function Assistant({ onClose }) {
+function Assistant({ onClose, onOpenProcedure }) {
   const [question,setQuestion]=useState('');
   const [notice,setNotice]=useState('');
-  const submitQuestion=e=>{e.preventDefault();if(!question.trim())return;setNotice('The approved-content assistant is not connected yet. No clinical answer has been generated.');setQuestion('')};
-  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={e=>e.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Designed for approved app content only</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>How can I help you learn?</h3><p>Ask about a procedure or nursing skill. Answers will be grounded in reviewed Nursepro resources.</p></div>{notice&&<div className="grounding-note"><Info size={17}/><span>{notice}</span></div>}<div className="grounding-note"><ShieldCheck size={17}/><span>If the approved library does not support an answer, I’ll say so rather than guess.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask about a procedure..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Send question"><Send size={17}/></button></form></section></div>;
+  const [matchedProcedure,setMatchedProcedure]=useState(null);
+  const submitQuestion=e=>{
+    e.preventDefault();
+    const q=question.trim().toLowerCase();
+    if(!q)return;
+    const match=procedures.find(p=>(p.title+' '+p.category).toLowerCase().includes(q));
+    setMatchedProcedure(match||null);
+    setNotice(match?'I found a matching procedure in the Nursepro catalogue. Its clinical instructions are still under review, so I cannot provide procedural guidance yet.':'I could not find a matching procedure in the current catalogue. I cannot generate an unsupported clinical answer.');
+    setQuestion('');
+  };
+  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={e=>e.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Designed for approved app content only</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>How can I help you learn?</h3><p>Ask about a procedure or nursing skill. Answers will be grounded in reviewed Nursepro resources.</p></div>{notice&&<div className="grounding-note"><Info size={17}/><span>{notice}</span></div>}{matchedProcedure&&<button className="assistant-result" onClick={()=>{onOpenProcedure(matchedProcedure);onClose()}}><span><strong>{matchedProcedure.title}</strong><small>{matchedProcedure.category} · {matchedProcedure.status}</small></span><ArrowRight size={16}/></button>}<div className="grounding-note"><ShieldCheck size={17}/><span>If the approved library does not support an answer, I’ll say so rather than guess.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask about a procedure..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Send question"><Send size={17}/></button></form></section></div>;
 }
 
 export default function App() {
@@ -124,6 +133,6 @@ export default function App() {
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item=>{const Icon=item.icon;return <button key={item.id} className={tab===item.id?'active':''} onClick={()=>changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>})}</nav>
     <button className="floating-assistant" onClick={()=>setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>
-    {assistant&&<Assistant onClose={()=>setAssistant(false)}/>}
+    {assistant&&<Assistant onClose={()=>setAssistant(false)} onOpenProcedure={openProcedure}/>}
   </div>;
 }
