@@ -20,3 +20,8 @@
 .video-list{max-height:270px;overflow-y:auto;scroll-snap-type:y proximity;padding-right:3px}
 .video-list-item{scroll-snap-align:start}
 @media(max-width:700px){.video-list{max-height:34vh}.setting-row{min-height:54px}}
+
+.assistant-result{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#fff;border:1px solid #cfe3dc;border-radius:10px;padding:13px;margin-top:12px;color:var(--teal)}
+.assistant-result span{display:flex;flex-direction:column;gap:5px}
+.assistant-result strong{font-size:11px;color:var(--ink)}
+.assistant-result small{font-size:9px;color:#83918c}
