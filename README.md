@@ -3,17 +3,18 @@
 Mobile-first practical nursing-procedure learning app built with React and Vite.
 
 ## UI foundation
-- Video, Read, Quiz and More navigation.
-- Basic and Advanced tracks.
-- Video lesson feed with verified-source placeholder states.
-- Searchable procedure library, category filters, bookmarks and detail views.
-- Quiz progression interface: 10 levels per track, 10 questions per level planned.
-- Grounded AI assistant entry point and clinical-governance messaging.
+- Video, Read, Quiz and More navigation with Basic and Advanced tracks.
+- Procedure video-feed shell with verified-source/unavailable states.
+- Searchable procedure catalogue, category filters, detail views and persistent bookmarks.
+- Saved-procedure library and accessibility preferences (large text, high contrast and reduced motion).
+- Quiz progression interface: 10 levels per track and 10 questions per level planned.
+- Assistant searches the local procedure catalogue and links to matching entries; it does not generate clinical guidance.
 - Responsive desktop, tablet and Android-sized layouts.
 
 ## Run locally
 ```bash
 npm install
+npm test
 npm run dev
 npm run build
 ```
@@ -22,4 +23,4 @@ npm run build
 Unreviewed procedure steps and quiz answers are not published. Clinical content must be sourced, attributed, jurisdiction-aware and reviewed before publication. The assistant must answer only from approved, versioned app content and abstain when evidence is absent.
 
 ## Status
-UI foundation preview. Video publishers, reviewed procedure content, question banks, persistent progress, AI retrieval and Android packaging are not yet integrated.
+UI foundation preview. Verified video publishers, reviewed procedure content, question banks, quiz scoring/progress, AI retrieval backend and Android packaging are not yet integrated.
