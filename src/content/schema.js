@@ -1,0 +1,63 @@
+const PROCEDURE_LEVELS = new Set(['Basic', 'Advanced']);
+const REVIEW_STATUSES = new Set(['draft', 'in_review', 'approved', 'rejected', 'retired']);
+const isText = value => typeof value === 'string' && value.trim().length > 0;
+const isHttpUrl = value => { if (!isText(value)) return false; try { return ['http:', 'https:'].includes(new URL(value).protocol); } catch { return false; } };
+
+export function validateProcedure(procedure) {
+  const errors = [];
+  if (!procedure || typeof procedure !== 'object' || Array.isArray(procedure)) return ['Procedure must be an object.'];
+  for (const field of ['id', 'title', 'summary', 'category']) if (!isText(procedure[field])) errors.push('Procedure ' + field + ' is required.');
+  if (!PROCEDURE_LEVELS.has(procedure.level)) errors.push('Procedure level must be Basic or Advanced.');
+  if (!REVIEW_STATUSES.has(procedure.review?.status)) errors.push('Procedure review status is invalid.');
+  if (procedure.review?.status === 'approved') {
+    if (!isText(procedure.review.reviewerRole)) errors.push('Approved content requires a qualified reviewer role.');
+    if (!isText(procedure.review.approvedAt)) errors.push('Approved content requires an approval date.');
+    if (!isText(procedure.review.version)) errors.push('Approved content requires a content version.');
+    if (!isText(procedure.review.nextReviewAt)) errors.push('Approved content requires a next review date.');
+    if (!Array.isArray(procedure.sources) || procedure.sources.length === 0) errors.push('Approved content requires at least one source.');
+  }
+  if (!Array.isArray(procedure.sources)) errors.push('Procedure sources must be an array.');
+  else procedure.sources.forEach((source, i) => {
+    if (!isText(source.title)) errors.push('Source ' + (i + 1) + ' requires a title.');
+    if (!isText(source.organization)) errors.push('Source ' + (i + 1) + ' requires an issuing organization.');
+    if (!isHttpUrl(source.url)) errors.push('Source ' + (i + 1) + ' requires a valid HTTP(S) URL.');
+    if (!isText(source.accessedAt)) errors.push('Source ' + (i + 1) + ' requires an access date.');
+  });
+  if (!Array.isArray(procedure.steps)) errors.push('Procedure steps must be an array.');
+  return errors;
+}
+
+export function validateQuizQuestion(question, procedures = []) {
+  const errors = [];
+  if (!question || typeof question !== 'object' || Array.isArray(question)) return ['Quiz question must be an object.'];
+  for (const field of ['id', 'procedureId', 'stem', 'explanation']) if (!isText(question[field])) errors.push('Quiz question ' + field + ' is required.');
+  if (!procedures.some(item => item.id === question.procedureId)) errors.push('Quiz question must reference an existing procedure.');
+  if (!Number.isInteger(question.level) || question.level < 1 || question.level > 10) errors.push('Quiz level must be an integer from 1 to 10.');
+  if (!PROCEDURE_LEVELS.has(question.track)) errors.push('Quiz track must be Basic or Advanced.');
+  if (!Array.isArray(question.options) || question.options.length < 2) errors.push('Quiz question requires at least two answer options.');
+  else {
+    const ids = question.options.map(option => option?.id);
+    if (ids.some(id => !isText(id)) || new Set(ids).size !== ids.length) errors.push('Answer option IDs must be present and unique.');
+    if (question.options.some(option => !isText(option?.text))) errors.push('Every answer option requires text.');
+    if (!isText(question.correctOptionId) || !ids.includes(question.correctOptionId)) errors.push('Correct answer must reference one of the available options.');
+  }
+  if (!REVIEW_STATUSES.has(question.review?.status)) errors.push('Quiz review status is invalid.');
+  if (question.review?.status === 'approved') {
+    if (!isText(question.review.reviewerRole) || !isText(question.review.approvedAt) || !isText(question.review.version)) errors.push('Approved quiz questions require reviewer role, approval date and version.');
+    if (!Array.isArray(question.sources) || question.sources.length === 0) errors.push('Approved quiz questions require at least one source.');
+  }
+  return errors;
+}
+
+export function validateContentCollection({ procedures = [], questions = [] } = {}) {
+  const errors = [];
+  const procedureIds = procedures.map(item => item?.id).filter(isText);
+  const questionIds = questions.map(item => item?.id).filter(isText);
+  if (new Set(procedureIds).size !== procedureIds.length) errors.push('Procedure IDs must be unique.');
+  if (new Set(questionIds).size !== questionIds.length) errors.push('Quiz question IDs must be unique.');
+  procedures.forEach((item, i) => validateProcedure(item).forEach(error => errors.push('Procedure ' + (i + 1) + ': ' + error)));
+  questions.forEach((item, i) => validateQuizQuestion(item, procedures).forEach(error => errors.push('Question ' + (i + 1) + ': ' + error)));
+  return errors;
+}
+export function isPublishableProcedure(item) { return validateProcedure(item).length === 0 && item.review.status === 'approved'; }
+export function isPublishableQuestion(item, procedures) { return validateQuizQuestion(item, procedures).length === 0 && item.review.status === 'approved'; }
