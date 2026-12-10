@@ -96,6 +96,67 @@ The sources verified in this pass establish the purpose and documentation contex
 
 The final procedure must specify device and infection-prevention requirements only after checking current manufacturer instructions for use (IFUs), local equipment availability and facility policy.
 
+
+## 6A. Further evidence synthesis: respiratory rate, temperature and consciousness
+
+### Respiratory rate
+
+- The adult respiratory assessment chapter in NCBI Bookshelf recommends a full 60-second count and assessment of rhythm, depth, symmetry, work of breathing and accessory muscle use, alongside mental status and oxygenation. It also emphasizes documentation and reporting concerns.
+- An integrative review of registered nurses' respiratory-rate measurement in adult acute care reports that shorter 15- or 30-second counts can underestimate respiratory rate and miss fast breathing. A full-minute count is therefore the preferred teaching standard for this app's adult Basic content, pending local clinical approval.
+- The proposed competency should require the learner to count a complete respiratory cycle correctly, use a full 60 seconds, assess pattern and effort rather than recording a number alone, recognize distress, and document/escalate findings.
+- Do not publish a single universal normal range or escalation threshold in this dossier. Ranges vary across sources and must be reconciled with the approved Ghana adult observation chart and patient baseline.
+
+### Temperature
+
+- Nursing educational sources identify oral, axillary, tympanic, rectal and temporal routes, but route selection depends on patient condition, consciousness, cooperation, age, device and facility policy.
+- Different anatomical sites do not produce interchangeable readings. The measurement route must be recorded, and trend comparison is most defensible when the same route and compatible device are used consistently, unless clinical circumstances require a change.
+- RCH's temperature guideline is paediatric and therefore cannot validate adult route selection or technique. Its route-specific recommendations and timings must not be copied into an adult procedure.
+- The adult procedure must be written around the actual facility-approved thermometer(s) and their IFUs. It should explicitly exclude unsafe or unsuitable routes according to local policy and the patient's condition. Do not include rectal measurement as a routine Basic skill without explicit Ghana facility authorization, competency requirements and contraindication review.
+
+### Consciousness / responsiveness
+
+- The Glasgow Coma Scale (GCS) is a structured neurological assessment of eye, verbal and motor responses. The official GCS aid uses a sequence of checking confounding factors, observing, stimulating and rating; it recommends recording component responses, including non-testable components.
+- GCS is not interchangeable with AVPU and should not automatically be inserted into every routine vital-sign observation set. A basic alertness screen and a full neurological assessment are different learning objects.
+- For this adult observation dossier, the minimum Basic competency should be recognition and immediate reporting of a new change in alertness, behaviour or responsiveness. A specific scale must be chosen only after the intended Ghana facility's observation chart and neurological policy are verified.
+- Detailed GCS scoring, stimulus technique, interpretation and frequency of neurological observations should be a separate Advanced procedure/assessment package with its own evidence and sign-off. Do not import UK head-injury observation frequencies or escalation rules.
+
+## 6B. Mandatory quiz quality standard — no generic questions
+
+Every Nursepro question must pass all of these checks before it can enter a governed quiz set:
+
+1. **Procedure-linked:** identify the exact approved procedure, section and competency being assessed.
+2. **Actionable:** ask what the nurse should do, check, measure, record, correct or escalate—not vague textbook recall.
+3. **Clinically specific:** include the relevant device, measurement finding, technique error, patient context or documentation detail needed to make the decision.
+4. **One defensible best answer:** the keyed answer must be directly supported by the approved procedure and evidence. Distractors must be plausible clinical errors, not absurd options.
+5. **Rationale:** explain why the correct action is appropriate and why each distractor is unsafe, incomplete or inappropriate in that context.
+6. **No unsupported thresholds:** never test a normal range, observation interval, triage score, dose or escalation cut-off unless it is explicitly approved for the stated population and setting.
+7. **No generic templates:** reject stems such as "Which step comes next?", "What is the nurse's role?", "Which of the following is important?", or "What should the nurse do?" unless a specific, meaningful clinical scenario and decision are supplied.
+8. **No dialogue/interview filler:** do not create questions about what to ask or say to a patient unless communication itself is the approved competency being tested.
+9. **No duplicate reasoning:** questions must test distinct competencies; changing names, numbers or option order does not create a new question.
+10. **Population and scope label:** identify adult/child/neonate/maternity and the relevant cadre/competency assumptions in the item metadata.
+
+### Acceptable question archetypes (illustrative blueprint only; not approved questions)
+
+- **Measurement technique error:** identify the specific cuff/device/positioning error in a described BP measurement and select the corrective action supported by the approved procedure.
+- **Respiratory count validity:** decide whether a 30-second multiplied count is adequate when the observed breathing is irregular, and select the correct re-measurement method.
+- **Data-quality conflict:** a pulse-oximeter value conflicts with visible respiratory distress; identify the immediate assessment and escalation actions without relying on the number alone.
+- **Temperature trend integrity:** identify why two readings taken by different routes cannot be treated as a directly comparable trend and what must be documented.
+- **Documentation completeness:** identify missing measurement route, oxygen delivery context, units or time in a specific observation entry.
+- **Change in responsiveness:** recognize a new change from baseline and choose the correct escalation route without inventing a GCS score or local response threshold.
+- **Scope boundary:** distinguish routine adult observation from formal triage, full GCS assessment or treatment initiation.
+
+### Automated content linting requirements
+
+The content validator should reject:
+- Questions with missing procedure IDs, competency IDs, source IDs, population labels or reviewer approval.
+- Generic stem patterns without a linked case-specific decision.
+- Missing or non-distinct rationales.
+- Answer keys unsupported by a source claim in the approved procedure.
+- Questions whose numerical values are not tied to an approved population-specific reference and version.
+- Near-duplicate questions that assess the same competency with only superficial wording changes.
+
+A linter can flag likely generic wording, but final acceptance requires clinical and educational review. Do not rely on keyword filtering alone.
+
 ## 7. Practical competency and quiz blueprint (not questions)
 
 Proposed competency domains:
