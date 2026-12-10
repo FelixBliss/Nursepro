@@ -57,3 +57,12 @@ A qualified clinical reviewer must approve every procedure and associated quiz b
 
 ## Change control
 When guidance changes, identify affected procedures/questions, update source and version metadata, obtain review and retain an audit trail. Never silently overwrite approved clinical content.
+
+
+## Enforced evidence traceability (schema contract)
+- Every approved procedure must declare stable source IDs and structured evidence claims. Each claim has a unique ID, exact procedure section, explicit population, concise supported statement and source ID that resolves to the procedure's source list.
+- Every approved quiz item must identify one or more exact evidence claim IDs. The selected claims must exist on the linked approved procedure; their population and section must match the question. The question's source metadata must resolve to the same source records supporting those claims (including matching title, issuer and URL).
+- An approved quiz item cannot point to a draft, incomplete or otherwise invalid procedure. Its population and Basic/Advanced track must match that procedure.
+- Numeric threshold approval must match the question population and point to one of the selected evidence claims and its source. Metadata completeness alone is not evidence: the cited claim still needs qualified clinical review.
+- Approved videos must link to a fully valid approved procedure and match its population and track. Video approval also requires review due date, source metadata and cleared usage rights.
+- Automated checks establish structural traceability, not truth, clinical appropriateness or reviewer competence. They do not replace source verification or qualified Ghanaian clinical sign-off.
