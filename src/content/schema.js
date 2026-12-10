@@ -101,7 +101,7 @@ export function analyzeQuizQuestion(question, existingQuestions = []) {
     const sameCompetency = isText(question.competencyId) && question.competencyId === other.competencyId;
     const similarity = tokenSimilarity(question.stem, other.stem);
     if (normalizeText(question.stem) === normalizeText(other.stem)) warnings.push('Duplicate stem detected: ' + other.id + '.');
-    else if (sameCompetency && similarity >= 0.72) warnings.push('Possible near-duplicate with ' + other.id + ' (same competency and highly similar stem); human review required.');
+    else if (sameCompetency && similarity >= 0.48) warnings.push('Possible near-duplicate with ' + other.id + ' (same competency and highly similar stem); human review required.');
   }
   return [...new Set(warnings)];
 }
