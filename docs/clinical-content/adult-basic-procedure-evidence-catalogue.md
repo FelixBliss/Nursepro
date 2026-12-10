@@ -110,3 +110,11 @@ No procedure, quiz item, video, numeric reference range, monitoring interval, de
 ## 11. Dedicated adult pressure-injury prevention dossier
 
 - `adult-pressure-injury-prevention-evidence-review.md` records Ghana governance gaps, current international evidence and release blockers for AB-05. Research only; not a clinical procedure.
+
+
+## 12. Dedicated adult indwelling-catheter care and video dossier
+
+- `adult-catheter-care-evidence-review.md` documents the Ghana MOH/GHS IPC policy anchor, adult supporting evidence, AB-06 scope boundaries and release blockers.
+- The dossier records candidate supplementary video resources from Osmosis and the Royal Marsden Patient Information Library. These are **not approved clinical demonstrations**. Complete clinical screening, Ghana/facility policy reconciliation, adult-population verification, access checks and copyright/embedding review are required before any in-app publication.
+- The Ghana 2015 policy's drainage-bag position wording (below waist height and off the floor) must be reconciled explicitly with international wording (below bladder level and off the floor) and the intended facility's current policy. Do not silently substitute one jurisdiction's recommendation for another.
+- AB-06 remains research-only. The governed procedure, quiz and video collections remain unchanged until qualified Ghanaian clinical approval is recorded.
