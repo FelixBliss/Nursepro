@@ -26,6 +26,27 @@
 | AAP — [Neonatal Procedures Video Library](https://video.publications.aap.org/neovideos/category/videos) | User supplied publisher library URL only in this pass. | Each video needs content review, date check, embed/access confirmation and rights/terms clearance. | Pending |
 | SlideShare — [Nursing Procedure Manual](https://www.slideshare.net/slideshow/nursing-procedure-mannual-book/238402097) | User supplied secondary-host URL only in this pass. | Uploader/original publisher and permissions unverified. Not a clinical authority. Do not base approved content on it. | Not approved |
 
+## RCH nursing guideline catalogue — expanded review
+
+The [RCH Nursing Guidelines Index](https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Nursing_Guidelines_Index/) is a substantial catalogue, not merely the IM injection guideline. Relevant indexed clusters include:
+
+| Cluster | Indexed RCH guideline examples | Nursepro research use | Boundary |
+|---|---|---|---|
+| Vascular access and lines | Management of Midline and Peripheral Intravenous Catheters; filters for venous access lines | IV access maintenance, line assessment and complications | Paediatric/device-specific; confirm Ghana authorization and current device IFUs |
+| Urinary and enteral access | Indwelling urinary catheter insertion and ongoing care; clean intermittent catheterisation; nasogastric/orogastric tube insertion and management; bedside transpyloric tube insertion/removal; gastrostomy/jejunal feeding | Catheter care, tube insertion/verification/feeding, enteral medication administration | Population, tube type and local confirmation policy must be explicit |
+| Airway and respiratory support | Nasopharyngeal airway insertion and management; tracheostomy management; tracheostomy suctioning; neonatal endotracheal suction; oxygen delivery; HFNP; CPAP/NIV | Airway adjuncts, suction, oxygen and respiratory device care | Advanced/high-risk; do not transplant neonatal targets or device settings to adults |
+| Drains and invasive devices | Chest drain management; pleural/mediastinal drains; surgical drains; wound catheter management; external ventricular drains and ICP monitoring; ventricular reservoir management | Drain assessment, output, patency, dressing and escalation | Highly specialized; some topics should be excluded from generalist procedure training absent specialist review |
+| Monitoring and assessment | Observation and continuous monitoring; neurological observations; neurovascular observations; pain assessment; cardiac telemetry; routine post-anaesthetic observations | Practical observations, monitoring and escalation | Age-specific normal ranges and escalation thresholds require separate validation |
+| Medication and injections | Intramuscular injections; subcutaneous injections and device management; enteral feeding and medication administration; adrenaline/fluid bolus resuscitation; paediatric opioid management | Medication administration and infusion safety research | Medication protocols may be restricted to RCH staff; never reuse local doses or prescribing rules as Ghana standards |
+| Wounds, skin and stomas | Wound assessment and management; pressure injury prevention/management; burns nursing management; faecal stoma care; Mitrofanoff stoma; pin-site care | Wound care, pressure injury prevention, stoma and device-site care | Adapt only after current Ghana policy and local product/formulary review |
+| Neonatal and paediatric-specific care | Neonatal apnoea, hypoglycaemia, thermoregulation, phototherapy, oxygen saturation targets, skin-to-skin care, newborn bloodspot screening | Dedicated neonatal/paediatric content pathway | Keep age-specific and separate from adult procedure track |
+
+### RCH governance and access checks
+
+RCH states its nursing guidelines are developed by RCH nurses for RCH nurses, evidence-based, revised with specified dates and approved through its Nursing Clinical Effectiveness Committee. It separately identifies some departmental guidelines, medication protocols and policies as RCH-access-only, while nursing guidelines and paediatric injectable guides are externally accessible. Each individual guideline must therefore be checked for publication date, review status, population, local-only dependencies and reuse/embed terms. RCH's Procedure Management Guideline is marked as under review; do not treat it as an evergreen current protocol.
+
+**Research decision:** expand the RCH source entry from a single IM injection link to the nursing guideline index and governance/access pages. Prioritize generalizable procedural domains for evidence comparison, while keeping specialist neonatal, paediatric and device-specific content distinctly tagged. No RCH guideline is, by itself, authorization for a Ghanaian nurse to perform the procedure.
+
 ## Initial procedure backlog and evidence requirements
 
 | Existing catalogue topic | Candidate track | Evidence required before drafting | Risk / review gate | Current decision |
