@@ -76,6 +76,21 @@ The index has been followed to individual guideline pages. These records identif
 - **Do not import medication protocols:** the RCH resuscitation guideline explicitly requires a medical order and double-check by endorsed clinicians within RCH. Its doses, concentrations, preparation methods and equipment are not Ghanaian protocol.
 - **Population separation is mandatory:** RCH is a paediatric hospital. Neonatal, infant, child and adolescent subgroups should remain explicit; no paediatric values or technique should be presented as adult practice.
 
+## Adult and cross-population evidence counterparts — first batch
+
+RCH's nursing catalogue is paediatric. To prevent paediatric protocols becoming de facto adult practice, the following adult or cross-population sources have been added as separate evidence records. They are supporting references, not Ghanaian policy.
+
+| Topic | Adult / cross-population source | What it contributes | Limitations |
+|---|---|---|---|
+| Peripheral and intravascular catheters | [CDC: Prevention of Intravascular Catheter-Related Infections](https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html) | Distinguishes adult from paediatric peripheral/midline catheter recommendations and covers infection-prevention practices. | US guidance; reconcile with Ghana IPC policy, local vascular access standards and device IFUs. |
+| Urinary catheter care | [RCN: Catheter care guidance (2025)](https://rcnlearn.rcn.org.uk/Search/Bladder-and-bowel-Topic-Page/Bladder-and-bowel-Topic-Page/Summary-Catheter-care) | Current professional summary for assessment, insertion, management and removal; emphasizes competence and scope. | UK professional guidance; Ghanaian law, facility policy and local review remain controlling. |
+| Chest drain care | [NCBI Bookshelf: Manage Chest Tube Drainage Systems](https://www.ncbi.nlm.nih.gov/books/NBK594490/) | Adult nursing education chapter with closed-system assessment and nursing responsibilities. | Educational chapter, not a Ghana policy or specialist thoracic guideline; verify currency and local protocol. |
+| Tracheostomy care and suction | [NCBI Bookshelf: Tracheostomy Care and Suctioning](https://www.ncbi.nlm.nih.gov/books/NBK596713/) | Adult nursing education chapter covering assessment and suctioning principles. | Educational resource; requires current specialist airway guidance and local protocols. |
+
+### Population mapping rule
+
+Every Nursepro procedure record must declare one or more explicit populations: adult, child, infant, neonate, maternity. Evidence must be mapped to the matching population. A paediatric source may support a clearly labelled paediatric module; it cannot validate adult thresholds, equipment sizes, medication doses, insertion measurements or escalation criteria. Where a procedure has no suitable adult source, the adult record remains blocked rather than inheriting paediatric content.
+
 ## Initial procedure backlog and evidence requirements
 
 | Existing catalogue topic | Candidate track | Evidence required before drafting | Risk / review gate | Current decision |
