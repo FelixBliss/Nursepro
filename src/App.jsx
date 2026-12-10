@@ -98,7 +98,13 @@ function Assistant({ onClose }) {
 }
 
 export default function App() {
-  const [tab,setTab]=useState('video'); const [level,setLevel]=useState('Basic'); const [detail,setDetail]=useState(null); const [saved,setSaved]=useState([]); const [assistant,setAssistant]=useState(false);
+  const [tab,setTab]=useState('video'); const [level,setLevel]=useState('Basic'); const [detail,setDetail]=useState(null);
+  const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('nursepro:saved')||'[]')}catch{return []}});
+  const [preferences,setPreferences]=useState(()=>{try{return {...{largeText:false,reduceMotion:false,highContrast:false},...JSON.parse(localStorage.getItem('nursepro:preferences')||'{}')}}catch{return {largeText:false,reduceMotion:false,highContrast:false}}});
+  const [assistant,setAssistant]=useState(false);
+  useEffect(()=>{localStorage.setItem('nursepro:saved',JSON.stringify(saved))},[saved]);
+  useEffect(()=>{localStorage.setItem('nursepro:preferences',JSON.stringify(preferences))},[preferences]);
+  const updatePreference=(key,value)=>setPreferences(old=>({...old,[key]:value}));
   const toggleSave=id=>setSaved(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id]);
   const openProcedure=item=>{if(item)setDetail(item)};
   const changeTab=t=>{setTab(t);setDetail(null);window.scrollTo({top:0,behavior:'smooth'})};
