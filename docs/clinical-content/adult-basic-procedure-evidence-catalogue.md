@@ -1,0 +1,98 @@
+# Adult Basic Nursing Procedures — Evidence Catalogue
+
+**Status:** Research and scope-planning document only. Not a procedure manual and not clinical approval.  
+**Jurisdiction:** Ghana; intended first population is adults aged 18 years and over.  
+**Track:** Basic candidates only.  
+**Review date:** 10 December 2026.  
+**Publication gate:** All procedure content, quiz items and videos remain blocked until procedure-specific evidence verification and qualified Ghanaian clinical review are complete.
+
+## 1. Purpose and classification
+
+This catalogue identifies adult Basic nursing skills that may be suitable for Nursepro's first content tranche. It distinguishes a skill's educational priority from its readiness for clinical publication. A procedure is not approved merely because it appears in this catalogue or has supporting international literature.
+
+Use three evidence labels:
+
+- **Ghana anchor:** current Ghana national policy, regulatory requirement or facility-approved protocol applicable to the intended learner and setting.
+- **Supporting evidence:** current, reputable international or academic evidence that can inform synthesis but cannot override Ghana law, policy, local scope or device instructions.
+- **Gap:** evidence, population detail, equipment instruction, local authorization or clinical sign-off still required.
+
+The existing source registry includes Ghana MOH IPC policy (2015), the 2024–2028 IPC strategy launch announcement, N&MC Ghana scope-of-practice material and the Ghana MOH/GHS Medical Records Policy (2017). The full 2024–2028 IPC strategy and current facility protocols have not been verified in this pass. A launch announcement is not a technical procedure standard.
+
+## 2. Proposed first-tranche catalogue
+
+| ID | Candidate learning object | Basic scope boundary | Supporting evidence leads | Ghana/local gap and release decision |
+|---|---|---|---|---|
+| AB-01 | Hand hygiene in healthcare | Hand hygiene indications, product selection, complete technique, point-of-care access, glove relationship and hand-care principles. | Ghana MOH IPC policy 2015; WHO standard precautions aide-memoire 2022; CDC Core Infection Prevention Practices. | **High priority; blocked.** Resolve the documented duration discrepancy between Ghana 2015 policy and WHO 2022 with the current Ghana IPC strategy/technical guidance and a Ghana IPC reviewer. Do not publish competing timings. |
+| AB-02 | Standard precautions and risk-based PPE | Exposure-risk assessment, PPE selection, donning/doffing principles, respiratory hygiene, sharps safety and equipment/environment decontamination boundaries. | Ghana MOH IPC policy 2015; WHO standard precautions 2022; CDC Core Infection Prevention Practices. | **High priority; blocked.** Confirm current Ghana PPE/isolation policy, available PPE types, waste/sharps pathways and facility-specific reprocessing responsibilities. Keep transmission-based precautions as a linked but distinct topic. |
+| AB-03 | Adult physiological observations: measurement and recording | Technique and data quality for BP, pulse, respiratory rate, temperature and SpO₂; context, repeat/confirm decisions, documentation and recognition/reporting of change. | Existing adult vital-sign dossier; WHO automated BP device specifications 2020; AHA BP measurement statement 2019; FDA pulse oximeter information; adult respiratory assessment evidence; Ghana Medical Records Policy 2017. | **High priority; blocked.** Identify the current facility observation chart, approved devices and IFUs, selected consciousness screen, population exclusions and escalation pathway. No generic normal ranges, universal frequency or NEWS/MEWS/TEWS threshold. Emergency triage remains separate. |
+| AB-04 | Fluid intake and output measurement/documentation | Accurate measurement, unit/time recording, source and route identification, cumulative totals, device/container hygiene and escalation of recording discrepancies. | Ghana Medical Records Policy 2017; current adult nursing education references to be verified; facility fluid-balance chart and equipment instructions. | **High priority; evidence gap.** Find current Ghana adult fluid-balance chart or facility standard, define what counts as intake/output in scope, and obtain clinical review. Do not teach fluid restriction, replacement targets or output cut-offs in this skill. |
+| AB-05 | Adult pressure-injury risk and skin assessment/prevention | Skin inspection, risk-factor recognition, documentation, pressure redistribution principles, mobility support and referral/escalation. | NICE CG179 adult recommendations as supporting evidence; current international pressure-injury consensus guidance to be checked; Ghana facility skin/wound policy required. | **High priority; blocked.** NICE is UK guidance, not Ghana policy. Validate the chosen risk tool, skin assessment terminology, repositioning plan and support-surface availability locally. Do not convert NICE timings into universal Ghana schedules. |
+| AB-06 | Routine care of an existing indwelling urinary catheter and drainage bag | Need review/removal prompt, closed-system integrity, unobstructed drainage, bag positioning/emptying, hygiene, specimen-port boundaries and documentation. | CDC CAUTI prevention recommendations; NICE CG139/quality statement; RCN catheter-care guidance already in source registry. | **High priority; limited Basic scope only.** Separate routine maintenance from insertion, removal, irrigation, troubleshooting and complex catheter changes. Confirm Ghana facility catheter policy, container/emptying process, equipment and cadre authorization. |
+| AB-07 | Peripheral IV cannula site observation and routine maintenance | Site assessment, dressing integrity, line trace, documentation, infection/extravasation warning recognition and escalation. | CDC intravascular catheter infection-prevention recommendations; current infusion therapy standards to be checked; existing registry contains adult/paediatric distinction note. | **Conditional Basic; blocked.** Insertion, removal, access, flushing, medication administration and complication treatment are separate competencies. Confirm current Ghana vascular-access policy, local device/connector IFUs, dressing products and authorization. |
+| AB-08 | Basic wound assessment and dressing care for uncomplicated wounds | Structured wound description, pain/context, exudate and surrounding skin documentation, aseptic non-touch principles and dressing integrity. | NICE NG125 surgical-site infection recommendations; NICE CG179 pressure-injury management; WHO/CDC standard precautions; current adult wound-care consensus source to be added. | **Conditional Basic; blocked.** Distinguish uncomplicated wound care from infected, complex, cavity, dehisced, burn, diabetic-foot, pressure injury stage-specific and drain wounds. Confirm Ghana formulary, dressing products, cleansing policy and referral criteria. |
+| AB-09 | Adult urine specimen collection (non-catheter and catheter-port pathways kept distinct) | Correct patient/specimen identification, container handling, contamination prevention, collection timing and labelling/transport documentation. | CDC CAUTI recommendations for catheter-port sampling; current laboratory specimen collection manual required. | **Conditional Basic; blocked.** Obtain current Ghana facility/laboratory specimen manual. Do not combine midstream, catheter-port, 24-hour or special culture collection into one generic procedure. |
+| AB-10 | Safe patient positioning, mobility assistance and pressure-area offloading | Risk assessment, safe handling, assistance/equipment selection, alignment, dignity, reassessment and documentation. | NMC Ghana scope material; NICE CG179 adult prevention recommendations; local manual-handling policy and equipment IFUs required. | **High priority; blocked.** Confirm local manual-handling policy, staffing/equipment assumptions, post-operative restrictions and special-population exclusions. Do not prescribe one repositioning interval for all adults. |
+
+## 3. Explicitly outside the initial Basic tranche
+
+These topics may be valuable but must not be silently downgraded to Basic:
+
+- Peripheral IV insertion, central venous access, arterial lines, line flushing/access and IV medication administration.
+- Urinary catheter insertion/removal, difficult catheterization, bladder irrigation and suprapubic catheter procedures.
+- Chest-drain insertion, clamping, troubleshooting, system manipulation or removal. Routine observation of a chest drainage system should be a separately scoped advanced competency.
+- Tracheostomy tube changes, deep suctioning, emergency airway interventions and ventilator procedures.
+- Oxygen initiation/titration where prescription, target range or facility protocol is required.
+- Blood transfusion, medication preparation/administration, injections, resuscitation drugs and fluid bolus administration.
+- Advanced wound care, debridement, negative-pressure wound therapy and complex drains.
+- Emergency triage, TEWS/NEWS/MEWS scoring, GCS assessment and clinical escalation algorithms.
+
+A skill's inclusion in a Basic curriculum must reflect the intended learner's Ghanaian cadre, demonstrated competence and facility authorization—not merely that the task is commonly performed.
+
+## 4. Source additions made in this research pass
+
+The following sources are recorded as **supporting references**, not Ghana policy:
+
+1. **CDC — Core Infection Prevention and Control Practices for Safe Healthcare Delivery in All Settings.** Supports standard precautions, hand hygiene, PPE based on exposure risk, respiratory hygiene, environmental cleaning and equipment reprocessing.
+2. **CDC — Prevention of Catheter-Associated Urinary Tract Infections: Summary of Recommendations.** Supports appropriate catheter use, trained personnel, aseptic insertion, closed drainage, unobstructed flow, bag positioning, emptying hygiene and aseptic specimen collection.
+3. **NICE CG179 — Pressure ulcers: prevention and management.** Contains adult-specific prevention, skin assessment, risk assessment and management recommendations. UK guidance; do not import its intervals or tools without Ghana review.
+4. **NICE NG125 — Surgical site infections: prevention and treatment.** Includes aseptic non-touch technique for surgical wound dressing changes and wound-care recommendations. UK guidance; confirm local product and cleansing policy.
+
+The RCH nursing guidelines index remains useful for discovering paediatric procedures but is not an adult source. Do not use an RCH paediatric procedure to fill an adult evidence gap.
+
+## 5. Evidence-to-content workflow
+
+For each candidate before drafting:
+
+1. Verify the latest Ghana MOH/GHS policy, N&MC scope and relevant facility policy; record whether each source is current, superseded, historical or unresolved.
+2. Identify the exact adult population (18+), exclusions and special pathways. Pregnancy/postpartum, frailty, critical illness, chronic respiratory disease, immunosuppression and post-operative restrictions may require separate guidance.
+3. Obtain device/equipment manufacturer instructions for the actual equipment likely to be used.
+4. Extract claims into a structured evidence ledger: claim ID, procedure section, population, source ID, exact supported meaning, limitations and reviewer decision.
+5. Draft in original wording without inventing steps or resolving source conflicts silently.
+6. Create procedural quiz items only after the procedure is approved. Each question must map to a distinct competency and evidence claim, include context-specific options and distinct rationales, and avoid unsupported numeric thresholds.
+7. Obtain qualified Ghanaian clinical review, record reviewer role/date/version/next review date, and only then promote the record into the governed registry.
+8. Review video rights, source attribution, population match and clinical equivalence separately before publication.
+
+## 6. Required Ghana clinical-governance decisions
+
+- Confirm the current national IPC technical guidance implementing the 2024–2028 strategy and resolve the hand-hygiene timing discrepancy with the 2015 policy.
+- Identify the current adult observation chart and escalation pathway for the first intended facility/setting.
+- Confirm current facility fluid-balance, catheter-care, vascular-access, wound-care, pressure-injury and specimen-collection policies.
+- Confirm which tasks are within scope for the intended cadre and what competency validation is required.
+- Confirm available devices, consumables, cleaning agents, waste streams and laboratory pathways.
+- Name the clinical reviewers and approval authority for each procedure family.
+
+## 7. Release status
+
+No procedure, quiz item, video, numeric reference range, monitoring interval, device-specific instruction or escalation threshold is approved by this catalogue. The governed collections must remain empty until each record passes source verification, population matching, scope review and qualified clinical sign-off.
+
+## 8. References
+
+- Ghana MOH, *National Policy and Guidelines for Infection Prevention and Control in Health Care Settings* (2015) — see source registry.
+- WHO, *Standard precautions for the prevention and control of infections: aide-memoire* (2022): https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf
+- CDC, *Core Infection Prevention and Control Practices*: https://www.cdc.gov/infection-control/hcp/core-practices/
+- CDC, *Prevention of Catheter-Associated Urinary Tract Infections: Summary of Recommendations*: https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html
+- NICE, *Pressure ulcers: prevention and management (CG179)*: https://www.nice.org.uk/guidance/cg179/chapter/recommendations
+- NICE, *Surgical site infections: prevention and treatment (NG125)*: https://www.nice.org.uk/guidance/ng125/chapter/Recommendations
+- NICE, *Healthcare-associated infections: prevention and control in primary and community care (CG139)*: https://www.nice.org.uk/guidance/cg139/chapter/Recommendations
+- N&MC Ghana, *Scope of Practice for Nurses and Midwives*: https://nmc.gov.gh/sop/
+- Ghana MOH/GHS, *Medical Records Policy, Second Edition* (2017) — see source registry.
