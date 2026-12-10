@@ -10,11 +10,7 @@
 
 This catalogue identifies adult Basic nursing skills that may be suitable for Nursepro's first content tranche. It distinguishes a skill's educational priority from its readiness for clinical publication. A procedure is not approved merely because it appears in this catalogue or has supporting international literature.
 
-Use three evidence labels:
-
-- **Ghana anchor:** current Ghana national policy, regulatory requirement or facility-approved protocol applicable to the intended learner and setting.
-- **Supporting evidence:** current, reputable international or academic evidence that can inform synthesis but cannot override Ghana law, policy, local scope or device instructions.
-- **Gap:** evidence, population detail, equipment instruction, local authorization or clinical sign-off still required.
+Use the international content model in `international-clinical-content-governance.md`: distinguish **international core**, **jurisdiction profile**, **facility/device overlay** and **gap**. Ghana sources are one jurisdiction profile only. US, UK, Canada and each African country require their own applicable law, regulator scope, national guidance and facility/device review.
 
 The source registry includes Ghana MOH IPC policy (2015), the 2024–2028 IPC strategy launch announcement, N&MC Ghana scope-of-practice material and Ghana's 2017 Medical Records Policy. WHO reported validation of a new Ghana Health Data and Health Records Strategy and Operational Guidelines in November 2026; the full instruments and formal adoption/implementation status remain unverified. Subsequent hand-hygiene source review has identified a specific unresolved discrepancy; see the dedicated hand-hygiene evidence dossier.
 
@@ -72,14 +68,15 @@ For each candidate before drafting:
 7. Obtain qualified clinical review by reviewers with relevant jurisdictional expertise, record reviewer role/date/version/next review date, and only then promote the record into the governed registry.
 8. Review video rights, source attribution, population match and clinical equivalence separately before publication.
 
-## 6. Required Ghana clinical-governance decisions
+## 6. Jurisdiction coverage and governance gaps
 
-- Confirm the current national IPC technical guidance implementing the 2024–2028 strategy and resolve the hand-hygiene timing discrepancy with the 2015 policy.
-- Identify the current adult observation chart and escalation pathway for the first intended facility/setting.
-- Confirm current facility fluid-balance, catheter-care, vascular-access, wound-care, pressure-injury and specimen-collection policies.
-- Confirm which tasks are within scope for the intended cadre and what competency validation is required.
-- Confirm available devices, consumables, cleaning agents, waste streams and laboratory pathways.
-- Name the clinical reviewers and approval authority for each procedure family.
+- **Ghana:** continue source verification and resolve known policy conflicts; do not generalize Ghana findings internationally.
+- **United States:** assess federal guidance, state requirements where applicable, nursing board scope, professional standards and facility policy.
+- **United Kingdom:** distinguish England, Scotland, Wales and Northern Ireland where guidance or regulation differs.
+- **Canada:** assess federal requirements and provincial/territorial nursing regulation, health authority policy and facility requirements.
+- **Africa:** assess each country separately; do not treat the continent as one jurisdiction.
+- **Other regions:** add country profiles only when current authoritative sources and qualified local review are available.
+- For every profile, confirm cadre scope, competency validation, devices/IFUs, documentation, escalation, consumables and the named clinical approval authority.
 
 ## 7. Release status
 
