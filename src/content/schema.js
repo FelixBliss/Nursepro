@@ -79,7 +79,7 @@ export function validateQuizQuestion(question, procedures = []) {
     if (!isText(question.competencyId)) errors.push('Approved quiz questions require a competency ID.');
     if (!isText(question.procedureSection)) errors.push('Approved quiz questions require an exact procedure section reference.');
     if (!Array.isArray(question.sources) || question.sources.length === 0 || question.sources.some(source => !hasSource(source))) errors.push('Approved quiz questions require complete source attribution.');
-    if (!isText(question.review.reviewerRole) || !isText(question.review.approvedAt) || !isText(question.review.version)) errors.push('Approved quiz questions require reviewer role, approval date and version.');
+    if (!isText(question.review.reviewerRole) || !isText(question.review.approvedAt) || !isText(question.review.version) || !isText(question.review.nextReviewAt)) errors.push('Approved quiz questions require reviewer role, approval date, version and next review date.');
     if (!hasDistinctRationales(question.options)) errors.push('Approved quiz questions require a distinct rationale for every answer option.');
     if (genericStemPatterns.some(pattern => pattern.test(question.stem.trim()))) errors.push('Approved quiz question uses a generic stem; specify the clinical context and decision.');
     if (hasNumericClaim(question) && (!isText(question.thresholdApproval?.authority) || !isText(question.thresholdApproval?.reference) || !isText(question.thresholdApproval?.approvedAt) || !hasPopulation(question.thresholdApproval?.population))) errors.push('Numeric clinical claims require an approved population-specific threshold reference and approval metadata.');
@@ -101,7 +101,7 @@ export function analyzeQuizQuestion(question, existingQuestions = []) {
     const sameCompetency = isText(question.competencyId) && question.competencyId === other.competencyId;
     const similarity = tokenSimilarity(question.stem, other.stem);
     if (normalizeText(question.stem) === normalizeText(other.stem)) warnings.push('Duplicate stem detected: ' + other.id + '.');
-    else if (sameCompetency && similarity >= 0.48) warnings.push('Possible near-duplicate with ' + other.id + ' (same competency and highly similar stem); human review required.');
+    else if (sameCompetency && similarity >= 0.42) warnings.push('Possible near-duplicate with ' + other.id + ' (same competency and highly similar stem); human review required.');
   }
   return [...new Set(warnings)];
 }
