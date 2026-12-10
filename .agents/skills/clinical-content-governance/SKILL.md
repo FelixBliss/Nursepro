@@ -9,7 +9,8 @@ Nursepro teaches practical nursing procedures. Content must be educational, evid
 
 ## Required metadata per procedure
 - stable procedure ID, title and Basic/Advanced classification
-- intended learner, scope assumptions and population
+- explicit population (adult, child, infant, neonate, maternity or a narrowly defined special population); never use an unqualified "all" population
+- intended learner, scope assumptions, jurisdiction and cadre
 - indications and contraindications where relevant
 - equipment, preparation and ordered procedure steps
 - infection prevention and patient-safety precautions
@@ -17,10 +18,29 @@ Nursepro teaches practical nursing procedures. Content must be educational, evid
 - complications, stop criteria and escalation triggers
 - source title, issuing organization, URL, publication/update date and access date
 - author, qualified clinical reviewer, review status, approval date, version and next review date
-- jurisdictional notes, including NMC Ghana requirements only when verified
+
+## Required metadata per quiz item
+- stable question ID and exact approved procedure ID
+- exact procedure section and measurable competency ID
+- explicit population, Basic/Advanced track and level
+- a specific procedural decision with enough device, finding, technique or documentation context to make the answer defensible
+- one best answer and plausible distractors
+- a distinct rationale for every option, explaining why it is appropriate, unsafe, incomplete or inappropriate in context
+- source attribution supporting the tested decision and rationale
+- qualified reviewer role, approval date and version
+- explicit population-specific threshold approval metadata whenever a numerical clinical threshold, dose, interval or measurement claim is tested
 
 ## Source hierarchy
 Prefer current national/regulatory guidance, WHO guidance, recognized resuscitation bodies and reputable hospital/academic procedure manuals. Use manufacturer instructions for device-specific procedures. Assess currency, jurisdiction, population and evidence quality.
+
+## Quiz quality rules — no generic items
+1. Test a concrete action: what to measure, check, correct, document, interpret or escalate.
+2. Reject generic stems such as "Which step comes next?", "What is the nurse's role?", "Which of the following is important?" or "What should the nurse do?" when they do not specify a real clinical decision.
+3. Do not create patient-interview or dialogue-based filler unless communication itself is the approved competency.
+4. Do not create duplicates by changing names, numbers or option order. Similar stems testing the same competency must be flagged for human review.
+5. Do not infer normal ranges, escalation cut-offs, doses or monitoring intervals from mixed sources. Numeric clinical claims require an explicit population-specific approved reference.
+6. Every rationale must be distinct and explain the clinical reasoning; do not use a generic explanation repeated across options.
+7. Automated similarity and generic-stem checks are screening tools, not clinical judgment. A human reviewer must resolve flagged near-duplicates.
 
 ## Content rules
 1. Synthesize in original wording; do not copy manuals wholesale.
@@ -30,9 +50,7 @@ Prefer current national/regulatory guidance, WHO guidance, recognized resuscitat
 5. Distinguish general safety principles from local policy and scope-of-practice requirements.
 6. State that app content does not replace institutional policy, supervision or professional judgment.
 7. Do not publish unreviewed content as clinically approved.
-8. Do not create patient-interview or dialogue-based case scenarios.
-9. Each quiz question needs one defensible best answer, sourced explanation and reviewable rationale.
-10. AI retrieves only approved, versioned content. If evidence is absent or scope is exceeded, abstain rather than improvise.
+8. AI retrieves only approved, versioned content. If evidence is absent or scope is exceeded, abstain rather than improvise.
 
 ## Clinical release gate
 A qualified clinical reviewer must approve every procedure and associated quiz bank before release. Record reviewer role, approval date, content version and review due date. Apply additional review to high-risk procedures.
