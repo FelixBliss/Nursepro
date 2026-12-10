@@ -1,4 +1,4 @@
-# Adult Basic Nursing Procedures — Evidence Catalogue
+| AB-03 | Adult physiological observations: measurement and recording | Measurement quality for BP, pulse, respiratory rate, temperature and SpO₂; clinical context, documentation and communication of change. | Ghana N&MC RGN scope; Ghana MOH/GHS Medical Records Policy 2017 (historical pending 2026 records-strategy adoption check); WHO BP device specifications 2020; AHA BP measurement statement 2019; FDA/MHRA pulse-oximeter safety information; adult respiratory assessment evidence; NICE CG50 (UK comparator only). See dedicated dossier. | **High priority; blocked.** Obtain the current Ghana/facility adult observation chart, escalation policy, approved devices/IFUs and documentation rules. Ghana 2011 TEWS is historical ED triage material, not a ward observation standard; the 2021 Korle-Bu study's four-hourly practice is descriptive, not a national interval. No generic ranges, frequency, NEWS/MEWS/TEWS/GCS thresholds or escalation algorithm. |
 
 **Status:** Research and scope-planning document only. Not a procedure manual and not clinical approval.  
 **Jurisdiction:** Ghana; intended first population is adults aged 18 years and over.  
@@ -16,7 +16,7 @@ Use three evidence labels:
 - **Supporting evidence:** current, reputable international or academic evidence that can inform synthesis but cannot override Ghana law, policy, local scope or device instructions.
 - **Gap:** evidence, population detail, equipment instruction, local authorization or clinical sign-off still required.
 
-The existing source registry includes Ghana MOH IPC policy (2015), the 2024–2028 IPC strategy launch announcement, N&MC Ghana scope-of-practice material and the Ghana MOH/GHS Medical Records Policy (2017). The full 2024–2028 IPC strategy and current facility protocols have not been verified in this pass. A launch announcement is not a technical procedure standard. Subsequent hand-hygiene source review has identified a specific unresolved discrepancy; see the dedicated hand-hygiene evidence dossier.
+The source registry includes Ghana MOH IPC policy (2015), the 2024–2028 IPC strategy launch announcement, N&MC Ghana scope-of-practice material and Ghana's 2017 Medical Records Policy. WHO reported validation of a new Ghana Health Data and Health Records Strategy and Operational Guidelines in November 2026; the full instruments and formal adoption/implementation status remain unverified. Subsequent hand-hygiene source review has identified a specific unresolved discrepancy; see the dedicated hand-hygiene evidence dossier.
 
 ## 2. Proposed first-tranche catalogue
 
@@ -96,3 +96,9 @@ No procedure, quiz item, video, numeric reference range, monitoring interval, de
 - NICE, *Healthcare-associated infections: prevention and control in primary and community care (CG139)*: https://www.nice.org.uk/guidance/cg139/chapter/Recommendations
 - N&MC Ghana, *Scope of Practice for Nurses and Midwives*: https://nmc.gov.gh/sop/
 - Ghana MOH/GHS, *Medical Records Policy, Second Edition* (2017) — see source registry.
+
+## 9. Dedicated evidence dossiers
+
+- `adult-hand-hygiene-evidence-review.md` records the unresolved Ghana/WHO timing discrepancy; no timings are approved.
+- `adult-standard-precautions-ppe-evidence-review.md` documents task-specific PPE selection and local sequence/IFU release blockers.
+- `adult-physiological-observations-evidence-review.md` documents Ghana anchors, technical support, population boundaries and observation-chart release blockers.
