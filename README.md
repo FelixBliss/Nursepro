@@ -24,3 +24,16 @@ Unreviewed procedure steps and quiz answers are not published. Clinical content 
 
 ## Status
 UI foundation preview. Verified video publishers, reviewed procedure content, question banks, quiz scoring/progress, AI retrieval backend and Android packaging are not yet integrated.
+
+
+## Governed content architecture
+- Procedure and quiz records are validated by the content schema in src/content/schema.js.
+- The source registry in src/content/registry.js separates research leads from publishable content.
+- User-supplied references are marked pending or not approved; they are not evidence of clinical approval.
+- Approved procedures require attribution, a qualified reviewer role, approval date, content version and next review date.
+- Approved quiz questions require a linked procedure, unique answer options, a defensible answer key, explanation, source attribution and review metadata.
+- Publishable procedure, question and video collections intentionally remain empty until source verification and clinical approval are complete.
+- AI and publication features must consume approved, versioned records only and abstain when evidence is absent.
+
+## Clinical governance
+Nursing content must be sourced, attributed, jurisdiction-aware and clinically reviewed before publication. Verify current NMC Ghana requirements before making Ghana-specific scope claims. App content does not replace institutional policy, supervision or professional judgment.
