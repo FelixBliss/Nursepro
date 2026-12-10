@@ -37,3 +37,16 @@ UI foundation preview. Verified video publishers, reviewed procedure content, qu
 
 ## Clinical governance
 Nursing content must be sourced, attributed, jurisdiction-aware and clinically reviewed before publication. Verify current NMC Ghana requirements before making Ghana-specific scope claims. App content does not replace institutional policy, supervision or professional judgment.
+
+## Learning UI completion pass
+- Read detail views render structured sections, sources and reviewer metadata only for approved procedure records. Preview catalogue entries show a clear review-required state.
+- Video uses a vertical, snap-scrolling feed. Only approved video records with a linked approved procedure, allowlisted HTTPS embed host, source metadata and cleared usage rights can render.
+- Quiz includes a question session, answer selection, immediate feedback, explanations, source links, scoring, sequential unlocks and locally persisted progress. A level is available only when it contains ten approved questions.
+- More includes About, Clinical references, Privacy & data, Terms of use and Settings, plus the source verification register.
+- Assistant lookup now searches approved procedure records only and abstains when no approved match exists.
+- Local persistence handles unavailable storage without crashing the app.
+
+## Remaining release dependencies
+- The supplied source leads are not yet verified or clinically approved. The approved procedure, question and video collections remain empty; therefore no clinical instructions, scored quizzes or playable procedure videos are currently released.
+- No live AI answer-generation/retrieval service has been connected. The assistant currently performs grounded catalogue lookup only.
+- Manual browser/device visual QA, Android WebView testing, offline testing, accessibility audit and release packaging remain to be completed.
