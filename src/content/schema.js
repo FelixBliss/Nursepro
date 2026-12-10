@@ -75,7 +75,7 @@ export function validateVideo(video, procedures = []) {
   if (!PROCEDURE_LEVELS.has(video.track)) errors.push('Video track must be Basic or Advanced.');
   if (!procedures.some(item => item.id === video.procedureId)) errors.push('Video must reference an existing procedure.');
   let host = '';
-  try { const parsed = new URL(video.embedUrl); if (!['https:', 'http:'].includes(parsed.protocol)) errors.push('Video embed URL must use HTTP(S).'); host = parsed.hostname; }
+  try { const parsed = new URL(video.embedUrl); if (parsed.protocol !== 'https:') errors.push('Video embed URL must use HTTPS.'); host = parsed.hostname; }
   catch { errors.push('Video embed URL must be valid.'); }
   if (host && !APPROVED_VIDEO_HOSTS.has(host)) errors.push('Video embed host is not on the approved publisher allowlist.');
   if (video.review?.status !== 'approved') errors.push('Video must have approved review status.');
