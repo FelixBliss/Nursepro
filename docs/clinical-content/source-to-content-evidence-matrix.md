@@ -140,3 +140,8 @@ The first 24 Basic catalogue records mapped from AB-01–AB-06 are specified in 
 ## Basic procedure production — Batch 02
 
 The next six Basic catalogue records (B-015–B-017, B-019, B-026 and B-027) are mapped in [Basic Procedures — Batch 02 Readiness Blueprint](./basic-procedures-batch-02-readiness-blueprint.md). This is a readiness and evidence-planning artifact only; no procedure steps, thresholds, specimen handling times, quizzes or videos are approved.
+
+
+## Basic procedure production — Batch 03
+
+Thirteen further Basic records (B-031–B-043) covering hygiene, wound care, mobility and falls prevention are mapped in [Basic Procedures — Batch 03 Readiness Blueprint](./basic-procedures-batch-03-readiness-blueprint.md). This is readiness planning only; it does not approve procedure steps, wound products, dressing intervals, manual-handling techniques, falls scores, quizzes or videos.
