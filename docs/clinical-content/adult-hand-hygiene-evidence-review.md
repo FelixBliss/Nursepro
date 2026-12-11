@@ -1,9 +1,9 @@
 # Adult Hand Hygiene — Evidence Review Dossier
 
 **Status:** Evidence review and conflict log only. Not an approved procedure, training script, poster or clinical policy.
-**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).nitial learner/population scope: adult healthcare delivery (18+).
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).
 **Review date:** 10 December 2026.
-**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding written clarification/adoption by the relevant Ghana MOH/GHS or facility IPC authority and qualified Ghanaian clinical sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.
 
 ## International product scope and evidence profiles
 
