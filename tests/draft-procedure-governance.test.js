@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sourceRegistry, governedProcedures } from '../src/content/registry.js';
+import { draftProcedures, getDraftProcedure } from '../src/content/drafts/basic-procedures.js';
+
+test('B-001 draft remains separate from learner-published procedures', () => {
+  const draft = getDraftProcedure('B-001');
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.equal(governedProcedures.some(item => item.id === 'B-001'), false);
+});
+
+test('B-001 evidence claims reference registered sources', () => {
+  const ids = new Set(sourceRegistry.map(source => source.id));
+  for (const claim of draftProcedures[0].evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const sourceId of claim.sourceIds) assert.ok(ids.has(sourceId), `Missing source: ${sourceId}`);
+  }
+});
+
+test('B-001 unresolved duration conflict blocks publication', () => {
+  const conflict = draftProcedures[0].unresolvedConflicts.find(item => item.id === 'B001-CONFLICT-01');
+  assert.ok(conflict);
+  assert.equal(conflict.blocksPublication, true);
+  assert.ok(!Object.hasOwn(draftProcedures[0], 'steps'));
+});
