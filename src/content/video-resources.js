@@ -224,4 +224,116 @@ export const videoResourceCandidates = [
     note: 'Practical ANTT demonstration described as reviewed in consultation with the Association for Safe Aseptic Practice. Compare full video with ANTT Framework 2024 and the specific bedside procedure. Rights/embedding permission not established.'
   },
 
+
+  {
+    id: 'leveluprn-temperature-measurement-b008',
+    title: 'Temperature — Vital Signs Clinical Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=xHEahCvTjFU',
+    procedureId: 'B-008',
+    track: 'Basic',
+    population: 'Nursing education; multiple adult temperature routes',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of oral, axillary, temporal, tympanic and rectal routes. Review each route against local policy and exact thermometer IFU; routes are not interchangeable and no universal conversion is taught.'
+  },
+  {
+    id: 'registerednurserern-radial-pulse-b009',
+    title: 'Radial Pulse Assessment and Palpation',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=JmfABHbL-HM',
+    procedureId: 'B-009',
+    track: 'Basic',
+    population: 'Adult nursing/CNA skill demonstration; US educational context',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of radial pulse palpation and assessment. Review count duration, strength grading and local chart terminology; do not generalize one counting rule or scale.'
+  },
+  {
+    id: 'torontomu-radial-pulse-b009',
+    title: 'Radial Pulse — Nursing Health Assessment',
+    publisher: 'Toronto Metropolitan University',
+    url: 'https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/radial-pulse/',
+    procedureId: 'B-009',
+    track: 'Basic',
+    population: 'Canadian nursing education OER',
+    status: 'editorial_review_required',
+    note: 'Practical video within a Canadian OER chapter. Confirm local pulse-strength terminology and assessment policy; verify attribution/license before any reuse.'
+  },
+  {
+    id: 'nurseminder-respiratory-rate-b010',
+    title: 'Respiratory Rate Assessment — Nursing Skills',
+    publisher: 'NurseMinder',
+    url: 'https://www.youtube.com/watch?v=Vk8rBjZKq_8',
+    procedureId: 'B-010',
+    track: 'Basic',
+    population: 'Adult nursing assessment demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of respiratory rate, rhythm and effort. Review count method and ensure no unapproved threshold is treated as universal.'
+  },
+  {
+    id: 'uab-vital-signs-b010',
+    title: 'Vital Signs Assessment — UAB School of Nursing',
+    publisher: 'University of Alabama at Birmingham School of Nursing',
+    url: 'https://www.uab.edu/nursing/home/health-network/basic-nursing-care',
+    procedureId: 'B-010',
+    track: 'Basic',
+    population: 'Pre-licensure nursing education; US context',
+    status: 'editorial_review_required',
+    note: 'Faculty demonstration includes pulse and respiratory rate assessment and BP equipment. Review exact segment, adult applicability and local observation policy.'
+  },
+  {
+    id: 'bihs-manual-bp-tutorials-b011',
+    title: 'Auscultatory Blood Pressure Measurement Tutorials',
+    publisher: 'British and Irish Hypertension Society',
+    url: 'https://bihs.org.uk/blood_pressure_technology/measurement_tutorials.aspx',
+    procedureId: 'B-011',
+    track: 'Basic',
+    population: 'Healthcare professional education; UK/Ireland context',
+    status: 'editorial_review_required',
+    note: 'Practical video tutorials for manual auscultatory BP measurement. Match cuff/device and patient preparation to local policy and IFU.'
+  },
+  {
+    id: 'nottingham-manual-bp-video-b011',
+    title: 'Manual Blood Pressure Overview',
+    publisher: 'University of Nottingham School of Nursing',
+    url: 'https://www.nottingham.ac.uk/nursing/practice/clinicalskills/resources/procedures/bloodpressure/index.php',
+    procedureId: 'B-011',
+    track: 'Basic',
+    population: 'Nursing clinical-skills education; UK university resource',
+    status: 'editorial_review_required',
+    note: 'University resource links to a manual BP demonstration. Confirm current technique, cuff selection and local measurement standard.'
+  },
+  {
+    id: 'who-pulse-oximeter-setup-b012',
+    title: 'WHO Respiratory Care Expert Panel — Pulse Oximeter Setup',
+    publisher: 'World Health Organization',
+    url: 'https://www.who.int/publications/m/item/who-respiratory-care-expert-panel',
+    procedureId: 'B-012',
+    track: 'Basic',
+    population: 'Healthcare providers; fingertip, handheld and tabletop devices',
+    status: 'editorial_review_required',
+    note: 'WHO training resource includes a practical setup/function-check demonstration. Verify the exact released video and device version; pulse oximeter readings require clinical context and awareness of accuracy limitations.'
+  },
+  {
+    id: 'thatnursingprof-pain-assessment-b013',
+    title: 'How to Conduct a Pain Assessment',
+    publisher: 'That Nursing Prof',
+    url: 'https://www.youtube.com/watch?v=Uo9zwOn-he8',
+    procedureId: 'B-013',
+    track: 'Basic',
+    population: 'Adult role-played pain interview; nursing education',
+    status: 'editorial_review_required',
+    note: 'Practical patient-interview demonstration using PQRST. Review language access, cultural responsiveness, tool selection and local documentation; no analgesic prescribing is authorized.'
+  },
+  {
+    id: 'glasgow-coma-scale-assessment-b014',
+    title: 'The Glasgow Structured Approach to Assessment of the GCS',
+    publisher: 'Glasgow Coma Scale',
+    url: 'https://www.glasgowcomascale.org/',
+    procedureId: 'B-014',
+    track: 'Basic',
+    population: 'Adult neurological assessment education',
+    status: 'editorial_review_required',
+    note: 'Official structured GCS assessment video and recording guidance. GCS is not the only consciousness tool; local pathway may require AVPU/ACVPU or another chart. Video completion does not prove competency.'
+  },
+
 ];

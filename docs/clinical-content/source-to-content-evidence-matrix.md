@@ -272,3 +272,14 @@ New sources registered:
 - ANTT practical video candidate described as reviewed in consultation with ASAP; full review and rights remain pending.
 
 All four learning objects remain draft-only. No container fill percentage, waste colour, disinfectant concentration/contact time, spill chemical recipe or universal aseptic-field sequence is approved.
+
+
+## Basic content drafting — B-008–B-014 (11 December 2026)
+
+See [Basic Procedures Draft Content Batch 03](./drafts/basic-B-008-to-B-014-observations.md) for adult temperature, radial pulse, respiratory rate, manual blood pressure, pulse oximetry, pain assessment and level-of-consciousness assessment.
+
+New practical video/editorial references include Level Up RN and UAB vital-sign demonstrations, British and Irish Hypertension Society manual BP tutorials, University of Nottingham manual BP resource, WHO pulse-oximeter training, official Glasgow Coma Scale assessment video, NMC adult pain assessment criteria, role-played pain assessment videos, Toronto Metropolitan radial-pulse OER and NurseMinder respiratory-rate demonstration.
+
+**Critical localization:** Do not publish universal temperature conversion, pulse grading/normal range, respiratory-rate threshold, BP target, SpO2 target, pain scale or GCS/AVPU escalation threshold. NEWS2 remains UK-specific. Device IFUs and local observation/escalation policy control.
+
+Additional pain-assessment references: IASP Pain Assessment and Measurements and the 2025 EUSEM acute-pain guideline. These support patient self-report, context-appropriate validated tools and cultural/communication considerations; they do not prescribe one universal adult pain scale.
