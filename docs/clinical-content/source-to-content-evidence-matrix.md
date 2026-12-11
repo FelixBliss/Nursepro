@@ -139,3 +139,12 @@ See [International Evidence Expansion Batch 01](./international-evidence-expansi
 The source registry now includes additional verified-reference records for NHS England's Chapter 1 IPC manual, Australia's National Hand Hygiene Initiative and national IPC guideline, RCP NEWS2, NICE CG139, CDC CAUTI maintenance recommendations, the 2022 multisociety CAUTI update, EAUN adult catheter guidance and the NPIAP/EPUAP/PPPIA Fourth Edition 2026 quick reference.
 
 **Interpretation boundary:** source registration is not clinical approval. NEWS2 remains UK-specific; NHS trust fluid-balance policies remain local comparators; the 2026 pressure-injury repositioning recommendations retain their conditional strength and very-low certainty; and the catheter hygiene frequency differences remain unresolved pending local review. No procedure steps, thresholds, schedules, quizzes or videos are approved by this research batch. All AB-01–AB-06 release gates remain blocked.
+
+
+## AB-06 detailed drainage-system evidence review — Batch 01 (11 December 2026)
+
+See [AB-06 Detailed Drainage-System Evidence Review](./ab06-detailed-drainage-system-evidence-review-batch-01.md) for claim-level comparison of closed-system integrity, unobstructed flow, bag position, emptying/measurement, leg versus bedside/overnight drainage, hygiene, securement, replacement and documentation.
+
+New source records added for EAUN drainage-bag equipment guidance, NICE QS61, NHS patient guidance, MedlinePlus, APIC's 2025 CAUTI implementation guide and a UHCW patient-information comparator. These sources are classified as evidence references, not procedure approval.
+
+Key unresolved issues: Ghana 2015 “below waist height” versus CDC/NICE/EAUN “below bladder level”; variable patient-leaflet fill-level advice versus no universal professional emptying interval; differing hygiene frequency wording; and acute-care versus home-care/device-specific bag replacement schedules. No generic steps, fill percentages, timing, output thresholds, escalation rules, quizzes or videos are approved. AB-06 remains blocked pending current jurisdictional, facility, role and device review.
