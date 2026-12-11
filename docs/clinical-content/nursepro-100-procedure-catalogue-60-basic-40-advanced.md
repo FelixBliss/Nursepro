@@ -251,3 +251,8 @@ Ten further Basic procedures (B-051–B-060) covering medication administration,
 ## Advanced Batch 01 readiness blueprint
 
 The first thirteen Advanced procedures (A-001–A-013), covering vascular access, arterial monitoring/sampling, blood cultures, transfusion, infusion devices, IV medications and intraosseous access, are specified in [Advanced Procedures — Batch 01 Readiness Blueprint](./advanced-procedures-batch-01-readiness-blueprint.md). This is governance planning only and does not authorize or teach the procedures.
+
+
+## Advanced Batch 02 readiness blueprint
+
+The next twelve Advanced procedures (A-014–A-025), covering airway adjuncts, manual ventilation, intubation assistance, artificial-airway care, suctioning, tracheostomy interventions and ventilatory support, are specified in [Advanced Procedures — Batch 02 Readiness Blueprint](./advanced-procedures-batch-02-readiness-blueprint.md). This is specialist governance planning only and does not authorize or teach airway procedures.
