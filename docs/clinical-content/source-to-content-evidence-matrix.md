@@ -223,3 +223,14 @@ The source registry adds 2024 Australian PIVC standards, 2025 UK safe vascular a
 **Critical localization:** Device maintenance, flush/lock, blood-culture volumes/sets, ABG scope/sample handling, transfusion observation and emergency pathways, infusion concentrations/pump libraries, and IO authorization are jurisdiction/facility/device specific. The dossier deliberately approves no insertion steps, medication parameters, transfusion schedules or device settings.
 
 All thirteen procedures remain blocked pending qualified specialist review, current local policy, exact IFUs and observed competency validation.
+
+
+## Advanced procedure evidence review — Batch 02 (11 December 2026)
+
+See [Advanced Procedures — International Evidence Review Batch 02](./advanced-procedures-evidence-review-batch-02.md) for A-014–A-025: adult airway adjuncts, BVM, supraglottic airway, intubation assistance, ETT care/suction, tracheostomy care/suction/change, NIV and invasive ventilation monitoring.
+
+The source registry adds ERC/RCUK 2025 adult resuscitation guidance, DAS 2025 difficult-airway guideline, AARC artificial-airway suctioning (2022), AARC patient-ventilator assessment (2024), AARC adult tracheostomy guidance, NTSP adult care/emergency/tube-change resources, NSW adult tracheostomy guidance and the new ATS 2026 noninvasive respiratory support guideline.
+
+**Critical localization:** OPA/NPA/SGA device selection and authorization, BVM and airway algorithms, intubation-team roles, suction method/settings, tracheostomy care/change and NIV/ventilator settings are device-, role-, facility- and jurisdiction-specific. Tracheostomy tube-change timing is not a universal schedule. ATS 2026 NIV guidance requires close monitoring and timely escalation and is not a nursing titration protocol.
+
+No airway sizing/insertion sequence, ventilation parameter, suction setting, cuff pressure, tube-change interval, NIV/ventilator setting, alarm limit or emergency algorithm is approved by this evidence review.
