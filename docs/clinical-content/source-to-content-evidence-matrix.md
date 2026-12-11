@@ -170,3 +170,8 @@ Twelve Advanced airway/respiratory records (A-014–A-025) are mapped in [Advanc
 ## Advanced procedure production — Batch 03
 
 Seven Advanced emergency/monitoring records (A-026–A-032) are mapped in [Advanced Procedures — Batch 03 Readiness Blueprint](./advanced-procedures-batch-03-readiness-blueprint.md). These require an explicitly adopted resuscitation standard, device-specific training, specialist review and role authorization. No algorithms, energy/pacing parameters, medication doses or monitoring thresholds are approved.
+
+
+## Advanced procedure production — Batch 04
+
+The final eight Advanced records (A-033–A-040) are mapped in [Advanced Procedures — Batch 04 Readiness Blueprint](./advanced-procedures-batch-04-readiness-blueprint.md). These require invasive-skill authorization, exact device IFUs, specialist review and observed competency. NG position verification must use only the approved local pathway; no insertion, verification shortcut, irrigation, feeding or NPWT parameters are approved.
