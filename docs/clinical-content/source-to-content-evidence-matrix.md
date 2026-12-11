@@ -159,3 +159,25 @@ The source registry adds UK registered-nurse proficiency standards, adult mouth-
 **Critical conflict:** NICE NG249 (2025) and the 2022 World Falls Guidelines advise against scored falls-risk prediction tools in relevant hospital populations. B-042 must not imply that every country should use a predictive score. The content should be reframed as a locally governed falls assessment pathway, with a structured tool only where current local policy and evidence support it.
 
 **Other limits:** Aseptic dressing method, bathing/oral/perineal-care products, patient-handling aids, transfer technique and mobility-aid teaching require local policy, equipment IFUs and individual assessment. These sources are evidence leads, not approved procedures. No procedure steps, product choices, timings, bandage pressures, transfer/gait sequences, falls cut-offs, quizzes or videos are approved by this batch.
+
+
+## International 100-procedure catalogue and readiness blueprints
+
+The agreed curriculum inventory is [Nursepro — International 100-Procedure Catalogue](./nursepro-100-procedure-catalogue-60-basic-40-advanced.md): 60 Basic records (B-001–B-060) and 40 Advanced records (A-001–A-040). This is a planning inventory, not clinical approval.
+
+### Basic readiness coverage
+
+- [Basic Batch 01](./basic-procedures-batch-01-readiness-blueprint.md) — B-001–B-030 mapped to existing evidence streams and additional assessment/skin records.
+- [Basic Batch 02](./basic-procedures-batch-02-readiness-blueprint.md) — B-015–B-027 readiness records.
+- [Basic Batch 03](./basic-procedures-batch-03-readiness-blueprint.md) — B-031–B-043 hygiene, wounds, mobility and falls.
+- [Basic Batch 04](./basic-procedures-batch-04-readiness-blueprint.md) — B-044–B-050 oxygen, respiratory skills, ECG and sputum.
+- [Basic Batch 05](./basic-procedures-batch-05-readiness-blueprint.md) — B-051–B-060 medication, venepuncture, peripheral IV care and BLS/AED.
+
+### Advanced readiness coverage
+
+- [Advanced Batch 01](./advanced-procedures-batch-01-readiness-blueprint.md) — A-001–A-013 vascular access, monitoring, blood products, infusions and IO.
+- [Advanced Batch 02](./advanced-procedures-batch-02-readiness-blueprint.md) — A-014–A-025 airway and respiratory support.
+- [Advanced Batch 03](./advanced-procedures-batch-03-readiness-blueprint.md) — A-026–A-032 resuscitation and advanced monitoring.
+- [Advanced Batch 04](./advanced-procedures-batch-04-readiness-blueprint.md) — A-033–A-040 urinary, enteral and wound/device procedures.
+
+**Readiness boundary:** All 100 records require individual jurisdiction/facility policy, role authorization, current evidence, device IFUs where relevant, qualified clinical review and competency gates. The catalogue and blueprints do not authorize practice or publish procedure steps. Evidence reviews for Basic B-015–B-019/B-026–B-027 and B-031–B-043 are separately maintained; additional evidence coverage for remaining procedures is still required.
