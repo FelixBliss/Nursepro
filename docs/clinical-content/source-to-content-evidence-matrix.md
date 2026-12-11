@@ -139,3 +139,12 @@ See [International Evidence Expansion Batch 01](./international-evidence-expansi
 The source registry now includes additional verified-reference records for NHS England's Chapter 1 IPC manual, Australia's National Hand Hygiene Initiative and national IPC guideline, RCP NEWS2, NICE CG139, CDC CAUTI maintenance recommendations, the 2022 multisociety CAUTI update, EAUN adult catheter guidance and the NPIAP/EPUAP/PPPIA Fourth Edition 2026 quick reference.
 
 **Interpretation boundary:** source registration is not clinical approval. NEWS2 remains UK-specific; NHS trust fluid-balance policies remain local comparators; the 2026 pressure-injury repositioning recommendations retain their conditional strength and very-low certainty; and the catheter hygiene frequency differences remain unresolved pending local review. No procedure steps, thresholds, schedules, quizzes or videos are approved by this research batch. All AB-01–AB-06 release gates remain blocked.
+
+
+## Basic procedure evidence review — Batch 02 (11 December 2026)
+
+See [Basic Procedures — Evidence Review Batch 02](./basic-procedures-evidence-review-batch-02.md) for evidence mapping covering B-015 adult weight measurement, B-016 adult height measurement, B-017 capillary blood glucose measurement, B-019 adult peripheral oedema assessment, B-026 midstream urine specimen collection and B-027 stool specimen collection.
+
+The source registry adds adult anthropometry references, professional point-of-care testing governance sources, adult oedema assessment comparators, WHO AFRO urine/faecal specimen collection guidance, a WHO 2026 stool laboratory SOP, CDC laboratory guidance, UKHSA/IDSA/ASM urine-sampling sources and a Ghanaian institutional specimen-collection comparator.
+
+**Interpretation boundary:** These are evidence leads, not approved procedures. Glucose meter monitoring must remain distinct from diabetes diagnosis and requires local POCT governance, operator competency, quality control and exact device IFUs. Oedema grading systems are not universal diagnostic tools. Urine and stool collection/transport instructions depend on the requested test and receiving laboratory. No steps, numeric thresholds, specimen quantities, transport schedules, quizzes or videos are approved by this batch.
