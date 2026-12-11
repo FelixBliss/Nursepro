@@ -221,3 +221,8 @@ The catalogue is a planning inventory. All 100 procedures remain **not approved 
 ## 7. Change control
 
 This 60/40 distribution is the agreed catalogue target. Any change to the number, classification, title or population must be recorded in a reviewed catalogue revision so the Basic and Advanced counts remain auditable. Do not add paediatric/neonatal procedures to these adult counts without an explicit curriculum decision and separate population governance.
+
+
+## Batch 01 readiness blueprint
+
+The first 24 Basic procedures mapped from AB-01 through AB-06 are planned in [Basic Procedures — Batch 01 Readiness and Clinical Content Blueprint](./basic-procedures-batch-01-readiness-blueprint.md). This is a content architecture and approval checklist, not clinical instruction or approval.
