@@ -1,9 +1,29 @@
 # Adult Physiological Observations — Evidence Review Dossier
 
 **Status:** Research and scope review only. Not an approved clinical procedure, observation chart, reference-range table or escalation protocol.  
-**Jurisdiction:** Ghana. Intended learner/population: adults aged 18 years and over.  
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).ntended learner/population: adults aged 18 years and over.  
 **Review date:** 10 December 2026.  
-**Release decision:** BLOCKED pending confirmation of the current Ghana/facility adult observation chart, device-specific instructions, escalation pathway and qualified Ghanaian clinical sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding confirmation of the current Ghana/facility adult observation chart, device-specific instructions, escalation pathway and qualified Ghanaian clinical sign-off.
+
+## International product scope and jurisdiction profiles
+
+**Nursepro product scope:** International. Ghana findings in this dossier are one jurisdiction profile only; they must not be treated as global vital-sign ranges, observation intervals or escalation rules.
+
+### International core
+The international core can teach measurement quality and data integrity: correct patient/device/site selection; explain the measurement; prepare and position the patient appropriately; use validated, maintained equipment and the correct cuff/probe; observe and record the actual measurement, route/site, oxygen context and relevant limitations; repeat or verify unexpected readings according to approved local policy; interpret trends in clinical context; document and communicate concerns through the local escalation pathway. These principles do not establish universal normal ranges or escalation thresholds.
+
+### Jurisdiction evidence leads
+- **United States:** AHA scientific statement on accurate blood-pressure measurement and WHO technical specifications for automated non-invasive BP devices are relevant technical sources. FDA pulse-oximeter safety information highlights measurement limitations and performance concerns across skin pigmentation: https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics. State/facility observation and escalation policies must be assessed separately.
+- **United Kingdom:** NICE CG50 addresses recognition and response to deterioration in acutely ill adults in hospital: https://www.nice.org.uk/guidance/cg50/chapter/recommendations. NEWS2 is a UK-specific track-and-trigger system, not a universal international score; confirm the current Royal College of Physicians guidance and local adoption before any use.
+- **Canada:** Provincial/territorial health authorities and facility observation/early-warning policies must be identified for each intended setting. No single Canadian adult ward observation chart or escalation score is assumed by this dossier. Canadian patient-safety and professional guidance should be added at the province/territory level.
+- **Australia:** Queensland Health's Primary Clinical Care Manual is a candidate adult assessment reference, but its approximate normal values and emergency-care context must not be converted into global ward reference ranges: https://www.health.qld.gov.au/rrcsu/clinical-manuals/primary-clinical-care-manual
+- **Ghana:** Existing Ghana N&MC scope, records-policy and local observation evidence remains jurisdiction-specific. Historical TEWS and single-centre MEWS evidence are not universal ward standards.
+- **Other countries:** Add the relevant national observation/early-warning framework and regulator/facility escalation policy country by country.
+
+### Explicit exclusions and blockers
+Do not ship universal normal ranges, observation frequencies, oxygen targets, NEWS2/MEWS/TEWS thresholds, GCS algorithms or escalation pathways. Separate routine adult observations from emergency triage, pregnancy, paediatric/neonatal, critical-care and specialty monitoring. Validate every device against its IFU and every escalation pathway against the target facility's approved policy.
+
+**International status:** International measurement-quality sources identified; country-specific charts, scoring systems, thresholds and facility pathways remain incomplete. No procedure, chart, numeric reference card, quiz or video is approved.
 
 ## 1. Executive finding
 

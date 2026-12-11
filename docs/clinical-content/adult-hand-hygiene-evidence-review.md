@@ -1,9 +1,30 @@
 # Adult Hand Hygiene — Evidence Review Dossier
 
 **Status:** Evidence review and conflict log only. Not an approved procedure, training script, poster or clinical policy.
-**Jurisdiction:** Ghana. Initial learner/population scope: adult healthcare delivery (18+).
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).nitial learner/population scope: adult healthcare delivery (18+).
 **Review date:** 10 December 2026.
-**Release decision:** BLOCKED pending written clarification/adoption by the relevant Ghana MOH/GHS or facility IPC authority and qualified Ghanaian clinical sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding written clarification/adoption by the relevant Ghana MOH/GHS or facility IPC authority and qualified Ghanaian clinical sign-off.
+
+## International product scope and evidence profiles
+
+**Nursepro product scope:** International. This Ghana dossier is one jurisdiction profile only. It does not establish a universal procedure or authorize practice outside Ghana.
+
+### International core candidates
+- WHO's *Guidelines on Hand Hygiene in Health Care* and the associated technical manual provide the global Five Moments framework, method selection, technique and implementation principles: https://www.who.int/publications/i/item/9789241597906
+- WHO's healthcare technique materials distinguish alcohol-based handrub from soap-and-water handwashing; the WHO procedure durations are method-specific and must not be confused with local policy or product instructions.
+- CDC's healthcare hand-hygiene guideline and current Core Infection Prevention Practices provide a US public-health framework for indications, product choice and facility implementation: https://www.cdc.gov/infection-control/hcp/hand-hygiene/ and https://www.cdc.gov/infection-control/hcp/core-practices/
+
+### Jurisdiction profile status
+- **United States:** CDC/HICPAC guidance is a strong national public-health evidence source. State, facility, occupational-health and product requirements still need review.
+- **United Kingdom:** WHO principles are used alongside applicable national IPC guidance. England, Scotland, Wales and Northern Ireland must be checked separately; NHS England's National Infection Prevention and Control Manual is a candidate national source: https://www.england.nhs.uk/national-infection-prevention-and-control-manual-nipcm-for-england/
+- **Canada:** Public Health Agency of Canada Routine Practices and Additional Precautions are a candidate national framework: https://www.canada.ca/en/public-health/services/infectious-diseases/nosocomial-occupational-infections/routine-practices-additional-precautions.html. Provincial/territorial and facility policies must also be reviewed.
+- **Ghana:** The 2015 MOH/GHS policy and unresolved timing discrepancy remain as documented below. They are not a global default.
+- **Other countries:** National IPC policies and regulator/facility requirements must be researched country by country. No continent-wide African policy is assumed.
+
+### Cross-jurisdiction release blockers
+The WHO technique can inform an international core lesson, but exact product, indications for soap-and-water versus ABHR, special-organism precautions, surgical hand preparation, dispenser availability, skin-care products and local audit rules must be jurisdiction- and facility-checked. The Ghana 150-second wording conflict remains a Ghana-specific blocker; it must not be generalized to other countries or silently overwritten by WHO timings.
+
+**International status:** Evidence leads identified; US/UK/Canada profiles require source-version and local implementation checks; other country profiles incomplete. No procedure, timing card, poster, video or quiz is approved for publication.
 
 ## 1. Executive finding
 

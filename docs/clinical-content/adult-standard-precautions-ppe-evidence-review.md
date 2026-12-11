@@ -1,9 +1,28 @@
 # Adult Standard Precautions and Risk-Based PPE — Evidence Review
 
 **Status:** Evidence review and scope dossier only. Not an approved procedure, PPE matrix, donning/doffing poster or clinical policy.
-**Jurisdiction:** Ghana. Initial learning population: adult healthcare delivery (18+).
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).nitial learning population: adult healthcare delivery (18+).
 **Review date:** 10 December 2026.
-**Release decision:** BLOCKED pending verification of current Ghana MOH/GHS and facility IPC requirements, local PPE/device availability and qualified Ghanaian IPC sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding verification of current Ghana MOH/GHS and facility IPC requirements, local PPE/device availability and qualified Ghanaian IPC sign-off.
+
+## International product scope and jurisdiction profiles
+
+**Nursepro product scope:** International. Ghana evidence below is one jurisdiction profile, not a global default.
+
+### International core
+WHO's *Standard precautions for the prevention and control of infections: aide-memoire* provides a global framework for applying standard precautions to all patients and care settings: https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf. It supports risk assessment, hand hygiene, appropriate PPE, respiratory hygiene, safe injection practices, environmental cleaning and equipment reprocessing. Exact local taxonomies and implementation instructions still vary.
+
+### Jurisdiction evidence leads
+- **United States:** CDC *Core Infection Prevention and Control Practices* and *Standard Precautions for All Patient Care* support universal standard precautions and activity/exposure-based PPE selection: https://www.cdc.gov/infection-control/hcp/core-practices/ and https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html. OSHA bloodborne-pathogens and respiratory-protection requirements, state rules and facility programmes require separate review.
+- **United Kingdom:** NHS England's National Infection Prevention and Control Manual is a candidate source for England: https://www.england.nhs.uk/national-infection-prevention-and-control-manual-nipcm-for-england/. Confirm current version and separately assess Scotland, Wales and Northern Ireland. HSE occupational safety requirements and local respiratory-protection programmes also matter.
+- **Canada:** PHAC *Routine Practices and Additional Precautions* is a candidate national framework: https://www.canada.ca/en/public-health/services/infectious-diseases/nosocomial-occupational-infections/routine-practices-additional-precautions.html. Provincial/territorial public-health and occupational-safety rules, facility policy and respirator programmes must be checked.
+- **Ghana:** MOH/GHS IPC Policy (2015), Sections 5 and 7, remains the Ghana source reviewed in this dossier, subject to verification of later updates and facility policy.
+- **Other countries:** Review the country's ministry/public-health authority, occupational safety regulator, nursing regulator and facility IPC policy independently.
+
+### Localization and release blockers
+PPE selection, terminology, approved standards, fit-testing, seal checks, extended use/reuse, disposal, reprocessing, isolation categories and donning/doffing sequences are not universal. Respirator requirements may be regulated separately from routine PPE. Do not publish one global PPE matrix or numbered donning/doffing sequence. The governed object remains blocked until a country-specific version is reviewed against local law, available products, manufacturer instructions, facility workflow and qualified local clinical/IPC approval.
+
+**International status:** WHO/CDC/UK/Canada evidence leads identified; complete local implementation profiles and facility validation remain outstanding. No procedure, matrix, poster, video or quiz is approved.
 
 ## 1. Purpose and scope
 
