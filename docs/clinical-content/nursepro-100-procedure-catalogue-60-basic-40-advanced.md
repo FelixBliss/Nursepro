@@ -236,3 +236,8 @@ The next six Basic procedures (B-015–B-017, B-019, B-026 and B-027) are specif
 ## Batch 03 readiness blueprint
 
 Thirteen further Basic procedures (B-031–B-043) covering routine hygiene, wound care, mobility and falls prevention are specified in [Basic Procedures — Batch 03 Readiness Blueprint](./basic-procedures-batch-03-readiness-blueprint.md). This defines scope boundaries and evidence requirements only; it does not approve clinical instructions.
+
+
+## Batch 04 readiness blueprint
+
+Seven further Basic procedures (B-044–B-050) covering prescribed oxygen delivery, respiratory skills, ECG acquisition and sputum collection are specified in [Basic Procedures — Batch 04 Readiness Blueprint](./basic-procedures-batch-04-readiness-blueprint.md). This defines scope and evidence requirements only; it does not approve clinical instructions.
