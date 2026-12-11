@@ -1,9 +1,9 @@
 # Adult Standard Precautions and Risk-Based PPE — Evidence Review
 
 **Status:** Evidence review and scope dossier only. Not an approved procedure, PPE matrix, donning/doffing poster or clinical policy.
-**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).nitial learning population: adult healthcare delivery (18+).
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).
 **Review date:** 10 December 2026.
-**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding verification of current Ghana MOH/GHS and facility IPC requirements, local PPE/device availability and qualified Ghanaian IPC sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.
 
 ## International product scope and jurisdiction profiles
 
