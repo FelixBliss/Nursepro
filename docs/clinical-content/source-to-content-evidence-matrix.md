@@ -283,3 +283,12 @@ New practical video/editorial references include Level Up RN and UAB vital-sign 
 **Critical localization:** Do not publish universal temperature conversion, pulse grading/normal range, respiratory-rate threshold, BP target, SpO2 target, pain scale or GCS/AVPU escalation threshold. NEWS2 remains UK-specific. Device IFUs and local observation/escalation policy control.
 
 Additional pain-assessment references: IASP Pain Assessment and Measurements and the 2025 EUSEM acute-pain guideline. These support patient self-report, context-appropriate validated tools and cultural/communication considerations; they do not prescribe one universal adult pain scale.
+
+
+## Basic content drafting — B-015–B-019 (11 December 2026)
+
+See [Basic Procedures Draft Content Batch 04](./drafts/basic-B-015-to-B-019-measurements.md) for adult weight, height, capillary glucose, peripheral perfusion/capillary refill and oedema assessment.
+
+Additional practical video leads include Level Up RN capillary glucose, RegisteredNurseRN capillary refill, Toronto Metropolitan capillary refill OER, Medbridge lower-extremity oedema assessment and Geeky Medics cardiovascular examination. No suitable rights-cleared weight/height demonstration has passed screening; original facility-specific production remains required.
+
+**Critical localization:** POCT requires professional-use meter governance, operator competency, QC and exact IFUs; it is not a diabetes diagnostic pathway. Weight/height method depends on mobility and device. Capillary refill and oedema grading systems/thresholds are not universal. No glucose target, lancet depth, sample volume, measurement frequency, capillary-refill threshold or oedema grade is approved.
