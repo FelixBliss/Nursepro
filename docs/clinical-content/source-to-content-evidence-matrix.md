@@ -312,3 +312,12 @@ See [Basic Procedures Draft Content Batch 06](./drafts/basic-B-026-to-B-030-spec
 Practical video leads include UKHSA/RCGP TARGET male/female MSU videos, Cork University Hospital laboratory-specific urine collection, Osmosis stool collection, NHS Midlands stool animation, ANHI 2026 hands-on skin assessment across diverse skin tones, SAGE skin assessment, a dark-skin assessment video, Waterlow demonstration, AHRQ pressure-injury training, Enfermagem Total adult repositioning, RNAO-referenced Western NSW repositioning, TTSH bed-mobility demonstrations and Wounds Africa repositioning.
 
 **Critical localization:** MSU/stool container and transport instructions depend on the requested test and receiving laboratory. Skin inspection must consider diverse skin tones and device-related pressure. Risk tools are not interchangeable. Repositioning is individualized; no universal two-hour schedule or one-person handling authorization is approved.
+
+
+## Basic content drafting — B-031–B-036 (11 December 2026)
+
+See [Basic Procedures Draft Content Batch 07](./drafts/basic-B-031-to-B-036-hygiene-and-wound-care.md) for bed bathing, oral hygiene, perineal hygiene, basic wound assessment, simple dressing change and protective bandage application.
+
+Practical video leads include Rutgers/MERLOT adult bed-bath resources, University of Manitoba dependent-adult mouthcare demonstrations, CAL ACE and Mosby perineal-care videos, RCN 2026 wound assessment/soft bandaging, Level Up RN sterile dressing change, OpenTextBC simple dressing change, University Hospitals Plymouth simple bandage and Osmosis dressings/bandages.
+
+**Critical localization:** Bed-bath, oral and perineal care are individualized and must account for dignity, consent, mobility, skin condition and aspiration risk. Wound cleansing/dressing technique depends on wound type, care plan, product IFU and local aseptic policy. B-036 excludes compression therapy, immobilization and emergency haemorrhage control.
