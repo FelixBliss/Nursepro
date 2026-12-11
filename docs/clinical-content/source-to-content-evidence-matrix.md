@@ -130,3 +130,8 @@ No procedure steps, answer keys or video records are approved by this research p
 ### Decision boundary
 
 Keep routine adult observations separate from emergency triage/TEWS and from formal early-warning scoring. The first Basic adult learning object may cover measurement technique, contextual assessment, documentation and escalation only after the intended facility's current observation chart and escalation policy are identified. TEWS/MEWS scores, triage colours, numeric triggers and observation intervals remain unpublished until current Ghana and facility authorization is documented.
+
+
+## Basic procedure production — Batch 01
+
+The first 24 Basic catalogue records mapped from AB-01–AB-06 are specified in [Basic Procedures — Batch 01 Readiness and Clinical Content Blueprint](./basic-procedures-batch-01-readiness-blueprint.md). Each entry has a defined scope boundary and its own evidence, jurisdiction, role, facility, device and reviewer requirements. The six source dossiers remain evidence-only. No procedure steps, timing, numeric thresholds, charts, videos or quizzes are approved by this mapping.
