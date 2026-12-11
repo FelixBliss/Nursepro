@@ -301,3 +301,5 @@ See [Basic Procedures Draft Content Batch 05](./drafts/basic-B-020-to-B-025-flui
 New practical video/editorial references include WisTech Open/Open RN emptying a drainage bag (CC BY 4.0 stated by publisher; verify attribution), Geeky Medics urine-output measurement, Osmosis I&O and catheter care, Nursing UK fluid-balance chart, EnglishMedEd I&O and Level Up RN intake/output calculation. Royal Marsden catheter-care material is patient-facing and not automatically a professional competency video.
 
 **Critical localization:** Intake/output categories, conversion assumptions, charting intervals, balance/urine-output escalation thresholds and bag-emptying frequency are local-policy specific. Blood-product traceability remains separate from fluid-balance charting. B-024 routine catheter care and B-025 bag emptying remain separate competencies; insertion/removal/irrigation are A-033–A-035.
+
+AHRQ long-term-care catheter care and maintenance training slides are also registered as a US setting-specific comparator for drainage-bag emptying and patient-dedicated receptacles; they are not a universal inpatient policy.
