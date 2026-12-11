@@ -469,6 +469,116 @@ export const draftProcedures = [
     releaseRequirements: ['Local adult oedema documentation scale approved', 'Measurement landmarks/pressure method selected', 'Adult medical/nursing reviewer recorded', 'Practical video fully reviewed and rights/access verified', 'Competency checklist approved', 'Governed facility profile active']
   },
 
+
+  {
+    id: 'B-020',
+    title: 'Recording oral and enteral fluid intake',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Identify oral and enteral intake categories required by the local chart.', 'Measure and record actual intake using approved units.', 'Record timing and actual intake rather than amounts offered.', 'Account for formula and prescribed water/flush volumes under local policy.', 'Recognize incomplete records and escalate.'],
+    evidenceClaims: [
+      { id: 'B020-C01', claim: 'Oral and enteral fluid intake should be recorded using the local chart categories, units and time intervals.', sourceIds: ['sigma-ghana-fluid-balance-documentation-2017', 'openstax-clinical-nursing-skills-fluid-balance', 'worcestershire-adult-fluid-balance-policy-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B020-C02', claim: 'Container volumes, ice-chip accounting, formula/flush treatment and charting frequency vary across local charts and policies.', sourceIds: ['western-trust-adult-fluid-balance-policy-comparator', 'worcestershire-adult-fluid-balance-policy-2024'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B020-CONFLICT-01', topic: 'Intake categories, conversions, flush accounting and charting intervals', sources: ['sigma-ghana-fluid-balance-documentation-2017', 'western-trust-adult-fluid-balance-policy-comparator', 'worcestershire-adult-fluid-balance-policy-2024'], resolution: 'Use the exact current facility chart/EHR and nutrition/fluid policy; do not publish universal conversions or categories.', blocksPublication: true }],
+    proposedSections: ['Local chart categories', 'Oral intake measurement', 'Enteral formula and flush accounting', 'Time-stamped documentation', 'Incomplete data and escalation'],
+    videoCandidateIds: ['nursing-uk-fluid-balance-chart-b020', 'osmosis-intake-output-b020'],
+    releaseRequirements: ['Current facility fluid-balance chart verified', 'Oral/enteral category and conversion policy approved', 'Dietitian/nursing reviewer recorded', 'Practical video matched to local chart and rights cleared', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-021',
+    title: 'Recording prescribed parenteral fluid intake',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Identify prescribed parenteral fluids and the authorized source of actual delivered volume.', 'Record fluid type, route, time and volume using the local chart/EHR.', 'Reconcile infusion documentation with prescribed plan and actual delivery.', 'Identify interruptions, residual volume and incomplete data for escalation.', 'Keep transfusion traceability in its separate workflow.'],
+    evidenceClaims: [
+      { id: 'B021-C01', claim: 'Parenteral intake recording must reflect actual delivered volume and local documentation categories, not merely the prescribed amount.', sourceIds: ['openstax-clinical-nursing-skills-fluid-balance', 'sigma-ghana-fluid-balance-documentation-2017', 'western-trust-adult-fluid-balance-policy-comparator'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B021-C02', claim: 'Pump/infusion records, medication carrier fluids, flushes and blood components require local reconciliation and separate traceability rules.', sourceIds: ['worcestershire-adult-fluid-balance-policy-2024', 'openstax-clinical-nursing-skills-fluid-balance'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B021-CONFLICT-01', topic: 'Parenteral volume reconciliation and blood-product accounting', sources: ['sigma-ghana-fluid-balance-documentation-2017', 'worcestershire-adult-fluid-balance-policy-2024'], resolution: 'Use the local pump/EHR/IV-fluid chart and transfusion traceability policy; do not double-count blood products or infer delivered volume from the prescription alone.', blocksPublication: true }],
+    proposedSections: ['Prescribed versus actual intake', 'Pump and infusion documentation', 'Carrier fluids/flush accounting', 'Blood-product traceability boundary', 'Interruptions and escalation'],
+    videoCandidateIds: ['englishmeded-parenteral-intake-b021'],
+    releaseRequirements: ['Facility IV intake documentation policy verified', 'Pump/EHR workflow and device IFUs mapped', 'Transfusion service boundary approved', 'Practical video matched to local chart and rights cleared', 'Nursing/pharmacy reviewer recorded', 'Governed facility profile active']
+  },
+  {
+    id: 'B-022',
+    title: 'Measurement and recording of urine output',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select an appropriate urine collection/measurement method.', 'Measure and record output accurately with time and source.', 'Document relevant characteristics when required.', 'Recognize incomplete or unreliable measurements.', 'Escalate changes using the local clinical pathway.'],
+    evidenceClaims: [
+      { id: 'B022-C01', claim: 'Urine output should be measured and time-stamped using the approved collection method and local chart.', sourceIds: ['openstax-clinical-nursing-skills-fluid-balance', 'sigma-ghana-fluid-balance-documentation-2017', 'geekymedics-urine-output-measurement-video-2023'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B022-C02', claim: 'Urine-output escalation thresholds depend on the patient, clinical order and local observation policy.', sourceIds: ['worcestershire-adult-fluid-balance-policy-2024', 'western-trust-adult-fluid-balance-policy-comparator'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B022-CONFLICT-01', topic: 'Collection method, measurement interval and escalation threshold', sources: ['sigma-ghana-fluid-balance-documentation-2017', 'worcestershire-adult-fluid-balance-policy-2024'], resolution: 'Use local observation orders and charting policy; do not publish a universal urine-output threshold or schedule.', blocksPublication: true }],
+    proposedSections: ['Collection method selection', 'Urine measurement equipment', 'Time/source documentation', 'Quality/reliability checks', 'Local escalation'],
+    videoCandidateIds: ['geekymedics-urine-output-measurement-b022'],
+    releaseRequirements: ['Local urine-output chart and threshold policy verified', 'Collection equipment and patient-dedicated receptacles specified', 'Adult nursing/renal reviewer recorded', 'Practical video reviewed for local chart match and rights', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-023',
+    title: 'Adult fluid-balance chart completion',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Complete the local chart using approved categories and intervals.', 'Reconcile oral, enteral, parenteral and measured output without double-counting.', 'Calculate totals only according to the chart method.', 'Identify missing/unmeasured entries and communicate uncertainty.', 'Review balance with clinical context and prescribed plan.'],
+    evidenceClaims: [
+      { id: 'B023-C01', claim: 'Fluid-balance chart categories, totals, time windows and escalation rules vary by jurisdiction and facility.', sourceIds: ['sigma-ghana-fluid-balance-documentation-2017', 'openstax-clinical-nursing-skills-fluid-balance', 'western-trust-adult-fluid-balance-policy-comparator', 'worcestershire-adult-fluid-balance-policy-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B023-C02', claim: 'A positive or negative balance figure alone does not diagnose fluid status or determine treatment.', sourceIds: ['openstax-clinical-nursing-skills-fluid-balance', 'worcestershire-adult-fluid-balance-policy-2024'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B023-CONFLICT-01', topic: 'Chart categories, totals, time periods and escalation thresholds', sources: ['sigma-ghana-fluid-balance-documentation-2017', 'western-trust-adult-fluid-balance-policy-comparator', 'worcestershire-adult-fluid-balance-policy-2024'], resolution: 'Use the current local chart/EHR and clinical review process. Do not copy thresholds or chart categories from another jurisdiction.', blocksPublication: true }],
+    proposedSections: ['Chart structure and categories', 'Intake/output reconciliation', 'Totals and time periods', 'Missing data/uncertainty', 'Clinical review and escalation'],
+    videoCandidateIds: ['nursing-uk-fluid-balance-chart-b020', 'leveluprn-fluid-balance-calculation-b023'],
+    releaseRequirements: ['Current facility chart/EHR and calculation policy verified', 'Category/interval/threshold mapping approved', 'Adult nursing reviewer recorded', 'Practical video matched to local chart and rights cleared', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-024',
+    title: 'Routine care of an existing indwelling urinary catheter and drainage system',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Assess an existing closed drainage system and patient comfort.', 'Maintain unobstructed flow and appropriate bag positioning.', 'Recognize disconnection, leakage, obstruction, contamination and infection concerns.', 'Perform approved hygiene/securement care for the exact device.', 'Distinguish routine care from emptying, insertion, removal and irrigation.'],
+    evidenceClaims: [
+      { id: 'B024-C01', claim: 'Routine catheter care includes maintaining a closed unobstructed drainage system, appropriate bag position and securement.', sourceIds: ['cdc-cauti-summary-recommendations', 'eaun-indwelling-catheter-adults-guideline', 'eaun-catheter-equipment-drainage-bags'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B024-C02', claim: 'Meatal hygiene wording/frequency differs between international and local guidance; routine bag changes or emptying frequency are not universal.', sourceIds: ['cdc-cauti-summary-maintenance', 'nice-qs61-urinary-catheter-quality-standard', 'ghana-moh-ipc-catheter-policy-2015'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B024-CONFLICT-01', topic: 'Meatal hygiene, bag position terminology and system maintenance frequency', sources: ['cdc-cauti-summary-maintenance', 'nice-qs61-urinary-catheter-quality-standard', 'ghana-moh-ipc-catheter-policy-2015'], resolution: 'Use current local catheter-care policy and exact device IFU; keep insertion, removal, irrigation and troubleshooting outside this basic competency.', blocksPublication: true }],
+    proposedSections: ['Existing catheter/device assessment', 'Closed drainage and unobstructed flow', 'Bag position and securement', 'Approved hygiene and comfort care', 'Complication recognition and escalation', 'Documentation'],
+    videoCandidateIds: ['osmosis-indwelling-catheter-care', 'royal-marsden-catheter-care'],
+    releaseRequirements: ['Current facility catheter maintenance bundle verified', 'Exact catheter/bag/securement IFUs reviewed', 'Hygiene and bag positioning policy resolved', 'Adult IPC/urology reviewer recorded', 'Practical video reviewed for adult/professional fit and rights', 'Governed facility profile active']
+  },
+  {
+    id: 'B-025',
+    title: 'Emptying and measuring an existing urinary drainage bag',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Use the correct patient-dedicated measuring receptacle.', 'Empty the bag without contaminating the outlet or disconnecting the closed system.', 'Measure, document and dispose of urine under local policy.', 'Clean/store or dispose of the receptacle as required.', 'Recognize abnormal drainage and escalate.'],
+    evidenceClaims: [
+      { id: 'B025-C01', claim: 'Only trained staff should empty the drainage bag using a clean patient-dedicated receptacle and avoiding outlet contamination.', sourceIds: ['apic-cauti-implementation-guide-2025', 'cdc-cauti-summary-recommendations', 'eaun-catheter-equipment-drainage-bags'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B025-C02', claim: 'Emptying frequency, bag fill level, receptacle cleaning/disinfection, waste disposal and PPE are facility-specific.', sourceIds: ['apic-cauti-implementation-guide-2025', 'eaun-catheter-equipment-drainage-bags', 'ahrq-cauti-ltc-catheter-care'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B025-CONFLICT-01', topic: 'Emptying frequency, fill level, receptacle and disposal process', sources: ['apic-cauti-implementation-guide-2025', 'eaun-catheter-equipment-drainage-bags', 'ahrq-cauti-ltc-catheter-care'], resolution: 'Use local facility policy and exact bag/receptacle IFU; do not publish universal fill percentages or emptying schedules.', blocksPublication: true }],
+    proposedSections: ['Patient/receptacle identification', 'Outlet contamination prevention', 'Emptying and measurement workflow', 'Receptacle disposal/reprocessing', 'Documentation and escalation'],
+    videoCandidateIds: ['openrn-emptying-drainage-bag-b025'],
+    releaseRequirements: ['Facility drainage-bag emptying policy verified', 'Exact bag/receptacle IFUs and cleaning process reviewed', 'Waste route approved', 'Practical video full review and CC BY 4.0 attribution verified', 'Adult IPC/nursing reviewer recorded', 'Governed facility profile active']
+  },
+
 ];
 
 export function getDraftProcedure(id) {

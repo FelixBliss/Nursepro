@@ -292,3 +292,14 @@ See [Basic Procedures Draft Content Batch 04](./drafts/basic-B-015-to-B-019-meas
 Additional practical video leads include Level Up RN capillary glucose, RegisteredNurseRN capillary refill, Toronto Metropolitan capillary refill OER, Medbridge lower-extremity oedema assessment and Geeky Medics cardiovascular examination. No suitable rights-cleared weight/height demonstration has passed screening; original facility-specific production remains required.
 
 **Critical localization:** POCT requires professional-use meter governance, operator competency, QC and exact IFUs; it is not a diabetes diagnostic pathway. Weight/height method depends on mobility and device. Capillary refill and oedema grading systems/thresholds are not universal. No glucose target, lancet depth, sample volume, measurement frequency, capillary-refill threshold or oedema grade is approved.
+
+
+## Basic content drafting — B-020–B-025 (11 December 2026)
+
+See [Basic Procedures Draft Content Batch 05](./drafts/basic-B-020-to-B-025-fluid-and-catheter-care.md) for oral/enteral intake, parenteral intake, urine-output measurement, fluid-balance chart completion, routine care of an existing catheter/drainage system and emptying/measuring a drainage bag.
+
+New practical video/editorial references include WisTech Open/Open RN emptying a drainage bag (CC BY 4.0 stated by publisher; verify attribution), Geeky Medics urine-output measurement, Osmosis I&O and catheter care, Nursing UK fluid-balance chart, EnglishMedEd I&O and Level Up RN intake/output calculation. Royal Marsden catheter-care material is patient-facing and not automatically a professional competency video.
+
+**Critical localization:** Intake/output categories, conversion assumptions, charting intervals, balance/urine-output escalation thresholds and bag-emptying frequency are local-policy specific. Blood-product traceability remains separate from fluid-balance charting. B-024 routine catheter care and B-025 bag emptying remain separate competencies; insertion/removal/irrigation are A-033–A-035.
+
+AHRQ long-term-care catheter care and maintenance training slides are also registered as a US setting-specific comparator for drainage-bag emptying and patient-dedicated receptacles; they are not a universal inpatient policy.
