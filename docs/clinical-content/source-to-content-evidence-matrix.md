@@ -160,3 +160,8 @@ Ten further Basic records (B-051–B-060) covering medication routes, injections
 ## Advanced procedure production — Batch 01
 
 The first thirteen Advanced records (A-001–A-013) are mapped in [Advanced Procedures — Batch 01 Readiness Blueprint](./advanced-procedures-batch-01-readiness-blueprint.md). These are high-risk, invasive or device-/medication-dependent competencies. The blueprint defines authorization, evidence, device, specialist review and competency gates only; no insertion steps, doses, concentrations, rates, flush/lock recipes or thresholds are approved.
+
+
+## Advanced procedure production — Batch 02
+
+Twelve Advanced airway/respiratory records (A-014–A-025) are mapped in [Advanced Procedures — Batch 02 Readiness Blueprint](./advanced-procedures-batch-02-readiness-blueprint.md). This is high-risk governance planning only; no airway insertion, suctioning, cuff-pressure, oxygen-target, ventilator-setting or alarm-limit instructions are approved.
