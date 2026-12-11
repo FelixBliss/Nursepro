@@ -26,3 +26,16 @@ test('B-001 unresolved duration conflict blocks publication', () => {
   assert.equal(conflict.blocksPublication, true);
   assert.ok(!Object.hasOwn(draftProcedures[0], 'steps'));
 });
+
+
+test('B-002 and B-003 PPE drafts remain unavailable and require local policy', () => {
+  for (const id of ['B-002', 'B-003']) {
+    const draft = getDraftProcedure(id);
+    assert.ok(draft);
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+  }
+});
