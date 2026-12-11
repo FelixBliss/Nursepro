@@ -148,3 +148,14 @@ See [Basic Procedures — Evidence Review Batch 02](./basic-procedures-evidence-
 The source registry adds adult anthropometry references, professional point-of-care testing governance sources, adult oedema assessment comparators, WHO AFRO urine/faecal specimen collection guidance, a WHO 2026 stool laboratory SOP, CDC laboratory guidance, UKHSA/IDSA/ASM urine-sampling sources and a Ghanaian institutional specimen-collection comparator.
 
 **Interpretation boundary:** These are evidence leads, not approved procedures. Glucose meter monitoring must remain distinct from diabetes diagnosis and requires local POCT governance, operator competency, quality control and exact device IFUs. Oedema grading systems are not universal diagnostic tools. Urine and stool collection/transport instructions depend on the requested test and receiving laboratory. No steps, numeric thresholds, specimen quantities, transport schedules, quizzes or videos are approved by this batch.
+
+
+## Basic procedure evidence review — Batch 03 (11 December 2026)
+
+See [Basic Procedures — International Evidence Review Batch 03](./basic-procedures-evidence-review-batch-03.md) for evidence mapping covering B-031–B-043: adult hygiene, oral/perineal care, basic wound assessment/dressing/bandaging, patient handling and mobility aids, and falls assessment/prevention.
+
+The source registry adds UK registered-nurse proficiency standards, adult mouth-care evidence, a local NHS mouth-care policy, Wounds Canada 2025, 2025 wound assessment and international wound-cleansing consensus sources, US OSHA patient-handling resources, WHO/GATE assistive-technology guidance, NICE NG249 (2025), World Falls Guidelines and NHS Inform walking-aid resources.
+
+**Critical conflict:** NICE NG249 (2025) and the 2022 World Falls Guidelines advise against scored falls-risk prediction tools in relevant hospital populations. B-042 must not imply that every country should use a predictive score. The content should be reframed as a locally governed falls assessment pathway, with a structured tool only where current local policy and evidence support it.
+
+**Other limits:** Aseptic dressing method, bathing/oral/perineal-care products, patient-handling aids, transfer technique and mobility-aid teaching require local policy, equipment IFUs and individual assessment. These sources are evidence leads, not approved procedures. No procedure steps, product choices, timings, bandage pressures, transfer/gait sequences, falls cut-offs, quizzes or videos are approved by this batch.
