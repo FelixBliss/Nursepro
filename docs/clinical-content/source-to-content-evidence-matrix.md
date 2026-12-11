@@ -165,3 +165,8 @@ The first thirteen Advanced records (A-001–A-013) are mapped in [Advanced Proc
 ## Advanced procedure production — Batch 02
 
 Twelve Advanced airway/respiratory records (A-014–A-025) are mapped in [Advanced Procedures — Batch 02 Readiness Blueprint](./advanced-procedures-batch-02-readiness-blueprint.md). This is high-risk governance planning only; no airway insertion, suctioning, cuff-pressure, oxygen-target, ventilator-setting or alarm-limit instructions are approved.
+
+
+## Advanced procedure production — Batch 03
+
+Seven Advanced emergency/monitoring records (A-026–A-032) are mapped in [Advanced Procedures — Batch 03 Readiness Blueprint](./advanced-procedures-batch-03-readiness-blueprint.md). These require an explicitly adopted resuscitation standard, device-specific training, specialist review and role authorization. No algorithms, energy/pacing parameters, medication doses or monitoring thresholds are approved.
