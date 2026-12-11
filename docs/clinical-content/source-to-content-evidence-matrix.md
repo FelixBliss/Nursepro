@@ -212,3 +212,14 @@ See [AB-06 Detailed Drainage-System Evidence Review](./ab06-detailed-drainage-sy
 New source records added for EAUN drainage-bag equipment guidance, NICE QS61, NHS patient guidance, MedlinePlus, APIC's 2025 CAUTI implementation guide and a UHCW patient-information comparator. These sources are classified as evidence references, not procedure approval.
 
 Key unresolved issues: Ghana 2015 “below waist height” versus CDC/NICE/EAUN “below bladder level”; variable patient-leaflet fill-level advice versus no universal professional emptying interval; differing hygiene frequency wording; and acute-care versus home-care/device-specific bag replacement schedules. No generic steps, fill percentages, timing, output thresholds, escalation rules, quizzes or videos are approved. AB-06 remains blocked pending current jurisdictional, facility, role and device review.
+
+
+## Advanced procedure evidence review — Batch 01 (11 December 2026)
+
+See [Advanced Procedures — International Evidence Review Batch 01](./advanced-procedures-evidence-review-batch-01.md) for A-001–A-013: peripheral and ultrasound-guided vascular access, central/port/PICC maintenance, arterial-line monitoring and ABG sampling, blood cultures, blood-component administration, infusion devices/medications/high-alert infusions and IO access.
+
+The source registry adds 2024 Australian PIVC standards, 2025 UK safe vascular access and ASE ultrasound guidance, WHO/CDC/APIC catheter maintenance resources, CDC oncology port guidance, CNSA flushing/locking guidance, ANZSRS ABG position statement, CDC/WHO 2026 and IDSA/ASM 2024 blood-culture sources, Ghana National Blood Service clinical-use guidance, NICE/NHSBT/BSH transfusion sources, FDA/ISMP infusion safety guidance, and ENA/INS/Queensland Health/NCBI IO references.
+
+**Critical localization:** Device maintenance, flush/lock, blood-culture volumes/sets, ABG scope/sample handling, transfusion observation and emergency pathways, infusion concentrations/pump libraries, and IO authorization are jurisdiction/facility/device specific. The dossier deliberately approves no insertion steps, medication parameters, transfusion schedules or device settings.
+
+All thirteen procedures remain blocked pending qualified specialist review, current local policy, exact IFUs and observed competency validation.
