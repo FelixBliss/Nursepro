@@ -261,3 +261,8 @@ The next twelve Advanced procedures (A-014–A-025), covering airway adjuncts, m
 ## Advanced Batch 03 readiness blueprint
 
 Seven further Advanced procedures (A-026–A-032), covering adult ALS, manual defibrillation, synchronized cardioversion, transcutaneous pacing and invasive/cardiac monitoring, are specified in [Advanced Procedures — Batch 03 Readiness Blueprint](./advanced-procedures-batch-03-readiness-blueprint.md). This is high-risk governance planning only and does not authorize or teach emergency interventions.
+
+
+## Advanced Batch 04 readiness blueprint
+
+The final eight Advanced procedures (A-033–A-040), covering urinary catheter insertion/removal/irrigation, NG insertion/verification, enteral feeding, gastrostomy care and negative-pressure wound therapy, are specified in [Advanced Procedures — Batch 04 Readiness Blueprint](./advanced-procedures-batch-04-readiness-blueprint.md). This is specialist governance planning only and does not authorize or teach these procedures.
