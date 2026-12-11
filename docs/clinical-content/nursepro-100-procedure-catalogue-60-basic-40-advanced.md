@@ -82,7 +82,7 @@
 | B-039 | Assisted adult ambulation |
 | B-040 | Safe use of a walking frame |
 | B-041 | Safe use of crutches or a walking stick |
-| B-042 | Adult falls-risk screening using an approved tool |
+| B-042 | Adult falls assessment using a locally approved pathway |
 | B-043 | Application of an individualized falls-prevention care plan |
 
 ### Respiratory and basic diagnostics (44–50)
