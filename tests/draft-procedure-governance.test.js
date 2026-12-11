@@ -39,3 +39,27 @@ test('B-002 and B-003 PPE drafts remain unavailable and require local policy', (
     assert.ok(!Object.hasOwn(draft, 'steps'));
   }
 });
+
+
+test('B-004 through B-007 IPC drafts remain unavailable with local release blockers', () => {
+  for (const id of ['B-004', 'B-005', 'B-006', 'B-007']) {
+    const draft = getDraftProcedure(id);
+    assert.ok(draft);
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+  }
+});
+
+test('B-004 to B-007 evidence claims reference registered sources', () => {
+  const ids = new Set(sourceRegistry.map(source => source.id));
+  for (const id of ['B-004', 'B-005', 'B-006', 'B-007']) {
+    const draft = getDraftProcedure(id);
+    for (const claim of draft.evidenceClaims) {
+      assert.ok(claim.sourceIds.length > 0);
+      for (const sourceId of claim.sourceIds) assert.ok(ids.has(sourceId), `Missing source: ${sourceId}`);
+    }
+  }
+});
