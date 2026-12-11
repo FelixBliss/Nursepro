@@ -5,7 +5,9 @@ import { filterProcedures, findProcedureMatch } from './catalogue';
 import { sourceRegistry, governedProcedures, governedQuestions, governedVideos } from './content/registry.js';
 import { isPublishableProcedure, isPublishableQuestion, isPublishableVideo } from './content/schema.js';
 import { jurisdictionProfiles, getJurisdictionProfile } from './content/jurisdictions.js';
+import { getSubregionsForJurisdiction } from './content/subregions.js';
 import { videoResourceCandidates } from './content/video-resources.js';
+import { filterEligibleContent } from './content/eligibility.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -39,9 +41,9 @@ function ProcedureCard({ item, onOpen, saved, onSave }) {
   </article>;
 }
 
-function DetailView({ item, onBack, onVideo, saved, onSave }) {
-  const approved = approvedProcedures.find(procedure => procedure.id === item.id);
-  const relatedVideo = approvedVideos.find(video => video.procedureId === item.id);
+function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresForLocation, approvedVideosForLocation }) {
+  const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id);
+  const relatedVideo = approvedVideosForLocation.find(video => video.procedureId === item.id);
   const sections = approved ? [
     ['Intended learner & scope', [approved.intendedLearner, approved.scope]],
     ['Indications & contraindications', [approved.indications, approved.contraindications]],
@@ -59,8 +61,8 @@ function DetailView({ item, onBack, onVideo, saved, onSave }) {
   </div>;
 }
 
-function VideoScreen({ level, setLevel, onOpenProcedure }) {
-  const items = approvedVideos.filter(video => video.track === level);
+function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocation, approvedProceduresForLocation }) {
+  const items = approvedVideosForLocation.filter(video => video.track === level);
   const resourceCandidates = videoResourceCandidates.filter(resource => resource.track === level);
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [level]);
@@ -68,7 +70,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure }) {
     <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Focused demonstrations connected to reviewed procedure guides.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
     <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
     {items.length ? <div className="video-feed" aria-label={level + ' procedure video feed'}>{items.map((item, index) => {
-      const procedure = approvedProcedures.find(p => p.id === item.procedureId);
+      const procedure = approvedProceduresForLocation.find(p => p.id === item.procedureId);
       return <article className="video-feed-card" key={item.id} onFocus={() => setActive(index)}>
         <div className="video-player-wrap"><iframe src={item.embedUrl} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><span className="video-index">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></div>
         <div className="video-feed-meta"><span className="category-chip">{item.category || procedure?.category}</span><h2>{item.title}</h2><p>{item.description}</p><button className="text-btn" onClick={() => procedure && onOpenProcedure(procedure)}>Read related procedure <ArrowRight size={15}/></button></div>
@@ -104,12 +106,12 @@ function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   </div>;
 }
 
-function QuizScreen({ level, setLevel }) {
+function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
   const [progress, setProgress] = useState(() => readStorage('nursepro:quiz-progress', {}));
   const [session, setSession] = useState(null);
   const [selected, setSelected] = useState(null);
   const [showExplanation, setShowExplanation] = useState(false);
-  const questionsForTrack = approvedQuestions.filter(question => question.track === level);
+  const questionsForTrack = approvedQuestionsForLocation.filter(question => question.track === level);
   const completed = progress[level] || {};
   const getLevelQuestions = levelNumber => questionsForTrack.filter(question => question.level === levelNumber).slice(0, 10);
   const completedCount = Object.keys(completed).length;
@@ -187,7 +189,14 @@ export default function App() {
   const [tab, setTab] = useState('video');
   const [level, setLevel] = useState('Basic');
   const [jurisdictionId, setJurisdictionId] = useState(() => readStorage('nursepro:jurisdiction', 'US'));
+  const [subregionId, setSubregionId] = useState(() => readStorage('nursepro:subregion', ''));
   const selectedJurisdiction = getJurisdictionProfile(jurisdictionId);
+  const subregionOptions = getSubregionsForJurisdiction(jurisdictionId);
+  // No facility registry has been clinically configured yet. Keep facility-dependent content blocked.
+  const eligibilityContext = { jurisdictionId, subregionId, facilityId: '' };
+  const approvedProceduresForLocation = filterEligibleContent(approvedProcedures, eligibilityContext);
+  const approvedQuestionsForLocation = approvedQuestions.filter(question => approvedProceduresForLocation.some(procedure => procedure.id === question.procedureId) && filterEligibleContent([question], eligibilityContext).length > 0);
+  const approvedVideosForLocation = approvedVideos.filter(video => approvedProceduresForLocation.some(procedure => procedure.id === video.procedureId) && filterEligibleContent([video], eligibilityContext).length > 0);
   const [detail, setDetail] = useState(null);
   const [saved, setSaved] = useState(() => readStorage('nursepro:saved', []));
   const [preferences, setPreferences] = useState(() => ({ ...defaults, ...readStorage('nursepro:preferences', {}) }));
@@ -195,14 +204,15 @@ export default function App() {
   useEffect(() => writeStorage('nursepro:saved', saved), [saved]);
   useEffect(() => writeStorage('nursepro:preferences', preferences), [preferences]);
   useEffect(() => writeStorage('nursepro:jurisdiction', jurisdictionId), [jurisdictionId]);
+  useEffect(() => writeStorage('nursepro:subregion', subregionId), [subregionId]);
   const updatePreference = (key, value) => setPreferences(old => ({ ...old, [key]: value }));
   const toggleSave = id => setSaved(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]);
   const openProcedure = item => { if (item) setDetail(item); };
   const changeTab = nextTab => { setTab(nextTab); setDetail(null); window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' }); };
   return <div className={'app-shell ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>
-    <header className="topbar"><Brand/><div className="topbar-right"><label className="jurisdiction-picker"><span>Practice location</span><select aria-label="Select practice location" value={jurisdictionId} onChange={event => setJurisdictionId(event.target.value)}>{jurisdictionProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.label}</option>)}</select></label><span className="online-indicator"><i/> Learning hub</span><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
+    <header className="topbar"><Brand/><div className="topbar-right"><label className="jurisdiction-picker"><span>Practice location</span><select aria-label="Select practice location" value={jurisdictionId} onChange={event => { setJurisdictionId(event.target.value); setSubregionId(''); }}>{jurisdictionProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.label}</option>)}</select><select aria-label="Select state, province, territory or region" value={subregionId} onChange={event => setSubregionId(event.target.value)} disabled={!subregionOptions.length}><option value="">Select region / subregion</option>{subregionOptions.map(region => <option key={region.id} value={region.id}>{region.label}</option>)}</select><small className="facility-profile-status">Facility policy/device profile: not configured</small></label><span className="online-indicator"><i/> Learning hub</span><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
     <main className="main-layout"><aside className="side-rail"><div className="rail-label">LEARNING</div>{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><div className="rail-tip"><Sparkles size={18}/><strong>Keep learning</strong><p>Small steps build confident practice.</p></div><span>VERSION 0.1.0</span></div></aside>
-      <main className="content-area">{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
+      <main className="content-area"><div className="jurisdiction-status-notice" role="status"><ShieldCheck size={17}/><span><strong>{selectedJurisdiction.label}:</strong> {selectedJurisdiction.status === 'active' ? 'Jurisdiction profile active.' : 'Local clinical profile is not yet approved. Scored quizzes, procedural instructions and videos remain unavailable until jurisdiction and applicable subnational reviews are complete. Facility/device-dependent content stays locked because no governed facility registry is configured.'}</span></div>{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} approvedVideosForLocation={approvedVideosForLocation}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} approvedVideosForLocation={approvedVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
       <aside className="right-rail"><div className="right-card assistant-card"><div className="assistant-card-icon"><Sparkles size={19}/></div><span className="eyebrow">STUDY COMPANION</span><h3>Need a quick explanation?</h3><p>Search reviewed Nursepro learning resources.</p><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Ask assistant <ArrowRight size={15}/></button><span className="grounded-caption"><ShieldCheck size={13}/> Approved content only</span></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div><div className="right-quote"><span>“</span><p>Good practice begins with good preparation.</p><small>NURSEPRO LEARNING</small></div></aside>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
