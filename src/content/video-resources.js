@@ -493,7 +493,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult MSU; Cork laboratory container system',
     status: 'editorial_review_required',
-    note: 'Laboratory-linked demonstration. Container and minimum fill instructions are specific to Cork; only use if the receiving laboratory's exact container matches.'
+    note: 'Laboratory-linked demonstration. Container and minimum fill instructions are specific to Cork; only use if the exact receiving-laboratory container matches.'
   },
   {
     id: 'osmosis-stool-specimen-b027',
