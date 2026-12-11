@@ -23,8 +23,7 @@ export const videoResourceCandidates = [
     population: 'Patient-facing resource; learner suitability not established',
     status: 'editorial_review_required',
     note: 'The collection includes different catheter-related topics. Screen each item individually; exclude suprapubic catheter changes and ureteric-stent procedures from routine adult catheter maintenance.'
-  }
-
+  },
   {
     id: 'who-handwashing-demonstration-b001',
     title: 'WHO: How to handwash? With soap and water',
