@@ -181,3 +181,14 @@ The agreed curriculum inventory is [Nursepro — International 100-Procedure Cat
 - [Advanced Batch 04](./advanced-procedures-batch-04-readiness-blueprint.md) — A-033–A-040 urinary, enteral and wound/device procedures.
 
 **Readiness boundary:** All 100 records require individual jurisdiction/facility policy, role authorization, current evidence, device IFUs where relevant, qualified clinical review and competency gates. The catalogue and blueprints do not authorize practice or publish procedure steps. Evidence reviews for Basic B-015–B-019/B-026–B-027 and B-031–B-043 are separately maintained; additional evidence coverage for remaining procedures is still required.
+
+
+## Basic procedure evidence review — Batch 04 (11 December 2026)
+
+See [Basic Procedures — International Evidence Review Batch 04](./basic-procedures-evidence-review-batch-04.md) for B-044–B-050: prescribed oxygen via nasal cannula/simple mask, nebulized treatment, incentive spirometry, peak expiratory flow, 12-lead ECG acquisition and sputum specimen collection.
+
+The source registry adds UK BTS oxygen guidance, Australian/New Zealand TSANZ oxygen guidance, CDC aerosol-generating procedure information, nebulizer IPC comparison material, 2026 incentive-spirometry review, AARC guideline, NICE/BTS/SIGN and GINA asthma guidance, ACEP adult PEF policy, ECG acquisition sources, and Ghana MOH/WHO AFRO/MSF sputum collection references.
+
+**Critical conflicts and limits:** BTS and TSANZ adult oxygen target ranges differ; no numeric target or flow is a global default. Incentive spirometry is not a universal postoperative intervention. PEF is less reliable than spirometry and its use should be individualized. ECG acquisition must remain separate from interpretation. Sputum collection and transport are test/laboratory-specific, and sputum induction is a separate higher-risk procedure.
+
+No oxygen targets/flows, medication doses, device settings, spirometer goals, PEF cut-offs, ECG diagnostic rules, sputum amounts/timing/transport windows, quiz answers or videos are approved by this evidence review.
