@@ -192,3 +192,14 @@ The source registry adds UK BTS oxygen guidance, Australian/New Zealand TSANZ ox
 **Critical conflicts and limits:** BTS and TSANZ adult oxygen target ranges differ; no numeric target or flow is a global default. Incentive spirometry is not a universal postoperative intervention. PEF is less reliable than spirometry and its use should be individualized. ECG acquisition must remain separate from interpretation. Sputum collection and transport are test/laboratory-specific, and sputum induction is a separate higher-risk procedure.
 
 No oxygen targets/flows, medication doses, device settings, spirometer goals, PEF cut-offs, ECG diagnostic rules, sputum amounts/timing/transport windows, quiz answers or videos are approved by this evidence review.
+
+
+## Basic procedure evidence review — Batch 05 (11 December 2026)
+
+See [Basic Procedures — International Evidence Review Batch 05](./basic-procedures-evidence-review-batch-05.md) for B-051–B-060: oral/topical/ophthalmic/otic medication administration, SC/IM injections, adult venepuncture, peripheral IV site assessment/removal and adult BLS/AED.
+
+The source registry adds NMC 2024 medication proficiency standards, WHO Medication Without Harm (2024), CDC safe-injection guidance, CLSI PRE02 eighth edition (2025), WHO phlebotomy guidance, CDC catheter-infection prevention, the 2024 Infusion Therapy Standards excerpt, and 2025 AHA, ERC and Resuscitation Council UK adult BLS sources.
+
+**Critical limits:** Medication technique is product-, route- and prescription-specific; no generic dose or route-specific sequence is approved. Venepuncture must follow the receiving laboratory's current specimen manual and licensed CLSI PRE02 access. Peripheral IV removal requires local policy and clinically indicated assessment, not a universal dwell-time rule. BLS/AED must use one formally adopted jurisdictional algorithm and the exact AED model; AHA, ERC and RCUK algorithms must not be merged into a synthetic hybrid.
+
+No doses, calculations, injection sites/volumes/needle sizes, phlebotomy tube order, PIV scores/schedules, resuscitation algorithms, AED settings, quiz answers or videos are approved by this review.
