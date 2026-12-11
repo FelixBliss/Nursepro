@@ -226,3 +226,8 @@ This 60/40 distribution is the agreed catalogue target. Any change to the number
 ## Batch 01 readiness blueprint
 
 The first 24 Basic procedures mapped from AB-01 through AB-06 are planned in [Basic Procedures — Batch 01 Readiness and Clinical Content Blueprint](./basic-procedures-batch-01-readiness-blueprint.md). This is a content architecture and approval checklist, not clinical instruction or approval.
+
+
+## Batch 02 readiness blueprint
+
+The next six Basic procedures (B-015–B-017, B-019, B-026 and B-027) are specified in [Basic Procedures — Batch 02 Readiness Blueprint](./basic-procedures-batch-02-readiness-blueprint.md). These records define scope boundaries and evidence requirements only; they do not approve clinical instructions.
