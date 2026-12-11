@@ -142,6 +142,112 @@ export const draftProcedures = [
     releaseRequirements: ['Current local doffing policy verified', 'Exact PPE and reprocessing IFUs reviewed', 'Observer/contamination-zone requirements mapped', 'Practical video fully reviewed and rights cleared', 'Qualified IPC reviewer and competency assessor recorded', 'Governed facility profile active']
   },
 
+
+  {
+    id: 'B-004',
+    title: 'Safe sharps handling and disposal',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Identify sharps and occupational exposure risks.',
+      'Use safety-engineered devices and approved safe-work practices within role.',
+      'Dispose of used sharps using the approved point-of-use container and local waste pathway.',
+      'Recognize unsafe, damaged or overfilled containers and escalate.',
+      'Locate the facility needlestick/sharps injury reporting and post-exposure pathway.'
+    ],
+    evidenceClaims: [
+      { id: 'B004-C01', claim: 'Sharps safety requires engineering and work-practice controls, staff training and approved disposal containers.', sourceIds: ['who-standard-precautions-2022', 'osha-bloodborne-pathogens-1910-1030', 'cdc-sharps-safety-healthcare-professionals'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B004-C02', claim: 'Sharps container placement, closure, fill-line, colour/labelling and final waste disposal are governed by local rules and product instructions.', sourceIds: ['osha-bloodborne-pathogens-1910-1030', 'ghana-moh-ipc-policy-2015'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B004-CONFLICT-01', topic: 'Container fill line, colour coding and waste pathway', sources: ['osha-bloodborne-pathogens-1910-1030', 'ghana-moh-ipc-policy-2015'], resolution: 'Do not export US OSHA waste colours or container rules. Use the exact local regulation, facility waste SOP, vendor process and container IFU.', blocksPublication: true }
+    ],
+    proposedSections: ['Sharps hazard recognition', 'Safety-engineered devices', 'Local safe handling rules', 'Approved point-of-use container', 'Container inspection/replacement and waste route', 'Exposure response and reporting'],
+    videoCandidateIds: [],
+    releaseRequirements: ['Current national/facility sharps and waste policy verified', 'Exact container and safety-device IFUs reviewed', 'Exposure response pathway approved', 'Original practical video produced or rights-cleared healthcare demonstration reviewed', 'IPC/waste management reviewer and competency assessor recorded', 'Governed facility profile active']
+  },
+  {
+    id: 'B-005',
+    title: 'Healthcare equipment cleaning and disinfection between patients',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Distinguish cleaning, disinfection and sterilization.',
+      'Identify the staff role responsible for each item of shared patient-care equipment.',
+      'Match the product and process to the device IFU, organism risk and facility policy.',
+      'Demonstrate the approved between-patient process for a named equipment type.',
+      'Recognize equipment that requires specialist reprocessing or removal from service.'
+    ],
+    evidenceClaims: [
+      { id: 'B005-C01', claim: 'Shared non-critical patient-care equipment requires cleaning/disinfection between patient use according to the equipment IFU and facility policy.', sourceIds: ['cdc-environmental-cleaning-procedures-healthcare', 'cdc-core-infection-prevention-practices', 'nhs-england-nipcm-chapter-1'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B005-C02', claim: 'Critical and semi-critical devices require separate validated reprocessing pathways and must not be treated as routine surface cleaning.', sourceIds: ['cdc-environmental-cleaning-procedures-healthcare', 'who-environmental-cleaning-training-2023'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B005-CONFLICT-01', topic: 'Product selection, dilution/contact time and staff responsibility', sources: ['cdc-environmental-cleaning-procedures-healthcare', 'nhs-england-nipcm-chapter-1'], resolution: 'Use named device IFUs, approved disinfectant labels and the facility responsibility matrix. No universal product, concentration or contact time.', blocksPublication: true }
+    ],
+    proposedSections: ['Equipment classification and intended use', 'Role/responsibility matrix', 'Device IFU and approved product', 'Between-patient process by named equipment', 'Contact time and material compatibility', 'Documentation and removal from service'],
+    videoCandidateIds: ['nurse-jenny-stethoscope-cleaning-b005'],
+    releaseRequirements: ['Current facility equipment cleaning matrix verified', 'Named equipment and IFUs selected', 'Approved disinfectant label/contact time confirmed', 'Practical demonstration matched to exact device/product and rights cleared', 'IPC/biomedical/environmental services reviewer recorded', 'Governed facility profile active']
+  },
+  {
+    id: 'B-006',
+    title: 'Blood and body-fluid spill management',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Recognize a blood/body-fluid spill and protect the area.',
+      'Select the response pathway based on spill type, size, organism risk, setting and role.',
+      'Use the approved spill kit, PPE, disinfectant and waste route.',
+      'Demonstrate safe cleanup under the facility-approved protocol.',
+      'Escalate sharps, broken glass, exposure and other hazards.'
+    ],
+    evidenceClaims: [
+      { id: 'B006-C01', claim: 'Blood and potentially infectious material spills require prompt cleanup/decontamination under facility policy and product instructions.', sourceIds: ['cdc-core-infection-prevention-practices', 'cdc-environmental-cleaning-procedures-healthcare', 'who-environmental-cleaning-training-2023'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B006-C02', claim: 'Spill-kit chemistry and waste handling are product- and jurisdiction-specific; a product demonstration is not a universal protocol.', sourceIds: ['gv-health-biohazard-spill-training-video-2021', 'nes-blood-body-fluid-spillage-training-2018', 'ghana-moh-ipc-policy-2015'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B006-CONFLICT-01', topic: 'Spill type, disinfectant chemistry, concentration/contact time and waste route', sources: ['cdc-environmental-cleaning-procedures-healthcare', 'gv-health-biohazard-spill-training-video-2021', 'ghana-moh-ipc-policy-2015'], resolution: 'Use the current facility spill algorithm, exact kit/disinfectant IFU and local waste regulation. Do not generalize proprietary kit chemistry.', blocksPublication: true }
+    ],
+    proposedSections: ['Area control and risk assessment', 'Spill classification', 'Approved spill kit and PPE', 'Local cleanup/disinfection process', 'Waste and equipment reprocessing', 'Exposure/incident escalation'],
+    videoCandidateIds: ['gv-health-spill-cleanup-b006'],
+    releaseRequirements: ['Current local spill policy and waste pathway verified', 'Exact kit/disinfectant IFU reviewed', 'Spill-size/organism escalation rules approved', 'Practical video reviewed against exact local kit and rights cleared', 'IPC/environmental services reviewer recorded', 'Governed facility profile active']
+  },
+  {
+    id: 'B-007',
+    title: 'Preparation of a clean bedside procedure area',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Assess the bedside environment for avoidable contamination risks.',
+      'Select the approved aseptic approach based on procedure risk and key-parts/key-sites.',
+      'Prepare a clean work surface/field and organize equipment without compromising asepsis.',
+      'Distinguish Standard-ANTT and Surgical-ANTT where adopted by local policy.',
+      'Recognize and respond to contamination of the field or key parts.'
+    ],
+    evidenceClaims: [
+      { id: 'B007-C01', claim: 'ANTT uses key-part/key-site protection and distinguishes Standard-ANTT from Surgical-ANTT.', sourceIds: ['antt-clinical-practice-framework-2024', 'who-standard-precautions-2022'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B007-C02', claim: 'The aseptic field and technique must be selected according to procedure risk and local policy; one setup is not appropriate for every procedure.', sourceIds: ['antt-clinical-practice-framework-2024', 'nhs-england-nipcm-chapter-1'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B007-CONFLICT-01', topic: 'Field type, PPE, sterile equipment and staff competency', sources: ['antt-clinical-practice-framework-2024', 'nhs-england-nipcm-chapter-1'], resolution: 'Use the current local ANTT framework and procedure-specific policy. Do not publish one generic bedside setup sequence for all invasive procedures.', blocksPublication: true }
+    ],
+    proposedSections: ['Environmental risk assessment', 'Procedure-specific aseptic risk classification', 'Key-parts/key-sites identification', 'Field selection and equipment layout', 'Aseptic maintenance and contamination response', 'Observed competency checklist'],
+    videoCandidateIds: ['antt-asap-reviewed-practical-video-b007'],
+    releaseRequirements: ['Current facility ANTT/aseptic policy verified', 'Procedure-specific field type and equipment confirmed', 'Exact tray/surface products and IFUs reviewed', 'Practical video reviewed against ANTT Framework 2024 and local procedure', 'Qualified IPC/clinical reviewer and competency assessor recorded', 'Governed facility profile active']
+  },
+
 ];
 
 export function getDraftProcedure(id) {
