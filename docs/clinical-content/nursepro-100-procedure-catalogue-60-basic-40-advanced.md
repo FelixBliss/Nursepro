@@ -256,3 +256,8 @@ The first thirteen Advanced procedures (A-001–A-013), covering vascular access
 ## Advanced Batch 02 readiness blueprint
 
 The next twelve Advanced procedures (A-014–A-025), covering airway adjuncts, manual ventilation, intubation assistance, artificial-airway care, suctioning, tracheostomy interventions and ventilatory support, are specified in [Advanced Procedures — Batch 02 Readiness Blueprint](./advanced-procedures-batch-02-readiness-blueprint.md). This is specialist governance planning only and does not authorize or teach airway procedures.
+
+
+## Advanced Batch 03 readiness blueprint
+
+Seven further Advanced procedures (A-026–A-032), covering adult ALS, manual defibrillation, synchronized cardioversion, transcutaneous pacing and invasive/cardiac monitoring, are specified in [Advanced Procedures — Batch 03 Readiness Blueprint](./advanced-procedures-batch-03-readiness-blueprint.md). This is high-risk governance planning only and does not authorize or teach emergency interventions.
