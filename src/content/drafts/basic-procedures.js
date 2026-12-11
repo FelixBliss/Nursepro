@@ -248,6 +248,134 @@ export const draftProcedures = [
     releaseRequirements: ['Current facility ANTT/aseptic policy verified', 'Procedure-specific field type and equipment confirmed', 'Exact tray/surface products and IFUs reviewed', 'Practical video reviewed against ANTT Framework 2024 and local procedure', 'Qualified IPC/clinical reviewer and competency assessor recorded', 'Governed facility profile active']
   },
 
+
+  {
+    id: 'B-008',
+    title: 'Measurement of adult body temperature',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select an approved measurement route and device for the patient/context.', 'Use the exact thermometer and consumable IFU.', 'Document route, device/context and result.', 'Recognize factors affecting measurement reliability and escalate.'],
+    evidenceClaims: [
+      { id: 'B008-C01', claim: 'Temperature route and technique must match patient context, device design and local policy.', sourceIds: ['openstax-vital-signs-2023', 'ncbi-temperature-documentation-ch7'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B008-C02', claim: 'Oral, axillary, tympanic, temporal and rectal measurements are not interchangeable and should not be converted using a universal offset.', sourceIds: ['openstax-vital-signs-2023', 'ncbi-temperature-documentation-ch7'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B008-CONFLICT-01', topic: 'Approved route, device and route-specific interpretation', sources: ['openstax-vital-signs-2023', 'ncbi-temperature-documentation-ch7'], resolution: 'Select the exact local device/route policy; do not publish fixed route-conversion values or universal route preferences.', blocksPublication: true }],
+    proposedSections: ['Measurement purpose and route selection', 'Device and probe-cover checks', 'Route-specific demonstration', 'Result recording', 'Measurement limitations and escalation'],
+    videoCandidateIds: ['leveluprn-temperature-measurement-b008'],
+    releaseRequirements: ['Local temperature route/device policy verified', 'Exact thermometer IFU reviewed', 'Adult nursing reviewer recorded', 'Practical video matched to device and rights cleared', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-009',
+    title: 'Manual radial pulse assessment',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Assess radial pulse rate, rhythm and volume/strength within role.', 'Recognize when a radial pulse is inadequate for the clinical question.', 'Document findings using local terminology and escalate concerns.'],
+    evidenceClaims: [
+      { id: 'B009-C01', claim: 'Pulse assessment includes more than rate; rhythm and pulse character/volume are also documented where required.', sourceIds: ['openstax-vital-signs-2023', 'torontomu-radial-pulse-oer-video'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B009-C02', claim: 'Pulse grading and counting approaches vary across references and local charts.', sourceIds: ['openstax-vital-signs-2023', 'torontomu-radial-pulse-oer-video'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B009-CONFLICT-01', topic: 'Pulse strength grading and count method', sources: ['openstax-vital-signs-2023', 'torontomu-radial-pulse-oer-video'], resolution: 'Use the facility-approved terminology and counting policy; do not publish a universal grading scale or normal range.', blocksPublication: true }],
+    proposedSections: ['Patient/context factors', 'Radial pulse palpation demonstration', 'Rate/rhythm/volume documentation', 'When to escalate or use another assessment', 'Common errors and competency checklist'],
+    videoCandidateIds: ['registerednurserern-radial-pulse-b009', 'torontomu-radial-pulse-b009'],
+    releaseRequirements: ['Current local observation chart and pulse terminology verified', 'Qualified adult nursing review recorded', 'Practical video checked against local technique', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-010',
+    title: 'Adult respiratory rate measurement',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Assess respiratory rate, rhythm, depth/pattern and work of breathing.', 'Recognize signs of increased work of breathing.', 'Document findings and escalate according to local observation policy.', 'Distinguish measurement from early-warning score calculation.'],
+    evidenceClaims: [
+      { id: 'B010-C01', claim: 'Respiratory assessment includes rate, rhythm, depth/pattern and effort rather than rate alone.', sourceIds: ['ncbi-respiratory-assessment-ch10', 'jocn-respiratory-rate-integrative-review-2022', 'openstax-vital-signs-2023'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B010-C02', claim: 'Early-warning scoring systems are jurisdiction-specific and must not be blended.', sourceIds: ['rcp-news2-2017', 'nice-adult-acute-observations-cg50'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B010-CONFLICT-01', topic: 'Counting method and escalation score', sources: ['jocn-respiratory-rate-integrative-review-2022', 'rcp-news2-2017', 'nice-adult-acute-observations-cg50'], resolution: 'Use the local respiratory observation policy and locally adopted early-warning system. NEWS2 is UK-specific; do not export it as a global score.', blocksPublication: true }],
+    proposedSections: ['Respiratory assessment components', 'Rate measurement demonstration', 'Work-of-breathing observations', 'Documentation and local escalation', 'Measurement pitfalls and competency checklist'],
+    videoCandidateIds: ['nurseminder-respiratory-rate-b010', 'uab-vital-signs-b010'],
+    releaseRequirements: ['Current jurisdiction/facility observation policy verified', 'Local early-warning system identified', 'Qualified adult nursing/respiratory review recorded', 'Practical video fully reviewed', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-011',
+    title: 'Manual adult blood pressure measurement',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select the approved cuff and device for the patient.', 'Prepare and position the patient/limb under local measurement policy.', 'Demonstrate manual auscultatory measurement with the exact equipment.', 'Recognize sources of error and document context.'],
+    evidenceClaims: [
+      { id: 'B011-C01', claim: 'Manual BP accuracy depends on patient preparation, cuff/device selection, positioning and technique.', sourceIds: ['nice-adult-acute-observations-cg50', 'openstax-vital-signs-2023', 'bihs-auscultatory-bp-measurement-tutorials'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B011-C02', claim: 'Manual and automated readings are not interchangeable in every clinical context.', sourceIds: ['nice-adult-acute-observations-cg50', 'bihs-auscultatory-bp-measurement-tutorials'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B011-CONFLICT-01', topic: 'Measurement standard, cuff selection and recording context', sources: ['nice-adult-acute-observations-cg50', 'bihs-auscultatory-bp-measurement-tutorials'], resolution: 'Use the current jurisdiction/facility BP measurement standard and exact validated cuff/device IFU. Do not publish universal BP targets or cuff rules.', blocksPublication: true }],
+    proposedSections: ['Measurement method selection', 'Patient preparation and positioning', 'Cuff/device selection', 'Manual auscultatory demonstration', 'Documentation and common errors'],
+    videoCandidateIds: ['bihs-manual-bp-tutorials-b011', 'nottingham-manual-bp-video-b011'],
+    releaseRequirements: ['Current local BP measurement policy verified', 'Exact sphygmomanometer/cuff IFU reviewed', 'Qualified clinical measurement reviewer recorded', 'Practical video fully reviewed', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-012',
+    title: 'Non-invasive oxygen saturation measurement',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select and check an approved pulse oximeter/sensor.', 'Assess signal reliability and measurement context.', 'Recognize device and patient factors that affect accuracy.', 'Interpret SpO2 alongside clinical assessment and prescribed oxygen plan.', 'Escalate unexpected or unreliable readings.'],
+    evidenceClaims: [
+      { id: 'B012-C01', claim: 'Pulse oximeter accuracy can be affected by device, perfusion, movement, skin pigmentation and other patient/context factors.', sourceIds: ['fda-pulse-oximeter-basics', 'fda-pulse-oximeter-draft-guidance-2025'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B012-C02', claim: 'Pulse oximetry must be interpreted with clinical assessment and device limitations; it cannot independently exclude all causes of hypoxaemia or abnormal haemoglobin.', sourceIds: ['fda-pulse-oximeter-basics', 'rch-oxygen-delivery', 'bts-adult-oxygen-guideline'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B012-CONFLICT-01', topic: 'Device accuracy, sensor choice and target interpretation', sources: ['fda-pulse-oximeter-basics', 'fda-pulse-oximeter-draft-guidance-2025', 'bts-adult-oxygen-guideline'], resolution: 'Use exact device/sensor IFU and the prescribed patient-specific oxygen target under local policy; no global SpO2 target is published.', blocksPublication: true }],
+    proposedSections: ['Device/sensor selection', 'Signal acquisition and quality', 'Accuracy limitations', 'Clinical interpretation boundary', 'Documentation and escalation'],
+    videoCandidateIds: ['who-pulse-oximeter-setup-b012'],
+    releaseRequirements: ['Current local oxygen/observation policy verified', 'Exact oximeter/sensor IFU reviewed', 'Accuracy limitation review completed', 'Practical video matched to device', 'Qualified adult nursing/respiratory reviewer recorded', 'Governed facility profile active']
+  },
+  {
+    id: 'B-013',
+    title: 'Adult pain assessment using an approved scale',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Elicit and document self-reported pain when possible.', 'Select a validated scale for language, cognition, communication and care setting.', 'Use an approved observational tool when self-report is not possible.', 'Reassess and communicate changes under the local care plan.', 'Distinguish assessment from prescribing or administering analgesia.'],
+    evidenceClaims: [
+      { id: 'B013-C01', claim: 'Pain assessment requires patient-centred communication, an appropriate assessment tool, reassessment and documentation.', sourceIds: ['nmc-adult-pain-assessment-marking-criteria'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B013-C02', claim: 'Self-report and behavioral pain tools are not interchangeable; tool selection must match communication ability and clinical setting.', sourceIds: ['nmc-adult-pain-assessment-marking-criteria', 'nmc-adult-pain-assessment-marking-criteria'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B013-CONFLICT-01', topic: 'Pain scale selection and observational tool validation', sources: ['nmc-adult-pain-assessment-marking-criteria'], resolution: 'Select validated language- and population-appropriate tools per facility policy; no single pain scale is mandatory globally.', blocksPublication: true }],
+    proposedSections: ['Patient-centred pain interview', 'Self-report tool selection', 'Behavioral assessment when self-report unavailable', 'Reassessment and documentation', 'Communication and escalation'],
+    videoCandidateIds: ['thatnursingprof-pain-assessment-b013'],
+    releaseRequirements: ['Current facility pain assessment policy and approved scales verified', 'Language/accessibility variants mapped', 'Pain specialist/adult nursing reviewer recorded', 'Practical video reviewed for scope and cultural/language access', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-014',
+    title: 'Adult level-of-consciousness assessment using an approved tool',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select the consciousness tool required by local policy.', 'Demonstrate the structured assessment for the selected tool.', 'Document component findings and trends accurately.', 'Recognize deterioration and activate local escalation.', 'Distinguish assessment from diagnosis/management of the cause.'],
+    evidenceClaims: [
+      { id: 'B014-C01', claim: 'The Glasgow Coma Scale uses a structured assessment and component-level documentation to communicate neurological status and trends.', sourceIds: ['glasgow-coma-scale-official-assessment-video'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B014-C02', claim: 'GCS, AVPU/ACVPU and other neurological observation tools are not interchangeable; use the locally adopted tool and chart.', sourceIds: ['glasgow-coma-scale-official-assessment-video', 'nice-adult-acute-observations-cg50'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B014-CONFLICT-01', topic: 'Approved consciousness tool and escalation pathway', sources: ['glasgow-coma-scale-official-assessment-video', 'nice-adult-acute-observations-cg50'], resolution: 'Select the tool and chart adopted by the jurisdiction/facility. Do not blend GCS components with AVPU/ACVPU.', blocksPublication: true }],
+    proposedSections: ['Tool selection and scope', 'Structured assessment demonstration', 'Component-level documentation', 'Trend recognition and escalation', 'Common errors and competency checklist'],
+    videoCandidateIds: ['glasgow-coma-scale-assessment-b014'],
+    releaseRequirements: ['Current local neurological observation policy verified', 'Approved tool/chart selected', 'Adult nursing/neurology reviewer recorded', 'Practical video matched to tool', 'Competency checklist approved', 'Governed facility profile active']
+  },
+
 ];
 
 export function getDraftProcedure(id) {
