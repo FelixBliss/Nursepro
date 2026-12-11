@@ -256,3 +256,19 @@ The source registry adds EAUN 2024 adult catheterization and irrigation guidance
 **Critical safety boundaries:** Routine bladder irrigation is not CAUTI prevention and is not recommended as routine catheter maintenance. NG insertion and verification are separate gates; the UK framework prohibits the “whoosh” test, but the approved confirmation method must be selected from the current local policy. No feeding or medication through an NG tube before valid confirmation. Enteral feeding parameters and gastrostomy care are plan/device-specific. NPWT settings and wound eligibility are specialist/device-specific; the 2025 expert-panel source has industry conflicts that must be disclosed.
 
 No catheter sizes/balloon volumes, irrigation parameters, NG insertion measurements, verification thresholds, feed formula/rate/volume, flush amounts, gastrostomy manipulation or NPWT settings are approved by this review.
+
+
+## Basic content drafting — B-004–B-007 (11 December 2026)
+
+See [Basic Procedures Draft Content Batch 02](./drafts/basic-B-004-to-B-007-ipc.md) for draft learning-object plans covering safe sharps handling/disposal, between-patient equipment cleaning/disinfection, blood/body-fluid spill management and preparation of a clean bedside procedure area.
+
+New sources registered:
+- OSHA Bloodborne Pathogens Standard and CDC/NIOSH sharps safety (US occupational-safety references; local waste rules and colour codes must not be exported).
+- WHO environmental-cleaning training package and 2025 cleaning/disinfection visual aid.
+- CDC healthcare environmental-cleaning procedures.
+- Association for Safe Aseptic Practice ANTT Clinical Practice Framework 2024.
+- NHS Education for Scotland spill-management explainer (animation; not a practical demonstration).
+- GV Health spill-kit demonstration (product-specific candidate; not a universal spill protocol).
+- ANTT practical video candidate described as reviewed in consultation with ASAP; full review and rights remain pending.
+
+All four learning objects remain draft-only. No container fill percentage, waste colour, disinfectant concentration/contact time, spill chemical recipe or universal aseptic-field sequence is approved.
