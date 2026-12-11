@@ -138,3 +138,28 @@ test('B-020 to B-025 evidence claims reference registered sources', () => {
     }
   }
 });
+
+
+test('B-026 through B-030 specimen and pressure injury drafts remain locked', () => {
+  for (let i = 26; i <= 30; i += 1) {
+    const id = `B-${String(i).padStart(3, '0')}`;
+    const draft = getDraftProcedure(id);
+    assert.ok(draft);
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+  }
+});
+
+test('B-026 to B-030 evidence claims reference registered sources', () => {
+  const ids = new Set(sourceRegistry.map(source => source.id));
+  for (let i = 26; i <= 30; i += 1) {
+    const draft = getDraftProcedure(`B-${String(i).padStart(3, '0')}`);
+    for (const claim of draft.evidenceClaims) {
+      assert.ok(claim.sourceIds.length > 0);
+      for (const sourceId of claim.sourceIds) assert.ok(ids.has(sourceId), `Missing source: ${sourceId}`);
+    }
+  }
+});
