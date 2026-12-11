@@ -245,3 +245,14 @@ The source registry adds 2025 AHA/ERC/RCUK adult ALS guidance, AHA hospital ECG 
 **Critical boundaries:** AHA, ERC and RCUK algorithms remain separate. Manual defibrillation, synchronized cardioversion and transcutaneous pacing are distinct competencies. AHA 2025 does not support routine pacing during established cardiac arrest; peri-arrest bradycardia pacing is a separate pathway. Continuous ECG indications/duration are individualized. CVP must not be presented as a stand-alone predictor of fluid responsiveness or a single target for fluid administration.
 
 No ALS algorithm, medication dose, shock energy, cardioversion setting, pacing parameter, ECG alarm limit, arterial pressure target or CVP threshold is approved by this evidence review.
+
+
+## Advanced procedure evidence review — Batch 04 (11 December 2026)
+
+See [Advanced Procedures — International Evidence Review Batch 04](./advanced-procedures-evidence-review-batch-04.md) for A-033–A-040: adult urinary catheter insertion/removal/irrigation, NG insertion/position verification, enteral feeding, gastrostomy care and NPWT system management.
+
+The source registry adds EAUN 2024 adult catheterization and irrigation guidance, CDC CAUTI recommendations, NICE CG139, Ghana MOH IPC policy comparator, NHS England NG safety standards, NICE CG32, a 2024 NHS Wales NG policy example, BAPEN enteral monitoring, ESPEN home enteral nutrition, ASGE 2025 gastrostomy guidance, Wounds Canada 2025, a 2025 NPWT expert panel and FDA NPWT device controls.
+
+**Critical safety boundaries:** Routine bladder irrigation is not CAUTI prevention and is not recommended as routine catheter maintenance. NG insertion and verification are separate gates; the UK framework prohibits the “whoosh” test, but the approved confirmation method must be selected from the current local policy. No feeding or medication through an NG tube before valid confirmation. Enteral feeding parameters and gastrostomy care are plan/device-specific. NPWT settings and wound eligibility are specialist/device-specific; the 2025 expert-panel source has industry conflicts that must be disclosed.
+
+No catheter sizes/balloon volumes, irrigation parameters, NG insertion measurements, verification thresholds, feed formula/rate/volume, flush amounts, gastrostomy manipulation or NPWT settings are approved by this review.
