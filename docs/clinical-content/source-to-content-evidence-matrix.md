@@ -234,3 +234,14 @@ The source registry adds ERC/RCUK 2025 adult resuscitation guidance, DAS 2025 di
 **Critical localization:** OPA/NPA/SGA device selection and authorization, BVM and airway algorithms, intubation-team roles, suction method/settings, tracheostomy care/change and NIV/ventilator settings are device-, role-, facility- and jurisdiction-specific. Tracheostomy tube-change timing is not a universal schedule. ATS 2026 NIV guidance requires close monitoring and timely escalation and is not a nursing titration protocol.
 
 No airway sizing/insertion sequence, ventilation parameter, suction setting, cuff pressure, tube-change interval, NIV/ventilator setting, alarm limit or emergency algorithm is approved by this evidence review.
+
+
+## Advanced procedure evidence review — Batch 03 (11 December 2026)
+
+See [Advanced Procedures — International Evidence Review Batch 03](./advanced-procedures-evidence-review-batch-03.md) for A-026–A-032: adult ALS, manual defibrillation, synchronized cardioversion, transcutaneous pacing, continuous ECG monitoring, invasive arterial pressure monitoring and CVP monitoring.
+
+The source registry adds 2025 AHA/ERC/RCUK adult ALS guidance, AHA hospital ECG monitoring standards, BMJ 2024 telemetry stewardship, German 2024 haemodynamic monitoring guidance, a 2025 invasive arterial pressure monitoring survey, ESICM 2025 shock/hemodynamic monitoring guidance and 2025 CVP interpretation reviews.
+
+**Critical boundaries:** AHA, ERC and RCUK algorithms remain separate. Manual defibrillation, synchronized cardioversion and transcutaneous pacing are distinct competencies. AHA 2025 does not support routine pacing during established cardiac arrest; peri-arrest bradycardia pacing is a separate pathway. Continuous ECG indications/duration are individualized. CVP must not be presented as a stand-alone predictor of fluid responsiveness or a single target for fluid administration.
+
+No ALS algorithm, medication dose, shock energy, cardioversion setting, pacing parameter, ECG alarm limit, arterial pressure target or CVP threshold is approved by this evidence review.
