@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { procedures } from '../src/data.js';
+
+test('Nursepro catalogue exposes exactly 60 Basic and 40 Advanced records', () => {
+  assert.equal(procedures.length, 100);
+  assert.equal(procedures.filter(item => item.level === 'Basic').length, 60);
+  assert.equal(procedures.filter(item => item.level === 'Advanced').length, 40);
+});
+
+test('procedure IDs are complete, unique and stable', () => {
+  const ids = new Set(procedures.map(item => item.id));
+  assert.equal(ids.size, 100);
+  for (let i = 1; i <= 60; i += 1) assert.ok(ids.has(`B-${String(i).padStart(3, '0')}`));
+  for (let i = 1; i <= 40; i += 1) assert.ok(ids.has(`A-${String(i).padStart(3, '0')}`));
+});
+
+test('catalogue previews never imply clinical approval or publish procedure steps', () => {
+  for (const item of procedures) {
+    assert.equal(item.status, 'Evidence mapped — clinical approval pending');
+    assert.equal(item.duration, 'Approval pending');
+    assert.ok(!Object.hasOwn(item, 'steps'));
+    assert.ok(item.summary.includes('remain locked'));
+  }
+});
