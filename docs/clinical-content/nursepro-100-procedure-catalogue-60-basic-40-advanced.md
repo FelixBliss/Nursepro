@@ -241,3 +241,8 @@ Thirteen further Basic procedures (B-031–B-043) covering routine hygiene, woun
 ## Batch 04 readiness blueprint
 
 Seven further Basic procedures (B-044–B-050) covering prescribed oxygen delivery, respiratory skills, ECG acquisition and sputum collection are specified in [Basic Procedures — Batch 04 Readiness Blueprint](./basic-procedures-batch-04-readiness-blueprint.md). This defines scope and evidence requirements only; it does not approve clinical instructions.
+
+
+## Batch 05 readiness blueprint
+
+Ten further Basic procedures (B-051–B-060) covering medication administration, routine venepuncture, peripheral IV site care/removal and adult BLS/AED are specified in [Basic Procedures — Batch 05 Readiness Blueprint](./basic-procedures-batch-05-readiness-blueprint.md). This is readiness planning only and does not approve medication or resuscitation instructions.
