@@ -231,3 +231,8 @@ The first 24 Basic procedures mapped from AB-01 through AB-06 are planned in [Ba
 ## Batch 02 readiness blueprint
 
 The next six Basic procedures (B-015–B-017, B-019, B-026 and B-027) are specified in [Basic Procedures — Batch 02 Readiness Blueprint](./basic-procedures-batch-02-readiness-blueprint.md). These records define scope boundaries and evidence requirements only; they do not approve clinical instructions.
+
+
+## Batch 03 readiness blueprint
+
+Thirteen further Basic procedures (B-031–B-043) covering routine hygiene, wound care, mobility and falls prevention are specified in [Basic Procedures — Batch 03 Readiness Blueprint](./basic-procedures-batch-03-readiness-blueprint.md). This defines scope boundaries and evidence requirements only; it does not approve clinical instructions.
