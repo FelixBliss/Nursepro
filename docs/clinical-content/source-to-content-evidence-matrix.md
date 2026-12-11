@@ -155,3 +155,8 @@ Seven further Basic records (B-044–B-050) covering oxygen delivery, respirator
 ## Basic procedure production — Batch 05
 
 Ten further Basic records (B-051–B-060) covering medication routes, injections, routine venepuncture, peripheral IV assessment/removal and adult BLS/AED are mapped in [Basic Procedures — Batch 05 Readiness Blueprint](./basic-procedures-batch-05-readiness-blueprint.md). This is readiness planning only; no medication doses, injection parameters, laboratory collection rules, IV assessment scores or resuscitation algorithms are approved.
+
+
+## Advanced procedure production — Batch 01
+
+The first thirteen Advanced records (A-001–A-013) are mapped in [Advanced Procedures — Batch 01 Readiness Blueprint](./advanced-procedures-batch-01-readiness-blueprint.md). These are high-risk, invasive or device-/medication-dependent competencies. The blueprint defines authorization, evidence, device, specialist review and competency gates only; no insertion steps, doses, concentrations, rates, flush/lock recipes or thresholds are approved.
