@@ -336,4 +336,72 @@ export const videoResourceCandidates = [
     note: 'Official structured GCS assessment video and recording guidance. GCS is not the only consciousness tool; local pathway may require AVPU/ACVPU or another chart. Video completion does not prove competency.'
   },
 
+
+  {
+    id: 'leveluprn-capillary-glucose-b017',
+    title: 'Capillary Blood Glucose Sample — Clinical Skills',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/9-capillary-blood-glucose-sample',
+    procedureId: 'B-017',
+    track: 'Basic',
+    population: 'Nursing education; glucometer demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical capillary glucose collection demonstration, updated September 2025. Review against the exact professional-use meter/strip IFU and facility POCT governance; not diabetes diagnostic guidance.'
+  },
+  {
+    id: 'registerednurserern-capillary-glucose-b017',
+    title: 'Fingerstick Blood Sugar Sample with Lancet Device',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=JPJ4l7QZ9eM',
+    procedureId: 'B-017',
+    track: 'Basic',
+    population: 'Nursing education; older fingerstick demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical lancet/fingerstick demonstration published 2015. Older and device-unspecified; review carefully against current professional-use meter IFU and POCT policy. Do not use as sole training source.'
+  },
+  {
+    id: 'registerednurserern-capillary-refill-b018',
+    title: 'Capillary Refill Time Test — Nursing Clinical Skills',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=EwaDSZRH1LE',
+    procedureId: 'B-018',
+    track: 'Basic',
+    population: 'Adult nursing assessment demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical capillary refill demonstration. The video describes different thresholds for different populations; no single numeric threshold is to be generalized. Match local adult assessment policy.'
+  },
+  {
+    id: 'torontomu-capillary-refill-b018',
+    title: 'Testing Capillary Refill — Peripheral Vascular Assessment',
+    publisher: 'Toronto Metropolitan University',
+    url: 'https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/inspection-and-palpation-of-hands-and-arms/',
+    procedureId: 'B-018',
+    track: 'Basic',
+    population: 'Canadian nursing education OER',
+    status: 'editorial_review_required',
+    note: 'Practical video within a peripheral vascular assessment chapter; discusses contextual factors such as cold hands. Verify local assessment method and OER attribution/license before reuse.'
+  },
+  {
+    id: 'medbridge-peripheral-edema-b019',
+    title: 'Lower Extremity Peripheral Edema Assessment',
+    publisher: 'Medbridge',
+    url: 'https://www.medbridge.com/educate/courses/lower-extremity-peripheral-edema-assessment-amanda-fay',
+    procedureId: 'B-019',
+    track: 'Basic',
+    population: 'Clinical staff; lower-extremity assessment',
+    status: 'editorial_review_required',
+    note: 'Subscription course includes a practical video demonstration and RN/PhD review. Confirm access and reuse licence; select the local edema grading/documentation framework.'
+  },
+  {
+    id: 'geekymedics-peripheral-edema-b019',
+    title: 'Cardiovascular Examination — Peripheral Oedema Assessment',
+    publisher: 'Geeky Medics',
+    url: 'https://ndl.iitkgp.ac.in/ch_document/geeky_medics/geeky_medics/rqdqv2m60ec',
+    procedureId: 'B-019',
+    track: 'Basic',
+    population: 'Adult OSCE cardiovascular assessment',
+    status: 'editorial_review_required',
+    note: 'Practical video includes peripheral oedema assessment within a broader cardiovascular examination. Review the full segment and do not generalize one grading scale or use it as diagnostic instruction.'
+  },
+
 ];

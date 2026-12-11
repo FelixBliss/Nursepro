@@ -376,6 +376,99 @@ export const draftProcedures = [
     releaseRequirements: ['Current local neurological observation policy verified', 'Approved tool/chart selected', 'Adult nursing/neurology reviewer recorded', 'Practical video matched to tool', 'Competency checklist approved', 'Governed facility profile active']
   },
 
+
+  {
+    id: 'B-015',
+    title: 'Adult body weight measurement',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select a suitable scale for mobility and clinical condition.', 'Check equipment status and use the exact scale IFU.', 'Maintain privacy, dignity and safe assistance.', 'Record the result, unit, scale type and limitations.', 'Distinguish measured from estimated weight.'],
+    evidenceClaims: [
+      { id: 'B015-C01', claim: 'Weight measurement requires a suitable maintained scale and a reproducible method appropriate to mobility and clinical condition.', sourceIds: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment', 'ncbi-anthropometric-measurement-clinical-reference'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B015-C02', claim: 'Standing, wheelchair, hoist and bed-scale measurements require device-specific methods and documentation; measured and estimated values must be distinguished.', sourceIds: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B015-CONFLICT-01', topic: 'Scale type, calibration, frequency and documentation', sources: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment'], resolution: 'Use the exact facility equipment/maintenance policy and clinical indication; no universal weighing frequency or clothing/linen adjustment rule.', blocksPublication: true }],
+    proposedSections: ['Measurement purpose and patient safety', 'Scale selection', 'Equipment checks', 'Direct weight measurement by scale type', 'Estimated versus measured values', 'Documentation and common errors'],
+    videoCandidateIds: [],
+    releaseRequirements: ['Facility scale inventory/IFUs and calibration policy verified', 'Mobility/hoist/bed scale workflow mapped', 'Adult nursing/clinical nutrition reviewer recorded', 'Practical demonstration produced or rights-cleared', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-016',
+    title: 'Adult height measurement',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select direct measurement appropriate to mobility and condition.', 'Use a maintained/calibrated stadiometer or approved alternative.', 'Record measured versus estimated height and method.', 'Recognize when direct measurement is unsafe or impracticable.'],
+    evidenceClaims: [
+      { id: 'B016-C01', claim: 'Standing height is measured with a suitable stadiometer when the patient can safely stand; alternative methods are distinct and must be documented.', sourceIds: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment', 'ncbi-anthropometric-measurement-clinical-reference'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B016-C02', claim: 'Estimated height methods and formulas require population/context validation and must not be represented as direct measurement.', sourceIds: ['openstax-adult-anthropometric-measurements', 'ncbi-anthropometric-measurement-clinical-reference'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B016-CONFLICT-01', topic: 'Approved estimated-height method and formula', sources: ['openstax-adult-anthropometric-measurements', 'ncbi-anthropometric-measurement-clinical-reference'], resolution: 'Use only locally validated methods and formulas with clear estimated-height documentation; do not publish universal estimation equations.', blocksPublication: true }],
+    proposedSections: ['Direct height measurement', 'Stadiometer and equipment checks', 'Alternative methods for patients unable to stand', 'Estimated versus measured documentation', 'Common errors and competency checklist'],
+    videoCandidateIds: [],
+    releaseRequirements: ['Facility stadiometer/alternative method policy verified', 'Exact equipment IFUs reviewed', 'Clinical nutrition/anthropometry reviewer recorded', 'Practical demonstrations produced or rights-cleared', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-017',
+    title: 'Capillary blood glucose measurement',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Confirm test request and patient identity under POCT policy.', 'Use the exact professional meter, strip, lancet and consumables under IFU.', 'Obtain and document a valid result.', 'Recognize operator authorization, QC and device-error requirements.', 'Escalate results/symptoms without independently diagnosing diabetes.'],
+    evidenceClaims: [
+      { id: 'B017-C01', claim: 'Professional capillary glucose testing requires a governed POCT program with operator training/competency, quality control, maintenance and audit.', sourceIds: ['aacc-ada-laboratory-analysis-diabetes-2023', 'ndss-capillary-blood-glucose-health-professionals-2025', 'canada-point-of-care-testing-quality-assurance'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B017-C02', claim: 'Point-of-care glucose meters are not a stand-alone method for diagnosing diabetes; diagnostic testing and bedside monitoring are distinct.', sourceIds: ['aacc-ada-laboratory-analysis-diabetes-2023'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B017-C03', claim: 'Capillary blood collection method and device requirements must follow a current capillary collection standard and exact meter/strip IFU.', sourceIds: ['clsi-gp42-capillary-blood-specimens', 'ndss-capillary-blood-glucose-health-professionals-2025'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B017-CONFLICT-01', topic: 'Meter model, sampling, QC, operator authorization and result escalation', sources: ['aacc-ada-laboratory-analysis-diabetes-2023', 'ndss-capillary-blood-glucose-health-professionals-2025', 'canada-point-of-care-testing-quality-assurance'], resolution: 'Use facility POCT governance, exact meter/strip IFU, laboratory-approved QC and local escalation; no universal sample volume, lancet setting, QC frequency or glucose target.', blocksPublication: true }],
+    proposedSections: ['POCT authorization and patient identification', 'Meter/strip/lancet checks', 'Approved capillary sample method', 'QC and error handling', 'Result documentation and escalation'],
+    videoCandidateIds: ['leveluprn-capillary-glucose-b017', 'registerednurserern-capillary-glucose-b017'],
+    releaseRequirements: ['Facility POCT policy and operator authorization verified', 'Exact professional meter/strip/lancet IFUs reviewed', 'QC/maintenance and laboratory oversight approved', 'Practical video matched to exact device and rights cleared', 'Laboratory/diabetes reviewer and competency assessor recorded', 'Governed facility profile active']
+  },
+  {
+    id: 'B-018',
+    title: 'Peripheral perfusion and capillary refill assessment',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Assess peripheral perfusion as part of a broader clinical examination.', 'Perform the locally approved capillary refill assessment.', 'Consider temperature, site and patient/context factors.', 'Document findings and associated limb/patient observations.', 'Escalate poor perfusion or deterioration.'],
+    evidenceClaims: [
+      { id: 'B018-C01', claim: 'Capillary refill is one component of peripheral perfusion assessment and is influenced by patient temperature and context.', sourceIds: ['openstax-peripheral-edema-assessment', 'torontomu-capillary-refill-oer-video', 'openstax-vital-signs-2023'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B018-C02', claim: 'Cold hands and other patient/context factors can affect capillary refill and must be considered during interpretation.', sourceIds: ['openstax-peripheral-edema-assessment', 'torontomu-capillary-refill-oer-video'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B018-CONFLICT-01', topic: 'Assessment site, technique and threshold', sources: ['openstax-peripheral-edema-assessment', 'torontomu-capillary-refill-oer-video'], resolution: 'Select the locally approved adult assessment method and interpret in clinical context; do not publish a universal numeric cut-off.', blocksPublication: true }],
+    proposedSections: ['Peripheral perfusion context', 'Capillary refill demonstration', 'Associated limb findings', 'Documentation and escalation', 'Common limitations'],
+    videoCandidateIds: ['registerednurserern-capillary-refill-b018', 'torontomu-capillary-refill-b018'],
+    releaseRequirements: ['Local adult observation/perfusion policy verified', 'Approved assessment site/terminology selected', 'Adult nursing/critical-care reviewer recorded', 'Practical video reviewed for threshold/context claims', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-019',
+    title: 'Adult peripheral oedema assessment',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Assess onset, laterality, location, distribution and associated symptoms.', 'Distinguish pitting from non-pitting oedema within local policy.', 'Document skin condition, tenderness and associated observations.', 'Recognize acute change/concerning findings and escalate.', 'Avoid treating a grade as a diagnosis.'],
+    evidenceClaims: [
+      { id: 'B019-C01', claim: 'Peripheral oedema assessment should include onset, laterality, location and associated clinical features.', sourceIds: ['aafp-peripheral-edema-evaluation-2022', 'openstax-peripheral-edema-assessment'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B019-C02', claim: 'Pitting oedema grading scales and measurement approaches vary and are not universally interchangeable.', sourceIds: ['openstax-peripheral-edema-assessment', 'aafp-peripheral-edema-evaluation-2022'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B019-CONFLICT-01', topic: 'Oedema grade, pressure technique and measurement landmarks', sources: ['openstax-peripheral-edema-assessment', 'aafp-peripheral-edema-evaluation-2022'], resolution: 'Adopt one facility documentation framework and measurement method. Do not blend scales or use an oedema grade to diagnose cause.', blocksPublication: true }],
+    proposedSections: ['Structured oedema history and inspection', 'Pitting/non-pitting assessment', 'Documentation framework', 'Associated symptoms and escalation', 'Diagnostic boundary and common errors'],
+    videoCandidateIds: ['medbridge-peripheral-edema-b019', 'geekymedics-peripheral-edema-b019'],
+    releaseRequirements: ['Local adult oedema documentation scale approved', 'Measurement landmarks/pressure method selected', 'Adult medical/nursing reviewer recorded', 'Practical video fully reviewed and rights/access verified', 'Competency checklist approved', 'Governed facility profile active']
+  },
+
 ];
 
 export function getDraftProcedure(id) {

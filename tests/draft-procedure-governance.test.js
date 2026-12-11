@@ -88,3 +88,28 @@ test('B-008 to B-014 evidence claims reference registered sources', () => {
     }
   }
 });
+
+
+test('B-015 through B-019 measurement drafts remain unavailable pending device and local policy approval', () => {
+  for (let i = 15; i <= 19; i += 1) {
+    const id = `B-${String(i).padStart(3, '0')}`;
+    const draft = getDraftProcedure(id);
+    assert.ok(draft);
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+  }
+});
+
+test('B-015 to B-019 evidence claims reference registered sources', () => {
+  const ids = new Set(sourceRegistry.map(source => source.id));
+  for (let i = 15; i <= 19; i += 1) {
+    const draft = getDraftProcedure(`B-${String(i).padStart(3, '0')}`);
+    for (const claim of draft.evidenceClaims) {
+      assert.ok(claim.sourceIds.length > 0);
+      for (const sourceId of claim.sourceIds) assert.ok(ids.has(sourceId), `Missing source: ${sourceId}`);
+    }
+  }
+});
