@@ -23,5 +23,72 @@ export const videoResourceCandidates = [
     population: 'Patient-facing resource; learner suitability not established',
     status: 'editorial_review_required',
     note: 'The collection includes different catheter-related topics. Screen each item individually; exclude suprapubic catheter changes and ureteric-stent procedures from routine adult catheter maintenance.'
-  }
+  },
+  {
+    id: 'who-handwashing-demonstration-b001',
+    title: 'WHO: How to handwash? With soap and water',
+    publisher: 'World Health Organization',
+    url: 'https://www.who.int/europe/multi-media/item/who-how-to-handwash-with-soap-and-water',
+    procedureId: 'B-001',
+    track: 'Basic',
+    population: 'General demonstration; healthcare adaptation requires review',
+    status: 'editorial_review_required',
+    note: 'Official WHO practical handwashing demonstration. Review the full video against the approved healthcare hand-hygiene method; it covers soap-and-water technique and does not replace handrub technique or the healthcare 5 Moments.'
+  },
+  {
+    id: 'cdc-hand-hygiene-foundations-b001',
+    title: 'Educate: Developing Knowledge and Skill in Hand Hygiene',
+    publisher: 'US Centers for Disease Control and Prevention',
+    url: 'https://www.youtube.com/watch?v=XVYn2AoSneA',
+    procedureId: 'B-001',
+    track: 'Basic',
+    population: 'Healthcare personnel; US source',
+    status: 'editorial_review_required',
+    note: 'CDC training resource includes demonstrations of alcohol-based hand sanitizer, soap-and-water handwashing and glove removal. Review complete series, currency, local policy equivalence and reuse/embedding rights.'
+  },
+  {
+    id: 'who-five-moments-hand-hygiene-b001',
+    title: 'WHO: 5 Moments Hand Hygiene — Training for Health Workers',
+    publisher: 'World Health Organization',
+    url: 'https://www.youtube.com/watch?v=XZKXMw29kFU',
+    procedureId: 'B-001',
+    track: 'Basic',
+    population: 'Healthcare workers; international training resource',
+    status: 'editorial_review_required',
+    note: 'WHO training resource for the healthcare 5 Moments. Confirm the full video content and edition against the current adopted hand-hygiene framework; link-only pending rights and clinical review.'
+  },
+  {
+    id: 'paho-ppe-donning-covid-b002',
+    title: 'Video — Donning of Personal Protective Equipment (PPE)',
+    publisher: 'Pan American Health Organization / WHO',
+    url: 'https://www.paho.org/en/news/17-6-2020-video-donning-personal-protective-equipment-ppe',
+    procedureId: 'B-002',
+    track: 'Basic',
+    population: 'COVID-19 clinical-care context; aerosol and non-aerosol environments',
+    status: 'editorial_review_required',
+    note: 'Practical donning demonstration produced by PAHO Barbados/Eastern Caribbean. COVID-era context only; PPE ensemble and sequence must be compared with current jurisdiction/facility policy. Not a universal donning sequence.'
+  },
+  {
+    id: 'paho-ppe-doffing-covid-b003',
+    title: 'Video — Doffing of Personal Protective Equipment (PPE)',
+    publisher: 'Pan American Health Organization / WHO',
+    url: 'https://www.paho.org/en/news/17-6-2020-video-doffing-personal-protective-equipment-ppe',
+    procedureId: 'B-003',
+    track: 'Basic',
+    population: 'COVID-19 clinical-care context',
+    status: 'editorial_review_required',
+    note: 'Practical PPE removal demonstration produced by PAHO Barbados/Eastern Caribbean. Review the full video for the exact ensemble, sequence, hand-hygiene moments and contamination controls; do not generalize to all isolation precautions.'
+  },
+  {
+    id: 'dvids-ppe-donning-doffing-simulation-b002-b003',
+    title: 'The proper donning and doffing of PPE',
+    publisher: 'Defense Visual Information Distribution Service (DVIDS)',
+    url: 'https://www.dvidshub.net/video/743796/proper-doffing-ppe',
+    procedureId: 'B-002',
+    track: 'Basic',
+    population: 'Simulated healthcare setting; COVID-19 response context',
+    status: 'editorial_review_required',
+    note: 'Demonstration by a physician assistant and clinician in a simulated healthcare setting. DVIDS labels the work public domain, but the exact rights notice, PPE ensemble, 2020 response sequence and current local equivalence still require review before reuse or approval.'
+  },
+
 ];
