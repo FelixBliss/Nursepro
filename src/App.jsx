@@ -4,6 +4,8 @@ import { procedures } from './data';
 import { filterProcedures, findProcedureMatch } from './catalogue';
 import { sourceRegistry, governedProcedures, governedQuestions, governedVideos } from './content/registry.js';
 import { isPublishableProcedure, isPublishableQuestion, isPublishableVideo } from './content/schema.js';
+import { jurisdictionProfiles, getJurisdictionProfile } from './content/jurisdictions.js';
+import { videoResourceCandidates } from './content/video-resources.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -59,6 +61,7 @@ function DetailView({ item, onBack, onVideo, saved, onSave }) {
 
 function VideoScreen({ level, setLevel, onOpenProcedure }) {
   const items = approvedVideos.filter(video => video.track === level);
+  const resourceCandidates = videoResourceCandidates.filter(resource => resource.track === level);
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [level]);
   return <div className="video-screen">
@@ -72,6 +75,14 @@ function VideoScreen({ level, setLevel, onOpenProcedure }) {
       </article>;
     })}</div> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>Reviewed demonstrations will appear here</h2><p>The feed is ready for vertical video browsing. Videos are shown only after the publisher, clinical relevance, usage rights and reviewer approval have been checked.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Clinically reviewed</span><span><Play size={15}/> Publisher-verified</span><span><LockKeyhole size={15}/> Rights checked</span></div></div></div>}
     {items.length > 1 && <div className="feed-footer"><span>VIDEO {active + 1} OF {items.length}</span><div className="feed-controls"><button onClick={() => setActive(index => Math.max(0, index - 1))} aria-label="Previous video"><ArrowLeft size={16}/></button><button onClick={() => setActive(index => Math.min(items.length - 1, index + 1))} aria-label="Next video"><ArrowRight size={16}/></button></div></div>}
+    {!items.length && resourceCandidates.length > 0 && <section className="video-candidate-section" aria-labelledby="candidate-video-heading">
+      <div className="section-heading"><div><span className="eyebrow">EXTERNAL RESOURCE LEADS</span><h2 id="candidate-video-heading">Videos awaiting review</h2></div><span className="review-tag"><ShieldCheck size={14}/> Not approved</span></div>
+      <p className="candidate-intro">These are publisher links for editorial screening, not approved clinical demonstrations. Open the original publisher resource; Nursepro does not host or embed these videos.</p>
+      {resourceCandidates.map(resource => <article className="candidate-video-card" key={resource.id}>
+        <div className="candidate-video-icon"><Video size={20}/></div><div className="candidate-video-copy"><span className="eyebrow">{resource.publisher} · {resource.population}</span><h3>{resource.title}</h3><p>{resource.note}</p><a href={resource.url} target="_blank" rel="noreferrer">Open publisher resource <ExternalLink size={13}/></a></div>
+        <span className="candidate-status">Review pending</span>
+      </article>)}
+    </section>}
     <p className="video-governance"><ShieldCheck size={15}/> Video content is reviewed before it is added to the learning feed.</p>
   </div>;
 }
@@ -175,18 +186,21 @@ function Assistant({ onClose, onOpenProcedure }) {
 export default function App() {
   const [tab, setTab] = useState('video');
   const [level, setLevel] = useState('Basic');
+  const [jurisdictionId, setJurisdictionId] = useState(() => readStorage('nursepro:jurisdiction', 'US'));
+  const selectedJurisdiction = getJurisdictionProfile(jurisdictionId);
   const [detail, setDetail] = useState(null);
   const [saved, setSaved] = useState(() => readStorage('nursepro:saved', []));
   const [preferences, setPreferences] = useState(() => ({ ...defaults, ...readStorage('nursepro:preferences', {}) }));
   const [assistant, setAssistant] = useState(false);
   useEffect(() => writeStorage('nursepro:saved', saved), [saved]);
   useEffect(() => writeStorage('nursepro:preferences', preferences), [preferences]);
+  useEffect(() => writeStorage('nursepro:jurisdiction', jurisdictionId), [jurisdictionId]);
   const updatePreference = (key, value) => setPreferences(old => ({ ...old, [key]: value }));
   const toggleSave = id => setSaved(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]);
   const openProcedure = item => { if (item) setDetail(item); };
   const changeTab = nextTab => { setTab(nextTab); setDetail(null); window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' }); };
   return <div className={'app-shell ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>
-    <header className="topbar"><Brand/><div className="topbar-right"><span className="online-indicator"><i/> Learning hub</span><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
+    <header className="topbar"><Brand/><div className="topbar-right"><label className="jurisdiction-picker"><span>Practice location</span><select aria-label="Select practice location" value={jurisdictionId} onChange={event => setJurisdictionId(event.target.value)}>{jurisdictionProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.label}</option>)}</select></label><span className="online-indicator"><i/> Learning hub</span><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
     <main className="main-layout"><aside className="side-rail"><div className="rail-label">LEARNING</div>{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><div className="rail-tip"><Sparkles size={18}/><strong>Keep learning</strong><p>Small steps build confident practice.</p></div><span>VERSION 0.1.0</span></div></aside>
       <main className="content-area">{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
       <aside className="right-rail"><div className="right-card assistant-card"><div className="assistant-card-icon"><Sparkles size={19}/></div><span className="eyebrow">STUDY COMPANION</span><h3>Need a quick explanation?</h3><p>Search reviewed Nursepro learning resources.</p><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Ask assistant <ArrowRight size={15}/></button><span className="grounded-caption"><ShieldCheck size={13}/> Approved content only</span></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div><div className="right-quote"><span>“</span><p>Good practice begins with good preparation.</p><small>NURSEPRO LEARNING</small></div></aside>
