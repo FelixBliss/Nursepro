@@ -203,3 +203,12 @@ The source registry adds NMC 2024 medication proficiency standards, WHO Medicati
 **Critical limits:** Medication technique is product-, route- and prescription-specific; no generic dose or route-specific sequence is approved. Venepuncture must follow the receiving laboratory's current specimen manual and licensed CLSI PRE02 access. Peripheral IV removal requires local policy and clinically indicated assessment, not a universal dwell-time rule. BLS/AED must use one formally adopted jurisdictional algorithm and the exact AED model; AHA, ERC and RCUK algorithms must not be merged into a synthetic hybrid.
 
 No doses, calculations, injection sites/volumes/needle sizes, phlebotomy tube order, PIV scores/schedules, resuscitation algorithms, AED settings, quiz answers or videos are approved by this review.
+
+
+## AB-06 detailed drainage-system evidence review — Batch 01 (11 December 2026)
+
+See [AB-06 Detailed Drainage-System Evidence Review](./ab06-detailed-drainage-system-evidence-review-batch-01.md) for claim-level comparison of closed-system integrity, unobstructed flow, bag position, emptying/measurement, leg versus bedside/overnight drainage, hygiene, securement, replacement and documentation.
+
+New source records added for EAUN drainage-bag equipment guidance, NICE QS61, NHS patient guidance, MedlinePlus, APIC's 2025 CAUTI implementation guide and a UHCW patient-information comparator. These sources are classified as evidence references, not procedure approval.
+
+Key unresolved issues: Ghana 2015 “below waist height” versus CDC/NICE/EAUN “below bladder level”; variable patient-leaflet fill-level advice versus no universal professional emptying interval; differing hygiene frequency wording; and acute-care versus home-care/device-specific bag replacement schedules. No generic steps, fill percentages, timing, output thresholds, escalation rules, quizzes or videos are approved. AB-06 remains blocked pending current jurisdictional, facility, role and device review.
