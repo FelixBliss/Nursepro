@@ -579,6 +579,98 @@ export const draftProcedures = [
     releaseRequirements: ['Facility drainage-bag emptying policy verified', 'Exact bag/receptacle IFUs and cleaning process reviewed', 'Waste route approved', 'Practical video full review and CC BY 4.0 attribution verified', 'Adult IPC/nursing reviewer recorded', 'Governed facility profile active']
   },
 
+
+  {
+    id: 'B-026',
+    title: 'Midstream urine specimen collection',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Confirm the requested test and receiving laboratory instructions.', 'Explain or assist with the locally approved MSU method while preserving dignity.', 'Use the correct sterile container/preservative and avoid contamination.', 'Label/package/transport according to the laboratory manual.', 'Distinguish MSU from catheter-port and first-void urine collection.'],
+    evidenceClaims: [
+      { id: 'B026-C01', claim: 'Midstream urine collection method, cleansing advice and specimen transport must match the requested test and receiving laboratory.', sourceIds: ['uksha-uti-urine-sampling-quick-reference', 'who-afro-ipc-guideline-urine-stool-collection-2023', 'idsa-asm-microbiology-lab-guide-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B026-C02', claim: 'Patient-collected MSU instructions are distinct from catheter-port sampling and other urine specimen types.', sourceIds: ['rcgp-target-adult-msu-collection-videos-2026', 'cuh-laboratory-urine-collection-video-2024', 'idsa-asm-microbiology-lab-guide-2024'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B026-CONFLICT-01', topic: 'Cleansing sequence, container/preservative, specimen amount and transport conditions', sources: ['uksha-uti-urine-sampling-quick-reference', 'who-afro-ipc-guideline-urine-stool-collection-2023', 'ghana-moh-ipc-policy-2015'], resolution: 'Use the current receiving-laboratory specimen manual and local collection policy; do not publish a universal cleansing sequence, volume or transport window.', blocksPublication: true }],
+    proposedSections: ['Test and container verification', 'Patient instruction and assistance', 'Male/female anatomy-specific collection support', 'Contamination prevention', 'Labeling, packaging and transport', 'Documentation'],
+    videoCandidateIds: ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026'],
+    releaseRequirements: ['Receiving laboratory manual and exact container verified', 'Test-specific collection method approved', 'Male/female and assisted collection variants reviewed', 'IPC/laboratory reviewer recorded', 'Practical video matched to laboratory policy and rights cleared', 'Governed facility profile active']
+  },
+  {
+    id: 'B-027',
+    title: 'Stool specimen collection',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Confirm the requested assay and receiving laboratory kit.', 'Support collection into the correct container without contamination.', 'Label and package the specimen safely.', 'Apply local transport/storage and IPC requirements.', 'Recognize test-specific requirements and unsuitable specimens.'],
+    evidenceClaims: [
+      { id: 'B027-C01', claim: 'Stool specimen container, collection method and transport depend on the requested assay and receiving laboratory SOP.', sourceIds: ['who-stool-specimen-processing-sop-2026', 'cdc-dpdx-stool-specimen-collection', 'who-afro-ipc-guideline-urine-stool-collection-2023'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B027-C02', claim: 'Patient-facing stool collection instructions are not automatically an inpatient nursing procedure or universal specimen schedule.', sourceIds: ['nhs-stool-sample-patient-collection', 'atu-clinic-sop-specimen-collection-2024', 'osmosis-stool-specimen-collection-video'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B027-CONFLICT-01', topic: 'Specimen amount, container/preservative, storage, transport and number of samples', sources: ['who-stool-specimen-processing-sop-2026', 'cdc-dpdx-stool-specimen-collection', 'who-afro-ipc-guideline-urine-stool-collection-2023'], resolution: 'Map separately to the requested assay and current laboratory manual. No universal amount, temperature, transport window or repeat-sample schedule.', blocksPublication: true }],
+    proposedSections: ['Assay and kit verification', 'Patient assistance and privacy', 'Collection and contamination prevention', 'Labeling and packaging', 'Storage/transport and rejection criteria', 'Documentation and IPC'],
+    videoCandidateIds: ['osmosis-stool-specimen-b027', 'nhs-midlands-stool-sample-animation-b027'],
+    releaseRequirements: ['Requested assay and receiving laboratory manual verified', 'Exact collection kit and container selected', 'Transport/storage/rejection criteria approved', 'IPC/laboratory reviewer recorded', 'Practical video reviewed for professional fit and rights', 'Governed facility profile active']
+  },
+  {
+    id: 'B-028',
+    title: 'Adult skin inspection and documentation',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Conduct systematic skin/tissue inspection appropriate to patient and setting.', 'Assess pressure points, folds, device-related sites and moisture/friction areas.', 'Recognize and document changes across diverse skin tones using inspection and palpation.', 'Record integrity, discomfort and relevant findings using local chart.', 'Escalate suspected pressure injury or deep tissue damage.'],
+    evidenceClaims: [
+      { id: 'B028-C01', claim: 'Skin/tissue assessment should be systematic and include pressure points, device-related sites and patient/context factors.', sourceIds: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B028-C02', claim: 'Assessment across diverse skin tones must not rely on visible redness alone; palpation, localized change and patient-reported symptoms are important.', sourceIds: ['npiap-epuap-pppia-2026-quick-reference', 'anhi-skin-tone-pressure-injury-assessment-2026', 'dark-skin-tone-skin-assessment-video-2023'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B028-CONFLICT-01', topic: 'Skin assessment terminology, staging and documentation chart', sources: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], resolution: 'Use current local documentation and staging standards; skin inspection is not a substitute for specialist wound assessment or staging competency.', blocksPublication: true }],
+    proposedSections: ['Systematic skin/tissue inspection', 'Pressure and device-related sites', 'Diverse skin tone assessment', 'Palpation and patient-reported symptoms', 'Documentation and escalation'],
+    videoCandidateIds: ['anhi-diverse-skin-tone-assessment-b028', 'sage-skin-assessment-b028', 'dark-skin-assessment-b028'],
+    releaseRequirements: ['Current local skin assessment/documentation policy verified', 'Diverse skin-tone guidance reviewed', 'Pressure injury staging boundary defined', 'Wound/IPC specialist reviewer recorded', 'Practical video reviewed for skin-tone representation and rights', 'Governed facility profile active']
+  },
+  {
+    id: 'B-029',
+    title: 'Adult pressure-injury risk assessment using an approved tool',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Select and complete the tool adopted by the facility.', 'Combine tool result with clinical judgement and comprehensive assessment.', 'Translate findings into an individualized prevention plan.', 'Reassess when condition or care context changes.', 'Document tool, findings, plan and reassessment.'],
+    evidenceClaims: [
+      { id: 'B029-C01', claim: 'Pressure-injury risk tools are part of a comprehensive prevention program and do not replace clinical judgement.', sourceIds: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024', 'ahrq-pressure-injury-risk-assessment-training'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B029-C02', claim: 'Braden, Waterlow, Norton and other tools are not interchangeable; use the locally adopted instrument and population-specific validation.', sourceIds: ['international-pressure-injury-guideline-4e-2026', 'sekoia-waterlow-assessment-video', 'npiap-epuap-pppia-2026-quick-reference'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B029-CONFLICT-01', topic: 'Risk tool selection, scoring and threshold interpretation', sources: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], resolution: 'Select one current validated facility tool for the population/setting; do not mix scores or apply another country's threshold.', blocksPublication: true }],
+    proposedSections: ['Tool selection and purpose', 'Structured assessment demonstration', 'Clinical judgement integration', 'Individualized prevention plan', 'Reassessment and documentation'],
+    videoCandidateIds: ['sekoia-waterlow-risk-assessment-b029', 'ahrq-pressure-injury-risk-assessment-b029'],
+    releaseRequirements: ['Facility-approved risk tool and current version verified', 'Population/setting validation confirmed', 'Clinical reviewer recorded', 'Practical video matches exact tool and rights/access cleared', 'Competency checklist approved', 'Governed facility profile active']
+  },
+  {
+    id: 'B-030',
+    title: 'Repositioning an adult patient according to an approved care plan',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: ['Review the individualized repositioning/mobility plan before moving.', 'Select the appropriate number of trained staff and handling equipment.', 'Demonstrate the locally approved technique while protecting comfort, dignity and devices.', 'Reassess skin, comfort, alignment and tolerance.', 'Document and escalate inability to reposition or new skin concerns.'],
+    evidenceClaims: [
+      { id: 'B030-C01', claim: 'Repositioning should be individualized to patient condition, tissue tolerance, support surface, mobility and care goals.', sourceIds: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B030-C02', claim: 'Conditional repositioning intervals must not be converted into a universal automatic two-hour turning rule.', sourceIds: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [{ id: 'B030-CONFLICT-01', topic: 'Repositioning interval, position, staffing and handling aids', sources: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], resolution: 'Use individualized care plan and local safe patient-handling policy; no universal interval or one-person handling authorization.', blocksPublication: true }],
+    proposedSections: ['Care-plan review and risk assessment', 'Staffing/equipment selection', 'Patient-specific repositioning demonstration', 'Skin/comfort reassessment', 'Documentation and escalation'],
+    videoCandidateIds: ['enfermagem-total-repositioning-b030', 'rnao-western-nsw-repositioning-b030', 'ttsh-bed-mobility-b030', 'wounds-africa-repositioning-b030'],
+    releaseRequirements: ['Individualized care plan and facility safe-handling policy verified', 'Handling aids/staffing requirements mapped', 'Wound/rehab/IPC reviewer recorded', 'Practical video matched to equipment and patient risk', 'Competency checklist approved', 'Governed facility profile active']
+  },
+
 ];
 
 export function getDraftProcedure(id) {
