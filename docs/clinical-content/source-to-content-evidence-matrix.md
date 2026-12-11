@@ -135,3 +135,8 @@ Keep routine adult observations separate from emergency triage/TEWS and from for
 ## Basic procedure production — Batch 01
 
 The first 24 Basic catalogue records mapped from AB-01–AB-06 are specified in [Basic Procedures — Batch 01 Readiness and Clinical Content Blueprint](./basic-procedures-batch-01-readiness-blueprint.md). Each entry has a defined scope boundary and its own evidence, jurisdiction, role, facility, device and reviewer requirements. The six source dossiers remain evidence-only. No procedure steps, timing, numeric thresholds, charts, videos or quizzes are approved by this mapping.
+
+
+## Basic procedure production — Batch 02
+
+The next six Basic catalogue records (B-015–B-017, B-019, B-026 and B-027) are mapped in [Basic Procedures — Batch 02 Readiness Blueprint](./basic-procedures-batch-02-readiness-blueprint.md). This is a readiness and evidence-planning artifact only; no procedure steps, thresholds, specimen handling times, quizzes or videos are approved.
