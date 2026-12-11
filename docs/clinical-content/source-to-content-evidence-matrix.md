@@ -130,3 +130,12 @@ No procedure steps, answer keys or video records are approved by this research p
 ### Decision boundary
 
 Keep routine adult observations separate from emergency triage/TEWS and from formal early-warning scoring. The first Basic adult learning object may cover measurement technique, contextual assessment, documentation and escalation only after the intended facility's current observation chart and escalation policy are identified. TEWS/MEWS scores, triage colours, numeric triggers and observation intervals remain unpublished until current Ghana and facility authorization is documented.
+
+
+## International evidence expansion — Batch 01 (11 December 2026)
+
+See [International Evidence Expansion Batch 01](./international-evidence-expansion-batch-01.md) for the cross-jurisdiction synthesis and conflict register covering AB-01 hand hygiene, AB-02 standard precautions/PPE, AB-03 adult physiological observations, AB-04 adult fluid intake/output, AB-05 pressure-injury prevention and AB-06 routine care of an existing indwelling urinary catheter and drainage bag.
+
+The source registry now includes additional verified-reference records for NHS England's Chapter 1 IPC manual, Australia's National Hand Hygiene Initiative and national IPC guideline, RCP NEWS2, NICE CG139, CDC CAUTI maintenance recommendations, the 2022 multisociety CAUTI update, EAUN adult catheter guidance and the NPIAP/EPUAP/PPPIA Fourth Edition 2026 quick reference.
+
+**Interpretation boundary:** source registration is not clinical approval. NEWS2 remains UK-specific; NHS trust fluid-balance policies remain local comparators; the 2026 pressure-injury repositioning recommendations retain their conditional strength and very-low certainty; and the catheter hygiene frequency differences remain unresolved pending local review. No procedure steps, thresholds, schedules, quizzes or videos are approved by this research batch. All AB-01–AB-06 release gates remain blocked.
