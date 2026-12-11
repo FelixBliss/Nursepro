@@ -189,4 +189,39 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'NTSP adult tube-change resource is linked to its practical/e-learning materials. First change, immature tract, complex airway and emergency change require separate specialist pathways; verify the exact video, patient risk and local credentialing before any approval.'
   },
+
+  {
+    id: 'nurse-jenny-stethoscope-cleaning-b005',
+    title: 'How to Clean Your Stethoscope in Detail',
+    publisher: 'Nurse Jenny',
+    url: 'https://www.youtube.com/watch?v=3Q0TEwfNrw0',
+    procedureId: 'B-005',
+    track: 'Basic',
+    population: 'Stethoscope-specific demonstration; US creator context',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of cleaning one Littmann stethoscope model. Not a general equipment-cleaning protocol; verify current Littmann IFU, approved disinfectant and local between-patient policy. No reuse rights established.'
+  },
+  {
+    id: 'gv-health-spill-cleanup-b006',
+    title: 'How to Clean Up a Blood or Biohazard Spill — Procedure Training',
+    publisher: 'GV Health',
+    url: 'https://www.youtube.com/watch?v=wwZ7F0cIUas',
+    procedureId: 'B-006',
+    track: 'Basic',
+    population: 'Healthcare/public health; GV Health spill-kit product demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical spill-kit demonstration including PPE, containment, cleanup and disposal. Product-specific chemistry and kit; must not be generalized. Match local spill policy, product IFU and waste rules. Reuse/embedding rights not established.'
+  },
+  {
+    id: 'antt-asap-reviewed-practical-video-b007',
+    title: 'ANTT — Aseptic Non Touch Technique Practical Demonstration',
+    publisher: 'Ošetřovatelské Postupy / CTU',
+    url: 'https://www.youtube.com/watch?v=BiLM6nijkrA',
+    procedureId: 'B-007',
+    track: 'Basic',
+    population: 'Clinical aseptic technique demonstration; adult nursing skills context',
+    status: 'editorial_review_required',
+    note: 'Practical ANTT demonstration described as reviewed in consultation with the Association for Safe Aseptic Practice. Compare full video with ANTT Framework 2024 and the specific bedside procedure. Rights/embedding permission not established.'
+  },
+
 ];
