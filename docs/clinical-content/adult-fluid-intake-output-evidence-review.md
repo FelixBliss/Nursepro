@@ -1,9 +1,9 @@
 # Adult Fluid Intake and Output Measurement — Evidence Review
 
 **Status:** Research-only; not an approved clinical procedure or fluid-balance chart.  
-**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).ntended population: adults aged 18 years and over.  
+**Product scope:** International; Ghana-specific findings are one jurisdiction profile only. Initial learner/population scope remains adult healthcare delivery (18+).
 **Review date:** 10 December 2026.  
-**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.nding facility-approved fluid-balance chart, documentation workflow, local scope and qualified Ghanaian clinical sign-off.
+**Release decision:** BLOCKED pending relevant jurisdiction, facility/device and qualified clinical review.
 
 ## International product scope and jurisdiction profiles
 
