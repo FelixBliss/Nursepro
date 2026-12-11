@@ -7,7 +7,7 @@ export const videoResourceCandidates = [
     title: 'Urinary catheters and routine indwelling catheter care',
     publisher: 'Osmosis',
     url: 'https://www.osmosis.org/learn/Urinary_catheters_and_routine_indwelling_catheter_care%3A_Clinical_skills_notes',
-    procedureId: 'urinary-catheter',
+    procedureId: 'B-024',
     track: 'Basic',
     population: 'Adult content requires full verification',
     status: 'editorial_review_required',
@@ -402,6 +402,74 @@ export const videoResourceCandidates = [
     population: 'Adult OSCE cardiovascular assessment',
     status: 'editorial_review_required',
     note: 'Practical video includes peripheral oedema assessment within a broader cardiovascular examination. Review the full segment and do not generalize one grading scale or use it as diagnostic instruction.'
+  },
+
+
+  {
+    id: 'nursing-uk-fluid-balance-chart-b020',
+    title: 'Fluid Balance Charts — Adult Nursing',
+    publisher: 'Nursing UK',
+    url: 'https://www.youtube.com/watch?v=lfy-vyFCcJA',
+    procedureId: 'B-020',
+    track: 'Basic',
+    population: 'Adult nursing; UK charting context',
+    status: 'editorial_review_required',
+    note: 'Practical fluid-balance chart demonstration and worked examples. UK chart/abbreviations and thresholds must not be generalized; match target facility chart and policy.'
+  },
+  {
+    id: 'osmosis-intake-output-b020',
+    title: 'Monitoring Fluid Intake and Output',
+    publisher: 'Osmosis',
+    url: 'https://www.osmosis.org/learn/GIGU%3A_Monitoring_fluid_intake_and_output',
+    procedureId: 'B-020',
+    track: 'Basic',
+    population: 'Nursing assistant/clinical skills education',
+    status: 'editorial_review_required',
+    note: 'Practical I&O monitoring teaching. Review chart categories, units, patient role and local policy; subscription and reuse rights apply.'
+  },
+  {
+    id: 'englishmeded-parenteral-intake-b021',
+    title: 'How US Nurses Track Intake and Output — IV Intake Segment',
+    publisher: 'EnglishMedEd',
+    url: 'https://www.youtube.com/watch?v=u25YSdMs4Gs',
+    procedureId: 'B-021',
+    track: 'Basic',
+    population: 'US adult nursing documentation example',
+    status: 'editorial_review_required',
+    note: 'Bedside dialogue demonstrates recording IV infusion from a chart. US documentation context; verify exact local pump/EHR workflow and keep blood-product traceability separate.'
+  },
+  {
+    id: 'leveluprn-fluid-balance-calculation-b023',
+    title: 'Calculating Intake and Output — 24-hour Fluid Balance',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/dosage-calculation/20-calculating-intake-output',
+    procedureId: 'B-023',
+    track: 'Basic',
+    population: 'Nursing education; worked calculation examples',
+    status: 'editorial_review_required',
+    note: 'Practical worked examples for 24-hour fluid balance. Chart categories, conversions and totals must match local policy; not a universal charting procedure.'
+  },
+  {
+    id: 'geekymedics-urine-output-measurement-b022',
+    title: 'Urine Output Measurement',
+    publisher: 'Geeky Medics',
+    url: 'https://www.youtube.com/watch?v=dlKHD-yY_tI',
+    procedureId: 'B-022',
+    track: 'Basic',
+    population: 'Adult clinical skills/OSCE demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical measurement and documentation demonstration. Review collection method, units and local escalation policy; do not import universal urine-output thresholds.'
+  },
+  {
+    id: 'openrn-emptying-drainage-bag-b025',
+    title: 'Emptying a Urinary Catheter Drainage Bag',
+    publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN',
+    url: 'https://www.youtube.com/watch?v=V2Xq4GWcfow',
+    procedureId: 'B-025',
+    track: 'Basic',
+    population: 'Instructor demonstration; nursing assistant OER',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration; publisher description states CC BY 4.0. Verify the original license/attribution and match the full video to local receptacle, outlet disinfection, waste and documentation policy.'
   },
 
 ];
