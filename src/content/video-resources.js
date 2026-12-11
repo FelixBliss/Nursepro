@@ -472,4 +472,149 @@ export const videoResourceCandidates = [
     note: 'Practical demonstration; publisher description states CC BY 4.0. Verify the original license/attribution and match the full video to local receptacle, outlet disinfection, waste and documentation policy.'
   },
 
+
+  {
+    id: 'rcgp-target-msu-adult-b026',
+    title: 'How to Collect a Midstream Urine Sample — Adult Male/Female Guidance',
+    publisher: 'Royal College of General Practitioners / UKHSA TARGET',
+    url: 'https://elearning.rcgp.org.uk/mod/book/tool/print/index.php?id=12647',
+    procedureId: 'B-026',
+    track: 'Basic',
+    population: 'Older children and adults; patient-facing male/female variants',
+    status: 'editorial_review_required',
+    note: 'Current 2026 practical patient instruction videos developed with clinicians/patients and UKHSA/NHS England input. Use to teach patient instructions; not a nurse-assisted competency demonstration for dependent patients.'
+  },
+  {
+    id: 'cuh-urine-collection-b026',
+    title: 'Urine Specimen Collection — Laboratory-Specific Video',
+    publisher: 'Cork University Hospital / HSE Ireland',
+    url: 'https://www.youtube.com/watch?v=idv1Dw_wlik',
+    procedureId: 'B-026',
+    track: 'Basic',
+    population: 'Adult MSU; Cork laboratory container system',
+    status: 'editorial_review_required',
+    note: 'Laboratory-linked demonstration. Container and minimum fill instructions are specific to Cork; only use if the exact receiving-laboratory container matches.'
+  },
+  {
+    id: 'osmosis-stool-specimen-b027',
+    title: 'Collecting a Stool Specimen — Nursing Assistant Training',
+    publisher: 'Osmosis',
+    url: 'https://www.osmosis.org/video/Gastrointestinal%3A_Collecting_a_stool_specimen_%28for_nursing_assistant_training%29',
+    procedureId: 'B-027',
+    track: 'Basic',
+    population: 'Nursing assistant training; specimen collection',
+    status: 'editorial_review_required',
+    note: 'Practical stool specimen collection video. Review requested assay, container, patient setting and receiving-laboratory instructions; subscription and reuse rights apply.'
+  },
+  {
+    id: 'nhs-midlands-stool-sample-animation-b027',
+    title: 'How to Take a Stool Sample — Patient Explainer',
+    publisher: 'NHS England Midlands IPC Collaborative',
+    url: 'https://www.infectionpreventioncontrol.co.uk/resources/how-to-take-a-stool-sample-nhs/',
+    procedureId: 'B-027',
+    track: 'Basic',
+    population: 'Patient-facing animation for diarrhoea/stool collection',
+    status: 'editorial_review_required',
+    note: 'Supplementary patient explainer only; animation is not the required hands-on practical demonstration. Follow the requested assay and local laboratory kit.'
+  },
+  {
+    id: 'anhi-diverse-skin-tone-assessment-b028',
+    title: 'Skin in the Game — Hands-on Skin/Tissue Assessment Across Diverse Skin Tones',
+    publisher: 'American Nurses Health Institute',
+    url: 'https://www.anhi.org/education/course-catalog/course/F4895912B6D647199590C0A6FAAF106D',
+    procedureId: 'B-028',
+    track: 'Basic',
+    population: 'Adult clinical staff; diverse skin tones',
+    status: 'editorial_review_required',
+    note: '2026 hands-on course by Kathleen Vollman, RN, focused on early pressure injury signs across diverse skin tones. Check access and commercial reuse rights.'
+  },
+  {
+    id: 'sage-skin-assessment-b028',
+    title: 'Fundamental Skin Assessment — Clinical Skills Video',
+    publisher: 'SAGE Student Resources',
+    url: 'https://study.sagepub.com/rowberry/student-resources/videos/chapter-6-hygiene-and-skin-integrity/video-62',
+    procedureId: 'B-028',
+    track: 'Basic',
+    population: 'Nursing student clinical skills',
+    status: 'editorial_review_required',
+    note: 'Practical skin assessment video covering anatomical areas at risk. Review currency, adult context and coverage of diverse skin tones.'
+  },
+  {
+    id: 'dark-skin-assessment-b028',
+    title: 'Skin Assessment and Documentation for Patients with Dark Skin Tone',
+    publisher: 'Advancing Excellence Collaborative for Long Term Care',
+    url: 'https://www.youtube.com/watch?v=vXZmqWXXwJw',
+    procedureId: 'B-028',
+    track: 'Basic',
+    population: 'Adult skin assessment; dark skin tone focus',
+    status: 'editorial_review_required',
+    note: 'Practical video reference for skin assessment/documentation in dark skin tones. Compare with 2026 international guideline and local pressure-injury staging policy.'
+  },
+  {
+    id: 'sekoia-waterlow-risk-assessment-b029',
+    title: 'Waterlow Pressure-Injury Risk Assessment — Video Demonstration',
+    publisher: 'Sekoia Support & Universe',
+    url: 'https://support.sekoia.one/hc/en-gb/articles/5276399129874-Risk-Assessment-Waterlow',
+    procedureId: 'B-029',
+    track: 'Basic',
+    population: 'UK Waterlow tool demonstration',
+    status: 'editorial_review_required',
+    note: 'Tool-specific demonstration only. Not appropriate for facilities using Braden, Norton or another tool; score is not a substitute for clinical judgement.'
+  },
+  {
+    id: 'ahrq-pressure-injury-risk-assessment-b029',
+    title: 'Best Practices in Pressure Injury Prevention — Skin and Risk Assessment',
+    publisher: 'Agency for Healthcare Research and Quality',
+    url: 'https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureinjury/workshop/guide3.html',
+    procedureId: 'B-029',
+    track: 'Basic',
+    population: 'US hospital pressure-injury prevention program',
+    status: 'editorial_review_required',
+    note: 'Training module covers comprehensive skin assessment and standardized risk-factor assessment. Confirm local tool and policy; not a universal risk-score instruction.'
+  },
+  {
+    id: 'enfermagem-total-repositioning-b030',
+    title: 'How to Safely and Easily Change an Adult Patient’s Position — Practical Lesson',
+    publisher: 'Enfermagem Total',
+    url: 'https://www.youtube.com/watch?v=RXsgPw3ZwAc',
+    procedureId: 'B-030',
+    track: 'Basic',
+    population: 'Adult repositioning; practical nursing lesson',
+    status: 'editorial_review_required',
+    note: '2025 practical demonstration of adult repositioning and skin protection. Review patient-specific risk, staff number, handling equipment and local safe-handling policy.'
+  },
+  {
+    id: 'rnao-western-nsw-repositioning-b030',
+    title: 'Pressure Injury Prevention — Repositioning',
+    publisher: 'Western NSW Local Health District / RNAO resource',
+    url: 'https://www.youtube.com/watch?v=mF1cVJJIS4Q',
+    procedureId: 'B-030',
+    track: 'Basic',
+    population: 'Adult repositioning; Australian state health resource',
+    status: 'editorial_review_required',
+    note: 'Practical repositioning video referenced in RNAO 2024 pressure injury guidance. Match the method to local patient handling equipment and individualized plan.'
+  },
+  {
+    id: 'ttsh-bed-mobility-b030',
+    title: 'Bed Mobility — One- and Two-Person Practical Demonstrations',
+    publisher: 'Tan Tock Seng Hospital, Singapore',
+    url: 'https://www.nhghealth.com.sg/find-care/HealthLibrary/ttsh-hl-bed-mobility',
+    procedureId: 'B-030',
+    track: 'Basic',
+    population: 'Adult bed mobility and slide-sheet demonstrations',
+    status: 'editorial_review_required',
+    note: '2026 videos cover one/two-person bed mobility, slide sheets and positioning. Staffing and equipment requirements are facility-specific; do not infer one-person authorization.'
+  },
+  {
+    id: 'wounds-africa-repositioning-b030',
+    title: 'Pressure Injury Prevention — Adult Repositioning Techniques',
+    publisher: 'Wounds Africa',
+    url: 'https://www.woundsafrica.com/forebygging-av-trykksar',
+    procedureId: 'B-030',
+    track: 'Basic',
+    population: 'Adult side-turn demonstration; Africa-focused resource',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration includes a single-caregiver side turn and automated aid. Specific context; local patient risk, staff number and handling policy control.'
+  },
+
 ];

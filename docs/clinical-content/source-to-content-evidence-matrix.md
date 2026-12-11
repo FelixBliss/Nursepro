@@ -303,3 +303,12 @@ New practical video/editorial references include WisTech Open/Open RN emptying a
 **Critical localization:** Intake/output categories, conversion assumptions, charting intervals, balance/urine-output escalation thresholds and bag-emptying frequency are local-policy specific. Blood-product traceability remains separate from fluid-balance charting. B-024 routine catheter care and B-025 bag emptying remain separate competencies; insertion/removal/irrigation are A-033–A-035.
 
 AHRQ long-term-care catheter care and maintenance training slides are also registered as a US setting-specific comparator for drainage-bag emptying and patient-dedicated receptacles; they are not a universal inpatient policy.
+
+
+## Basic content drafting — B-026–B-030 (11 December 2026)
+
+See [Basic Procedures Draft Content Batch 06](./drafts/basic-B-026-to-B-030-specimens-and-pressure-injury.md) for MSU collection, stool specimen collection, adult skin inspection, pressure-injury risk assessment and individualized repositioning.
+
+Practical video leads include UKHSA/RCGP TARGET male/female MSU videos, Cork University Hospital laboratory-specific urine collection, Osmosis stool collection, NHS Midlands stool animation, ANHI 2026 hands-on skin assessment across diverse skin tones, SAGE skin assessment, a dark-skin assessment video, Waterlow demonstration, AHRQ pressure-injury training, Enfermagem Total adult repositioning, RNAO-referenced Western NSW repositioning, TTSH bed-mobility demonstrations and Wounds Africa repositioning.
+
+**Critical localization:** MSU/stool container and transport instructions depend on the requested test and receiving laboratory. Skin inspection must consider diverse skin tones and device-related pressure. Risk tools are not interchangeable. Repositioning is individualized; no universal two-hour schedule or one-person handling authorization is approved.
