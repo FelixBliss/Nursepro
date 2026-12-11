@@ -75,11 +75,11 @@ Each procedure requires an adult-specific evidence dossier; named country and su
 - **Evidence required:** Current rehabilitation guidance; exact device IFU; facility mobility policy; orthopaedic/postoperative weight-bearing instructions; falls and referral pathways.
 - **Unresolved local decisions:** Device type, gait pattern, stair technique, fitting responsibility and supervision. Never infer weight-bearing status or teach one universal crutch sequence.
 
-### B-042 — Adult falls-risk screening using an approved tool
-- **Boundary:** Completion of the facility-adopted adult screening/assessment tool and communication of findings. Excludes using a score as a diagnosis or replacing clinical assessment.
+### B-042 — Adult falls assessment using a locally approved pathway
+- **Boundary:** Completion of the facility-adopted adult falls assessment pathway and communication of findings. A predictive score is not assumed or required; use a structured form only where locally approved and evidence-supported. Excludes using a score as a diagnosis or replacing clinical assessment.
 - **Learning outcome:** Learner uses the correct current tool for the setting, records relevant factors accurately, communicates results and follows the facility's assessment pathway.
 - **Evidence required:** Current jurisdictional falls-prevention guidance; facility-approved tool and version; population/setting validation; staff training; documentation and referral/escalation pathway.
-- **Unresolved local decisions:** Which tool is adopted, screening timing, reassessment triggers and how the result affects care. Do not combine items or cut-offs from different scales or import a foreign tool as universal.
+- **Unresolved local decisions:** Which pathway/form is adopted, assessment timing, reassessment triggers and how findings inform care. NICE NG249 and the World Falls Guidelines advise against predictive scores in relevant hospital populations; distinguish documentation forms from prediction tools. Do not combine items or cut-offs from different scales or import a foreign tool as universal.
 
 ### B-043 — Application of an individualized falls-prevention care plan
 - **Boundary:** Implementation and documentation of interventions already selected in an individualized plan. Excludes independent restraint decisions, medication changes, diagnosis of fall cause and replacing post-fall assessment.
@@ -93,7 +93,7 @@ Each procedure requires an adult-specific evidence dossier; named country and su
 - Separate wound observation from dressing treatment. B-034 does not authorize debridement, probing, sampling or treatment selection; B-035 applies only to a defined simple dressing plan.
 - Keep protective bandaging distinct from compression therapy and immobilization.
 - Mobility content must be anchored to an individualized handling/weight-bearing plan, device IFU and staff competence. Do not use generic patient-lifting animations that contradict local safe-handling rules.
-- B-042 must use a named, current, locally approved tool. A score must not replace clinical judgement or local post-fall assessment.
+- B-042 must use the current locally approved falls assessment pathway. Do not use a predictive score where current jurisdictional guidance advises against it; a structured form may support documentation but must not be represented as a reliable prediction tool. A score must not replace clinical judgement or local post-fall assessment.
 - B-043 teaches implementation of an authorized care plan, not independent selection of restraints, alarms or observation levels.
 - Videos require full review of population, technique, exact equipment, setting, creator, currency and reuse rights. Quizzes require procedure-specific clinical review and source mapping.
 - If the patient's risk profile, mobility plan, wound plan, equipment or facility protocol is unavailable, show a clear unavailable/needs-assessment state rather than generic steps.
