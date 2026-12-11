@@ -246,3 +246,8 @@ Seven further Basic procedures (B-044–B-050) covering prescribed oxygen delive
 ## Batch 05 readiness blueprint
 
 Ten further Basic procedures (B-051–B-060) covering medication administration, routine venepuncture, peripheral IV site care/removal and adult BLS/AED are specified in [Basic Procedures — Batch 05 Readiness Blueprint](./basic-procedures-batch-05-readiness-blueprint.md). This is readiness planning only and does not approve medication or resuscitation instructions.
+
+
+## Advanced Batch 01 readiness blueprint
+
+The first thirteen Advanced procedures (A-001–A-013), covering vascular access, arterial monitoring/sampling, blood cultures, transfusion, infusion devices, IV medications and intraosseous access, are specified in [Advanced Procedures — Batch 01 Readiness Blueprint](./advanced-procedures-batch-01-readiness-blueprint.md). This is governance planning only and does not authorize or teach the procedures.
