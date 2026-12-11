@@ -169,7 +169,7 @@ function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange })
   </div>;
 }
 
-function Assistant({ onClose, onOpenProcedure }) {
+function Assistant({ onClose, onOpenProcedure, approvedProceduresForLocation }) {
   const [question, setQuestion] = useState('');
   const [notice, setNotice] = useState('');
   const [matchedProcedure, setMatchedProcedure] = useState(null);
@@ -177,7 +177,7 @@ function Assistant({ onClose, onOpenProcedure }) {
     event.preventDefault();
     const query = question.trim();
     if (!query) return;
-    const match = findProcedureMatch(approvedProcedures, query);
+    const match = findProcedureMatch(approvedProceduresForLocation, query);
     setMatchedProcedure(match || null);
     setNotice(match ? 'I found an approved Nursepro procedure that may help. Open it to review its sourced content.' : 'I could not find approved content that supports an answer. I will not generate clinical instructions from unreviewed catalogue entries.');
     setQuestion('');
@@ -217,6 +217,6 @@ export default function App() {
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
     <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>
-    {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure}/>}
+    {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }
