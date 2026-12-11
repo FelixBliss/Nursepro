@@ -145,3 +145,8 @@ The next six Basic catalogue records (B-015–B-017, B-019, B-026 and B-027) are
 ## Basic procedure production — Batch 03
 
 Thirteen further Basic records (B-031–B-043) covering hygiene, wound care, mobility and falls prevention are mapped in [Basic Procedures — Batch 03 Readiness Blueprint](./basic-procedures-batch-03-readiness-blueprint.md). This is readiness planning only; it does not approve procedure steps, wound products, dressing intervals, manual-handling techniques, falls scores, quizzes or videos.
+
+
+## Basic procedure production — Batch 04
+
+Seven further Basic records (B-044–B-050) covering oxygen delivery, respiratory skills, ECG acquisition and sputum collection are mapped in [Basic Procedures — Batch 04 Readiness Blueprint](./basic-procedures-batch-04-readiness-blueprint.md). This is readiness planning only; it does not approve oxygen targets/settings, medication regimens, respiratory thresholds, ECG interpretation, specimen handling times, quizzes or videos.
