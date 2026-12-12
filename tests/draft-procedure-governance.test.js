@@ -701,3 +701,20 @@ test('B-028 skin assessment video candidates are screened for diverse skin tones
   assert.ok(sourceRegistry.some(source => source.id === 'dark-skin-tone-pressure-injury-scoping-review-2026'));
   assert.equal(governedProcedures.some(item => item.id === 'B-028'), false);
 });
+
+
+test('B-026 MSU video candidates distinguish patient instruction from lab-specific collection and remain locked', () => {
+  const draft = getDraftProcedure('B-026');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026']);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.match(candidates.get('rcgp-target-msu-adult-b026').note, /patient-facing/i);
+  assert.match(candidates.get('rcgp-target-msu-adult-b026').note, /Not a nurse-performed/i);
+  assert.match(candidates.get('cuh-urine-collection-b026').note, /Cork laboratory-specific/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'who-urine-specimen-sop-2026-b11'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-026'), false);
+});

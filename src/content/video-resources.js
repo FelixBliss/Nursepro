@@ -667,7 +667,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Older children and adults; patient-facing male/female variants',
     status: 'editorial_review_required',
-    note: 'Current 2026 practical patient instruction videos developed with clinicians/patients and UKHSA/NHS England input. Use to teach patient instructions; not a nurse-assisted competency demonstration for dependent patients.'
+    note: 'Current July 2026 patient-facing male/female MSU video and leaflet variants for older children and adults with a male or female urinary system; developed with clinicians and patients under UKHSA TARGET/RCGP. Appropriate for supporting patient explanation and self-collection only. Not a nurse-performed or dependent-adult assistance competency; UK guidance and UTI scope must be localized.'
   },
   {
     id: 'cuh-urine-collection-b026',
@@ -678,7 +678,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult MSU; Cork laboratory container system',
     status: 'editorial_review_required',
-    note: 'Laboratory-linked demonstration. Container and minimum fill instructions are specific to Cork; only use if the exact receiving-laboratory container matches.'
+    note: 'Laboratory-linked Cork University Hospital/HSE demonstration candidate. Treat container, fill-line/minimum-volume and transport directions as Cork laboratory-specific; verify the recording against the current Cork handbook and do not transfer those instructions to another laboratory, container or assay. Review whether it demonstrates nurse-assisted collection or only patient collection before assigning a competency role.'
   },
   {
     id: 'osmosis-stool-specimen-b027',
