@@ -744,7 +744,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'UK Waterlow tool demonstration',
     status: 'editorial_review_required',
-    note: 'Tool-specific demonstration only. Not appropriate for facilities using Braden, Norton or another tool; score is not a substitute for clinical judgement.'
+    note: 'Embedded Sekoia demonstration is specifically for the Waterlow tool and its own scoring/recording workflow. Suitable only where the facility has adopted the same current Waterlow version for the relevant adult population; not transferable to Braden, Norton or another instrument. The publisher page itself warns that scoring tools are simplistic and professional judgement remains essential.'
   },
   {
     id: 'ahrq-pressure-injury-risk-assessment-b029',
@@ -755,7 +755,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'US hospital pressure-injury prevention program',
     status: 'editorial_review_required',
-    note: 'Training module covers comprehensive skin assessment and standardized risk-factor assessment. Confirm local tool and policy; not a universal risk-score instruction.'
+    note: 'AHRQ US hospital implementation module combines skin assessment, risk-factor assessment, videos, case study and individualized care planning. It explicitly tells instructors to replace Braden/Norton teaching with the tool adopted by the hospital. Strong implementation/training companion, but its example scales, thresholds, timing and US hospital workflow are not universal or a substitute for current local policy.'
   },
   {
     id: 'enfermagem-total-repositioning-b030',
