@@ -249,6 +249,7 @@ export const advancedDraftProcedures = [
     claims:['NG tube position verification is an independent safety gate before tube use.','Air insufflation with auscultation is not a safe confirmation method; local approved pH/radiographic pathways govern.'],
     conflict:{topic:'No approved practical video; verification rules differ by jurisdiction and policy',sourceIds:['nhs-england-ng-tube-position-safety-standards','nhs-wales-ng-insertion-policy-2024'],resolution:'Maintain video gap. Commission separate jurisdiction-labelled pH and radiography simulations with radiology/enteral review; fail closed when verification is inconclusive.'},
     sections:['Policy and authorized verifier','Approved pH pathway','Radiographic pathway and authorization','Unsafe methods and fail-closed decision'],
+    videos:['leveluprn-ng-tube-pH-placement-check-a037','chss-ng-position-confirmation-safety-video-a037'],
     reviewer:'Enteral specialist and radiology governance lead'
   }),
   makeDraft({
