@@ -233,6 +233,7 @@ export const advancedDraftProcedures = [
     claims:['Bladder irrigation type, solution, flow and monitoring depend on the urology order and exact catheter/system.','Manual washout and continuous irrigation are distinct interventions and must not be conflated.'],
     conflict:{topic:'No approved practical video; solution, flow, catheter and escalation pathway are order-specific',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Maintain video gap. Commission a urology-reviewed simulation with the exact three-way catheter and irrigation set; no volumes or rates may be invented.'},
     sections:['Indication and order verification','Three-way catheter/system identification','Specialist-reviewed simulation','Input/output, obstruction and escalation'],
+    videos:['ctmf-continuous-bladder-irrigation-a035'],
     reviewer:'Urology specialist'
   }),
   makeDraft({
