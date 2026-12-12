@@ -1126,4 +1126,27 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Vygon UK describes this as a clinician-facing demonstration of PICC and midline dressing and flushing. Direct practical fit for the dressing/maintenance subsection, but it combines two device classes and does not establish that every step applies to all PICCs. Confirm exact catheter/connector/securement products, aseptic technique, hub disinfection, dressing products, flushing/locking, adult scope, captions, full video and local policy. Manufacturer material is product-specific; no universal parameters or cross-device authorization implied. External link only; reuse/embedding rights unverified.'
   },
+
+  {
+    id: 'simplenursing-arterial-lines-setup-waveform-a006',
+    title: 'Arterial Lines (A-Line) for Nursing Students: Step-by-Step Setup, Waveform Interpretation, & Safety',
+    publisher: 'SimpleNursing',
+    url: 'https://www.youtube.com/watch?v=E0vnD33rDwg',
+    procedureId: 'A-006',
+    track: 'Advanced',
+    population: 'Nursing education for adult critical-care context; confirm all examples and scope in complete video',
+    status: 'editorial_review_required',
+    note: 'Published 2026-03-11. Publisher description includes practical setup, transducer leveling/zeroing, waveform interpretation, dynamic response/square-wave testing, damping, troubleshooting, distal perfusion checks, dressing care, alarms and explicit no-medication use via arterial line. Strong topical fit, but complete footage and clinical claims have not been independently reviewed. Numerical pressure-bag values, monitoring intervals, alarm limits, troubleshooting actions and removal guidance are local/device-specific and must not be adopted universally. Link-only; rights, captions and accessibility review outstanding.'
+  },
+  {
+    id: 'nurse-skills-arterial-line-setup-ge-carescape-a006',
+    title: 'Arterial Line Setup',
+    publisher: 'Nurse Skills',
+    url: 'https://www.youtube.com/watch?v=HEfLDVpRIlw',
+    procedureId: 'A-006',
+    track: 'Advanced',
+    population: 'Nursing skills demonstration using GE CARESCAPE B850 monitor; adult applicability to be verified',
+    status: 'editorial_review_required',
+    note: 'Published 2017-04-27. Publisher description identifies practical supplies, pressure-transducer setup, leveling and zeroing on a GE CARESCAPE B850 monitor. Useful as a narrow hands-on equipment setup candidate only; it is old and model-specific and does not cover the complete assessment/monitoring competency. Confirm current monitor/IFU, transducer set compatibility, video accuracy, adult scope, captions and rights. Do not generalize its interface steps to other monitors.'
+  },
 ];
