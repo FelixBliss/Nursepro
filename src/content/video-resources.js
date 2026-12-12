@@ -758,6 +758,17 @@ export const videoResourceCandidates = [
     note: 'AHRQ US hospital implementation module combines skin assessment, risk-factor assessment, videos, case study and individualized care planning. It explicitly tells instructors to replace Braden/Norton teaching with the tool adopted by the hospital. Strong implementation/training companion, but its example scales, thresholds, timing and US hospital workflow are not universal or a substitute for current local policy.'
   },
   {
+    id: 'homerton-moving-handling-practical-b030',
+    title: 'Moving and Handling Patients — Teaching Aid Video',
+    publisher: 'Homerton Healthcare NHS Foundation Trust',
+    url: 'https://www.youtube.com/watch?v=TyAAjLhw1u0',
+    procedureId: 'B-030',
+    track: 'Basic',
+    population: 'Adult patients requiring minimal to full assistance; NHS staff training',
+    status: 'editorial_review_required',
+    note: '2025 NHS teaching aid covers standing/sitting assistance, slide-sheet repositioning in bed, turning, sling selection and hoist use. Publisher says it supplements face-to-face training and requests contact for training use; verify full content, access and permission before embedding or reuse. Equipment, staffing and competency remain local.'
+  },
+  {
     id: 'enfermagem-total-repositioning-b030',
     title: 'How to Safely and Easily Change an Adult Patient’s Position — Practical Lesson',
     publisher: 'Enfermagem Total',
@@ -766,7 +777,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult repositioning; practical nursing lesson',
     status: 'editorial_review_required',
-    note: '2025 practical demonstration of adult repositioning and skin protection. Review patient-specific risk, staff number, handling equipment and local safe-handling policy.'
+    note: 'Adult practical demonstration candidate. Review each maneuver, patient ability, staff number, equipment, lines/devices and local safe-handling policy; do not treat a generic demonstration as authorization for a one-person turn or lift.'
   },
   {
     id: 'rnao-western-nsw-repositioning-b030',
@@ -777,7 +788,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult repositioning; Australian state health resource',
     status: 'editorial_review_required',
-    note: 'Practical repositioning video referenced in RNAO 2024 pressure injury guidance. Match the method to local patient handling equipment and individualized plan.'
+    note: 'Practical repositioning resource referenced in RNAO 2024 pressure injury guidance. Review the actual maneuver and patient context; match it to local handling equipment, staff competency and the individualized plan. RNAO guidance is not a substitute for local safe-handling rules.'
   },
   {
     id: 'ttsh-bed-mobility-b030',
@@ -788,7 +799,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult bed mobility and slide-sheet demonstrations',
     status: 'editorial_review_required',
-    note: '2026 videos cover one/two-person bed mobility, slide sheets and positioning. Staffing and equipment requirements are facility-specific; do not infer one-person authorization.'
+    note: '2026 Singapore hospital resource covers one- and two-person bed mobility, slide sheets and positioning. Strong practical candidate for equipment-aware technique review; staffing, competency, patient weight/condition and equipment authorization remain facility-specific.'
   },
   {
     id: 'wounds-africa-repositioning-b030',
@@ -799,7 +810,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult side-turn demonstration; Africa-focused resource',
     status: 'editorial_review_required',
-    note: 'Practical demonstration includes a single-caregiver side turn and automated aid. Specific context; local patient risk, staff number and handling policy control.'
+    note: 'Practical demonstration includes a single-caregiver side turn and automated aid in its own context. Do not generalize one-caregiver handling to patients with different weight, mobility, lines, instability or equipment needs; local risk assessment and safe-handling policy control.'
   },
 
   { id: 'wistech-modified-bed-bath-b031', title: 'Modified Bed Bath — Nursing Assistant Skills Demonstration', publisher: 'WisTech Open / Lakeshore College', url: 'https://www.youtube.com/watch?v=2R4uOPdMnrc', procedureId: 'B-031', track: 'Basic', population: 'Adult modified bed bath; educational skills demonstration', status: 'editorial_review_required', note: '2026 practical demonstration. Hosting channel states Lakeshore College owns copyright and shared with permission; confirm permission for intended distribution, adult relevance and local bath policy.' },
