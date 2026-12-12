@@ -62,8 +62,9 @@ For Nursepro-produced practical demonstrations, the target format is **9:16 port
 
 ## Current release decision
 
-- Mapped candidate coverage: **92/100 procedures**.
+- Mapped candidate coverage: **96/100 procedures** (Basic 56/60; Advanced 40/40).
 - Fully clinically approved videos: **0**.
 - Rights-cleared learner embeds: **0**.
-- All remaining gaps are explicit and must not be filled with unrelated, outdated, paediatric-only or non-practical resources.
+- Four unmapped Basic entries remain explicit: B-042/B-043 are active ward-practice production priorities; B-015/B-016 are deprioritized pending catalogue-value review. The B-042/B-043 Nursepro-owned 9:16 production brief is not counted as a mapped video candidate.
+- All remaining gaps must not be filled with unrelated, outdated, paediatric-only or non-practical resources.
 - The learner video feed remains empty until governed procedure approval and video approval are both complete.
