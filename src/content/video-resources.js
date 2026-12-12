@@ -645,4 +645,62 @@ export const videoResourceCandidates = [
   { id: 'cec-adult-venepuncture-b057', title: 'Adult Venepuncture — Competency Learning and Video Demonstration', publisher: 'Northern Ireland Clinical Education Centre', url: 'https://ceceducation.hscni.net/Course/Details/3615', procedureId: 'B-057', track: 'Basic', population: 'Adult venepuncture course with video demonstration and supervised practice', status: 'editorial_review_required', note: 'Adult professional course requires subsequent supervised practice. Verify current access, local competency framework and laboratory requirements.' },
   { id: 'openrn-piv-removal-b059', title: 'Peripheral IV Removal — Clinical Nursing Skills Reference', publisher: 'Open RN / NCBI Bookshelf', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK594499/', procedureId: 'B-059', track: 'Basic', population: 'Peripheral IV removal checklist with referenced instructor demonstration', status: 'editorial_review_required', note: 'Use only after confirming the exact linked video and current local ANTT/removal policy. Reference text is not automatically an approved local procedure.' },
 
+
+  // Advanced vascular access and infusion: researched leads, not approved demonstrations.
+  {
+    id: 'leveluprn-peripheral-iv-cannulation-a001',
+    title: 'Peripheral IV Insertion (Venipuncture) — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=ZLImaClqezE',
+    procedureId: 'A-001',
+    track: 'Advanced',
+    population: 'Adult nursing education; US educational context',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration with preparation, site assessment, insertion, dressing and securement. Review the full video against current local ANTT policy and exact catheter/extension-set IFUs. YouTube availability does not grant rehosting or embedding rights; link-only pending rights review.'
+  },
+  {
+    id: 'registerednurserern-peripheral-iv-cannulation-a001',
+    title: 'How to Start an IV — IV Catheter Insertion and Flush Technique',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=ue96cuS-lNs',
+    procedureId: 'A-001',
+    track: 'Advanced',
+    population: 'Adult nursing skill demonstration; US educational context',
+    status: 'editorial_review_required',
+    note: 'Practical hand-IV demonstration including preparation, site selection, insertion, extension tubing, dressing and securement. The creator notes that site-preparation technique has changed; compare the complete video with current local policy and exact device IFU. Do not copy flush technique without local authorization. Link-only pending rights review.'
+  },
+  {
+    id: 'jove-cvad-dressing-change-a003',
+    title: 'Central Venous Access Device Dressing Change',
+    publisher: 'JoVE Science Education — University of Utah College of Nursing contributors',
+    url: 'https://www.jove.com/v/10311/central-venous-access-device-dressing-change',
+    procedureId: 'A-003',
+    track: 'Advanced',
+    population: 'Adult nursing education; US institutional context',
+    status: 'editorial_review_required',
+    note: 'Detailed hands-on CVAD dressing-change demonstration (11:56). Full video requires a JoVE subscription. The depicted products, antiseptic, securement and dressing workflow must be checked against the actual catheter, product IFUs and facility policy; no universal sequence is approved. Confirm institutional access and commercial/linking rights before use.'
+  },
+  {
+    id: 'medone-bd-alaris-8110-syringe-pump-a010',
+    title: 'BD Alaris 8110 Syringe Pump Module Basic Demo',
+    publisher: 'Med One Group',
+    url: 'https://www.youtube.com/watch?v=3SHjVvVj4Pk',
+    procedureId: 'A-010',
+    track: 'Advanced',
+    population: 'BD Alaris 8110 device-specific equipment demonstration',
+    status: 'editorial_review_required',
+    note: 'Equipment-vendor demonstration covers the BD Alaris 8110 module, loading, basic programming and alarms. It is not a manufacturer IFU and cannot be generalized to other pumps or syringe drivers. Keep as a research lead only until the installed model, current manufacturer IFU, drug-library configuration and local biomedical/medication-safety training are matched. No medication settings or rates may be copied.'
+  },
+  {
+    id: 'teleflex-arrow-ezio-clinical-vignettes-a013',
+    title: 'Arrow EZ-IO Clinical Education — Adult Provider Vignette Series',
+    publisher: 'Teleflex',
+    url: 'https://www.teleflex.com/usa/en/clinical-resources/ez-io/index',
+    procedureId: 'A-013',
+    track: 'Advanced',
+    population: 'Adult provider scenarios; Arrow EZ-IO device-specific',
+    status: 'editorial_review_required',
+    note: 'Manufacturer education page links practical adult-provider vignettes including preparation, proximal-humerus site identification/insertion and dressing application. Confirm the current video files and exact Arrow EZ-IO model/IFU, credentialing and local emergency pathway. Device-specific only; video must be paired with manikin practice and direct-observation competency. Verify permissions before reuse or embedding.'
+  },
+
 ];
