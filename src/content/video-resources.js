@@ -1183,4 +1183,27 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Manufacturer Academy instructional video and transcript for collecting/handling an ABG specimen from an existing arterial line, including waste-volume concept, sample port handling, sample mixing/labeling and analyzer workflow. Do not generalize waste volume, timing, anticoagulant, mixing or analyzer steps; exact arterial circuit, syringe IFU, laboratory method and local policy govern. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
   },
+
+  {
+    id: 'nnuh-clinical-skills-blood-cultures-a008',
+    title: 'Clinical Skills — Blood Cultures',
+    publisher: 'Norfolk and Norwich University Hospitals NHS Foundation Trust — Postgraduate Medical Education',
+    url: 'https://pgme.nnuh.nhs.uk/training/useful-skills-videos/',
+    procedureId: 'A-008',
+    track: 'Advanced',
+    population: 'Clinical skills training; adult-only scope and collection method require full-video verification',
+    status: 'editorial_review_required',
+    note: 'NHS Trust PGME page lists an 8:06 clinical skills video on blood culture collection hosted on Vimeo (player ID 417744467). Strong practical skills candidate, but the public page does not specify the exact collection method, blood-culture bottle system, adult population, technique or current policy. Watch full video and confirm aseptic steps, bottle preparation, site antisepsis, collection route, volume, labeling and transport. External link only; rights and accessibility unverified.'
+  },
+  {
+    id: 'uct-african-health-oer-blood-culture-a008',
+    title: 'African Health OER Network: Blood Culture Procedure',
+    publisher: 'University of Cape Town — Clinical Skills Laboratory',
+    url: 'https://open.umich.edu/find/open-educational-resources/global-health/african-health-oer-network-blood-culture-procedure',
+    procedureId: 'A-008',
+    track: 'Advanced',
+    population: 'Medical-student clinical skills demonstration; adult population and collection route require verification',
+    status: 'editorial_review_required',
+    note: 'Published 2012. The University of Michigan OER page describes a practical blood culture procedure video created by the University of Cape Town Clinical Skills Laboratory, emphasizing sterile gloving, aseptic technique and procedural steps to reduce compromised samples. Valuable African educational context, but dated and not a current nursing protocol. Review complete footage, device/bottle system, patient population, asepsis, contamination prevention, sample volume and local laboratory rules. Page-level CC BY 4.0 statement does not establish that the externally linked third-party video itself is licensed for reuse; link-only pending explicit rights verification.'
+  },
 ];
