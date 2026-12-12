@@ -294,4 +294,7 @@ export const sourceRegistry = [
 ];
 export const governedProcedures = [];
 export const governedQuestions = [];
-export const governedVideos = [];
+export const governedVideos = [
+  { id: 'ucdavis-adult-critical-care-ventilation-skills-checklist-2025', title: 'Adult Critical Care Skills — Endotracheal Intubation and Mechanical Ventilation Skills Checklist', organization: 'UC Davis Health', url: 'https://health.ucdavis.edu/media-resources/cppn/documents/pdfs/skills/packets/uc-davis-health-cppn-adult-critical-care-skills.pdf', accessedAt: '2026-12-12', publicationDate: '2025-07 revision', verificationStatus: 'verified_reference', notes: 'Adult critical-care competency checklist includes ventilator checks, alarm checks, breath-sound assessment, suction as needed, oxygenation monitoring, airway stabilization, spontaneous-breathing-trial monitoring and documentation. UC Davis institutional criteria only; perform skills under current local policy and exact ventilator IFU.' },
+  { id: 'baccn-safe-management-invasive-ventilation-quicklook', title: 'Quick Look Procedure Resource — Safe Management of an Invasively Ventilated Patient', organization: 'British Association of Critical Care Nurses', url: 'https://www.baccn.org/static/uploads/resources/Quicklook_resource_managing_invasive_ventilation_LR.pdf', accessedAt: '2026-12-12', verificationStatus: 'verified_reference', notes: 'Practical quick-reference for non-critical-care staff covering safety checks, patient assessment, airway/circuit security and escalation. Older UK resource; use only as a comparator, verify current edition and local scope/policy, and do not treat it as a ventilator-setting guide.' },
+];
