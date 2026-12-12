@@ -16,8 +16,6 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 ## Basic procedures without a mapped candidate
 
-- B-015 — Adult body weight measurement
-- B-016 — Adult height measurement
 - B-042 — Adult falls assessment using a locally approved pathway
 - B-043 — Application of an individualized falls-prevention care plan
 - B-046 — Administration of a prescribed nebulized treatment
@@ -30,8 +28,13 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 ## Priority order for closing gaps
 
-1. **Remaining Basic gaps:** prioritize B-042/B-043 falls assessment/planning, B-046/B-047 respiratory treatment/coaching, B-054 otic medication administration, B-058 peripheral IV site assessment, and B-015/B-016 measurements. Match each demonstration to population, device and local policy.
+1. **Highest-priority ward practicals:** B-058 peripheral IV site assessment; B-046 prescribed nebulized treatment; B-054 otic medication administration; B-047 incentive spirometer coaching; then B-042/B-043 falls assessment and individualized prevention planning. Prioritize bedside relevance, frequency, patient-safety impact and observable technique.
+2. **Deprioritized catalogue gaps:** B-015 adult body weight and B-016 adult height measurement remain unmapped but are not current video-research priorities. Reassess their catalogue value against real ward nursing scope before spending production/research effort. Do not inflate priority or coverage quality merely to fill all 100 slots.
 2. **High-risk mapped candidates still requiring full review:** A-002 ultrasound-guided IV access; A-004 implanted port; A-005 PICC care; A-006 arterial-line monitoring; A-007 ABG sampling; A-008 blood-culture collection; A-018 intubation assistance; A-019 ETT care; A-025 invasive ventilation; A-026 ALS; A-035 continuous bladder irrigation; A-037 NG position verification; and B-060 BLS/AED. Candidate mapping does not close clinical approval, accessibility, rights or competency gates.
+
+## Ward-practice prioritization rule
+
+Video-research and production effort must prioritize procedures nurses actually perform in ward and bedside workflows. Rank each candidate by: (1) frequency in routine nursing practice; (2) patient-safety impact and risk reduction; (3) relevance to direct patient care and clinical decisions; (4) whether the skill requires observable hands-on technique; and (5) applicability across healthcare settings without flattening local policy differences. Routine anthropometric measurements may remain in the catalogue where justified, but must not outrank IV-site assessment, medication administration, respiratory care, wound care, infection prevention, monitoring or other core bedside skills solely because they are easy to demonstrate. A 100-item target is not a reason to retain low-value items or invent artificial video gaps.
 
 ## Vertical practical-video production requirement
 
