@@ -8,9 +8,9 @@
 
 | Track | Procedures | Procedures with at least one mapped video candidate | Candidate coverage | Procedures with no mapped candidate |
 |---|---:|---:|---:|---:|
-| Basic | 60 | 48 | 80.0% | 12 |
-| Advanced | 40 | 25 | 62.5% | 15 |
-| **Total** | **100** | **73** | **73.0%** | **27** |
+| Basic | 60 | 49 | 81.7% | 11 |
+| Advanced | 40 | 32 | 80.0% | 8 |
+| **Total** | **100** | **81** | **81.0%** | **19** |
 
 A mapped candidate is only a research lead. It does not mean the video has been fully watched, clinically approved, checked against the intended population and exact device, caption-reviewed, or cleared for embedding/rehosting. All current external video candidates remain `editorial_review_required` and link-only.
 
@@ -27,11 +27,9 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 - B-047 — Coaching and monitoring use of an incentive spirometer
 - B-054 — Otic medication administration
 - B-058 — Assessment and documentation of a peripheral IV site
-- B-060 — Adult basic life support and AED use
 
 ## Advanced procedures without a mapped candidate
 
-- A-002 — Ultrasound-guided peripheral IV access
 - A-004 — Accessing and maintaining an implanted vascular access port
 - A-005 — PICC assessment, dressing and maintenance
 - A-006 — Arterial-line assessment and monitoring
@@ -40,21 +38,13 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 - A-009 — Administration and monitoring of blood components
 - A-011 — Preparation and administration of prescribed IV medications
 - A-012 — Administration and monitoring of high-alert or vasoactive infusions
-- A-018 — Assistance with endotracheal intubation
-- A-019 — Endotracheal tube care and monitoring
-- A-025 — Invasive mechanical ventilation monitoring and nursing care
-- A-026 — Adult advanced life support
-- A-035 — Bladder irrigation under an authorized protocol
-- A-037 — Nasogastric tube position verification
 
 ## Priority order for closing gaps
 
-1. **A-037 NG position verification:** commission a jurisdiction-labelled simulation with enteral and radiology governance. Explicitly reject air insufflation/auscultation. A tube must remain unavailable for use until the approved local confirmation is documented.
-2. **A-035 bladder irrigation:** commission a urology-reviewed task-trainer demonstration using the exact three-way catheter and irrigation system. Keep continuous irrigation distinct from manual washout.
-3. **A-026 adult ALS and B-060 adult BLS/AED:** use current, separately selected resuscitation-council algorithms and instructor-led simulation. Do not blend AHA, ERC/RCUK or other councils into one sequence.
-4. **A-018, A-019 and A-025:** produce adult airway/critical-care team simulations with explicit role boundaries and device-specific demonstrations.
-5. **A-002, A-004–A-009, A-011–A-012:** prioritize specialist-led vascular access, blood sampling, transfusion and infusion-device demonstrations. Exact device, product, pharmacy and local authorization must be identified.
-6. **Remaining Basic gaps:** create focused demonstrations matched to the intended device, patient population and local policy. Avoid using generic lecture videos to fill a practical skills gap.
+1. **A-004–A-009 and A-011–A-012:** close the remaining Advanced vascular access, blood sampling, transfusion and infusion-device gaps with specialist-led, device-specific demonstrations. Exact device, product, pharmacy and local authorization must be identified.
+2. **B-004 sharps handling/disposal:** create a practical demonstration covering safety-engineered devices, immediate point-of-use disposal, container selection and locally governed replacement/closure rules.
+3. **Remaining Basic gaps:** prioritize B-034/B-036 wound and bandage skills, B-042/B-043 falls assessment/planning, B-046/B-047 respiratory treatment/coaching, B-054 otic medication administration, B-058 peripheral IV site assessment, and B-015/B-016 measurements. Match each demonstration to population, device and local policy.
+4. **High-risk mapped candidates still requiring full review:** A-002 ultrasound-guided IV access; A-018 intubation assistance; A-019 ETT care; A-025 invasive ventilation; A-026 ALS; A-035 continuous bladder irrigation; A-037 NG position verification; and B-060 BLS/AED. Candidate mapping does not close clinical approval, accessibility, rights or competency gates.
 
 ## Vertical practical-video production requirement
 
@@ -81,7 +71,7 @@ For Nursepro-produced practical demonstrations, the target format is **9:16 port
 
 ## Current release decision
 
-- Mapped candidate coverage: **73/100 procedures**.
+- Mapped candidate coverage: **81/100 procedures**.
 - Fully clinically approved videos: **0**.
 - Rights-cleared learner embeds: **0**.
 - All remaining gaps are explicit and must not be filled with unrelated, outdated, paediatric-only or non-practical resources.
