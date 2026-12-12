@@ -3,6 +3,29 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'leveluprn-iv-push-medication-a011',
+    title: 'IV Push Medication — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=d23c3onTdk8',
+    procedureId: 'A-011',
+    track: 'Advanced',
+    population: 'Nursing clinical-skills demonstration; adult applicability and exact medication workflow require full-video verification',
+    status: 'editorial_review_required',
+    note: 'Public description states that the presenter demonstrates IV medication administration, commonly called IV push, using a saline lock. Strong practical candidate for a focused IV-push segment only; it does not establish coverage of all medication preparation, reconstitution, intermittent infusions, compatibility, rates or monitoring. Verify complete footage, current medication-specific references, vascular-access device, captions and rights. External link only; no reuse rights established.'
+  },
+  {
+    id: 'ucl-clinical-skills-iv-antibiotic-preparation-a011',
+    title: 'How to Prepare Intravenous Antibiotics for IV Infusion',
+    publisher: 'UCL Clinical Skills',
+    url: 'https://www.youtube.com/watch?v=u8ZL0XLXA54',
+    procedureId: 'A-011',
+    track: 'Advanced',
+    population: 'Clinical skills demonstration; adult-only applicability and exact drug/product are not established from public metadata',
+    status: 'editorial_review_required',
+    note: 'UCL Clinical Skills practical video specifically titled as preparation of IV antibiotics for infusion. Useful as a preparation/reconstitution complement to an IV-push demonstration, but not evidence of a universal antibiotic method. Verify exact medicine, vial, diluent, final concentration, aseptic technique, compatibility, infusion device, administration and monitoring against current product information and local pharmacy policy. Public metadata indicates an older resource; complete footage, captions and rights need review. External link only.'
+  },
+
+  {
     id: 'leveluprn-blood-transfusion-practical-a009',
     title: 'Blood Transfusion — Clinical Nursing Skills',
     publisher: 'Level Up RN',
