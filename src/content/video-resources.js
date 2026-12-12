@@ -3,6 +3,18 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'rcn-simple-wound-assessment-b034',
+    title: 'How to Perform a Simple Wound Assessment',
+    publisher: 'Royal College of Nursing (RCN), United Kingdom',
+    url: 'https://www.youtube.com/watch?v=Tmgk0OkfaVo',
+    procedureId: 'B-034',
+    track: 'Basic',
+    population: 'Nursing staff; simple wounds such as skin tears, acute wounds and minor burns; adult-only applicability requires confirmation',
+    status: 'editorial_review_required',
+    note: 'Published 2026-03-17; 3:45. RCN Professional Lead for Long-Term Conditions introduces a four-part TIME assessment framework (tissue, infection/inflammation, moisture balance, wound edge). The linked RCN article adds symptom assessment and documentation context. Strong practical assessment candidate, but the associated content also discusses dressing selection; Nursepro B-034 scope is observation/documentation only. Review the complete video and use only the approved assessment/documentation content. Verify adult applicability, local terminology, measurement method, photography consent, captions and reuse rights. UK professional resource, not a universal framework or Ghana policy. External link only.'
+  },
+
+  {
     id: 'gloucestershire-noradrenaline-setup-titration-a012',
     title: 'How to Set Up, Titrate and Double Pump a Noradrenaline Infusion',
     publisher: 'Gloucestershire Hospitals NHS Foundation Trust',
