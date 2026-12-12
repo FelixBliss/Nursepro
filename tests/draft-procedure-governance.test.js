@@ -599,3 +599,27 @@ test('B-049 maps practical 12-lead ECG acquisition resources and remains separat
   }
   assert.equal(governedProcedures.some(item => item.id === 'B-049'), false);
 });
+
+test('B-017 maps professional capillary glucose POCT evidence and practical videos while remaining locked', () => {
+  const draft = getDraftProcedure('B-017');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = ['leveluprn-capillary-glucose-b017', 'registerednurserern-capillary-glucose-b017'];
+  assert.deepEqual(draft.videoCandidateIds, expected);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  for (const id of expected) {
+    assert.ok(candidates.has(id), `Missing B-017 candidate: ${id}`);
+    assert.equal(candidates.get(id).procedureId, 'B-017');
+    assert.equal(candidates.get(id).status, 'editorial_review_required');
+  }
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const mappedSources = new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds));
+  for (const id of ['ada-diabetes-care-hospital-standards-2025', 'jbds-dtn-inpatient-diabetes-technology-2025', 'clsi-poct12-professional-blood-glucose-2013', 'clsi-poct17-glucose-critically-ill-2016', 'fda-prescription-poc-glucose-guidance-2020']) {
+    assert.ok(sourceIds.has(id), `Missing B-017 source: ${id}`);
+    assert.ok(mappedSources.has(id) || draft.unresolvedConflicts.some(item => item.sources.includes(id)), `B-017 is not mapped to ${id}`);
+  }
+  assert.equal(governedProcedures.some(item => item.id === 'B-017'), false);
+});
