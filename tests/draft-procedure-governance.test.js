@@ -553,3 +553,24 @@ test('B-042 and B-043 remain locked and require local adult inpatient falls path
     assert.equal(governedProcedures.some(item => item.id === id), false);
   }
 });
+
+test('B-042 and B-043 incorporate current international inpatient falls guidance without unlocking content', () => {
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const expected = {
+    'B-042': ['australia-hospital-falls-guidelines-2025', 'ontario-health-falls-adults-quality-standard-2026', 'wa-health-post-fall-multidisciplinary-guidelines-2023'],
+    'B-043': ['australia-hospital-falls-guidelines-2025', 'ontario-health-falls-adults-quality-standard-2026', 'nice-ng249-falls-2025']
+  };
+  for (const [id, requiredSources] of Object.entries(expected)) {
+    const draft = getDraftProcedure(id);
+    const mappedSources = new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds));
+    for (const sourceId of requiredSources) {
+      assert.ok(sourceIds.has(sourceId), `Missing registered falls source: ${sourceId}`);
+      assert.ok(mappedSources.has(sourceId), `${id} is not mapped to ${sourceId}`);
+    }
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.deepEqual(draft.videoCandidateIds, []);
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+    assert.equal(governedProcedures.some(item => item.id === id), false);
+  }
+});
