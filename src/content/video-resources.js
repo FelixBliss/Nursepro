@@ -711,7 +711,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult clinical staff; diverse skin tones',
     status: 'editorial_review_required',
-    note: '2026 hands-on course by Kathleen Vollman, RN, focused on early pressure injury signs across diverse skin tones. Check access and commercial reuse rights.'
+    note: 'Best-fit current hands-on candidate: ANHI lists Kathleen Vollman, RN, and a 21 May 2026 demonstration covering systematic skin/tissue assessment across diverse skin tones using visual inspection, palpation and emerging technologies. Public page confirms objectives, not the complete recording; verify full lesson, adult bedside technique, access/subscription, territorial availability, captioning and commercial embedding/reuse rights before any learner use.'
   },
   {
     id: 'sage-skin-assessment-b028',
@@ -722,7 +722,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Nursing student clinical skills',
     status: 'editorial_review_required',
-    note: 'Practical skin assessment video covering anatomical areas at risk. Review currency, adult context and coverage of diverse skin tones.'
+    note: 'SAGE identifies this as a fundamental nursing-student skin assessment and high-risk anatomical-area demonstration. Useful as a general inspection sequence only; public description does not establish comprehensive diverse-skin-tone assessment, tactile technique, device/fold coverage or current adult inpatient applicability. Supplement, do not use as the sole B-028 practical.'
   },
   {
     id: 'dark-skin-assessment-b028',
@@ -733,7 +733,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Adult skin assessment; dark skin tone focus',
     status: 'editorial_review_required',
-    note: 'Practical video reference for skin assessment/documentation in dark skin tones. Compare with 2026 international guideline and local pressure-injury staging policy.'
+    note: 'Companion resource sheet by Advancing Excellence links this video as a dark-skin-tone assessment/documentation reference and gives focused inspection, palpation, symptom and documentation prompts. Review the actual video independently for currency, clinical accuracy and completeness; US long-term-care context and any local charting instructions must not be generalized internationally.'
   },
   {
     id: 'sekoia-waterlow-risk-assessment-b029',
