@@ -46,6 +46,7 @@ test('A-001 through A-013 link only existing, procedure-matched practical video 
     'A-006': ['simplenursing-arterial-lines-setup-waveform-a006', 'nurse-skills-arterial-line-setup-ge-carescape-a006'],
     'A-007': ['nnuh-clinical-skills-arterial-blood-gas-a007', 'siemens-arterial-puncture-blood-gas-a007', 'siemens-arterial-line-blood-gas-sample-a007'],
     'A-008': ['nnuh-clinical-skills-blood-cultures-a008', 'uct-african-health-oer-blood-culture-a008'],
+    'A-009': ['leveluprn-blood-transfusion-practical-a009', 'shot-pretransfusion-check-video-a009'],
     'A-010': ['medone-bd-alaris-8110-syringe-pump-a010'],
     'A-013': ['teleflex-arrow-ezio-clinical-vignettes-a013']
   };
