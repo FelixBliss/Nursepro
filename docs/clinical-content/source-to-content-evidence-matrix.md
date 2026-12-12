@@ -312,3 +312,14 @@ See [Basic Procedures Draft Content Batch 06](./drafts/basic-B-026-to-B-030-spec
 Practical video leads include UKHSA/RCGP TARGET male/female MSU videos, Cork University Hospital laboratory-specific urine collection, Osmosis stool collection, NHS Midlands stool animation, ANHI 2026 hands-on skin assessment across diverse skin tones, SAGE skin assessment, a dark-skin assessment video, Waterlow demonstration, AHRQ pressure-injury training, Enfermagem Total adult repositioning, RNAO-referenced Western NSW repositioning, TTSH bed-mobility demonstrations and Wounds Africa repositioning.
 
 **Critical localization:** MSU/stool container and transport instructions depend on the requested test and receiving laboratory. Skin inspection must consider diverse skin tones and device-related pressure. Risk tools are not interchangeable. Repositioning is individualized; no universal two-hour schedule or one-person handling authorization is approved.
+
+
+## Basic content drafting — B-031–B-043 (12 December 2026)
+
+See [Basic Procedures Draft Content Batch 07](./drafts/basic-B-031-to-B-043-hygiene-wound-mobility-falls.md) for adult hygiene, oral care, perineal care, wound assessment/dressing, protective bandaging, bed mobility, transfers, ambulation, walking aids and falls assessment/prevention.
+
+Evidence mapped to NMC standards, RCN adult mouth care, Ghana IPC, RCH wound guidance, Wounds Canada, IWII wound-cleansing consensus, ANTT framework, OSHA safe patient handling, WHO assistive technology, NICE NG249 and World Falls Guidelines. Local facility scope, product/device IFUs, manual-handling and falls pathways remain mandatory.
+
+Practical video candidates added to the video-resource registry include WisTech Open modified bed bath; Harmon mouth-care/partial-bath library; CAL ACE female perineal-care demonstration; SAGE and Nottingham ANTT demonstrations; WisTech Open gait-belt transfer (CC BY 4.0); TTSH bed mobility; RegisteredNurseRN crutch gait demonstration; South Tees walking-frame instruction; NHS crutch video library; and Martlets rehabilitation mobility-aid/sit-to-stand videos.
+
+No universal bathing/oral-care frequency, wound solution/dressing interval, bandage pressure, manual-handling staffing threshold, transfer eligibility, ambulation stop threshold, walking-aid gait sequence, falls score or post-fall escalation threshold is approved. B-042/B-043 have no generic video candidates until a locally governed simulation/pathway is identified.
