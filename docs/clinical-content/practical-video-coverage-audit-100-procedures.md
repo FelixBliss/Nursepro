@@ -16,8 +16,13 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 ## Basic procedures without a mapped candidate
 
+**Current ward-practice priorities:**
 - B-042 — Adult falls assessment using a locally approved pathway
 - B-043 — Application of an individualized falls-prevention care plan
+
+**Deprioritized catalogue gaps (not current video-production priorities):**
+- B-015 — Adult body weight measurement
+- B-016 — Adult height measurement
 
 ## Advanced procedures without a mapped candidate
 
