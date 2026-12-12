@@ -3,6 +3,28 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'aha-2025-bls-provider-practice-videos-b060',
+    title: 'BLS Provider Course Videos: Digital & Streaming (2025 Guidelines)',
+    publisher: 'American Heart Association',
+    url: 'https://shopcpr.heart.org/bls-digital-video',
+    procedureId: 'B-060',
+    track: 'Basic',
+    population: 'Healthcare professionals; instructor-led in-hospital or out-of-hospital track',
+    status: 'editorial_review_required',
+    note: 'Official AHA instructor course video resource uses Practice-While-Watching skills modeling and supports adult healthcare-provider BLS, CPR and AED skills. Instructor/course access is restricted and commercial reuse/learner playback rights are not established. Confirm 2025 edition, selected in-hospital track, exact content, captions, access and rights; link-only, not approved.'
+  },
+  {
+    id: 'rcuk-casdemo-adult-als-a026',
+    title: 'Cardiac Arrest Simulation Demonstration (CASDemo)',
+    publisher: 'Resuscitation Council UK',
+    url: 'https://lms.resus.org.uk/modules/m25-v2-als-algorithm/10346/m25/t15/content/m25_t15_005.htm',
+    procedureId: 'A-026',
+    track: 'Advanced',
+    population: 'Adult cardiac-arrest manikin simulation; multidisciplinary ALS team',
+    status: 'editorial_review_required',
+    note: 'Official practical manikin-based simulation showing ABCDE assessment, arrest recognition, safe defibrillation, ALS algorithm use, teamwork and leadership. Review the complete resource against the 2025 RCUK algorithm and the intended learner role. RCUK-specific; do not generalize to AHA/ERC or another jurisdiction. Check access, captions, accessibility and reuse rights; link-only, not approved.'
+  },
+  {
     id: 'osmosis-indwelling-catheter-care',
     title: 'Urinary catheters and routine indwelling catheter care',
     publisher: 'Osmosis',
