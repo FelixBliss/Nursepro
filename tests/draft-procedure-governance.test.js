@@ -736,3 +736,25 @@ test('B-029 risk assessment video candidates remain tool-specific and the proced
   assert.match(candidates.get('ahrq-pressure-injury-risk-assessment-b029').note, /replace Braden\/Norton teaching/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-029'), false);
 });
+
+
+test('B-030 repositioning videos cover practical handling while preserving individualized safe-handling governance', () => {
+  const draft = getDraftProcedure('B-030');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, [
+    'homerton-moving-handling-practical-b030',
+    'enfermagem-total-repositioning-b030',
+    'rnao-western-nsw-repositioning-b030',
+    'ttsh-bed-mobility-b030',
+    'wounds-africa-repositioning-b030'
+  ]);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.match(candidates.get('homerton-moving-handling-practical-b030').note, /supplements face-to-face training/i);
+  assert.match(candidates.get('ttsh-bed-mobility-b030').note, /staffing, competency, patient weight\/condition and equipment authorization remain facility-specific/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'homerton-moving-handling-video-2025'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-030'), false);
+});
