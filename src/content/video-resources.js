@@ -1090,4 +1090,16 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Practical demonstration of out-of-plane bevel-guided peripheral IV insertion with continuous needle visualization. Publisher identifies a GE Logiq ultrasound and a specific 18G x 2.5-inch Introcan Safety catheter. Device/technique-specific physician demonstration; do not generalize its catheter, probe, needle angle or approach to other systems or imply nurse authorization. Review full video, adult applicability, sterile setup, tip-tracking, local scope, IFUs, captions and rights. Link-only, not approved.'
   },
+
+  {
+    id: 'hssc-needle-stick-injury-prevention-disposal-b004',
+    title: 'Needle Stick Injury — Prevention, Immediate Management & Safety Practices',
+    publisher: 'Healthcare Sector Skill Council — Advanced Technology Centre (HSSC–ATC)',
+    url: 'https://www.youtube.com/watch?v=7I6-G_aakRI',
+    procedureId: 'B-004',
+    track: 'Basic',
+    population: 'Healthcare workers; clinical training demonstration. Adult learner audience; patient/population applicability requires review.',
+    status: 'editorial_review_required',
+    note: 'Publisher description explicitly identifies a clinical skills demonstration covering safe handling and disposal of needles, needlestick prevention, immediate actions after injury and infection-control precautions. Published 2026-09-02. Full footage, language/captions, actual demonstration quality, device types, container instructions and clinical accuracy have not yet been independently reviewed. India training context; do not transfer local waste colour/fill rules or exposure pathway internationally. External link only; rights, accessibility and reuse/embedding permissions unverified.'
+  },
 ];
