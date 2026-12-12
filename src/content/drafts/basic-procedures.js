@@ -1226,7 +1226,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A007-C01', claim: 'Arterial blood gas sampling requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["anzsrs-arterial-blood-gas-position-statement-2024","who-phlebotomy-best-practices-2010","johns-hopkins-microbiology-specimen-manual-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A007-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["anzsrs-arterial-blood-gas-position-statement-2024","who-phlebotomy-best-practices-2010","johns-hopkins-microbiology-specimen-manual-2024"], resolution: 'Permitted routes, contraindications, device, sample handling/transport, post-sampling observation and escalation are local; interpretation and ventilator changes are excluded.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['nnuh-clinical-skills-arterial-blood-gas-a007','siemens-arterial-puncture-blood-gas-a007','siemens-arterial-line-blood-gas-sample-a007'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
