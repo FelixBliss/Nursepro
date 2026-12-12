@@ -830,4 +830,139 @@ export const videoResourceCandidates = [
     note: '2025 practical video describes connecting a CVP line to a transducer/monitor, leveling, zeroing and waveform interpretation. Low-confidence independent-creator lead: verify presenter credentials, exact system, measurement conditions and current specialist policy. Explicitly reject single-value CVP as a stand-alone measure of volume status or fluid responsiveness. Link-only; no reuse rights assumed.'
   },
 
+
+  // Advanced urinary, enteral-access and wound-device skills: source leads only.
+  {
+    id: 'geekymedics-female-catheterisation-a033',
+    title: 'Female Catheterisation — Practical OSCE Demonstration',
+    publisher: 'Geeky Medics',
+    url: 'https://www.youtube.com/watch?v=fGCwMWod3BM',
+    procedureId: 'A-033',
+    track: 'Advanced',
+    population: 'Adult female urethral catheterisation simulation',
+    status: 'editorial_review_required',
+    note: 'Verified 2025 practical OSCE demonstration with equipment, preparation, insertion and completion chapters. Review sterile/aseptic technique, consent, anatomy, local scope and catheter kit IFUs; OSCE simulation is not supervised clinical competency or authority to perform.'
+  },
+  {
+    id: 'registerednurserern-male-foley-a033',
+    title: 'Male Foley Catheter Insertion Nursing Skill',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=5WSdQ0M_xQc',
+    procedureId: 'A-033',
+    track: 'Advanced',
+    population: 'Adult male urethral catheterisation; BARD kit demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration published March 2024 using a BARD kit. Review exact kit/device instructions, anatomy, contraindication screening, asepsis and local scope. The publisher states facility protocols and equipment may vary; no reuse rights assumed.'
+  },
+  {
+    id: 'leveluprn-female-catheter-insertion-removal-a033-a034',
+    title: 'Indwelling Urinary Catheter Insertion and Removal (Female)',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
+    procedureId: 'A-033',
+    track: 'Advanced',
+    population: 'Adult female catheter insertion and removal demonstration',
+    status: 'editorial_review_required',
+    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. Catalogue the removal segment separately under A-034 only after independent review; insertion content is A-033. Verify local policy, exact catheter IFU and permissions.'
+  },
+  {
+    id: 'leveluprn-male-catheter-removal-a034',
+    title: 'Male Indwelling Catheter Insertion — Includes Removal Segment',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=OsVL10klh8w',
+    procedureId: 'A-034',
+    track: 'Advanced',
+    population: 'Adult male catheter demonstration; removal segment requires separate review',
+    status: 'editorial_review_required',
+    note: 'A university resource list identifies this Level Up RN male catheter video as including catheter removal. The same video may be indexed under insertion; use only the independently reviewed removal segment for A-034. Confirm current source, exact device, local authorization and post-removal pathway.'
+  },
+  {
+    id: 'aci-nsw-continuous-bladder-irrigation-a035',
+    title: 'Continuous Bladder Irrigation Toolkit and Competency Checklist (No video located)',
+    publisher: 'NSW Agency for Clinical Innovation',
+    url: 'https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous',
+    procedureId: 'A-035',
+    track: 'Advanced',
+    population: 'Adult continuous bladder irrigation; Australian state health service resource',
+    status: 'editorial_review_required',
+    note: 'Authoritative practical written procedure, equipment setup images and competency checklist; this research pass did not locate a sufficiently reviewed practical video. Do not substitute generic catheter irrigation footage. Commission a urology-reviewed Nursepro demonstration only after protocol, system and indications are fixed.'
+  },
+  {
+    id: 'nursing-school-explained-ng-insertion-a036',
+    title: 'Nasogastric NG Tube Insertion — Practical Demonstration',
+    publisher: 'Nursing School Explained',
+    url: 'https://www.youtube.com/watch?v=o6OrguCbebE',
+    procedureId: 'A-036',
+    track: 'Advanced',
+    population: 'Adult nursing education; manikin/patient applicability requires full review',
+    status: 'editorial_review_required',
+    note: '2021 educational video describes equipment and demonstrates NG insertion. Lower-confidence independent educational source; verify adult patient/model, presenter credentials, contraindications, device IFU and current local procedure. Do not use its verification advice as A-037 approval.'
+  },
+  {
+    id: 'open-university-ng-insertion-animation-a036',
+    title: 'Nasogastric Tube Insertion — Healthcare Learning Animation',
+    publisher: 'The Open University',
+    url: 'https://www.open.edu/openlearn/health-sports-psychology/tricky-topics-nursing',
+    procedureId: 'A-036',
+    track: 'Advanced',
+    population: 'Healthcare professional learning; animated explanation',
+    status: 'editorial_review_required',
+    note: 'Open University page updated December 2024 includes an NG insertion animation and explicitly says it is informational, not a standalone practical qualification. Supplementary learning only; it does not satisfy the requested hands-on demonstration requirement.'
+  },
+  {
+    id: 'nsw-adult-ng-position-policy-a037',
+    title: 'Adult NG Tube Position Verification — NSW Health Guideline (No video approved)',
+    publisher: 'NSW Health',
+    url: 'https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/GL2023_001.pdf',
+    procedureId: 'A-037',
+    track: 'Advanced',
+    population: 'Adult nasogastric/orogastric tube placement verification; NSW jurisdiction',
+    status: 'editorial_review_required',
+    note: 'Current adult guideline source for jurisdiction-specific verification policy, not a practical video. This research pass found no video candidate safe enough to recommend: one older indexed video explicitly demonstrates the unreliable air-auscultation whoosh test and is rejected. A-037 requires a Nursepro-owned specialist-reviewed verification simulation mapped to the adopted local policy.'
+  },
+  {
+    id: 'leveluprn-enteral-tube-feeding-a038',
+    title: 'Enteral Tube Feeding — Pump and Open/Gravity System Demonstration',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/11-enteral-tube-feeding',
+    procedureId: 'A-038',
+    track: 'Advanced',
+    population: 'Adult nursing education; pump and gravity feeding demonstration',
+    status: 'editorial_review_required',
+    note: 'Practical pump and gravity feeding demonstration, updated September 2025. Separate nutrition feeding from medication administration; verify tube position/access, prescribed plan, formula and pump IFUs, local residual/flush/position policy and rights. No generic rates or volumes approved.'
+  },
+  {
+    id: 'zorgwijs-peg-button-care-a039',
+    title: 'PEG Tube Care and Balloon Check — PEG and Button Demonstration',
+    publisher: 'Zorg-Wijs',
+    url: 'https://www.youtube.com/watch?v=aGPd9dqxTq0',
+    procedureId: 'A-039',
+    track: 'Advanced',
+    population: 'PEG and balloon-retained gastrostomy/button device training; professional education provider',
+    status: 'editorial_review_required',
+    note: 'Practical professional-training video published November 2025, with chapters on site cleaning, fixation device, balloon check and button extension. Dutch-language resource; assess translation/captions and exact tube design. Rotation, advancement and balloon checks are not universal—only teach when the exact device IFU and mature-tract specialist plan authorize them.'
+  },
+  {
+    id: 'smith-nephew-renasys-edge-npwt-a040',
+    title: 'RENASYS EDGE — Foam and Gauze Dressing Application Videos',
+    publisher: 'Smith+Nephew',
+    url: 'https://www.smith-nephew.com/en/health-care-professionals/products/advanced-wound-management/renasys-edge-negative-pressure-wound-therapy-system',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    population: 'RENASYS EDGE device-specific adult NPWT system and dressing training',
+    status: 'editorial_review_required',
+    note: 'Manufacturer page provides separate practical foam and gauze dressing application videos plus system operation resources. Exact RENASYS model, dressing, wound eligibility, prescribed settings and IFU must match. Not transferable to other NPWT systems; confirm access and reuse rights.'
+  },
+  {
+    id: 'dbth-renasys-gauze-application-a040',
+    title: 'RENASYS Gauze Dressing Application — NHS Practical Guide and Video',
+    publisher: 'Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust',
+    url: 'https://www.dbth.nhs.uk/wp-content/uploads/2024/08/RENASYS-Application-Guide-GAUZE-2024-2027.pdf',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    population: 'RENASYS gauze dressing; NHS device-specific guide',
+    status: 'editorial_review_required',
+    note: '2024–2027 NHS application guide includes an accompanying practical video link. Review the full linked demonstration and exact RENASYS model/consumables; prescribed therapy settings and wound-specific suitability remain specialist decisions. The guide includes escalation cautions that must be checked against current local policy.'
+  },
+
 ];
