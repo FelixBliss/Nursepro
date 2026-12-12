@@ -347,6 +347,7 @@ test('A-009 maps only focused practical transfusion video leads and remains lock
   assert.equal(draft.availability.facilityRequired, true);
   assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
   assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(!draft.unresolvedConflicts.some(item => item.sources.includes('ncbi-incentive-spirometry-2026')));
   for (const id of expected) {
     assert.ok(candidates.has(id), `Missing A-009 candidate: ${id}`);
     assert.equal(candidates.get(id).procedureId, 'A-009');
