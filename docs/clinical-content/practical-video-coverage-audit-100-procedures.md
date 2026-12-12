@@ -8,9 +8,9 @@
 
 | Track | Procedures | Procedures with at least one mapped video candidate | Candidate coverage | Procedures with no mapped candidate |
 |---|---:|---:|---:|---:|
-| Basic | 60 | 54 | 90.0% | 6 |
+| Basic | 60 | 55 | 91.7% | 5 |
 | Advanced | 40 | 40 | 100.0% | 0 |
-| **Total** | **100** | **94** | **94.0%** | **6** |
+| **Total** | **100** | **95** | **95.0%** | **5** |
 
 A mapped candidate is only a research lead. It does not mean the video has been fully watched, clinically approved, checked against the intended population and exact device, caption-reviewed, or cleared for embedding/rehosting. All current external video candidates remain `editorial_review_required` and link-only.
 
@@ -19,14 +19,13 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 - B-042 — Adult falls assessment using a locally approved pathway
 - B-043 — Application of an individualized falls-prevention care plan
 - B-047 — Coaching and monitoring use of an incentive spirometer
-- B-054 — Otic medication administration
 
 ## Advanced procedures without a mapped candidate
 
 
 ## Priority order for closing gaps
 
-1. **Highest-priority ward practicals:** B-054 otic medication administration; B-047 incentive spirometer coaching; then B-042/B-043 falls assessment and individualized prevention planning. B-046 now has an MSF nursing-care-provider practical demonstration lead; adult applicability and exact device/medication equivalence remain subject to full review. B-058 has a provisional VIP-assessment video lead, but adult applicability and local scoring equivalence remain unverified. Prioritize bedside relevance, frequency, patient-safety impact and observable technique.
+1. **Highest-priority ward practicals:** B-047 incentive spirometer coaching; then B-042/B-043 falls assessment and individualized prevention planning. B-054 now has an Open RN ear-drop instructor demonstration with an explicit CC BY 4.0 reuse statement; adult technique, product precautions and local medication policy still require clinical review. B-046 has an MSF nursing-care-provider nebulizer demonstration lead; adult/device/medication equivalence remains subject to review. B-058 has a provisional VIP-assessment video lead, but adult applicability and local scoring equivalence remain unverified. Prioritize bedside relevance, frequency, patient-safety impact and observable technique.
 2. **Deprioritized catalogue gaps:** B-015 adult body weight and B-016 adult height measurement remain unmapped but are not current video-research priorities. Reassess their catalogue value against real ward nursing scope before spending production/research effort. Do not inflate priority or coverage quality merely to fill all 100 slots.
 3. **High-risk mapped candidates still requiring full review:** A-002 ultrasound-guided IV access; A-004 implanted port; A-005 PICC care; A-006 arterial-line monitoring; A-007 ABG sampling; A-008 blood-culture collection; A-018 intubation assistance; A-019 ETT care; A-025 invasive ventilation; A-026 ALS; A-035 continuous bladder irrigation; A-037 NG position verification; and B-060 BLS/AED. Candidate mapping does not close clinical approval, accessibility, rights or competency gates.
 
