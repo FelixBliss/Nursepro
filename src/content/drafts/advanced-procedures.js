@@ -223,7 +223,7 @@ export const advancedDraftProcedures = [
     id:'A-034',title:'Adult indwelling urinary catheter removal',
     outcomes:['Confirm removal authorization, catheter type and any specialist plan.', 'Identify the exact balloon system and follow its IFU.', 'Demonstrate supervised removal and post-removal assessment.', 'Recognize resistance, pain, incomplete balloon deflation, bleeding and catheter damage.'],
     claims:['Catheter removal is a distinct competency with device-specific balloon management and stop criteria.','Post-removal voiding/retention assessment must follow the local adult pathway.'],
-    conflict:{topic:'Balloon design, removal authorization and post-removal pathway',sourceIds:['eaun-indwelling-catheterisation-adults-2024','rcn-catheter-care-2025'],resolution:'Review insertion and removal video segments separately; do not assume a video that shows insertion adequately teaches removal.'},
+    conflict:{topic:'Balloon design, removal authorization and post-removal pathway',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Review insertion and removal video segments separately; do not assume a video that shows insertion adequately teaches removal.'},
     sections:['Authorization and device identification','Balloon deflation and supervised removal','Post-removal observation','Documentation and escalation'],
     videos:['leveluprn-female-catheter-insertion-removal-a033-a034','leveluprn-male-catheter-removal-a034'],reviewer:'Urology/continence specialist educator'
   }),
