@@ -1181,7 +1181,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A004-C01', claim: 'Accessing and maintaining an implanted vascular access port requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["international-cancer-vascular-access-consensus-2024","cnsa-vascular-access-flushing-locking","cdc-outpatient-oncology-central-access-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A004-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["international-cancer-vascular-access-consensus-2024","cnsa-vascular-access-flushing-locking","cdc-outpatient-oncology-central-access-2024"], resolution: 'Eligible staff, needle type/length, access frequency, flush/lock, blood sampling and de-access criteria are model/facility-specific.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['openrn-accessing-implantable-port-a004'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
