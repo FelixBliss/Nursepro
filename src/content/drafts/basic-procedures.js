@@ -758,11 +758,14 @@ export const draftProcedures = [
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
     learningOutcomes: ["Confirm the indication and care plan and distinguish protective bandaging from compression or immobilization.","Assess baseline skin, perfusion and sensation as required locally.","Apply only the approved non-compressive product and reassess/document."],
-    evidenceClaims: [{ id: 'B036-C01', claim: 'Do not repurpose compression-bandaging or immobilization tutorials for this Basic skill.', sourceIds: ["rch-wound-assessment-management","wounds-canada-bpr-2025","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }],
+    evidenceClaims: [
+      { id: 'B036-C01', claim: 'A basic protective soft bandage may be used to secure a dressing when adhesive products are unsuitable, but indication, material, technique and monitoring require local wound-care policy and product instructions.', sourceIds: ["wounds-canada-bpr-2025","rcn-soft-bandaging-guidance-2026","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' },
+      { id: 'B036-C02', claim: 'Soft protective bandaging is distinct from compression therapy and immobilization; do not infer compression pressure, multilayer technique, vascular assessment criteria or authority to manage oedema from a basic bandaging demonstration.', sourceIds: ["rcn-soft-bandaging-guidance-2026","wounds-canada-bpr-2025","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }
+    ],
     unresolvedConflicts: [{ id: 'B036-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["rch-wound-assessment-management","wounds-canada-bpr-2025","nmc-standards-proficiency-nurses-2024"], resolution: 'Approved materials, application method and reassessment requirements are local; compression, splinting, fracture management and vascular compromise are excluded.', blocksPublication: true }],
     proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: [],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    videoCandidateIds: ['rcn-safe-soft-bandaging-b036'],
+    releaseRequirements: ['Country and subnational scope and bandage type/indication verified', 'Facility wound-care and lower-limb assessment policy confirmed', 'Qualified wound-care reviewer recorded', 'Direct-observation competency checklist approved for non-compressive soft bandaging only', 'Practical video reviewed in full; compression therapy and oedema-management indications excluded unless separately authorized; rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-037',

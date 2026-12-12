@@ -3,6 +3,18 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'rcn-safe-soft-bandaging-b036',
+    title: 'Mastering Safe Soft Bandaging',
+    publisher: 'Royal College of Nursing (RCN), United Kingdom',
+    url: 'https://www.youtube.com/watch?v=-nOHDvlKKUY',
+    procedureId: 'B-036',
+    track: 'Basic',
+    population: 'Nursing staff; lower-limb soft bandaging; adult applicability and local scope require confirmation',
+    status: 'editorial_review_required',
+    note: 'Published 2026-03-17; 4:08. Step-by-step demonstration by Cathryn Smith, RCN Professional Lead for Adult Community Nursing. The RCN describes use for securing dressings when adhesive coverings cannot be used, with a lower-limb context. The transcript also mentions lower-leg oedema and temporary support while awaiting specialist review; these indications must not be interpreted as authority for compression therapy. The video explicitly distinguishes soft bandaging from two-layer/compression bandaging in the associated article. Review exact bandage product, patient assessment, contraindications, limb observations, local policy and adult scope. External link only; rights/captions require review.'
+  },
+
+  {
     id: 'rcn-simple-wound-assessment-b034',
     title: 'How to Perform a Simple Wound Assessment',
     publisher: 'Royal College of Nursing (RCN), United Kingdom',
