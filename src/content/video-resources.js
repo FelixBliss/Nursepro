@@ -1149,4 +1149,38 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Published 2017-04-27. Publisher description identifies practical supplies, pressure-transducer setup, leveling and zeroing on a GE CARESCAPE B850 monitor. Useful as a narrow hands-on equipment setup candidate only; it is old and model-specific and does not cover the complete assessment/monitoring competency. Confirm current monitor/IFU, transducer set compatibility, video accuracy, adult scope, captions and rights. Do not generalize its interface steps to other monitors.'
   },
+
+  {
+    id: 'nnuh-clinical-skills-arterial-blood-gas-a007',
+    title: 'Clinical Skills — Arterial Blood Gas (ABG)',
+    publisher: 'Norfolk and Norwich University Hospitals NHS Foundation Trust — Postgraduate Medical Education',
+    url: 'https://pgme.nnuh.nhs.uk/training/useful-skills-videos/',
+    procedureId: 'A-007',
+    track: 'Advanced',
+    population: 'Clinical skills training; intended professional learner population and adult-only scope require confirmation',
+    status: 'editorial_review_required',
+    note: 'NHS Trust training page lists a 5:40 practical ABG skills video. Direct video is hosted on Vimeo (player ID 417743104). The public page does not describe the exact sampling route or full contents; review the entire video before deciding whether it covers direct arterial puncture, sampling from an existing arterial line, or both. Verify current local policy, adult scope, captions and rights. External link only.'
+  },
+  {
+    id: 'siemens-arterial-puncture-blood-gas-a007',
+    title: 'Blood Gas: Sample Collection and Proper Handling — Arterial Puncture',
+    publisher: 'Siemens Healthineers Academy',
+    url: 'https://academy.siemens-healthineers.com/_/en-us/general-laboratory-blood-gas-sample-collection-and-proper-handling-arterial-puncture/',
+    procedureId: 'A-007',
+    track: 'Advanced',
+    population: 'Clinical blood-gas sampling education; includes radial arterial puncture and patient specimen handling',
+    status: 'editorial_review_required',
+    note: 'Manufacturer Academy instructional video with a practical transcript describing identity check, modified Allen assessment, radial artery identification, site preparation, arterial puncture, safety needle disposal, sample mixing/labeling and transport. Product and analyzer context are Siemens-specific. Transcript contains numerical technique/sample-handling recommendations and antiseptic cautions; do not copy these into Nursepro without current laboratory guidance, exact syringe IFU and local policy. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
+  },
+  {
+    id: 'siemens-arterial-line-blood-gas-sample-a007',
+    title: 'Blood Gas: Sample Collection and Proper Handling — Arterial Line From the Radial Artery Using a Syringe',
+    publisher: 'Siemens Healthineers Academy',
+    url: 'https://academy.siemens-healthineers.com/_/en-us/general-laboratory-blood-gas-sample-collection-and-proper-handling-arterial-line-from-the-radial-artery-using-a-syringe/',
+    procedureId: 'A-007',
+    track: 'Advanced',
+    population: 'Clinical blood-gas sampling education; sample collection through an existing radial arterial line',
+    status: 'editorial_review_required',
+    note: 'Manufacturer Academy instructional video and transcript for collecting/handling an ABG specimen from an existing arterial line, including waste-volume concept, sample port handling, sample mixing/labeling and analyzer workflow. Do not generalize waste volume, timing, anticoagulant, mixing or analyzer steps; exact arterial circuit, syringe IFU, laboratory method and local policy govern. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
+  },
 ];
