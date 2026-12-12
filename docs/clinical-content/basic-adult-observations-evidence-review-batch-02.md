@@ -148,3 +148,22 @@ Candidate videos discovered during research remain external research leads only.
 ## Decision
 
 B-008–B-014 remain draft and unavailable. The evidence supports a common international framework for adult observations, but it does not establish universal measurement routes, thresholds, target ranges, scores, monitoring frequency or escalation rules. Nursepro must present jurisdiction- and facility-approved variants and preserve the limitations of measurement devices and assessment tools.
+
+
+## Source register — research leads for independent verification
+
+- **WHO Basic Emergency Care (BEC), ABCDE and SAMPLE approach:** https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf — international emergency-care training framework; use the adult observations material as supporting evidence, not as a local observation chart.
+- **NICE CG50, Acutely ill adults in hospital: recognising and responding to deterioration:** https://www.nice.org.uk/guidance/CG50/chapter/recommendations — minimum physiological observations, trained staff, monitoring plans and track-and-trigger system principles for the UK acute-hospital context.
+- **Royal College of Physicians, NEWS2 resources:** https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/ — England-associated adult acute-care scoring framework; verify current chart and adoption rules before use.
+- **American Heart Association, Measurement of Blood Pressure in Humans:** https://professional.heart.org/en/science-news/measurement-of-blood-pressure-in-humans — scientific statement overview of accurate BP measurement; use current full statement and clinical protocol for detailed technique.
+- **American Heart Association, Blood Pressure Explained:** https://www.heart.org/en/health-topics/high-blood-pressure/blood-pressure-explained/ — practical positioning and cuff-fit considerations; consumer-facing supporting resource, not a clinical competency standard.
+- **US FDA, Pulse Oximeter Basics:** https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics — device limitations, factors affecting accuracy and skin-pigmentation concerns.
+- **US FDA, Pulse Oximeters for Medical Purposes — January 2025 Draft Guidance:** https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pulse-oximeters-medical-purposes-non-clinical-and-clinical-performance-testing-labeling-and — draft, non-binding recommendations for manufacturers; not bedside instructions.
+- **NHS, High temperature (fever) in adults:** https://www.nhs.uk/symptoms/fever-in-adults/ — consumer guidance on digital thermometer routes and manufacturer instructions; not a complete healthcare-professional procedure.
+- **Institute of Neurological Sciences NHS Greater Glasgow and Clyde, GCS Assessment Aid:** https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf — structured GCS assessment aid; training and local neurological observation policy remain required.
+- **Royal College of Nursing / NHS Wales pain assessment comparator:** https://cavuhb.nhs.wales/files/policies-procedures-and-guidelines/patient-safety-and-quality/aps-guidelines-2023-final-pdf/ — Welsh health-board policy comparator for selecting self-report or observational tools; not UK-wide or international policy.
+- **RNAO, Assessment and Management of Pain, 4th edition:** https://rnao.ca/sites/default/files/2024-12/AssessAndManagementOfPain_10_FINAL_WEB_Dec_24.pdf — Canadian nursing best-practice guidance; confirm current edition, licensing and local adoption.
+- **Ghana adult pain-scale validation study:** https://pmc.ncbi.nlm.nih.gov/articles/PMC4531519/ — peer-reviewed study of pain scales in adult postoperative patients at two Accra hospitals; local research evidence, not a national policy or universal scale endorsement.
+- **Alberta Health Services, Assessment and Reassessment of Patients:** https://publicshare.albertahealthservices.ca/teams/policydocuments/1/clp-ed-assess-reassess-pts-guideline-hcs-181-01.pdf — provincial emergency-department policy comparator; not Canada-wide or transferable as a Ghana protocol.
+
+All sources are research leads. Check current status, full-text details, population, jurisdiction, permissions and any superseding documents before clinical synthesis.
