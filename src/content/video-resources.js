@@ -3,6 +3,18 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'gloucestershire-noradrenaline-setup-titration-a012',
+    title: 'How to Set Up, Titrate and Double Pump a Noradrenaline Infusion',
+    publisher: 'Gloucestershire Hospitals NHS Foundation Trust',
+    url: 'https://www.youtube.com/watch?v=9y4mTgolD2g',
+    procedureId: 'A-012',
+    track: 'Advanced',
+    population: 'Adult critical-care/recovery nursing education; exact patient context and local protocol must be verified',
+    status: 'editorial_review_required',
+    note: 'Published 2025-04-28; 18:22. Public transcript confirms a charge nurse and recovery nurse demonstrate noradrenaline syringe preparation, a BD syringe pump/drug library, prescribed titration and a two-pump changeover. This is a strong practical fit but is explicitly Gloucestershire Trust-specific: it includes local concentration/diluent, ideal-body-weight calculation, dose units/range, pump model/library, central-line configuration and a specific double-pump workflow. It also describes a separate peripheral pathway. Do not copy any concentration, dose, rate, weight scalar, device setting, line arrangement or changeover sequence into Nursepro. Specialist reviewers must compare every action with current local policy, exact product/device IFUs and the intended jurisdiction. External link only; rights and captions remain unverified.'
+  },
+
+  {
     id: 'leveluprn-iv-push-medication-a011',
     title: 'IV Push Medication — Clinical Nursing Skills',
     publisher: 'Level Up RN',
