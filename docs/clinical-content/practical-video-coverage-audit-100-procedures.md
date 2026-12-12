@@ -8,14 +8,15 @@
 
 | Track | Procedures | Procedures with at least one mapped video candidate | Candidate coverage | Procedures with no mapped candidate |
 |---|---:|---:|---:|---:|
-| Basic | 60 | 50 | 83.3% | 10 |
-| Advanced | 40 | 36 | 90.0% | 4 |
-| **Total** | **100** | **86** | **86.0%** | **14** |
+| Basic | 60 | 49 | 81.7% | 11 |
+| Advanced | 40 | 32 | 80.0% | 8 |
+| **Total** | **100** | **81** | **81.0%** | **19** |
 
 A mapped candidate is only a research lead. It does not mean the video has been fully watched, clinically approved, checked against the intended population and exact device, caption-reviewed, or cleared for embedding/rehosting. All current external video candidates remain `editorial_review_required` and link-only.
 
 ## Basic procedures without a mapped candidate
 
+- B-004 — Safe sharps handling and disposal
 - B-015 — Adult body weight measurement
 - B-016 — Adult height measurement
 - B-034 — Basic wound assessment and documentation
@@ -29,6 +30,10 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 ## Advanced procedures without a mapped candidate
 
+- A-004 — Accessing and maintaining an implanted vascular access port
+- A-005 — PICC assessment, dressing and maintenance
+- A-006 — Arterial-line assessment and monitoring
+- A-007 — Arterial blood gas sampling
 - A-008 — Blood-culture collection using an approved aseptic protocol
 - A-009 — Administration and monitoring of blood components
 - A-011 — Preparation and administration of prescribed IV medications
@@ -36,9 +41,10 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 ## Priority order for closing gaps
 
-1. **A-008/A-009/A-011/A-012:** close the remaining Advanced blood-culture, transfusion and IV medication/infusion gaps with specialist-led, product- and device-specific demonstrations. Confirm pharmacy, laboratory, blood-bank and local authorization requirements.
-2. **Remaining Basic gaps:** prioritize B-034/B-036 wound and bandage skills, B-042/B-043 falls assessment/planning, B-046/B-047 respiratory treatment/coaching, B-054 otic medication administration, B-058 peripheral IV site assessment, and B-015/B-016 measurements. Match each demonstration to population, device and local policy.
-3. **High-risk mapped candidates still requiring full review:** A-002 ultrasound-guided IV access; A-004 implanted port; A-005 PICC care; A-006 arterial-line monitoring; A-007 ABG sampling; A-018 intubation assistance; A-019 ETT care; A-025 invasive ventilation; A-026 ALS; A-035 continuous bladder irrigation; A-037 NG position verification; and B-060 BLS/AED. Candidate mapping does not close clinical approval, accessibility, rights or competency gates.
+1. **A-004–A-009 and A-011–A-012:** close the remaining Advanced vascular access, blood sampling, transfusion and infusion-device gaps with specialist-led, device-specific demonstrations. Exact device, product, pharmacy and local authorization must be identified.
+2. **B-004 sharps handling/disposal:** create a practical demonstration covering safety-engineered devices, immediate point-of-use disposal, container selection and locally governed replacement/closure rules.
+3. **Remaining Basic gaps:** prioritize B-034/B-036 wound and bandage skills, B-042/B-043 falls assessment/planning, B-046/B-047 respiratory treatment/coaching, B-054 otic medication administration, B-058 peripheral IV site assessment, and B-015/B-016 measurements. Match each demonstration to population, device and local policy.
+4. **High-risk mapped candidates still requiring full review:** A-002 ultrasound-guided IV access; A-018 intubation assistance; A-019 ETT care; A-025 invasive ventilation; A-026 ALS; A-035 continuous bladder irrigation; A-037 NG position verification; and B-060 BLS/AED. Candidate mapping does not close clinical approval, accessibility, rights or competency gates.
 
 ## Vertical practical-video production requirement
 
@@ -65,7 +71,7 @@ For Nursepro-produced practical demonstrations, the target format is **9:16 port
 
 ## Current release decision
 
-- Mapped candidate coverage: **86/100 procedures**.
+- Mapped candidate coverage: **81/100 procedures**.
 - Fully clinically approved videos: **0**.
 - Rights-cleared learner embeds: **0**.
 - All remaining gaps are explicit and must not be filled with unrelated, outdated, paediatric-only or non-practical resources.
