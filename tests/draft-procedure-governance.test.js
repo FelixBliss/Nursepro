@@ -447,3 +447,25 @@ test('B-036 maps the RCN soft-bandaging demonstration and excludes compression t
   }
   assert.equal(governedProcedures.some(item => item.id === 'B-036'), false);
 });
+
+test('B-058 maps a VIP assessment video candidate while preserving adult, scoring and escalation governance', () => {
+  const draft = getDraftProcedure('B-058');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = ['nurse-niezl-vip-assessment-b058'];
+  assert.deepEqual(draft.videoCandidateIds, expected);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  for (const id of expected) {
+    assert.ok(candidates.has(id), `Missing B-058 candidate: ${id}`);
+    assert.equal(candidates.get(id).procedureId, 'B-058');
+    assert.equal(candidates.get(id).status, 'editorial_review_required');
+  }
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  for (const claim of draft.evidenceClaims) {
+    for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `B-058 missing source: ${sourceId}`);
+  }
+  assert.equal(governedProcedures.some(item => item.id === 'B-058'), false);
+});
