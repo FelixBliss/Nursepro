@@ -323,3 +323,14 @@ Evidence mapped to NMC standards, RCN adult mouth care, Ghana IPC, RCH wound gui
 Practical video candidates added to the video-resource registry include WisTech Open modified bed bath; Harmon mouth-care/partial-bath library; CAL ACE female perineal-care demonstration; SAGE and Nottingham ANTT demonstrations; WisTech Open gait-belt transfer (CC BY 4.0); TTSH bed mobility; RegisteredNurseRN crutch gait demonstration; South Tees walking-frame instruction; NHS crutch video library; and Martlets rehabilitation mobility-aid/sit-to-stand videos.
 
 No universal bathing/oral-care frequency, wound solution/dressing interval, bandage pressure, manual-handling staffing threshold, transfer eligibility, ambulation stop threshold, walking-aid gait sequence, falls score or post-fall escalation threshold is approved. B-042/B-043 have no generic video candidates until a locally governed simulation/pathway is identified.
+
+
+## Basic content drafting — B-044–B-050 (12 December 2026)
+
+See [Basic Procedures Draft Content Batch 08](./drafts/basic-B-044-to-B-050-respiratory-ecg-sputum.md) for prescribed nasal-cannula/simple-mask oxygen, nebulized treatments, incentive spirometry, adult peak-flow measurement, standard 12-lead ECG acquisition and sputum collection.
+
+Evidence mapped to BTS/TSANZ adult oxygen guidance, NICE/BTS asthma guidance, GINA, AARC and incentive-spirometry evidence, ACEP/NCBI peak-flow references, professional ECG acquisition/competency sources, WHO AFRO/MSF respiratory specimen guidance and a microbiology laboratory manual.
+
+Practical video candidates include an independent educator's oxygen device setup demonstration; EUFOREA peak-flow demonstration; WisTech Open/Chippewa Valley Technical College 12-lead ECG acquisition (CC BY 4.0 attribution reported by Open RN); Level Up RN and FOAMfrat electrode-placement tutorials; and CDC NPIN patient-facing sputum collection videos. No generic nebulizer or incentive-spirometry video has been selected yet because an exact device/clinical match has not been verified.
+
+No universal oxygen target/flow, nebulized medication/dose/dilution/gas/duration, incentive-spirometry indication/repetition target, peak-flow threshold, ECG interpretation or sputum amount/transport schedule is approved.
