@@ -623,3 +623,41 @@ test('B-017 maps professional capillary glucose POCT evidence and practical vide
   }
   assert.equal(governedProcedures.some(item => item.id === 'B-017'), false);
 });
+
+test('B-024 routine catheter maintenance keeps video candidates screened and remains locked', () => {
+  const draft = getDraftProcedure('B-024');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, ['osmosis-indwelling-catheter-care']);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  const candidate = candidates.get('osmosis-indwelling-catheter-care');
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-024');
+  assert.equal(candidate.status, 'editorial_review_required');
+  assert.match(candidate.note, /graduate on the floor/i);
+  assert.match(candidate.note, /end-of-shift/i);
+  assert.equal(candidates.get('royal-marsden-catheter-care').procedureId, 'urinary-catheter');
+  assert.equal(governedProcedures.some(item => item.id === 'B-024'), false);
+});
+
+test('B-035 maps a full practical dressing demonstration but excludes packing and remains locked', () => {
+  const draft = getDraftProcedure('B-035');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = ['leveluprn-sterile-dressing-change-b035', 'sage-anttt-dressing-pack-b034-b035'];
+  assert.deepEqual(draft.videoCandidateIds, expected);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  for (const id of expected) {
+    assert.ok(candidates.has(id), `Missing B-035 candidate: ${id}`);
+    assert.equal(candidates.get(id).procedureId, 'B-035');
+    assert.equal(candidates.get(id).status, 'editorial_review_required');
+  }
+  assert.match(candidates.get('leveluprn-sterile-dressing-change-b035').note, /packing\/cavity care is explicitly outside B-035/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-035'), false);
+});

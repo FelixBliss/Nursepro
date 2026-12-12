@@ -557,7 +557,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B024-CONFLICT-01', topic: 'Meatal hygiene, bag position terminology and system maintenance frequency', sources: ['cdc-cauti-summary-maintenance', 'nice-qs61-urinary-catheter-quality-standard', 'ghana-moh-ipc-catheter-policy-2015'], resolution: 'Use current local catheter-care policy and exact device IFU; keep insertion, removal, irrigation and troubleshooting outside this basic competency.', blocksPublication: true }],
     proposedSections: ['Existing catheter/device assessment', 'Closed drainage and unobstructed flow', 'Bag position and securement', 'Approved hygiene and comfort care', 'Complication recognition and escalation', 'Documentation'],
-    videoCandidateIds: ['osmosis-indwelling-catheter-care', 'royal-marsden-catheter-care'],
+    videoCandidateIds: ['osmosis-indwelling-catheter-care'],
     releaseRequirements: ['Current facility catheter maintenance bundle verified', 'Exact catheter/bag/securement IFUs reviewed', 'Hygiene and bag positioning policy resolved', 'Adult IPC/urology reviewer recorded', 'Practical video reviewed for adult/professional fit and rights', 'Governed facility profile active']
   },
   {
@@ -746,7 +746,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B035-C01', claim: 'ANTT pack-opening videos are not complete wound-specific dressing-change competencies; local standard and wound plan control.', sourceIds: ["antt-clinical-practice-framework-2024","iwii-international-wound-cleansing-consensus-2025","wounds-canada-bpr-2025"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B035-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["antt-clinical-practice-framework-2024","iwii-international-wound-cleansing-consensus-2025","wounds-canada-bpr-2025"], resolution: 'Simple-wound eligibility, cleansing solution, dressing product and change interval are local; complex/cavity/NPWT/burn/diabetic-foot/pressure-injury treatment is excluded unless separately governed.', blocksPublication: true }],
     proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["sage-anttt-dressing-pack-b034-b035"],
+    videoCandidateIds: ["leveluprn-sterile-dressing-change-b035", "sage-anttt-dressing-pack-b034-b035"],
     releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
