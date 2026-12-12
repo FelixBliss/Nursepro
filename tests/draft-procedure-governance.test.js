@@ -238,3 +238,29 @@ test('B-051 to B-060 evidence claims reference registered sources', () => {
     }
   }
 });
+
+
+test('A-001 through A-013 advanced vascular and infusion drafts remain locked', () => {
+  for (let i = 1; i <= 13; i += 1) {
+    const id = `A-${String(i).padStart(3, '0')}`;
+    const draft = getDraftProcedure(id);
+    assert.ok(draft);
+    assert.equal(draft.track, 'Advanced');
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+  }
+});
+
+test('A-001 to A-013 evidence claims reference registered sources', () => {
+  const ids = new Set(sourceRegistry.map(source => source.id));
+  for (let i = 1; i <= 13; i += 1) {
+    const draft = getDraftProcedure(`A-${String(i).padStart(3, '0')}`);
+    for (const claim of draft.evidenceClaims) {
+      assert.ok(claim.sourceIds.length > 0);
+      for (const sourceId of claim.sourceIds) assert.ok(ids.has(sourceId), `Missing source: ${sourceId}`);
+    }
+  }
+});
