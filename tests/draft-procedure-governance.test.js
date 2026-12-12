@@ -43,6 +43,7 @@ test('A-001 through A-013 link only existing, procedure-matched practical video 
     'A-003': ['jove-cvad-dressing-change-a003'],
     'A-004': ['openrn-accessing-implantable-port-a004'],
     'A-005': ['vygon-picc-midline-dressing-flushing-a005'],
+    'A-006': ['simplenursing-arterial-lines-setup-waveform-a006', 'nurse-skills-arterial-line-setup-ge-carescape-a006'],
     'A-010': ['medone-bd-alaris-8110-syringe-pump-a010'],
     'A-013': ['teleflex-arrow-ezio-clinical-vignettes-a013']
   };
