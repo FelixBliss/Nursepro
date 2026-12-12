@@ -1241,7 +1241,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A008-C01', claim: 'Blood-culture collection using an approved aseptic protocol requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["cdc-adult-blood-culture-collection-2026","who-blood-culture-sop-g02-2026","asm-blood-culture-contamination-guideline-2025"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A008-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["cdc-adult-blood-culture-collection-2026","who-blood-culture-sop-g02-2026","asm-blood-culture-contamination-guideline-2025"], resolution: 'Source, bottle type/order, volume, number/timing of sets, antiseptic and line-draw policy are laboratory/protocol-specific; no generic volume or sequence.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['nnuh-clinical-skills-blood-cultures-a008','uct-african-health-oer-blood-culture-a008'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
