@@ -1067,4 +1067,27 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Fourteen-minute practical alarm-assessment resource covering apnea, high-pressure, low-pressure/low-minute-ventilation and suction-related troubleshooting. Review full video against current ventilator models, patient-first assessment, local RN/RT/provider responsibilities and escalation. Published 2021; alarm limits and ventilator settings must not be copied as universal values. Link-only; no reuse rights established.'
   },
+
+  {
+    id: 'clarius-ultrasound-guided-iv-placement-a002',
+    title: 'Ultrasound-Guided IV Placement',
+    publisher: 'Clarius Classroom; demonstration by Dr. Tatiana Havryliuk',
+    url: 'https://clarius.com/classroom/ultrasound-guided-iv-placement/',
+    procedureId: 'A-002',
+    track: 'Advanced',
+    population: 'Clinical demonstration; adult patient population not explicitly confirmed and requires editorial verification',
+    status: 'editorial_review_required',
+    note: 'The page provides a full transcript of a practical out-of-plane ultrasound-guided IV demonstration: vein selection, compressibility/pulsatility assessment, trajectory, sterile probe cover/gel, needle-tip visualization, catheter advancement and securement/flush discussion. Demonstrator is an emergency physician, not a nurse; this does not establish nurse scope or competency. Manufacturer-hosted educational content; verify complete video, exact device/consumable IFUs, adult context, local credentialing, captions and reuse/embedding rights. Link-only, not approved.'
+  },
+  {
+    id: 'practical-anesthesia-us-guided-iv-out-of-plane-a002',
+    title: 'Ultrasound-Guided Intravenous Line Insertion — Out-of-Plane Bevel-Guided Technique',
+    publisher: 'Practical Anesthesia Techniques; demonstration by Omar Hyder, MD',
+    url: 'https://www.youtube.com/watch?v=45qO3CbobyI',
+    procedureId: 'A-002',
+    track: 'Advanced',
+    population: 'Clinical ultrasound-guided IV demonstration; adult population and exact patient context require full verification',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of out-of-plane bevel-guided peripheral IV insertion with continuous needle visualization. Publisher identifies a GE Logiq ultrasound and a specific 18G x 2.5-inch Introcan Safety catheter. Device/technique-specific physician demonstration; do not generalize its catheter, probe, needle angle or approach to other systems or imply nurse authorization. Review full video, adult applicability, sterile setup, tip-tracking, local scope, IFUs, captions and rights. Link-only, not approved.'
+  },
 ];
