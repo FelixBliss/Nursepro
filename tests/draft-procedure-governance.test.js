@@ -491,3 +491,25 @@ test('B-046 maps the MSF practical nebulizer administration video and preserves 
   }
   assert.equal(governedProcedures.some(item => item.id === 'B-046'), false);
 });
+
+test('B-054 maps the Open RN ear-drop demonstration and preserves adult medication safety governance', () => {
+  const draft = getDraftProcedure('B-054');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = ['openrn-ear-drops-administration-b054'];
+  assert.deepEqual(draft.videoCandidateIds, expected);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  for (const id of expected) {
+    assert.ok(candidates.has(id), `Missing B-054 candidate: ${id}`);
+    assert.equal(candidates.get(id).procedureId, 'B-054');
+    assert.equal(candidates.get(id).status, 'editorial_review_required');
+  }
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  for (const claim of draft.evidenceClaims) {
+    for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `B-054 missing source: ${sourceId}`);
+  }
+  assert.equal(governedProcedures.some(item => item.id === 'B-054'), false);
+});
