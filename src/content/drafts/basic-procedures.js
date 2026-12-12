@@ -1196,7 +1196,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A005-C01', claim: 'PICC assessment, dressing and maintenance requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["queensland-health-vad-guideline-2025","acsqhc-pivc-clinical-care-standard-2024","cdc-intravascular-catheter-infection-prevention"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A005-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["queensland-health-vad-guideline-2025","acsqhc-pivc-clinical-care-standard-2024","cdc-intravascular-catheter-infection-prevention"], resolution: 'Assessment frequency, external-length criteria, dressing/securement, flush/lock and blood-sampling permissions are local; tip confirmation, removal and declotting are excluded.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['vygon-picc-midline-dressing-flushing-a005'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
