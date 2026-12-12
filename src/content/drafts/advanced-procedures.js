@@ -157,6 +157,7 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-026',title:'Adult advanced life support',
+    videos:['rcuk-casdemo-adult-als-a026'],
     outcomes:['Identify the selected current resuscitation-council algorithm and adult population boundary.', 'Demonstrate role-specific team actions in multidisciplinary manikin simulation.', 'Use closed-loop communication, role allocation and event documentation.', 'Participate in post-event handover, equipment readiness and debrief.'],
     claims:['Adult ALS actions must follow one explicitly selected current council algorithm and local team governance.','ALS competence requires current instructor-led simulation and role-specific assessment.'],
     conflict:{topic:'Different resuscitation-council algorithms and local role authorization',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025','rcuk-adult-als-guideline-2025'],resolution:'Do not synthesize AHA, ERC/RCUK or other algorithms. Select the current authority for the jurisdiction and keep medication, shock and airway details tied to that version.'},
