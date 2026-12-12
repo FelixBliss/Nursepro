@@ -188,3 +188,28 @@ test('B-031 to B-043 evidence claims reference registered sources', () => {
     }
   }
 });
+
+
+test('B-044 through B-050 respiratory, ECG and sputum drafts remain locked', () => {
+  for (let i = 44; i <= 50; i += 1) {
+    const id = `B-${String(i).padStart(3, '0')}`;
+    const draft = getDraftProcedure(id);
+    assert.ok(draft);
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+  }
+});
+
+test('B-044 to B-050 evidence claims reference registered sources', () => {
+  const ids = new Set(sourceRegistry.map(source => source.id));
+  for (let i = 44; i <= 50; i += 1) {
+    const draft = getDraftProcedure(`B-${String(i).padStart(3, '0')}`);
+    for (const claim of draft.evidenceClaims) {
+      assert.ok(claim.sourceIds.length > 0);
+      for (const sourceId of claim.sourceIds) assert.ok(ids.has(sourceId), `Missing source: ${sourceId}`);
+    }
+  }
+});
