@@ -1253,11 +1253,14 @@ export const draftProcedures = [
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
     learningOutcomes: ["Demonstrate supervised authorization, patient/component identification and traceability checks.","Use approved administration equipment and monitoring pathway.","Recognize and escalate suspected transfusion reactions and document."],
-    evidenceClaims: [{ id: 'A009-C01', claim: 'Administration and monitoring of blood components requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["ghana-nbs-clinical-use-blood-guidelines","nice-ng24-blood-transfusion-2026","bsh-acute-transfusion-reactions-2023"], status: 'evidence_mapped_local_review_required' }],
+    evidenceClaims: [
+      { id: 'A009-C01', claim: 'Blood component administration requires positive patient and component identification at the bedside, traceability and the locally mandated independent or electronic verification process.', sourceIds: ["ghana-nbs-clinical-use-blood-guidelines","nice-ng24-blood-transfusion-2026","anzsbt-administration-blood-products-2024"], status: 'evidence_mapped_local_review_required' },
+      { id: 'A009-C02', claim: 'Baseline assessment, early direct observation, ongoing monitoring and prompt recognition/escalation of suspected transfusion reactions are required; observation schedules and component-specific administration parameters remain jurisdiction- and facility-specific.', sourceIds: ["ghana-nbs-clinical-use-blood-guidelines","nice-ng24-blood-transfusion-2026","bsh-acute-transfusion-reactions-2023","lifeblood-suspected-transfusion-reactions"], status: 'evidence_mapped_local_review_required' }
+    ],
     unresolvedConflicts: [{ id: 'A009-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["ghana-nbs-clinical-use-blood-guidelines","nice-ng24-blood-transfusion-2026","bsh-acute-transfusion-reactions-2023"], resolution: 'Requires transfusion-service governance; component selection, bedside checks, equipment and reaction pathways are country/facility-specific.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
-    releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
+    videoCandidateIds: ['leveluprn-blood-transfusion-practical-a009', 'shot-pretransfusion-check-video-a009'],
+    releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact component, administration set, pump/filter and any warming-device IFUs reviewed', 'Specialist transfusion-medicine/blood-bank reviewer and nursing approver recorded', 'Supervised simulation and direct-observation validation approved for the intended component and workflow', 'Practical video fully reviewed, captions checked and reuse rights cleared']
   },
   {
     id: 'A-010',
