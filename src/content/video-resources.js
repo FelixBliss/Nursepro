@@ -3,6 +3,18 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'openrn-ear-drops-administration-b054',
+    title: 'Nursing Skills Demonstrations: Ear Drops Administration',
+    publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN Project',
+    url: 'https://www.youtube.com/watch?v=3fxgxiJQIa0',
+    procedureId: 'B-054',
+    track: 'Basic',
+    population: 'Nursing learners; adult and paediatric technique distinctions are covered in associated Open RN material; confirm the exact demonstration context',
+    status: 'editorial_review_required',
+    note: 'Published 2021-11-11. Open RN Project instructor demonstration associated with Nursing Skills 2e. Publisher description states it is free to reuse under CC BY 4.0 with attribution: "Skills Demonstration: Ear Drops Administration by Chippewa Valley Technical College is licensed by CC BY 4.0." Strong hands-on otic medication candidate. Full video review required for adult technique, product/ear precautions, patient communication, dropper contamination prevention, aftercare, documentation and captions. Do not extrapolate to ear irrigation or ear-wick insertion. Rights statement supports reuse subject to licence terms and attribution; retain external link until clinical approval.'
+  },
+
+  {
     id: 'msf-nebulizer-administration-b046',
     title: 'Nebulizer administration method — Learning video for nursing care providers',
     publisher: 'MSF Academy for Healthcare (Médecins Sans Frontières)',
