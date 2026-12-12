@@ -3,6 +3,28 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'icu-nurse-ett-care-demonstration-a019',
+    title: 'ET Tube Care | Endotracheal Tube Nursing Care',
+    publisher: 'ICU Nurse',
+    url: 'https://www.youtube.com/watch?v=D53v8U9_Moc',
+    procedureId: 'A-019',
+    track: 'Advanced',
+    population: 'Adult intubated patient nursing-care context; full population verification required',
+    status: 'editorial_review_required',
+    note: 'Publisher describes daily endotracheal-tube nursing care. Published 2020; complete video has not yet been checked for hands-on demonstration, currency, suctioning approach, cuff management, securement, oral care and local policy alignment. Candidate only; link-only, no reuse rights established.'
+  },
+  {
+    id: 'qrs-nurse-assisting-endotracheal-intubation-a018',
+    title: 'Nurse Assisting with Endotracheal Intubation',
+    publisher: 'QRS Educational Services / North Shore Health Network',
+    url: 'https://www.youtube.com/watch?v=6dsFFEP50oQ',
+    procedureId: 'A-018',
+    track: 'Advanced',
+    population: 'Adult manikin simulation; nurse airway-assistant role; Canadian rural hospital context',
+    status: 'editorial_review_required',
+    note: 'Description identifies a raw manikin simulation with a nurse assisting an authorized intubator using video laryngoscopy. It explicitly states that nurses in this context do not perform patient intubation. Review role boundaries, full sequence, equipment and current local airway policy; do not treat as authority for nurse intubation. Link-only; rights/captions not cleared.'
+  },
+  {
     id: 'aha-2025-bls-provider-practice-videos-b060',
     title: 'BLS Provider Course Videos: Digital & Streaming (2025 Guidelines)',
     publisher: 'American Heart Association',
