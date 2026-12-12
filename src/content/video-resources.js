@@ -3,6 +3,18 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'msf-nebulizer-administration-b046',
+    title: 'Nebulizer administration method — Learning video for nursing care providers',
+    publisher: 'MSF Academy for Healthcare (Médecins Sans Frontières)',
+    url: 'https://www.youtube.com/watch?v=7OPBP_DCY-c',
+    procedureId: 'B-046',
+    track: 'Basic',
+    population: 'Nursing care providers; adult applicability, clinical setting and medication/device context require full review',
+    status: 'editorial_review_required',
+    note: 'Public listing identifies a practical learning video from the MSF Academy for Healthcare. Description states that it demonstrates correct nebulizer equipment assembly and safe administration of a nebulized medication. Playlist listing shows approximately 5:20 and publication around 2025. Full footage, medication, device model, adult applicability, interface, driving gas/compressor, monitoring, post-treatment reassessment, cleaning/reprocessing, captions and rights have not been independently verified. Do not copy dose, dilution, gas, flow or duration into Nursepro. External link only.'
+  },
+
+  {
     id: 'nurse-niezl-vip-assessment-b058',
     title: 'Visual Infusion Phlebitis (VIP) Assessment Part 1: NMC OSCE',
     publisher: 'Nurse Niezl (independent nursing education channel)',
