@@ -151,8 +151,9 @@ export const advancedDraftProcedures = [
     id:'A-025',title:'Adult invasive mechanical ventilation monitoring and nursing care',
     outcomes:['Identify ventilator model, prescribed mode/settings, airway device and patient plan.', 'Perform a systematic patient-airway-circuit-ventilator assessment.', 'Respond to alarms with immediate patient assessment and authorized escalation.', 'Recognize disconnection, obstruction, accidental extubation and ventilator failure.'],
     claims:['Patient-ventilator assessment and alarm response require current specialist guidance and exact ventilator familiarity.','Ventilator prescription and independent setting changes are outside this learning object general nursing scope.'],
-    conflict:{topic:'Ventilator model, prescribed settings, alarm limits and nursing authority',sourceIds:['aarc-patient-ventilator-assessment-2024'],resolution:'No sufficiently reviewed standalone practical nursing-care video is approved. Commission an exact-device simulation; all settings and limits remain prescriber/facility controlled.'},
+    conflict:{topic:'Ventilator model, prescribed settings, alarm limits and nursing authority',sourceIds:['aarc-patient-ventilator-assessment-2024','ucdavis-adult-critical-care-ventilation-skills-checklist-2025','baccn-safe-management-invasive-ventilation-quicklook'],resolution:'No sufficiently reviewed standalone practical nursing-care video is approved. Commission an exact-device simulation; all settings and limits remain prescriber/facility controlled.'},
     sections:['Device and prescription identification','Patient-airway-circuit-ventilator assessment','Alarm response and circuit safety','Documentation and escalation'],
+    videos:['bmj-ventilator-care-bundle-video-a025','ana-ventilator-alarms-assessment-troubleshooting-a025'],
     reviewer:'Critical-care/ventilation specialist'
   }),
   makeDraft({
