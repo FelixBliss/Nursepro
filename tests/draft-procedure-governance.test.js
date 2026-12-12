@@ -680,3 +680,24 @@ test('B-027 stool specimen collection keeps assay-specific boundaries and video 
   assert.match(patient.population, /Patient-facing/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-027'), false);
 });
+
+
+test('B-028 skin assessment video candidates are screened for diverse skin tones and remain locked', () => {
+  const draft = getDraftProcedure('B-028');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, [
+    'anhi-diverse-skin-tone-assessment-b028',
+    'sage-skin-assessment-b028',
+    'dark-skin-assessment-b028'
+  ]);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.match(candidates.get('anhi-diverse-skin-tone-assessment-b028').note, /complete recording/i);
+  assert.match(candidates.get('sage-skin-assessment-b028').note, /sole B-028 practical/i);
+  assert.match(candidates.get('dark-skin-assessment-b028').note, /actual video independently/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'dark-skin-tone-pressure-injury-scoping-review-2026'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-028'), false);
+});
