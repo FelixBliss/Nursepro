@@ -689,7 +689,7 @@ export const videoResourceCandidates = [
     track: 'Basic',
     population: 'Nursing assistant training; specimen collection',
     status: 'editorial_review_required',
-    note: 'Practical stool specimen collection video. Review requested assay, container, patient setting and receiving-laboratory instructions; subscription and reuse rights apply.'
+    note: 'Practical specimen-collection demonstration aimed at nursing assistants, not established as an RN competency or universal method. Full review must verify the requested assay, adult inpatient setting, collection receptacle, avoidance of urine/toilet-water contamination, correct kit/preservative, PPE, labeling and receiving-laboratory instructions. Subscription and reuse rights apply; candidate only.'
   },
   {
     id: 'nhs-midlands-stool-sample-animation-b027',

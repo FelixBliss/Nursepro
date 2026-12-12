@@ -661,3 +661,22 @@ test('B-035 maps a full practical dressing demonstration but excludes packing an
   assert.match(candidates.get('leveluprn-sterile-dressing-change-b035').note, /packing\/cavity care is explicitly outside B-035/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-035'), false);
 });
+
+test('B-027 stool specimen collection keeps assay-specific boundaries and video candidates screened', () => {
+  const draft = getDraftProcedure('B-027');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, ['osmosis-stool-specimen-b027', 'nhs-midlands-stool-sample-animation-b027']);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  const practical = candidates.get('osmosis-stool-specimen-b027');
+  const patient = candidates.get('nhs-midlands-stool-sample-animation-b027');
+  assert.equal(practical.procedureId, 'B-027');
+  assert.equal(practical.status, 'editorial_review_required');
+  assert.match(practical.note, /not established as an RN competency/i);
+  assert.equal(patient.status, 'editorial_review_required');
+  assert.match(patient.population, /Patient-facing/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-027'), false);
+});
