@@ -535,3 +535,21 @@ test('B-047 maps practical incentive spirometry demonstrations and preserves ind
   }
   assert.equal(governedProcedures.some(item => item.id === 'B-047'), false);
 });
+
+test('B-042 and B-043 remain locked and require local adult inpatient falls pathways', () => {
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  for (const id of ['B-042', 'B-043']) {
+    const draft = getDraftProcedure(id);
+    assert.ok(draft, `Missing falls draft ${id}`);
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.deepEqual(draft.videoCandidateIds, []);
+    assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+    assert.ok(!Object.hasOwn(draft, 'steps'));
+    for (const claim of draft.evidenceClaims) {
+      for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `${id} missing source: ${sourceId}`);
+    }
+    assert.equal(governedProcedures.some(item => item.id === id), false);
+  }
+});
