@@ -166,7 +166,7 @@ export const draftProcedures = [
       { id: 'B004-CONFLICT-01', topic: 'Container fill line, colour coding and waste pathway', sources: ['osha-bloodborne-pathogens-1910-1030', 'ghana-moh-ipc-policy-2015'], resolution: 'Do not export US OSHA waste colours or container rules. Use the exact local regulation, facility waste SOP, vendor process and container IFU.', blocksPublication: true }
     ],
     proposedSections: ['Sharps hazard recognition', 'Safety-engineered devices', 'Local safe handling rules', 'Approved point-of-use container', 'Container inspection/replacement and waste route', 'Exposure response and reporting'],
-    videoCandidateIds: ['aha-2025-bls-provider-practice-videos-b060'],
+    videoCandidateIds: ['hssc-needle-stick-injury-prevention-disposal-b004'],
     releaseRequirements: ['Current national/facility sharps and waste policy verified', 'Exact container and safety-device IFUs reviewed', 'Exposure response pathway approved', 'Original practical video produced or rights-cleared healthcare demonstration reviewed', 'IPC/waste management reviewer and competency assessor recorded', 'Governed facility profile active']
   },
   {
