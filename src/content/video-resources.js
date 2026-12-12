@@ -761,4 +761,73 @@ export const videoResourceCandidates = [
     note: 'Nurse-led practical setup demonstration published in 2020 and naming specific NIV machines. It is a CPAP setup lead, not a universal NIV prescription or titration guide. Review against the exact local ventilator/interface IFUs, current respiratory policy, prescribed plan, alarm and escalation pathway. COVID-era context and reuse rights require review.'
   },
 
+
+  // Advanced emergency and cardiac monitoring: research leads only, not approved demonstrations.
+  {
+    id: 'practical-anesthesia-zoll-r-series-defibrillation-a027',
+    title: 'How to Operate a ZOLL R Series Defibrillator',
+    publisher: 'Practical Anesthesia Techniques',
+    url: 'https://www.youtube.com/watch?v=dRqu0tY3mZA',
+    procedureId: 'A-027',
+    track: 'Advanced',
+    population: 'Adult device training; ZOLL R Series monitor/defibrillator',
+    status: 'editorial_review_required',
+    note: 'Practical RN-led, physician-peer-reviewed device demonstration includes a manual defibrillation segment. Device-specific only; verify current ZOLL R Series model/software, IFU, local policy and full segment before any learner use. Not a resuscitation algorithm or competency substitute. Link-only; no reuse rights assumed.'
+  },
+  {
+    id: 'stryker-lifepak15-synchronized-cardioversion-a028',
+    title: 'LIFEPAK 15 — Synchronized Cardioversion Training Video',
+    publisher: 'Stryker Emergency Care Learning Center',
+    url: 'https://ec.stryker-learning.com/resources/lifepak-15-synchronized-cardioversion',
+    procedureId: 'A-028',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 device-specific training',
+    status: 'editorial_review_required',
+    note: 'Manufacturer learning-center practical video for synchronized cardioversion on LIFEPAK 15. Match exact installed device/software, current IFU, sedation governance and facility cardioversion policy. Does not authorize independent indication, energy or sedation decisions. Confirm access and reuse terms.'
+  },
+  {
+    id: 'stryker-lifepak15-pacing-a029',
+    title: 'LIFEPAK 15 Monitor/Defibrillator — Noninvasive Pacing Training',
+    publisher: 'Stryker',
+    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
+    procedureId: 'A-029',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 device-specific noninvasive pacing training',
+    status: 'editorial_review_required',
+    note: 'Manufacturer training page lists a practical noninvasive pacing module. Review the exact module and installed device IFU; local policy governs initiation, adjustment, capture confirmation, analgesia/sedation and escalation. Not transvenous or implanted pacing training; confirm reuse rights.'
+  },
+  {
+    id: 'stryker-lifepak15-ecg-monitoring-a030',
+    title: 'LIFEPAK 15 — Monitoring the ECG',
+    publisher: 'Stryker',
+    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
+    procedureId: 'A-030',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 device-specific ECG monitoring',
+    status: 'editorial_review_required',
+    note: 'Manufacturer course lists an ECG monitoring practical video. Limit use to monitor setup, signal acquisition and device workflow; clinical rhythm interpretation, alarm limits and response remain separately governed. Check current model/software and local telemetry policy. Confirm reuse rights.'
+  },
+  {
+    id: 'stryker-lifepak15-invasive-pressure-a031',
+    title: 'LIFEPAK 15 — Monitoring Invasive Pressure',
+    publisher: 'Stryker',
+    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
+    procedureId: 'A-031',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 invasive pressure monitoring module',
+    status: 'editorial_review_required',
+    note: 'Manufacturer course lists a short invasive-pressure monitoring module. This is monitor-side training only; it does not establish arterial-line setup, transducer leveling/zeroing, waveform validation or nursing authorization. Match exact transducer/monitor IFUs and facility arterial-line policy; confirm reuse rights.'
+  },
+  {
+    id: 'critical-rn-skills-cvp-monitoring-a032',
+    title: 'Central Venous Pressure (CVP) Reading — Practical Demonstration',
+    publisher: 'Critical RN Skills',
+    url: 'https://www.youtube.com/watch?v=64crcEJKPN8',
+    procedureId: 'A-032',
+    track: 'Advanced',
+    population: 'Critical-care educational demonstration; device and author credentials require review',
+    status: 'editorial_review_required',
+    note: '2025 practical video describes connecting a CVP line to a transducer/monitor, leveling, zeroing and waveform interpretation. Low-confidence independent-creator lead: verify presenter credentials, exact system, measurement conditions and current specialist policy. Explicitly reject single-value CVP as a stand-alone measure of volume status or fluid responsiveness. Link-only; no reuse rights assumed.'
+  },
+
 ];
