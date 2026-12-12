@@ -574,3 +574,27 @@ test('B-042 and B-043 incorporate current international inpatient falls guidance
     assert.equal(governedProcedures.some(item => item.id === id), false);
   }
 });
+
+test('B-049 maps practical 12-lead ECG acquisition resources and remains separate from interpretation', () => {
+  const draft = getDraftProcedure('B-049');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = ['wistech-12lead-ecg-b049', 'leveluprn-12lead-electrode-b049', 'foamfrat-12lead-ecg-b049'];
+  assert.deepEqual(draft.videoCandidateIds, expected);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  for (const id of expected) {
+    assert.ok(candidates.has(id), `Missing B-049 candidate: ${id}`);
+    assert.equal(candidates.get(id).procedureId, 'B-049');
+    assert.equal(candidates.get(id).status, 'editorial_review_required');
+  }
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const mappedSources = new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds));
+  for (const id of ['nursing-standard-12lead-ecg-2025', 'openrn-ecg-recording-skill-2023', 'uhb-nhs-ecg-recording-training-2025', 'scst-recording-12-lead-ecg-consensus-2014']) {
+    assert.ok(sourceIds.has(id), `Missing B-049 source: ${id}`);
+    assert.ok(mappedSources.has(id), `B-049 is not mapped to ${id}`);
+  }
+  assert.equal(governedProcedures.some(item => item.id === 'B-049'), false);
+});
