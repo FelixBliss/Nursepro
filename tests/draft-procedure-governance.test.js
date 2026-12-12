@@ -2,6 +2,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sourceRegistry, governedProcedures } from '../src/content/registry.js';
 import { draftProcedures, getDraftProcedure } from '../src/content/drafts/basic-procedures.js';
+import { advancedDraftProcedures, getAdvancedDraftProcedure } from '../src/content/drafts/advanced-procedures.js';
+
+
+test('A-014 through A-040 advanced drafts are structured, evidence-linked and remain locked', () => {
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const videoIds = new Set(videoResourceCandidates.map(video => video.id));
+  for (let number = 14; number <= 40; number += 1) {
+    const id = `A-${String(number).padStart(3, '0')}`;
+    const draft = getAdvancedDraftProcedure(id);
+    assert.ok(draft, `Missing advanced draft ${id}`);
+    assert.equal(draft.track, 'Advanced');
+    assert.equal(draft.contentStatus, 'draft');
+    assert.equal(draft.review.status, 'draft');
+    assert.equal(draft.availability.status, 'unavailable');
+    assert.equal(draft.availability.facilityRequired, true);
+    assert.ok(draft.learningOutcomes.length >= 3, `${id} needs specific learning outcomes`);
+    assert.ok(draft.evidenceClaims.length >= 2, `${id} needs mapped evidence claims`);
+    assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication), `${id} needs a release blocker`);
+    assert.ok(draft.proposedSections.length >= 3, `${id} needs a learning structure`);
+    assert.ok(draft.releaseRequirements.length >= 6, `${id} needs release requirements`);
+    for (const claim of draft.evidenceClaims) {
+      assert.ok(claim.sourceIds.length > 0, `${id} has an unmapped evidence claim`);
+      for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `${id} missing source: ${sourceId}`);
+    }
+    for (const videoId of draft.videoCandidateIds) assert.ok(videoIds.has(videoId), `${id} missing video candidate: ${videoId}`);
+    assert.ok(!Object.hasOwn(draft, 'steps'), `${id} must not contain unapproved procedural steps`);
+    assert.ok(!governedProcedures.some(item => item.id === id), `${id} must remain outside learner content`);
+  }
+  assert.equal(advancedDraftProcedures.length, 27);
+});
 
 test('B-001 draft remains separate from learner-published procedures', () => {
   const draft = getDraftProcedure('B-001');
