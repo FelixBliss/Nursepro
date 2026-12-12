@@ -718,3 +718,21 @@ test('B-026 MSU video candidates distinguish patient instruction from lab-specif
   assert.ok(sourceRegistry.some(source => source.id === 'who-urine-specimen-sop-2026-b11'));
   assert.equal(governedProcedures.some(item => item.id === 'B-026'), false);
 });
+
+
+test('B-029 risk assessment video candidates remain tool-specific and the procedure stays locked', () => {
+  const draft = getDraftProcedure('B-029');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, [
+    'sekoia-waterlow-risk-assessment-b029',
+    'ahrq-pressure-injury-risk-assessment-b029'
+  ]);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.match(candidates.get('sekoia-waterlow-risk-assessment-b029').note, /specifically for the Waterlow tool/i);
+  assert.match(candidates.get('ahrq-pressure-injury-risk-assessment-b029').note, /replace Braden\/Norton teaching/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-029'), false);
+});
