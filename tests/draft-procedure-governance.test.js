@@ -754,7 +754,7 @@ test('B-030 repositioning videos cover practical handling while preserving indiv
   assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
   assert.ok(!Object.hasOwn(draft, 'steps'));
   assert.match(candidates.get('homerton-moving-handling-practical-b030').note, /supplements face-to-face training/i);
-  assert.match(candidates.get('ttsh-bed-mobility-b030').note, /do not infer one-person authorization/i);
+  assert.match(candidates.get('ttsh-bed-mobility-b030').note, /staffing, competency, patient weight\/condition and equipment authorization remain facility-specific/i);
   assert.ok(sourceRegistry.some(source => source.id === 'homerton-moving-handling-video-2025'));
   assert.equal(governedProcedures.some(item => item.id === 'B-030'), false);
 });
