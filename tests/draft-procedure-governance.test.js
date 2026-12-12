@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { sourceRegistry, governedProcedures } from '../src/content/registry.js';
 import { draftProcedures, getDraftProcedure } from '../src/content/drafts/basic-procedures.js';
 import { advancedDraftProcedures, getAdvancedDraftProcedure } from '../src/content/drafts/advanced-procedures.js';
+import { videoResourceCandidates } from '../src/content/video-resources.js';
 
 
 test('A-014 through A-040 advanced drafts are structured, evidence-linked and remain locked', () => {
