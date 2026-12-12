@@ -725,11 +725,14 @@ export const draftProcedures = [
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
     learningOutcomes: ["Obtain relevant history and consent before observing an existing wound.","Record objective wound and surrounding-skin findings using the approved local framework.","Recognize unexpected changes and escalate without diagnosing beyond competence."],
-    evidenceClaims: [{ id: 'B034-C01', claim: 'Observation/documentation only; excludes aetiology diagnosis, debridement, probing, tissue sampling and independent treatment planning.', sourceIds: ["rch-wound-assessment-management","wounds-canada-bpr-2025","bjn-wound-assessment-documentation-2025"], status: 'evidence_mapped_local_review_required' }],
+    evidenceClaims: [
+      { id: 'B034-C01', claim: 'This Basic procedure is limited to observation and documentation of an existing wound; it excludes aetiology diagnosis, debridement, probing, tissue sampling and independent treatment planning.', sourceIds: ["wounds-canada-bpr-2025","bjn-wound-assessment-documentation-2025","openrn-wound-assessment-nursing-skills-2023"], status: 'evidence_mapped_local_review_required' },
+      { id: 'B034-C02', claim: 'A structured wound assessment should document relevant wound-bed tissue, infection/inflammation indicators, moisture/exudate, wound edges, surrounding skin, measurements and patient symptoms using the locally approved framework and terminology.', sourceIds: ["bjn-wound-assessment-documentation-2025","openrn-wound-assessment-nursing-skills-2023","rcn-wound-assessment-time-tool-2026"], status: 'evidence_mapped_local_review_required' }
+    ],
     unresolvedConflicts: [{ id: 'B034-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["rch-wound-assessment-management","wounds-canada-bpr-2025","bjn-wound-assessment-documentation-2025"], resolution: 'Assessment framework, terminology, measurement, photography consent, reassessment and referral thresholds vary; no universal score or diagnosis from a single sign.', blocksPublication: true }],
     proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: [],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    videoCandidateIds: ['rcn-simple-wound-assessment-b034'],
+    releaseRequirements: ['Country and subnational scope and documentation framework verified', 'Facility wound-assessment policy and terminology confirmed', 'Qualified wound-care reviewer recorded', 'Direct-observation competency checklist approved for observation/documentation only', 'Practical video reviewed in full; treatment-selection content excluded unless separately authorized; rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-035',
