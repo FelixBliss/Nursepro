@@ -1044,4 +1044,27 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Published 2025-03-05. The publisher description says this demonstrates continuous bladder irrigation and troubleshooting. This is only a candidate for the CBI subsection of A-035; it does not cover or authorize intermittent irrigation/manual washout. Review exact catheter, solution, system, order-dependence, complications, local policy, captions and rights before any learner use. Link-only; not approved.'
   },
+
+  {
+    id: 'bmj-ventilator-care-bundle-video-a025',
+    title: 'Care of a Patient on a Ventilator',
+    publisher: 'BMJ Learning',
+    url: 'https://www.youtube.com/watch?v=bV6MShlhO_s',
+    procedureId: 'A-025',
+    track: 'Advanced',
+    population: 'Adult intensive-care patient; nurse-led ventilator care-bundle demonstration',
+    status: 'editorial_review_required',
+    note: 'BMJ describes an intensive-care nurse demonstrating a ventilator care bundle. Practical nursing-care lead, not a complete invasive-ventilation competency. Review the entire video for adult scope, current infection-prevention recommendations, oral care, positioning, sedation/delirium elements, device/circuit handling, omissions and local policy. Published 2021; link-only. No rehosting, embedding or learner approval until clinical, accessibility and rights review.'
+  },
+  {
+    id: 'ana-ventilator-alarms-assessment-troubleshooting-a025',
+    title: 'Ventilator Alarms',
+    publisher: 'American Nurses Association; presented by an AACN critical-care clinical practice specialist',
+    url: 'https://www.youtube.com/watch?v=7NUpHC88A1U',
+    procedureId: 'A-025',
+    track: 'Advanced',
+    population: 'Adult critical-care nursing education; ventilated patient alarm scenarios',
+    status: 'editorial_review_required',
+    note: 'Fourteen-minute practical alarm-assessment resource covering apnea, high-pressure, low-pressure/low-minute-ventilation and suction-related troubleshooting. Review full video against current ventilator models, patient-first assessment, local RN/RT/provider responsibilities and escalation. Published 2021; alarm limits and ventilator settings must not be copied as universal values. Link-only; no reuse rights established.'
+  },
 ];
