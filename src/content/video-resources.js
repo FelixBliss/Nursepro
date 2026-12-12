@@ -703,4 +703,62 @@ export const videoResourceCandidates = [
     note: 'Manufacturer education page links practical adult-provider vignettes including preparation, proximal-humerus site identification/insertion and dressing application. Confirm the current video files and exact Arrow EZ-IO model/IFU, credentialing and local emergency pathway. Device-specific only; video must be paired with manikin practice and direct-observation competency. Verify permissions before reuse or embedding.'
   },
 
+
+  // Advanced airway and ventilation batch: research leads only, not approved demonstrations.
+  {
+    id: 'nursing-laboratory-center-closed-ett-suction-a020',
+    title: 'How to Use Closed Suction — Endotracheal Tube Demonstration',
+    publisher: 'Nursing Laboratory Center Official',
+    url: 'https://www.youtube.com/watch?v=FMxxjFEHVro',
+    procedureId: 'A-020',
+    track: 'Advanced',
+    population: 'Adult ETT simulation demonstration; creator/institutional context requires verification',
+    status: 'editorial_review_required',
+    note: '2025 practical demonstration describes closed suction on an endotracheal tube. Review full content, presenter credentials, exact closed-suction catheter system and current AARC/facility policy. A 2025 content-analysis study found variable quality among online airway-suction training videos, so this is a low-confidence research lead only. No reuse rights established.'
+  },
+  {
+    id: 'leveluprn-tracheostomy-care-a021',
+    title: 'Tracheostomy Care and Suctioning — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/18-tracheostomy-care-suctioning',
+    procedureId: 'A-021',
+    track: 'Advanced',
+    population: 'Adult nursing education; US educational context',
+    status: 'editorial_review_required',
+    note: 'Practical video includes stoma/site care, inner-cannula care and associated suction demonstration. The resource page was updated September 2025. Review the complete video against the exact tracheostomy model, disposable/reusable inner-cannula design, local specialist plan and current policy. Do not transfer its suction segment to A-020 ETT suction. No reuse rights established.'
+  },
+  {
+    id: 'leveluprn-tracheostomy-suction-a022',
+    title: 'Tracheostomy Care and Suctioning — Tracheostomy Suction Segment',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/18-tracheostomy-care-suctioning',
+    procedureId: 'A-022',
+    track: 'Advanced',
+    population: 'Adult nursing education; US educational context',
+    status: 'editorial_review_required',
+    note: 'Same complete practical resource as the A-021 entry, specifically flagged for its tracheostomy suction segment. Review indication, device compatibility, monitoring and exact local suction protocol. It is not an ETT suction demonstration and must not be treated as a separate video asset or proof of competency. No reuse rights established.'
+  },
+  {
+    id: 'ntsp-tracheostomy-tube-change-a023',
+    title: 'Changing a Tracheostomy Tube (and Cleaning Stoma)',
+    publisher: 'National Tracheostomy Safety Project',
+    url: 'https://www.youtube.com/watch?v=uDQmMQ9oF_g',
+    procedureId: 'A-023',
+    track: 'Advanced',
+    population: 'Adult tracheostomy; planned tube-change education',
+    status: 'editorial_review_required',
+    note: 'NTSP practical video demonstrates a planned tracheostomy tube change and stoma care. The publisher warns that unexpected changes and early changes after tracheostomy formation can be problematic. Not a first-change or emergency-change authorization. Match exact tube design, patient-specific rescue plan and local credentialing; no reuse rights established.'
+  },
+  {
+    id: 'west-yorkshire-niv-cpap-setup-a024',
+    title: 'How to Set Up a Non-Invasive Ventilation (NIV) Machine for CPAP',
+    publisher: 'West Yorkshire Health and Care Partnership',
+    url: 'https://www.youtube.com/watch?v=FzaEpd6MvIw',
+    procedureId: 'A-024',
+    track: 'Advanced',
+    population: 'Nurse-led adult NIV equipment training; Nippy3/Nippy4/V60 examples',
+    status: 'editorial_review_required',
+    note: 'Nurse-led practical setup demonstration published in 2020 and naming specific NIV machines. It is a CPAP setup lead, not a universal NIV prescription or titration guide. Review against the exact local ventilator/interface IFUs, current respiratory policy, prescribed plan, alarm and escalation pathway. COVID-era context and reuse rights require review.'
+  },
+
 ];
