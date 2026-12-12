@@ -667,7 +667,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B030-CONFLICT-01', topic: 'Repositioning interval, position, staffing and handling aids', sources: ['international-pressure-injury-guideline-4e-2026', 'rnao-pressure-injury-management-4e-2024'], resolution: 'Use individualized care plan and local safe patient-handling policy; no universal interval or one-person handling authorization.', blocksPublication: true }],
     proposedSections: ['Care-plan review and risk assessment', 'Staffing/equipment selection', 'Patient-specific repositioning demonstration', 'Skin/comfort reassessment', 'Documentation and escalation'],
-    videoCandidateIds: ['enfermagem-total-repositioning-b030', 'rnao-western-nsw-repositioning-b030', 'ttsh-bed-mobility-b030', 'wounds-africa-repositioning-b030'],
+    videoCandidateIds: ['homerton-moving-handling-practical-b030', 'enfermagem-total-repositioning-b030', 'rnao-western-nsw-repositioning-b030', 'ttsh-bed-mobility-b030', 'wounds-africa-repositioning-b030'],
     releaseRequirements: ['Individualized care plan and facility safe-handling policy verified', 'Handling aids/staffing requirements mapped', 'Wound/rehab/IPC reviewer recorded', 'Practical video matched to equipment and patient risk', 'Competency checklist approved', 'Governed facility profile active']
   },
 
