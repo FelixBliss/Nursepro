@@ -150,7 +150,7 @@ export const advancedDraftProcedures = [
   makeDraft({
     id:'A-025',title:'Adult invasive mechanical ventilation monitoring and nursing care',
     outcomes:['Identify ventilator model, prescribed mode/settings, airway device and patient plan.', 'Perform a systematic patient-airway-circuit-ventilator assessment.', 'Respond to alarms with immediate patient assessment and authorized escalation.', 'Recognize disconnection, obstruction, accidental extubation and ventilator failure.'],
-    claims:['Patient-ventilator assessment and alarm response require current specialist guidance and exact ventilator familiarity.','Ventilator prescription and independent setting changes are outside this learning object's general nursing scope.'],
+    claims:['Patient-ventilator assessment and alarm response require current specialist guidance and exact ventilator familiarity.','Ventilator prescription and independent setting changes are outside this learning object general nursing scope.'],
     conflict:{topic:'Ventilator model, prescribed settings, alarm limits and nursing authority',sourceIds:['aarc-patient-ventilator-assessment-2024'],resolution:'No sufficiently reviewed standalone practical nursing-care video is approved. Commission an exact-device simulation; all settings and limits remain prescriber/facility controlled.'},
     sections:['Device and prescription identification','Patient-airway-circuit-ventilator assessment','Alarm response and circuit safety','Documentation and escalation'],
     reviewer:'Critical-care/ventilation specialist'
@@ -159,7 +159,7 @@ export const advancedDraftProcedures = [
     id:'A-026',title:'Adult advanced life support',
     outcomes:['Identify the selected current resuscitation-council algorithm and adult population boundary.', 'Demonstrate role-specific team actions in multidisciplinary manikin simulation.', 'Use closed-loop communication, role allocation and event documentation.', 'Participate in post-event handover, equipment readiness and debrief.'],
     claims:['Adult ALS actions must follow one explicitly selected current council algorithm and local team governance.','ALS competence requires current instructor-led simulation and role-specific assessment.'],
-    conflict:{topic:'Different resuscitation-council algorithms and local role authorization',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025','rcuk-adult-als-guideline-2025'],resolution:'Do not synthesize AHA, ERC/RCUK or other algorithms. Select the jurisdiction's current authority and keep medication, shock and airway details tied to that version.'},
+    conflict:{topic:'Different resuscitation-council algorithms and local role authorization',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025','rcuk-adult-als-guideline-2025'],resolution:'Do not synthesize AHA, ERC/RCUK or other algorithms. Select the current authority for the jurisdiction and keep medication, shock and airway details tied to that version.'},
     sections:['Algorithm and role selection','Team preparation and communication','Scenario-based adult simulation','Post-event care and debrief'],
     reviewer:'Resuscitation medical lead and instructor'
   }),
@@ -173,7 +173,7 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-028',title:'Adult synchronized cardioversion assistance and monitoring',
-    outcomes:['Distinguish synchronized cardioversion from unsynchronized defibrillation and pacing.', 'Prepare monitoring and exact device under the responsible clinician's direction.', 'Verify synchronization mode only as authorized and device-specific.', 'Monitor response and recognize synchronization failure, deterioration and complications.'],
+    outcomes:['Distinguish synchronized cardioversion from unsynchronized defibrillation and pacing.', 'Prepare monitoring and exact device under direction from the responsible clinician.', 'Verify synchronization mode only as authorized and device-specific.', 'Monitor response and recognize synchronization failure, deterioration and complications.'],
     claims:['Synchronized cardioversion requires exact-device mode verification and current clinical authorization.','Sedation, energy selection and treatment decisions must follow local medical and medication governance.'],
     conflict:{topic:'Synchronization controls, sedation and treatment authority',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'Use the exact monitor/defibrillator IFU and selected council algorithm; do not extrapolate controls or settings between devices.'},
     sections:['Indication and team roles','Device synchronization verification','Monitoring and supervised simulation','Post-procedure observation and escalation'],
