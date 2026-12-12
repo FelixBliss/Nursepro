@@ -56,6 +56,17 @@ test('A-001 through A-013 link only existing, procedure-matched practical video 
   }
 });
 
+test('B-004 links only to its registered practical sharps-safety candidate', () => {
+  const draft = getDraftProcedure('B-004');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, ['hssc-needle-stick-injury-prevention-disposal-b004']);
+  for (const candidateId of draft.videoCandidateIds) {
+    assert.ok(candidates.has(candidateId), `B-004 missing video candidate: ${candidateId}`);
+    assert.equal(candidates.get(candidateId).procedureId, 'B-004');
+    assert.equal(candidates.get(candidateId).status, 'editorial_review_required');
+  }
+});
+
 test('B-001 draft remains separate from learner-published procedures', () => {
   const draft = getDraftProcedure('B-001');
   assert.ok(draft);
