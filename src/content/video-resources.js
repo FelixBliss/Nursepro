@@ -1102,4 +1102,16 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Publisher description explicitly identifies a clinical skills demonstration covering safe handling and disposal of needles, needlestick prevention, immediate actions after injury and infection-control precautions. Published 2026-09-02. Full footage, language/captions, actual demonstration quality, device types, container instructions and clinical accuracy have not yet been independently reviewed. India training context; do not transfer local waste colour/fill rules or exposure pathway internationally. External link only; rights, accessibility and reuse/embedding permissions unverified.'
   },
+
+  {
+    id: 'openrn-accessing-implantable-port-a004',
+    title: 'Nursing Skills Demonstrations: Accessing an Implantable Port',
+    publisher: 'WisTech Open / Open RN — Chippewa Valley Technical College',
+    url: 'https://www.youtube.com/watch?v=BGOTSPZdFdE',
+    procedureId: 'A-004',
+    track: 'Advanced',
+    population: 'Nursing skills instructor demonstration; intended adult nursing context, confirm complete video scope before use',
+    status: 'editorial_review_required',
+    note: 'Publisher identifies an instructor demonstration of the Open RN Advanced Skills procedure and states CC BY 4.0 licensing, with attribution to Chippewa Valley Technical College (2023-01-05). Strong practical nursing demonstration candidate. Full footage still requires review for sterile technique, non-coring needle and port-model scope, site antisepsis, blood return/patency assessment, flushing/locking, dressing, de-access, complications and alignment with current local policy/IFUs. CC BY 4.0 is stated for the video; verify attribution, any third-party elements, exact license notice and permitted adaptations before use. External link only pending clinical/accessibility review.'
+  },
 ];
