@@ -1151,7 +1151,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A002-C01', claim: 'Ultrasound-guided peripheral IV access requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["ase-ultrasound-vascular-cannulation-2025","ncbi-ultrasound-guided-iv-access-2025","who-peripheral-intravascular-catheter-guideline-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A002-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["ase-ultrasound-vascular-cannulation-2025","ncbi-ultrasound-guided-iv-access-2025","who-peripheral-intravascular-catheter-guideline-2024"], resolution: 'Credentialing, permitted vessels, training cases, probe/sterile gel requirements, equipment and failed-access escalation are local; basic cannulation authorization is insufficient.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['clarius-ultrasound-guided-iv-placement-a002','practical-anesthesia-us-guided-iv-out-of-plane-a002'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
