@@ -8,9 +8,9 @@
 
 | Track | Procedures | Procedures with at least one mapped video candidate | Candidate coverage | Procedures with no mapped candidate |
 |---|---:|---:|---:|---:|
-| Basic | 60 | 50 | 83.3% | 10 |
+| Basic | 60 | 51 | 85.0% | 9 |
 | Advanced | 40 | 40 | 100.0% | 0 |
-| **Total** | **100** | **90** | **90.0%** | **10** |
+| **Total** | **100** | **91** | **91.0%** | **9** |
 
 A mapped candidate is only a research lead. It does not mean the video has been fully watched, clinically approved, checked against the intended population and exact device, caption-reviewed, or cleared for embedding/rehosting. All current external video candidates remain `editorial_review_required` and link-only.
 
@@ -18,7 +18,6 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 - B-015 — Adult body weight measurement
 - B-016 — Adult height measurement
-- B-034 — Basic wound assessment and documentation
 - B-036 — Application of a basic protective bandage
 - B-042 — Adult falls assessment using a locally approved pathway
 - B-043 — Application of an individualized falls-prevention care plan
@@ -32,7 +31,7 @@ A mapped candidate is only a research lead. It does not mean the video has been 
 
 ## Priority order for closing gaps
 
-1. **Remaining Basic gaps:** prioritize B-034/B-036 wound and bandage skills, B-042/B-043 falls assessment/planning, B-046/B-047 respiratory treatment/coaching, B-054 otic medication administration, B-058 peripheral IV site assessment, and B-015/B-016 measurements. Match each demonstration to population, device and local policy.
+1. **Remaining Basic gaps:** prioritize B-036 protective bandaging, B-042/B-043 falls assessment/planning, B-046/B-047 respiratory treatment/coaching, B-054 otic medication administration, B-058 peripheral IV site assessment, and B-015/B-016 measurements. Match each demonstration to population, device and local policy.
 2. **High-risk mapped candidates still requiring full review:** A-002 ultrasound-guided IV access; A-004 implanted port; A-005 PICC care; A-006 arterial-line monitoring; A-007 ABG sampling; A-008 blood-culture collection; A-018 intubation assistance; A-019 ETT care; A-025 invasive ventilation; A-026 ALS; A-035 continuous bladder irrigation; A-037 NG position verification; and B-060 BLS/AED. Candidate mapping does not close clinical approval, accessibility, rights or competency gates.
 
 ## Vertical practical-video production requirement
@@ -60,7 +59,7 @@ For Nursepro-produced practical demonstrations, the target format is **9:16 port
 
 ## Current release decision
 
-- Mapped candidate coverage: **90/100 procedures**.
+- Mapped candidate coverage: **91/100 procedures**.
 - Fully clinically approved videos: **0**.
 - Rights-cleared learner embeds: **0**.
 - All remaining gaps are explicit and must not be filled with unrelated, outdated, paediatric-only or non-practical resources.
