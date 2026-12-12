@@ -49,6 +49,7 @@ test('A-001 through A-013 link only existing, procedure-matched practical video 
     'A-009': ['leveluprn-blood-transfusion-practical-a009', 'shot-pretransfusion-check-video-a009'],
     'A-010': ['medone-bd-alaris-8110-syringe-pump-a010'],
     'A-011': ['leveluprn-iv-push-medication-a011', 'ucl-clinical-skills-iv-antibiotic-preparation-a011'],
+    'A-012': ['gloucestershire-noradrenaline-setup-titration-a012'],
     'A-013': ['teleflex-arrow-ezio-clinical-vignettes-a013']
   };
   for (let number = 1; number <= 13; number += 1) {
@@ -379,4 +380,26 @@ test('A-011 maps practical IV-push and IV-antibiotic preparation leads and remai
     for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `A-011 missing source: ${sourceId}`);
   }
   assert.equal(governedProcedures.some(item => item.id === 'A-011'), false);
+});
+
+test('A-012 maps the Trust-specific noradrenaline setup/titration demonstration and remains locked', () => {
+  const draft = getDraftProcedure('A-012');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = ['gloucestershire-noradrenaline-setup-titration-a012'];
+  assert.deepEqual(draft.videoCandidateIds, expected);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  for (const id of expected) {
+    assert.ok(candidates.has(id), `Missing A-012 candidate: ${id}`);
+    assert.equal(candidates.get(id).procedureId, 'A-012');
+    assert.equal(candidates.get(id).status, 'editorial_review_required');
+  }
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  for (const claim of draft.evidenceClaims) {
+    for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `A-012 missing source: ${sourceId}`);
+  }
+  assert.equal(governedProcedures.some(item => item.id === 'A-012'), false);
 });
