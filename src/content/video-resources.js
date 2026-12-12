@@ -3,6 +3,29 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'leveluprn-blood-transfusion-practical-a009',
+    title: 'Blood Transfusion — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=Qs6P8vv0R_c',
+    procedureId: 'A-009',
+    track: 'Advanced',
+    population: 'Nursing clinical-skills education; adult population and exact component workflows require full-video verification',
+    status: 'editorial_review_required',
+    note: 'Publisher description states that the presenters demonstrate how to administer blood to a patient. This is the strongest broad hands-on candidate located in this research pass, but the complete footage, component types, bedside identification sequence, equipment, observations, reaction response, currency and clinical accuracy have not been independently reviewed. Do not copy rates, observation intervals, compatibility rules or numerical thresholds without jurisdiction/facility approval. External link only; reuse, captions and accessibility rights remain unverified.'
+  },
+  {
+    id: 'shot-pretransfusion-check-video-a009',
+    title: 'Pre-administration Blood Component Checking Process',
+    publisher: 'Serious Hazards of Transfusion (SHOT), United Kingdom',
+    url: 'https://www.shotuk.org/resources/pre-administration-blood-component-checking-process/',
+    procedureId: 'A-009',
+    track: 'Advanced',
+    population: 'Healthcare professionals; UK haemovigilance resource, intended population and exact check method require full review',
+    status: 'editorial_review_required',
+    note: 'SHOT describes this as a video highlighting the final bedside pre-administration blood-component check. It is a focused adjunct to a full practical administration demonstration, not a complete transfusion procedure. Verify the current UK checking requirements, patient-identification method, component label fields, access, captions and reuse rights; do not export the UK workflow as a universal rule. External link only.'
+  },
+
+  {
     id: 'icu-nurse-ett-care-demonstration-a019',
     title: 'ET Tube Care | Endotracheal Tube Nursing Care',
     publisher: 'ICU Nurse',
