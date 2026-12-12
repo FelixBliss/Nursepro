@@ -334,3 +334,14 @@ Evidence mapped to BTS/TSANZ adult oxygen guidance, NICE/BTS asthma guidance, GI
 Practical video candidates include an independent educator's oxygen device setup demonstration; EUFOREA peak-flow demonstration; WisTech Open/Chippewa Valley Technical College 12-lead ECG acquisition (CC BY 4.0 attribution reported by Open RN); Level Up RN and FOAMfrat electrode-placement tutorials; and CDC NPIN patient-facing sputum collection videos. No generic nebulizer or incentive-spirometry video has been selected yet because an exact device/clinical match has not been verified.
 
 No universal oxygen target/flow, nebulized medication/dose/dilution/gas/duration, incentive-spirometry indication/repetition target, peak-flow threshold, ECG interpretation or sputum amount/transport schedule is approved.
+
+
+## Basic content drafting — B-051–B-060 (12 December 2026)
+
+See [Basic Procedures Draft Content Batch 09](./drafts/basic-B-051-to-B-060-medication-vascular-bls.md) for oral/topical/ophthalmic/otic medication administration, SC/IM injections, routine venepuncture, PIV site assessment/removal and adult BLS/AED.
+
+Evidence mapping includes NMC medication proficiency and professional standards, WHO medication safety, CDC safe injection guidance, CLSI/WHO phlebotomy references, WHO/CDC/Australian PIV standards, and 2025 AHA/ERC/Resuscitation Council UK adult BLS sources.
+
+Practical video candidates include RegisteredNurseRN's 2026 medication-administration compilation (route-specific segments), Level Up RN injection skills, a 2026 IM demonstration, Northern Ireland CEC adult venepuncture training and an Open RN/NCBI peripheral-IV removal reference. No current adult otic, PIV-site-assessment or official BLS/AED skills video has been approved as a candidate yet; BLS must include manikin/AED practice and feedback, not video-only learning.
+
+All medication/invasive/resuscitation records remain unavailable pending jurisdictional scope, valid order/authorization, exact product/device information, pharmacy/clinical review, local laboratory and resuscitation standards, and direct-observation competency validation.
