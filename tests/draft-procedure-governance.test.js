@@ -39,6 +39,7 @@ test('A-001 through A-013 link only existing, procedure-matched practical video 
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
   const expected = {
     'A-001': ['leveluprn-peripheral-iv-cannulation-a001', 'registerednurserern-peripheral-iv-cannulation-a001'],
+    'A-002': ['clarius-ultrasound-guided-iv-placement-a002', 'practical-anesthesia-us-guided-iv-out-of-plane-a002'],
     'A-003': ['jove-cvad-dressing-change-a003'],
     'A-010': ['medone-bd-alaris-8110-syringe-pump-a010'],
     'A-013': ['teleflex-arrow-ezio-clinical-vignettes-a013']
