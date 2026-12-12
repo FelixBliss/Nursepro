@@ -965,4 +965,27 @@ export const videoResourceCandidates = [
     note: '2024–2027 NHS application guide includes an accompanying practical video link. Review the full linked demonstration and exact RENASYS model/consumables; prescribed therapy settings and wound-specific suitability remain specialist decisions. The guide includes escalation cautions that must be checked against current local policy.'
   },
 
+
+  {
+    id: 'leveluprn-ng-tube-pH-placement-check-a037',
+    title: 'NG Tube Insertion and Removal: Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=ypFP_vW5cNg',
+    procedureId: 'A-037',
+    track: 'Advanced',
+    population: 'Adult nursing education; broad insertion/removal demonstration',
+    status: 'editorial_review_required',
+    note: 'External research lead only. Video description includes gastric aspirate/pH checking within a broader insertion/removal demonstration. Published 2022; not a standalone current NG position-verification competency. Review full footage against each jurisdiction policy; do not adopt its pH threshold or technique universally. No embedding, rehosting or learner approval; rights clearance required.'
+  },
+  {
+    id: 'chss-ng-position-confirmation-safety-video-a037',
+    title: 'Nasogastric tube misplacement: continuing risk of death and severe harm',
+    publisher: 'NHS Improvement / CHSS eLearning',
+    url: 'https://www.chsselearning.org.uk/advancing-modules/feeding-hydration-and-nutrition-following-stroke/case-2-bill/confirmation-of-position-of-ng-tube/',
+    procedureId: 'A-037',
+    track: 'Advanced',
+    population: 'Adult stroke-care learning context; full video suitability unverified',
+    status: 'editorial_review_required',
+    note: 'External safety-learning resource linked from a stroke-care eLearning module. Useful for the confirmation safety gate and misplacement risk, but not yet verified as a hands-on demonstration. Review the full video and underlying NHS alert; do not treat legacy pH wording as universal. Link-only pending clinical and rights review.'
+  },
 ];
