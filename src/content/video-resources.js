@@ -3,6 +3,18 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'nurse-niezl-vip-assessment-b058',
+    title: 'Visual Infusion Phlebitis (VIP) Assessment Part 1: NMC OSCE',
+    publisher: 'Nurse Niezl (independent nursing education channel)',
+    url: 'https://www.youtube.com/watch?v=Ucm0fzlnre4',
+    procedureId: 'B-058',
+    track: 'Basic',
+    population: 'Nursing learners; adult applicability and patient/simulation context require full review',
+    status: 'editorial_review_required',
+    note: 'Published approximately 2023; practical OSCE demonstration focused on visual infusion phlebitis (VIP) assessment. Useful as a candidate for the bedside observation/scoring component only. The specific VIP score, thresholds, actions, documentation and any IV flushing shown must not be treated as universal or automatically adopted. Confirm adult applicability, full video content, assessment tool equivalence, local policy, patient consent/privacy, captions and rights. Do not use the flushing component to teach B-058; flushing/access is separately authorized. External link only.'
+  },
+
+  {
     id: 'rcn-safe-soft-bandaging-b036',
     title: 'Mastering Safe Soft Bandaging',
     publisher: 'Royal College of Nursing (RCN), United Kingdom',
