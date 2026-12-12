@@ -1114,4 +1114,16 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Publisher identifies an instructor demonstration of the Open RN Advanced Skills procedure and states CC BY 4.0 licensing, with attribution to Chippewa Valley Technical College (2023-01-05). Strong practical nursing demonstration candidate. Full footage still requires review for sterile technique, non-coring needle and port-model scope, site antisepsis, blood return/patency assessment, flushing/locking, dressing, de-access, complications and alignment with current local policy/IFUs. CC BY 4.0 is stated for the video; verify attribution, any third-party elements, exact license notice and permitted adaptations before use. External link only pending clinical/accessibility review.'
   },
+
+  {
+    id: 'vygon-picc-midline-dressing-flushing-a005',
+    title: 'PICC and Midline Dressing and Flushing',
+    publisher: 'Vygon UK Ltd',
+    url: 'https://vimeo.com/410970240',
+    procedureId: 'A-005',
+    track: 'Advanced',
+    population: 'Healthcare professional training; PICC and midline populations are both named. Adult-only scope must be verified in the complete video.',
+    status: 'editorial_review_required',
+    note: 'Vygon UK describes this as a clinician-facing demonstration of PICC and midline dressing and flushing. Direct practical fit for the dressing/maintenance subsection, but it combines two device classes and does not establish that every step applies to all PICCs. Confirm exact catheter/connector/securement products, aseptic technique, hub disinfection, dressing products, flushing/locking, adult scope, captions, full video and local policy. Manufacturer material is product-specific; no universal parameters or cross-device authorization implied. External link only; reuse/embedding rights unverified.'
+  },
 ];
