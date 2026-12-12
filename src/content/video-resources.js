@@ -988,4 +988,16 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'External safety-learning resource linked from a stroke-care eLearning module. Useful for the confirmation safety gate and misplacement risk, but not yet verified as a hands-on demonstration. Review the full video and underlying NHS alert; do not treat legacy pH wording as universal. Link-only pending clinical and rights review.'
   },
+
+  {
+    id: 'ctmf-continuous-bladder-irrigation-a035',
+    title: 'Continuous Bladder Irrigation (CBI)',
+    publisher: 'CTMF Professional Development',
+    url: 'https://www.youtube.com/watch?v=g75hcjAaAbk',
+    procedureId: 'A-035',
+    track: 'Advanced',
+    population: 'Adult CBI context requires full verification',
+    status: 'editorial_review_required',
+    note: 'Published 2025-03-05. The publisher description says this demonstrates continuous bladder irrigation and troubleshooting. This is only a candidate for the CBI subsection of A-035; it does not cover or authorize intermittent irrigation/manual washout. Review exact catheter, solution, system, order-dependence, complications, local policy, captions and rights before any learner use. Link-only; not approved.'
+  },
 ];
