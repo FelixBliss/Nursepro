@@ -3,6 +3,29 @@
 // instructions until clinical equivalence, rights, captions and local policy have been checked.
 export const videoResourceCandidates = [
   {
+    id: 'registerednurserern-incentive-spirometry-b047',
+    title: 'Incentive Spirometry (Spirometer) Demonstration Instruction | Incentive Spirometer Procedure',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=pZxq6oroGhk',
+    procedureId: 'B-047',
+    track: 'Basic',
+    population: 'Nursing learners and patients; adult ward applicability requires full clinical review',
+    status: 'editorial_review_required',
+    note: 'Published 2016-10-18. Step-by-step demonstration of incentive spirometer use; description explicitly frames it as relevant to both patients and nurses, including perioperative education. Strong practical technique candidate, but not a complete nursing coaching/monitoring workflow. Review exact device, individualized target setting, patient return demonstration, pain/tolerance, monitoring, documentation, clinical indication and rights. External link only; no reuse rights inferred.'
+  },
+  {
+    id: 'archer-review-incentive-spirometry-b047',
+    title: 'Nursing Clinical Skill: Incentive Spirometer',
+    publisher: 'Archer Review NCLEX, USMLE, TEAS7, and FNP',
+    url: 'https://www.youtube.com/watch?v=VhgSgXAdGzk',
+    procedureId: 'B-047',
+    track: 'Basic',
+    population: 'Nursing learners; adult postoperative/bed-rest context described; exact demonstration context requires full review',
+    status: 'editorial_review_required',
+    note: 'Published 2025-02-07. Nursing clinical skill video describing the device as a practical respiratory-care skill for postoperative or bed-rest patients and emphasizing nurse coaching and progress tracking. Full footage, device model, return-demonstration workflow, patient-specific targets, reassessment, captions and rights require review. External link only.'
+  },
+
+  {
     id: 'openrn-ear-drops-administration-b054',
     title: 'Nursing Skills Demonstrations: Ear Drops Administration',
     publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN Project',
