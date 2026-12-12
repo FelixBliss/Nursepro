@@ -345,3 +345,14 @@ Evidence mapping includes NMC medication proficiency and professional standards,
 Practical video candidates include RegisteredNurseRN's 2026 medication-administration compilation (route-specific segments), Level Up RN injection skills, a 2026 IM demonstration, Northern Ireland CEC adult venepuncture training and an Open RN/NCBI peripheral-IV removal reference. No current adult otic, PIV-site-assessment or official BLS/AED skills video has been approved as a candidate yet; BLS must include manikin/AED practice and feedback, not video-only learning.
 
 All medication/invasive/resuscitation records remain unavailable pending jurisdictional scope, valid order/authorization, exact product/device information, pharmacy/clinical review, local laboratory and resuscitation standards, and direct-observation competency validation.
+
+
+## Advanced content drafting — A-001–A-013 (12 December 2026)
+
+See [Advanced Procedures Draft Content Batch 01](./drafts/advanced-A-001-to-A-013-vascular-access-infusion.md) for peripheral and ultrasound-guided IV access, CVC/port/PICC maintenance, arterial-line monitoring and ABG sampling, blood cultures, transfusion, infusion devices, IV/high-alert medication and IO access.
+
+Evidence mapping includes WHO/CDC/ACSQHC/Queensland vascular access standards, ultrasound-guided access sources, APIC/CDC central-line guidance, oncology vascular-access consensus, adult haemodynamic monitoring references, ANZ/RS arterial blood gas guidance, CDC/WHO/ASM blood culture standards, Ghana/NICE/BSH transfusion references, FDA/ISMP infusion-device safety, NMC/WHO medication safety and ENA/NCBI/AHA IO guidance.
+
+**Practical video status:** no video has been promoted to a candidate yet. These are high-risk, device- and role-specific procedures. Next research step is to locate manufacturer, national health-service or professional-society practical demonstrations for exact devices and policies; each will remain editorial-review-required until reviewed in full and reuse rights are confirmed.
+
+All 13 records remain draft-only and unavailable. No insertion sequence, flush/lock solution, medication dose/concentration/rate/compatibility, monitoring interval, threshold or troubleshooting action is approved.
