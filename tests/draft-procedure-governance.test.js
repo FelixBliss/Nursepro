@@ -34,6 +34,27 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
   assert.equal(advancedDraftProcedures.length, 27);
 });
 
+
+test('A-001 through A-013 link only existing, procedure-matched practical video leads', () => {
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  const expected = {
+    'A-001': ['leveluprn-peripheral-iv-cannulation-a001', 'registerednurserern-peripheral-iv-cannulation-a001'],
+    'A-003': ['jove-cvad-dressing-change-a003'],
+    'A-010': ['medone-bd-alaris-8110-syringe-pump-a010'],
+    'A-013': ['teleflex-arrow-ezio-clinical-vignettes-a013']
+  };
+  for (let number = 1; number <= 13; number += 1) {
+    const id = `A-${String(number).padStart(3, '0')}`;
+    const draft = getDraftProcedure(id);
+    assert.ok(draft, `Missing draft ${id}`);
+    for (const candidateId of draft.videoCandidateIds) {
+      assert.ok(candidates.has(candidateId), `${id} references unknown video ${candidateId}`);
+      assert.equal(candidates.get(candidateId).procedureId, id, `${candidateId} is mapped to the wrong procedure`);
+    }
+    assert.deepEqual(draft.videoCandidateIds, expected[id] || [], `${id} video lead mapping changed without review`);
+  }
+});
+
 test('B-001 draft remains separate from learner-published procedures', () => {
   const draft = getDraftProcedure('B-001');
   assert.ok(draft);

@@ -1136,7 +1136,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A001-C01', claim: 'Peripheral IV cannulation requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["who-peripheral-intravascular-catheter-guideline-2024","cdc-intravascular-catheter-infection-prevention","acsqhc-pivc-clinical-care-standard-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A001-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["who-peripheral-intravascular-catheter-guideline-2024","cdc-intravascular-catheter-infection-prevention","acsqhc-pivc-clinical-care-standard-2024"], resolution: 'Authorized roles, indications, site restrictions, device size, attempts, securement, flush/lock and dwell/removal criteria are local/device-specific.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['leveluprn-peripheral-iv-cannulation-a001', 'registerednurserern-peripheral-iv-cannulation-a001'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
@@ -1166,7 +1166,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A003-C01', claim: 'Central venous catheter dressing and maintenance requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["cdc-intravascular-catheter-prevention-summary-2024","apic-adult-cabsi-implementation-guide-2025","who-intravascular-catheter-bsi-guidelines-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A003-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["cdc-intravascular-catheter-prevention-summary-2024","apic-adult-cabsi-implementation-guide-2025","who-intravascular-catheter-bsi-guidelines-2024"], resolution: 'Catheter categories, dressing, antiseptic compatibility, connector disinfection, access, flush/lock and change criteria vary by device and facility.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['jove-cvad-dressing-change-a003'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
@@ -1271,7 +1271,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A010-C01', claim: 'Management of infusion devices and syringe drivers requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["fda-infusion-pump-risk-reduction-clinicians","ismp-targeted-medication-safety-best-practices-2024","who-medication-without-harm-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A010-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["fda-infusion-pump-risk-reduction-clinicians","ismp-targeted-medication-safety-best-practices-2024","who-medication-without-harm-2024"], resolution: 'Pump library, concentrations, limits, loading, alarm handling, maintenance and user authorization are model/facility-specific.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['medone-bd-alaris-8110-syringe-pump-a010'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
   {
@@ -1316,7 +1316,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'A013-C01', claim: 'Intraosseous vascular access in an authorized emergency role requires role-specific authorization, device-specific practice, supervised competency and local escalation governance.', sourceIds: ["ena-ins-io-nurse-position-paper-2025","ncbi-intraosseous-vascular-access-2025","aha-adult-als-guideline-2025"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'A013-CONFLICT-01', topic: 'Authorization, device-specific parameters and local governance', sources: ["ena-ins-io-nurse-position-paper-2025","ncbi-intraosseous-vascular-access-2025","aha-adult-als-guideline-2025"], resolution: 'Device, permitted sites, age/weight limits, contraindications and post-access management are manufacturer/guideline-specific; no use outside credentialed emergency role.', blocksPublication: true }],
     proposedSections: ['Indication and authorization', 'Patient/device risk assessment', 'Device-specific supervised competency', 'Monitoring and documentation', 'Complication response and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['teleflex-arrow-ezio-clinical-vignettes-a013'],
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
 
