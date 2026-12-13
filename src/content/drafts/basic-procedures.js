@@ -749,11 +749,51 @@ export const draftProcedures = [
     contentStatus: 'draft',
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Obtain consent and preserve privacy and dignity during intimate care.","Use locally approved products and infection-prevention measures for external hygiene.","Recognize skin concerns and document/report findings within role."],
-    evidenceClaims: [{ id: 'B033-C01', claim: 'Routine external perineal hygiene must remain separate from catheter-specific meatal care and specialist genital/wound pathways.', sourceIds: ["nmc-standards-proficiency-nurses-2024","who-standard-precautions-2022","ghana-moh-ipc-policy-2015"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B033-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["nmc-standards-proficiency-nurses-2024","who-standard-precautions-2022","ghana-moh-ipc-policy-2015"], resolution: 'Chaperone, product, cleansing method, documentation and safeguarding pathways are local; routine hygiene excludes catheter insertion/removal, internal cleansing and wound treatment.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["cal-ace-perineal-care-female-b033"],
+    learningOutcomes: ["Explain the purpose and indications for adult external perineal hygiene.","Select appropriate equipment and cleansing products for external genital and perineal care.","Perform anatomy-specific external hygiene while maintaining dignity and preventing cross-contamination.","Apply safety precautions for fragile skin, incontinence and removable foreskin."],
+    workingDraft: {
+      purpose: 'Maintain cleanliness and comfort of the external genital, perineal and perianal skin; remove urine, faeces, sweat and other soiling; reduce moisture-associated skin irritation; and support dignity for adults who need assistance with intimate hygiene.',
+      indications: ['Routine external perineal hygiene as part of personal care.', 'After urinary or faecal incontinence or visible soiling.', 'When illness, reduced mobility, disability or fatigue limits independent cleansing.', 'When assistance is required to cleanse external genital or perianal skin without performing catheter insertion, internal vaginal cleansing or wound treatment.'],
+      equipment: [
+        'Clean gloves and task-appropriate PPE; hand-hygiene supplies.',
+        'Disposable perineal wipes or soft disposable washcloths with a locally approved gentle cleanser; use a separate clean wipe/cloth for each stroke or area.',
+        'Warm water and a basin only when required by the selected cleansing product and local policy.',
+        'Waterproof bed protector or absorbent pad, bath blanket/towel and clean dry towel.',
+        'Waste bag and soiled-linen receptacle.',
+        'Patient-specific barrier product only when indicated by the care plan and approved for the intended skin area.'
+      ],
+      steps: [
+        'Explain the procedure, obtain consent, ask about preferences and any chaperone preference, and encourage the patient to complete any parts of the care independently. Use respectful, anatomy-appropriate language and preserve privacy.',
+        'Prepare the approved cleanser and supplies. Choose a product compatible with the patient’s skin and local policy; do not assume that soap, antiseptic, wipes or a barrier product is suitable for every patient.',
+        'Perform hand hygiene, apply clean gloves and other task-appropriate PPE, place a waterproof pad beneath the perineal area, and position the patient safely. Keep the patient covered and expose only the area being cleaned.',
+        'If urine or faeces is present, remove gross soiling gently with a disposable wipe. Discard the used wipe immediately; do not use it again on another area.',
+        'Clean the external genital area first, working from the least contaminated area toward the more contaminated area. Use a fresh wipe or clean portion of the cloth for every stroke; do not wipe back and forth.',
+        'For a patient with a vulva, gently separate the labia only as needed to clean the external folds. Wipe from the front toward the anus using a single clean stroke each time. Clean the external vulval folds and perineal skin only; do not insert wipes, cloths or cleanser into the vagina.',
+        'For a patient with a penis, gently retract the foreskin only if it moves easily and without pain. Clean the glans starting at the urethral opening and moving outward with a fresh part of the wipe/cloth for each stroke. Rinse if the cleanser requires rinsing, dry gently, and immediately return the foreskin to its normal position. If the foreskin does not retract easily, do not force it.',
+        'Clean the penile shaft, scrotum and surrounding skin folds gently, lifting the scrotum only as needed to reach the folds. Use fresh wipe/cloth surfaces and avoid vigorous rubbing.',
+        'Clean the groin folds and inner thighs using fresh wipes/cloths. Keep the genital and perineal area separate from the anal area; change gloves and perform hand hygiene if they become contaminated or the task sequence requires it under local policy.',
+        'Assist the patient to turn onto the side if needed. Using a new wipe/clean cloth, cleanse the buttocks and perianal area last, moving from the genital/perineal area toward the anus and using a clean surface for each stroke.',
+        'Rinse away cleanser if required by the product instructions. Pat the area dry gently, paying attention to skin folds; do not rub fragile or irritated skin.',
+        'Apply a thin layer of an approved barrier product only when indicated by the patient-specific plan and product instructions. Re-cover and reposition the patient comfortably, dispose of used supplies and linen appropriately, remove gloves and perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'This procedure covers external hygiene only. Do not douche, insert products into the vagina, or perform internal genital cleansing.',
+        'Use a clean wipe/cloth surface for every stroke, work from less contaminated to more contaminated areas, and cleanse the anal area last. Never reuse a soiled wipe or wipe back and forth.',
+        'Do not forcibly retract a foreskin. If it is retracted for cleaning, return it to its normal position immediately after cleaning and drying to reduce the risk of paraphimosis.',
+        'Do not tug, disconnect, flush or manipulate an indwelling urinary catheter during routine perineal hygiene. Catheter insertion, removal, meatal care and catheter-system maintenance are separate procedures governed by local policy.',
+        'Avoid vigorous friction, harsh or perfumed cleansers and unprescribed antiseptics. Follow the product instructions and local policy for rinse-off versus no-rinse products.',
+        'Use barrier products only when indicated and ensure the selected product is appropriate for the intended skin area. Do not apply products to mucosa unless specifically approved for that use.',
+        'Stop if the patient withdraws consent, experiences significant pain or distress, or if bleeding, ulceration, severe skin breakdown or other unexpected findings require a different clinical pathway.',
+        'Escalate significant rash, persistent redness or discolouration, skin breakdown, discharge, swelling, bleeding, severe pain, suspected infection or safeguarding concerns according to local policy.'
+      ]
+    },
+    evidenceClaims: [{ id: 'B033-C01', claim: 'Routine adult perineal hygiene is external cleansing only; it must preserve privacy and consent, use clean one-direction strokes from less contaminated to more contaminated areas, and remain separate from catheter-specific and internal genital procedures.', sourceIds: ['openstax-perineal-care-clinical-nursing-skills','nhghealth-iad-perineal-skin-care-2026','who-standard-precautions-2022','nmc-standards-proficiency-nurses-2024'], status: 'evidence_mapped_local_review_required' }],
+    unresolvedConflicts: [
+      { id: 'B033-CONFLICT-01', topic: 'Cleansing products and rinse requirements', sources: ['nhghealth-iad-perineal-skin-care-2026','perineal-skin-cleanser-evidence-review-2019'], resolution: 'Gentle no-rinse or rinse-off cleansers, soap-and-water approaches and product availability vary. Do not prescribe a universal cleanser, water temperature, frequency or rinse method; follow local policy and product IFU.', blocksPublication: true },
+      { id: 'B033-CONFLICT-02', topic: 'Anatomy-specific technique and foreskin care', sources: ['openstax-perineal-care-clinical-nursing-skills','wistech-openrn-perineal-female-video-2023','wistech-openrn-perineal-male-video-2023'], resolution: 'Vulval and penile/scrotal external care require distinct steps. Do not assume gender from anatomy or anatomy from gender; tailor language, consent and technique to the individual. Foreskin must not be forcibly retracted and must be returned after cleaning.', blocksPublication: true },
+      { id: 'B033-CONFLICT-03', topic: 'Catheter, wound and postpartum care boundaries', sources: ['rcn-catheter-care-2025','openstax-perineal-care-clinical-nursing-skills'], resolution: 'Routine perineal hygiene does not include catheter insertion/removal, catheter-system manipulation, internal vaginal cleansing, postpartum perineal wound care, genital surgery wound care or treatment of established lesions. Refer to the relevant separate pathway.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['wistech-openrn-perineal-female-b033','wistech-openrn-perineal-male-b033','cal-ace-perineal-care-female-b033'],
     releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
