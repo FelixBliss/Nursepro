@@ -1067,18 +1067,60 @@ export const draftProcedures = [
   },
   {
     id: 'B-039',
-    title: 'Assisted adult ambulation',
+    title: 'Assisting an adult to ambulate with an approved mobility aid',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
-    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.2-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Confirm mobility authorization and baseline function before walking.","Assess symptoms, balance, footwear, environment and required aid/assistance.","Monitor tolerance, stop/escalate under local criteria and document."],
-    evidenceClaims: [{ id: 'B039-C01', claim: 'Patient/carer mobility clips supplement but do not replace supervised staff competency.', sourceIds: ["osha-safe-patient-handling-healthcare","nice-ng249-falls-2025","world-falls-guidelines-2022"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B039-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["osha-safe-patient-handling-healthcare","nice-ng249-falls-2025","world-falls-guidelines-2022"], resolution: 'First mobilization after high-risk surgery, acute stroke, unstable patients and specialist gait rehabilitation require separate pathways; no universal distance or vital-sign stop threshold.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["ttsh-mobility-b038-b039"],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    learningOutcomes: ['Follow the current individualized mobility and weight-bearing plan.', 'Assist walking with the prescribed aid and level of support.', 'Recognize intolerance or loss of safe mobility and stop appropriately.'],
+    workingDraft: {
+      purpose: 'Support an adult who is authorized to walk with assistance and/or a prescribed mobility aid, such as a walker or cane, while maintaining safety, dignity and the patient’s planned level of independence.',
+      indications: ['The current mobility plan authorizes walking on the intended surface and identifies the required aid and assistance.', 'The patient needs help to mobilize for routine care, functional activity or a planned mobility goal.', 'The patient is sufficiently stable to attempt the planned walk and can participate within the limits documented in the care plan.'],
+      equipment: ['The current mobility and handling plan, including prescribed weight-bearing status, gait pattern, walking aid, assistance level and intended distance or destination.', 'The prescribed and correctly fitted walking aid: walker/frame, cane or crutches as specified by the plan.', 'Secure, well-fitting non-slip footwear appropriate to the patient and setting.', 'Approved gait/transfer belt only when indicated, not contraindicated and staff are trained to use it.', 'A suitable chair or wheelchair nearby when required by the mobility plan or clinical condition.', 'PPE and hand-hygiene supplies; portable support for oxygen, IV infusions or drainage devices when needed.'],
+      steps: [
+        'Check the current mobility plan before moving the patient. Confirm the prescribed aid, weight-bearing status, gait pattern, assistance level, required staff, permitted route and any movement restrictions. Do not independently select a cane, walker or crutch pattern or change the prescribed level of support.',
+        'Confirm the patient is ready to walk. Ask about pain, dizziness, light-headedness, weakness, breathlessness, fatigue or new symptoms. Review relevant restrictions and recent changes in condition. If the plan is absent, unclear or inconsistent with the patient’s current condition, pause and obtain clinical review.',
+        'Explain the planned walk, destination and agreed stop signal. Obtain consent and encourage the patient to do only what they can safely manage. Provide privacy and appropriate clothing.',
+        'Prepare a clear, well-lit route and destination. Remove clutter, spills, loose rugs and trailing cables; ensure the chair or wheelchair is positioned safely if required. Check that the walking surface and footwear are suitable.',
+        'Perform hand hygiene and use task-appropriate PPE. Assist the patient to put on secure footwear. Check that the prescribed aid is the correct one, adjusted to the patient and intact. Inspect handles, frame joints, brakes, wheels, ferrules/rubber tips and crutch components as applicable; do not use a damaged or unstable aid.',
+        'Check and organize oxygen tubing, IV lines, drains, catheter tubing and other attachments. Keep drainage bags in their prescribed position and support equipment without pulling, disconnecting or obstructing the patient or aid.',
+        'If starting from bed or a chair, assist the patient to sit and establish balance using the separately approved transfer method. Allow time for symptoms of postural intolerance to become apparent. Do not proceed if the patient is dizzy, faint, newly breathless or unable to maintain the required sitting balance.',
+        'Apply an approved gait/transfer belt only if the plan and local policy indicate it, the patient has no relevant contraindication and you are trained to use it. Fit it over clothing as instructed. Never use it to lift the patient or replace a prescribed mechanical aid or additional staff.',
+        'Position yourself and any additional staff according to the patient’s weaker side, prescribed aid, risk and local handling training. Give the agreed cue. Assist the patient to stand using the approved transfer technique; do not pull on the arms, shoulders or walking aid.',
+        'Before taking the first step, confirm the patient is steady, understands the prescribed sequence and has the aid correctly positioned. Ask again about dizziness or other symptoms. If unstable or symptomatic, return the patient to a safe seated or lying position and seek review.',
+        'Begin walking at the patient’s pace using the prescribed gait pattern and aid. Give clear cues where needed. Stay close enough to provide the planned support without obstructing the aid or patient’s steps. Do not rush, pull the aid forward or allow the patient to use an aid in a way that conflicts with its instructions.',
+        'Observe balance, foot clearance, step sequence, posture, coordination, pain, breathing, colour, alertness and fatigue throughout. Check attached lines and equipment regularly. Walk only the distance and route authorized and tolerated; pause or stop if the patient’s ability changes.',
+        'For turns, doorways or changes in surface, follow the prescribed aid technique and manufacturer instructions. Use controlled small steps where appropriate; do not twist on a planted limb or carry out stairs unless stairs are specifically included in the mobility plan and a separately approved stair technique is being used.',
+        'At the destination, position the chair or bed securely and assist the patient to sit using the approved transfer method. Do not leave the patient unsupported while reaching for furniture or moving the aid.',
+        'Reposition the patient comfortably, ensure the walking aid and call bell are accessible, and secure lines and drainage devices. Reassess symptoms, pain, breathlessness, fatigue and mobility tolerance. Return the patient to the prescribed safe environment and document distance or activity, aid, assistance provided, tolerance and any concerns according to local policy.',
+        'Clean and store the walking aid and reusable equipment according to the manufacturer instructions and facility infection-prevention policy. Perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'This procedure is for planned assisted walking only. It does not authorize first mobilization after high-risk surgery, acute stroke pathways, unstable trauma, specialist neurological or orthopaedic gait rehabilitation, or walking against a prescribed restriction.',
+        'The mobility plan, current clinical condition, weight-bearing instructions, device fit and staff competency determine whether walking is appropriate. Do not assume that the patient can walk because they can stand or previously walked.',
+        'Do not change the prescribed aid, gait sequence, weight-bearing level, distance, staff number or assistance level. Refer for reassessment when the plan no longer matches the patient’s ability.',
+        'Do not use a gait/transfer belt where contraindicated or as a lifting device. It is not a substitute for a walker, crutches, additional trained staff or a mechanical aid when those are prescribed.',
+        'Do not use a damaged, poorly fitted or unstable walking aid. Do not let the patient pull up on a walker unless that device is specifically designed and the technique is prescribed for that purpose.',
+        'Protect all lines, drains and oxygen equipment. Do not disconnect, clamp, drag or reposition devices outside your scope or the prescribed plan.',
+        'Stop for dizziness, faintness, chest pain, new or worsening breathlessness, marked weakness, pain, pallor, reduced responsiveness, loss of balance, inability to follow the prescribed sequence, equipment failure or line displacement. Support the patient safely, use the planned recovery method and obtain clinical review.',
+        'If the patient begins to fall, do not attempt to hold or lift their full body weight. Follow current facility-approved assisted-fall training and summon help; do not improvise a catch or recovery technique.',
+        'No universal walking distance, vital-sign threshold, staff number, gait-belt indication or device-fitting measurement is specified here. Apply the patient-specific plan, device instructions and local policy.'
+      ]
+    },
+    evidenceClaims: [
+      { id: 'B039-C01', claim: 'Walking aid selection, fitting and gait pattern must reflect the individual’s function, prescribed weight-bearing status, balance and environment; a single technique is not suitable for every patient.', sourceIds: ['who-gate-assistive-technology-handbook-2024', 'nhs-walking-aids-overview', 'openstax-clinical-nursing-skills-ambulation'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B039-C02', claim: 'Assisted ambulation requires monitoring for intolerance, maintaining access to appropriate support and stopping when symptoms or instability make continued walking unsafe.', sourceIds: ['openstax-clinical-nursing-skills-ambulation', 'world-falls-guidelines-2022', 'osha-safe-patient-handling-healthcare'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B039-C03', claim: 'Gait/transfer belts are optional aids for selected patients and do not replace individualized handling plans, training or mechanical assistance where indicated.', sourceIds: ['openstax-clinical-nursing-skills-ambulation', 'osha-safe-patient-handling-healthcare'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B039-CONFLICT-01', topic: 'Walking eligibility, distance, weight-bearing and staff assistance', sources: ['openstax-clinical-nursing-skills-ambulation', 'world-falls-guidelines-2022'], resolution: 'Use the current individualized mobility plan and local escalation criteria. Do not publish a universal distance, staffing number or physiological stop threshold.', blocksPublication: true },
+      { id: 'B039-CONFLICT-02', topic: 'Walking aid selection, fitting and gait sequence', sources: ['who-gate-assistive-technology-handbook-2024', 'nhs-walking-aids-overview'], resolution: 'Confirm the exact aid, fit, gait sequence and weight-bearing instructions with the prescribing rehabilitation team, device instructions and facility policy.', blocksPublication: true },
+      { id: 'B039-CONFLICT-03', topic: 'Gait belt use, fall response and specialist mobilization', sources: ['openstax-clinical-nursing-skills-ambulation', 'osha-safe-patient-handling-healthcare'], resolution: 'Patient selection, contraindications, staff competency and assisted-fall response require local clinical governance and training.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['qualitycare-walker-ambulation-b039', 'martlets-mobility-aid-b039'],
+    releaseRequirements: ['Jurisdiction and facility mobility policy verified', 'Walking aid and gait pattern matched to prescribed weight-bearing instructions and device IFU', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-040',
