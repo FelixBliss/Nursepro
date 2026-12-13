@@ -407,7 +407,7 @@ test('A-012 maps the Trust-specific noradrenaline setup/titration demonstration 
 test('B-034 maps the RCN practical wound-assessment video and remains limited to documentation scope', () => {
   const draft = getDraftProcedure('B-034');
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
-  const expected = ['rcn-simple-wound-assessment-b034'];
+  const expected = ['rcn-simple-wound-assessment-b034', 'lecturio-wound-assessment-practical-b034'];
   assert.deepEqual(draft.videoCandidateIds, expected);
   assert.equal(draft.review.status, 'draft');
   assert.equal(draft.availability.status, 'unavailable');
@@ -759,6 +759,27 @@ test('B-030 repositioning videos cover practical handling while preserving indiv
   assert.equal(governedProcedures.some(item => item.id === 'B-030'), false);
 });
 
+
+test('B-034 basic wound-assessment draft contains practical observation steps and excludes treatment procedures', () => {
+  const draft = getDraftProcedure('B-034');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 10);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /do not remove it solely for this assessment/i);
+  assert.match(draft.workingDraft.steps.join(' '), /do not probe a wound/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /does not authorize debridement/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /personal devices/i);
+  assert.match(candidates.get('rcn-simple-wound-assessment-b034').note, /dressing selection/i);
+  assert.match(candidates.get('lecturio-wound-assessment-practical-b034').note, /Copyright\/reuse rights are not established/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'lecturio-wound-assessment-video-2023'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-034'), false);
+});
 
 test('B-033 adult perineal-care draft includes anatomy-specific practical steps and keeps catheter/internal procedures separate', () => {
   const draft = getDraftProcedure('B-033');

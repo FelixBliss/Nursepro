@@ -86,6 +86,18 @@ export const videoResourceCandidates = [
   },
 
   {
+    id: 'lecturio-wound-assessment-practical-b034',
+    title: 'How To Perform a Wound Assessment — Nursing School Clinical Skills',
+    publisher: 'Lecturio Nursing',
+    url: 'https://www.youtube.com/watch?v=HAu_NsOnFlc',
+    procedureId: 'B-034',
+    track: 'Basic',
+    population: 'Nursing learners; general wound-assessment demonstration; adult-only applicability requires reviewer confirmation',
+    status: 'editorial_review_required',
+    note: 'Published 2023-09-09. Public chapter list covers wound characteristics, location, wound type, tissue, measurement, exudate, periwound skin and abnormal findings. Useful broad assessment candidate; review full footage for scope, measurement method, pressure-injury classification, wound probing, treatment/dressing content, captions and currency. Copyright/reuse rights are not established; external link only.'
+  },
+
+  {
     id: 'gloucestershire-noradrenaline-setup-titration-a012',
     title: 'How to Set Up, Titrate and Double Pump a Noradrenaline Infusion',
     publisher: 'Gloucestershire Hospitals NHS Foundation Trust',
