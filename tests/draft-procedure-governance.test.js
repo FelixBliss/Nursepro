@@ -407,7 +407,7 @@ test('A-012 maps the Trust-specific noradrenaline setup/titration demonstration 
 test('B-034 maps the RCN practical wound-assessment video and remains limited to documentation scope', () => {
   const draft = getDraftProcedure('B-034');
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
-  const expected = ['rcn-simple-wound-assessment-b034'];
+  const expected = ['rcn-simple-wound-assessment-b034', 'lecturio-wound-assessment-practical-b034'];
   assert.deepEqual(draft.videoCandidateIds, expected);
   assert.equal(draft.review.status, 'draft');
   assert.equal(draft.availability.status, 'unavailable');
