@@ -911,13 +911,46 @@ export const draftProcedures = [
     contentStatus: 'draft',
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Confirm the indication and care plan and distinguish protective bandaging from compression or immobilization.","Assess baseline skin, perfusion and sensation as required locally.","Apply only the approved non-compressive product and reassess/document."],
+    learningOutcomes: ["Explain the purpose and indications for a basic protective soft bandage.","Select the approved non-compressive bandage product and equipment.","Apply a protective bandage using the facility-approved low-tension technique.","Recognize signs of constriction or impaired distal circulation and respond promptly."],
+    workingDraft: {
+      purpose: 'Secure and protect an already applied dressing when adhesive retention is unsuitable, while maintaining comfort and avoiding constriction. This is a non-compressive protective bandage only.',
+      indications: ['A prescribed dressing needs additional retention because adhesive products are unsuitable or poorly tolerated.', 'A dressing requires light protective support under an approved wound-care plan.', 'A local protocol specifically authorizes a soft protective bandage for the stated site and purpose.'],
+      equipment: ['The exact approved soft protective bandage in the correct width and length for the site.', 'Approved bandage clips or tape for securement; avoid products that may injure fragile skin.', 'Scissors if required by the product instructions.', 'The prescribed dressing already applied and dry.', 'Hand-hygiene supplies and task-appropriate gloves/PPE.'],
+      steps: [
+        'Confirm the care plan states a non-compressive protective bandage and identifies the site and product. If the intention is to manage oedema, venous disease, lymphoedema, injury immobilization or fracture support, stop; those require a separate authorized pathway.',
+        'Explain the procedure, obtain consent, preserve privacy and ask about pain, discomfort, allergies or previous problems with bandages.',
+        'Prepare the approved bandage and securement materials. Check the product size, integrity, expiry date and manufacturer instructions.',
+        'Inspect the skin and the dressing area. For limb bandaging, check and record baseline distal circulation, sensation, movement, pain and other observations required by local policy. Do not proceed if there are concerning baseline findings; obtain clinical review.',
+        'Perform hand hygiene and apply task-appropriate PPE. Ensure the prescribed dressing is correctly positioned and secure before applying the protective bandage.',
+        'Support the limb or body part in a comfortable neutral position. Keep the patient relaxed and avoid pulling the limb into an unnatural position.',
+        'Apply the bandage using the site-specific method taught and approved by the facility. Keep tension minimal and even; do not stretch the bandage beyond the manufacturer’s instructions.',
+        'Continue in smooth, overlapping turns according to the product instructions and local competency method. Avoid wrinkles, folds, focal pressure and unnecessary layers, especially over bony prominences.',
+        'Keep fingers or toes visible when clinically appropriate so colour, warmth, movement and swelling can be observed. Do not cover distal digits if the care plan requires ongoing observation.',
+        'Secure the bandage with the approved clips or tape without tightening the final turn. Do not place clips or adhesive over fragile skin, wound sites or areas that may cause pressure.',
+        'Recheck distal circulation, sensation, movement and pain as required by local policy, and ask the patient whether the bandage feels comfortable. Compare with the baseline observations.',
+        'Confirm the dressing remains covered and the bandage is secure without constriction. Make the patient comfortable, dispose of waste safely, remove PPE and perform hand hygiene. Record the bandage applied and any required observations in the approved record.'
+      ],
+      safetyPrecautions: [
+        'This is a non-compressive protective bandage. It must not be used to treat oedema, venous disease, lymphoedema or vascular conditions and does not authorize compression therapy.',
+        'Do not use this procedure for splinting, fracture immobilization, joint stabilization or acute injury management.',
+        'Never apply excessive tension or use the bandage to create compression. Do not add layers or increase tension to compensate for a poorly fitting dressing.',
+        'Do not proceed if baseline distal circulation, sensation, movement or skin findings are concerning. Seek appropriate clinical review.',
+        'Stop and respond promptly if new pain, numbness, tingling, coolness, pallor, cyanosis, swelling or reduced movement occurs after application. Loosen/remove the bandage only as directed by the local emergency protocol and obtain urgent review.',
+        'Avoid wrinkles, folds and pressure over bony prominences, fragile skin, wounds and medical devices.',
+        'Use only the product and application method approved by the facility and follow the manufacturer instructions. Do not apply a universal overlap percentage, pressure or tension rule.',
+        'If the bandage slips, becomes wet/soiled, damages the skin or causes discomfort, seek review and replace it according to the care plan.'
+      ]
+    },
     evidenceClaims: [
-      { id: 'B036-C01', claim: 'A basic protective soft bandage may be used to secure a dressing when adhesive products are unsuitable, but indication, material, technique and monitoring require local wound-care policy and product instructions.', sourceIds: ["wounds-canada-bpr-2025","rcn-soft-bandaging-guidance-2026","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' },
-      { id: 'B036-C02', claim: 'Soft protective bandaging is distinct from compression therapy and immobilization; do not infer compression pressure, multilayer technique, vascular assessment criteria or authority to manage oedema from a basic bandaging demonstration.', sourceIds: ["rcn-soft-bandaging-guidance-2026","wounds-canada-bpr-2025","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }
+      { id: 'B036-C01', claim: 'A basic protective soft bandage may be used to secure a dressing when adhesive products are unsuitable, but indication, material, technique and monitoring require local wound-care policy and product instructions.', sourceIds: ['wounds-canada-bpr-2025','rcn-soft-bandaging-guidance-2026','nmc-standards-proficiency-nurses-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B036-C02', claim: 'Soft protective bandaging is distinct from compression therapy and immobilization; do not infer compression pressure, multilayer technique, vascular assessment criteria or authority to manage oedema from a basic bandaging demonstration.', sourceIds: ['rcn-soft-bandaging-guidance-2026','wounds-canada-bpr-2025','nmc-standards-proficiency-nurses-2024'], status: 'evidence_mapped_local_review_required' }
     ],
-    unresolvedConflicts: [{ id: 'B036-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["rch-wound-assessment-management","wounds-canada-bpr-2025","nmc-standards-proficiency-nurses-2024"], resolution: 'Approved materials, application method and reassessment requirements are local; compression, splinting, fracture management and vascular compromise are excluded.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
+    unresolvedConflicts: [
+      { id: 'B036-CONFLICT-01', topic: 'Bandage product, tension and application method', sources: ['rcn-soft-bandaging-guidance-2026','wounds-canada-bpr-2025'], resolution: 'Product type, overlap, application sequence and securement are product- and facility-specific. Do not hard-code pressure, stretch or overlap ratios.', blocksPublication: true },
+      { id: 'B036-CONFLICT-02', topic: 'Distal circulation monitoring and escalation', sources: ['rcn-soft-bandaging-guidance-2026','nmc-standards-proficiency-nurses-2024'], resolution: 'Baseline and post-application neurovascular observations and thresholds vary by site and local protocol. The basic protective bandage is not a compression or vascular-management procedure.', blocksPublication: true },
+      { id: 'B036-CONFLICT-03', topic: 'Compression and immobilization boundaries', sources: ['rcn-soft-bandaging-guidance-2026','wounds-canada-bpr-2025'], resolution: 'Compression therapy, oedema management, splinting, fracture care and immobilization require separate clinical assessment, training and authorization.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
     videoCandidateIds: ['rcn-safe-soft-bandaging-b036'],
     releaseRequirements: ['Country and subnational scope and bandage type/indication verified', 'Facility wound-care and lower-limb assessment policy confirmed', 'Qualified wound-care reviewer recorded', 'Direct-observation competency checklist approved for non-compressive soft bandaging only', 'Practical video reviewed in full; compression therapy and oedema-management indications excluded unless separately authorized; rights/accessibility cleared', 'Governed facility profile active']
   },
