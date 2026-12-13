@@ -760,6 +760,27 @@ test('B-030 repositioning videos cover practical handling while preserving indiv
 });
 
 
+test('B-033 adult perineal-care draft includes anatomy-specific practical steps and keeps catheter/internal procedures separate', () => {
+  const draft = getDraftProcedure('B-033');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 10);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /Do not insert wipes, cloths or cleanser into the vagina/i);
+  assert.match(draft.workingDraft.steps.join(' '), /return the foreskin to its normal position/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Do not tug, disconnect, flush or manipulate an indwelling urinary catheter/i);
+  assert.match(candidates.get('wistech-openrn-perineal-female-b033').note, /CC BY 4\.0/i);
+  assert.match(candidates.get('wistech-openrn-perineal-male-b033').note, /CC BY 4\.0/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'openstax-perineal-care-clinical-nursing-skills'));
+  assert.ok(sourceRegistry.some(source => source.id === 'nhghealth-iad-perineal-skin-care-2026'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-033'), false);
+});
+
 test('B-032 adult mouth-care draft includes practical steps, distinct aspiration-risk safeguards and reviewed video leads', () => {
   const draft = getDraftProcedure('B-032');
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
