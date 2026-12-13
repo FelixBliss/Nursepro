@@ -760,6 +760,28 @@ test('B-030 repositioning videos cover practical handling while preserving indiv
 });
 
 
+test('B-032 adult mouth-care draft includes practical steps, distinct aspiration-risk safeguards and reviewed video leads', () => {
+  const draft = getDraftProcedure('B-032');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 10);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Never pour fluid/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /suction-assisted oral care only/i);
+  assert.match(draft.workingDraft.steps.join(' '), /cannot reliably swallow or spit/i);
+  assert.match(candidates.get('wistech-openrn-oral-care-b032').note, /CC BY 4\.0/i);
+  assert.match(candidates.get('sweta-unconscious-mouth-care-b032').note, /permission is not established/i);
+  assert.match(candidates.get('umanitoba-dependent-mouthcare-series-b032').note, /formal recognition of origin and authors/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'cdc-oral-health-healthcare-toolkit-2024'));
+  assert.ok(sourceRegistry.some(source => source.id === 'baccn-adult-critical-care-oral-care-consensus-2021'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-032'), false);
+});
+
 test('B-031 full and modified bed-bath videos are mapped without publishing a universal bathing protocol', () => {
   const draft = getDraftProcedure('B-031');
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
