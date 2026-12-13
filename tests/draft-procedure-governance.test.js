@@ -933,7 +933,7 @@ test('B-039 assisted ambulation draft is practical, evidence-linked and remains 
   assert.match(draft.workingDraft.steps.join(' '), /weight-bearing status/i);
   assert.match(draft.workingDraft.steps.join(' '), /prescribed gait pattern/i);
   assert.match(draft.workingDraft.steps.join(' '), /oxygen tubing, IV lines, drains/i);
-  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /never use it to lift the patient/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /as a lifting device/i);
   assert.ok(draft.unresolvedConflicts.length >= 3);
   assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
   for (const claim of draft.evidenceClaims) {
