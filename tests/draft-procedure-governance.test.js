@@ -855,3 +855,35 @@ test('B-031 full and modified bed-bath videos are mapped without publishing a un
   assert.ok(sourceRegistry.some(source => source.id === 'wistech-full-bed-bath-video-2023'));
   assert.equal(governedProcedures.some(item => item.id === 'B-031'), false);
 });
+
+
+test('B-037 in-bed repositioning draft is practical, evidence-linked and remains locked', () => {
+  const draft = getDraftProcedure('B-037');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 12);
+  assert.ok(draft.workingDraft.equipment === undefined || Array.isArray(draft.workingDraft.equipment));
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /handling plan/i);
+  assert.match(draft.workingDraft.steps.join(' '), /slide sheet|friction-reducing/i);
+  assert.match(draft.workingDraft.steps.join(' '), /remove the slide sheet/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /manual lifting or dragging/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /unstable spinal or pelvic injury/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-037 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['ttsh-bed-mobility-b037']);
+  const video = candidates.get('ttsh-bed-mobility-b037');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-037');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.equal(governedProcedures.some(item => item.id === 'B-037'), false);
+});
