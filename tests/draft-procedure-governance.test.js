@@ -758,3 +758,23 @@ test('B-030 repositioning videos cover practical handling while preserving indiv
   assert.ok(sourceRegistry.some(source => source.id === 'homerton-moving-handling-video-2025'));
   assert.equal(governedProcedures.some(item => item.id === 'B-030'), false);
 });
+
+
+test('B-031 full and modified bed-bath videos are mapped without publishing a universal bathing protocol', () => {
+  const draft = getDraftProcedure('B-031');
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.deepEqual(draft.videoCandidateIds, [
+    'wistech-full-bed-bath-b031',
+    'wistech-modified-bed-bath-b031'
+  ]);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.match(candidates.get('wistech-full-bed-bath-b031').note, /CC BY 4\.0/i);
+  assert.match(candidates.get('wistech-full-bed-bath-b031').note, /verify the complete recording/i);
+  assert.match(candidates.get('wistech-modified-bed-bath-b031').note, /local bath policy/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'wistech-full-bed-bath-video-2023'));
+  assert.equal(governedProcedures.some(item => item.id === 'B-031'), false);
+});
