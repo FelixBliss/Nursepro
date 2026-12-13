@@ -439,7 +439,7 @@ test('B-036 maps the RCN soft-bandaging demonstration and excludes compression t
   assert.ok(!Object.hasOwn(draft, 'steps'));
   assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 10);
   assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
-  assert.match(draft.workingDraft.steps.join(' '), /tension is minimal and even/i);
+  assert.match(draft.workingDraft.steps.join(' '), /keep tension minimal and even/i);
   assert.match(draft.workingDraft.safetyPrecautions.join(' '), /must not be used to treat oedema/i);
   assert.match(draft.workingDraft.safetyPrecautions.join(' '), /new pain, numbness, tingling/i);
   for (const id of expected) {
