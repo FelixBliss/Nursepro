@@ -887,3 +887,33 @@ test('B-037 in-bed repositioning draft is practical, evidence-linked and remains
   assert.equal(video.status, 'editorial_review_required');
   assert.equal(governedProcedures.some(item => item.id === 'B-037'), false);
 });
+
+
+test('B-038 assisted bed-to-chair transfer draft is practical, evidence-linked and remains locked', () => {
+  const draft = getDraftProcedure('B-038');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /weight-bearing status/i);
+  assert.match(draft.workingDraft.steps.join(' '), /gait\/transfer belt/i);
+  assert.match(draft.workingDraft.steps.join(' '), /full-body hoist/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /must not be used to lift a patient/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-038 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['wistech-bed-chair-gaitbelt-b038']);
+  const video = candidates.get('wistech-bed-chair-gaitbelt-b038');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-038');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.equal(governedProcedures.some(item => item.id === 'B-038'), false);
+});
