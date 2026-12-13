@@ -694,11 +694,51 @@ export const draftProcedures = [
     contentStatus: 'draft',
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Assess oral condition, dentition, swallowing/aspiration risk and ability to participate.","Select approved supplies and provide safe routine oral care.","Document abnormalities and escalate dysphagia, aspiration or specialist oral concerns."],
-    evidenceClaims: [{ id: 'B032-C01', claim: 'Routine mouth care is not a substitute for high-risk oral-care or dysphagia protocols.', sourceIds: ["rcn-adult-mouth-care-support-2025","ghc-mouthcare-policy-2025","who-standard-precautions-2022"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B032-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["rcn-adult-mouth-care-support-2025","ghc-mouthcare-policy-2025","who-standard-precautions-2022"], resolution: 'Product, frequency, denture storage and referral criteria vary; altered consciousness, dysphagia, neutropenia and airway-protection needs require separate approved pathways.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["harmon-mouthcare-partial-bath-b031-b032"],
+    learningOutcomes: ["Explain the purpose and indications for routine adult oral hygiene.","Select suitable oral-care equipment for independent, assisted and dependent adults.","Perform routine mouth care using the correct self-care or aspiration-risk pathway.","Apply safety precautions when caring for an adult who cannot reliably swallow or spit."],
+    workingDraft: {
+      purpose: 'Maintain oral cleanliness and comfort, remove plaque and debris, support healthy oral tissues, and relieve dryness. Routine mouth care is not a substitute for a prescribed dysphagia, airway or critical-care oral-care plan.',
+      indications: ['Routine daily oral hygiene for adults in hospital or other care settings.', 'Assistance when illness, disability, reduced mobility, fatigue or altered function limits independent mouth care.', 'Care of natural teeth, oral tissues and removable dental appliances.', 'Additional comfort care for dry mouth when appropriate products are indicated.'],
+      equipment: [
+        'Soft-bristled, preferably small-headed toothbrush and appropriate toothpaste; use non-foaming toothpaste where required by the patient-specific plan.',
+        'Clean gloves and other task-appropriate PPE; hand-hygiene supplies.',
+        'Towel or protective covering, kidney dish or emesis basin, and drinking water/cup only for a patient who can safely rinse and spit.',
+        'Denture brush, denture cleanser and a labelled denture container when removable appliances are present.',
+        'Oral swabs for targeted mucosal care or moisturising; these do not replace toothbrushing.',
+        'For a patient unable to swallow or spit safely: suction toothbrush or locally approved oral-care suction equipment, functioning suction set-up and tubing, and approved low-volume oral-care products.',
+        'Patient-appropriate water-based oral moisturiser and lip moisturiser when indicated.'
+      ],
+      steps: [
+        'Explain the mouth-care procedure, obtain consent or assent, preserve privacy, and encourage the patient to perform as much of their own care as they can.',
+        'Follow the established oral-care and swallowing/aspiration plan to choose the pathway: self-care or assisted care for a patient who can reliably rinse and spit; dependent-care pathway for a patient who cannot safely swallow or expectorate.',
+        'Perform hand hygiene, apply task-appropriate PPE, prepare the selected equipment, and protect the patient’s clothing and bedding with a towel or protective sheet.',
+        'Position a patient who can rinse and spit upright at the sink or in bed with a basin available. For a dependent patient at aspiration risk, use the approved upright or side-lying position with the head supported and turned to facilitate drainage. For an unconscious patient, use side-lying positioning unless the airway/critical-care plan specifies otherwise.',
+        'If dentures or other removable oral appliances are present, remove them gently when appropriate, place them in a labelled container, and clean them separately with a denture brush and approved cleanser. Do not use ordinary toothpaste on dentures unless the appliance manufacturer specifically permits it.',
+        'For a patient able to participate, apply an appropriate amount of toothpaste to a soft toothbrush. Brush all tooth surfaces systematically, including along the gumline and chewing surfaces, then gently clean the tongue. Support the patient’s hand or complete the brushing only to the extent assistance is needed.',
+        'For a dependent patient who cannot reliably swallow or spit, use the locally approved suction toothbrush method and small controlled amounts of product. Brush accessible tooth surfaces and the tongue gently while removing saliva, loosened debris and toothpaste with suction according to staff training and device instructions.',
+        'Clean the gums, cheeks, palate and tongue gently where indicated, including for an edentulous patient. Use oral swabs for targeted cleansing or comfort only; do not use swabs as a replacement for mechanical toothbrushing when brushing is possible.',
+        'Allow a patient who can safely rinse and spit to rinse and expectorate into the basin. For a patient who cannot spit, do not pour water or mouthwash into the mouth; remove residual product and secretions using the approved suction method.',
+        'Apply an appropriate oral moisturiser and lip moisturiser when indicated by the care plan. Avoid introducing unprescribed antiseptic or medicated products.',
+        'Rinse dentures or removable appliances as directed by their product instructions and the local care plan; reinsert only when safe and appropriate. Otherwise store them in the labelled container.',
+        'Make the patient comfortable, dispose of single-use items safely, clean and store reusable equipment according to local infection-prevention policy, and leave the patient’s labelled oral-care supplies clean and dry.'
+      ],
+      safetyPrecautions: [
+        'Never pour fluid, rinse or mouthwash into the mouth of an unconscious patient or anyone unable to swallow and spit reliably.',
+        'Use suction-assisted oral care only when indicated, with suitable equipment and by staff trained and authorized under local policy. Oral care is not a reason to perform untrained deep oropharyngeal suction.',
+        'Do not force the mouth open, insert fingers blindly, or use an improvised mouth prop. Stop and obtain appropriate assistance if the mouth cannot be opened safely.',
+        'Use gentle technique and stop if the patient develops distress, choking, persistent coughing, breathing difficulty, significant bleeding or other acute deterioration; follow the local escalation pathway.',
+        'Protect endotracheal tubes, tracheostomy devices, fixation systems and other airway equipment. Ventilated-patient oral care must follow the separate critical-care airway and oral-care bundle.',
+        'Do not treat oral swabs as a substitute for toothbrushing. Do not use chlorhexidine or other medicated rinses routinely unless prescribed or required by an approved local protocol.',
+        'Escalate significant oral pain, ulceration, bleeding, suspected infection, loose teeth, poorly fitting dentures or persistent swallowing difficulty for appropriate clinical or dental review.'
+      ]
+    },
+    evidenceClaims: [{ id: 'B032-C01', claim: 'Routine adult oral hygiene must be adapted to the person’s ability to swallow and expectorate; dependent patients at aspiration risk require a distinct, locally approved technique and suction equipment where indicated.', sourceIds: ['cdc-oral-health-healthcare-toolkit-2024','baccn-adult-critical-care-oral-care-consensus-2021','ghc-mouthcare-policy-2025','rcn-adult-mouth-care-support-2025'], status: 'evidence_mapped_local_review_required' }],
+    unresolvedConflicts: [
+      { id: 'B032-CONFLICT-01', topic: 'Patient positioning and aspiration-risk pathway', sources: ['cdc-oral-health-healthcare-toolkit-2024','ghc-mouthcare-policy-2025'], resolution: 'Upright positioning is appropriate for patients who can safely rinse and spit; dependent patients may require upright or side-lying positioning. Unconscious and ventilated patients require a distinct airway-aware local pathway.', blocksPublication: true },
+      { id: 'B032-CONFLICT-02', topic: 'Products, frequency and medicated mouth rinses', sources: ['cdc-oral-health-healthcare-toolkit-2024','baccn-adult-critical-care-oral-care-consensus-2021'], resolution: 'Do not hard-code a universal frequency, toothpaste formulation, mouthwash, chlorhexidine use or moisturiser. Follow the individual oral-care plan, product instructions and facility policy; evidence for routine chlorhexidine in adult critical care is inconsistent.', blocksPublication: true },
+      { id: 'B032-CONFLICT-03', topic: 'Suction and ventilated-patient oral care', sources: ['baccn-adult-critical-care-oral-care-consensus-2021','ghc-mouthcare-policy-2025','aacn-endotracheal-tube-care-procedure'], resolution: 'Suction-assisted oral care requires suitable equipment and staff competency. Endotracheal/tracheostomy care and ventilator-associated pneumonia bundles remain a separate critical-care pathway.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['wistech-openrn-oral-care-b032','sweta-unconscious-mouth-care-b032','umanitoba-dependent-mouthcare-series-b032','harmon-mouthcare-partial-bath-b031-b032'],
     releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
