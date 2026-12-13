@@ -901,7 +901,7 @@ test('B-038 assisted bed-to-chair transfer draft is practical, evidence-linked a
   assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
   assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
   assert.match(draft.workingDraft.steps.join(' '), /weight-bearing status/i);
-  assert.match(draft.workingDraft.steps.join(' '), /gait\/transfer belt/i);
+  assert.match(draft.workingDraft.steps.join(' '), /approved transfer belt/i);
   assert.match(draft.workingDraft.steps.join(' '), /full-body hoist/i);
   assert.match(draft.workingDraft.safetyPrecautions.join(' '), /must not be used to lift a patient/i);
   assert.ok(draft.unresolvedConflicts.length >= 3);
