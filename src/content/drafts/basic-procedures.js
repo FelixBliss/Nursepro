@@ -1015,14 +1015,55 @@ export const draftProcedures = [
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
-    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.2-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Verify transfer plan, weight-bearing status, cognition, symptoms, footwear and environment.","Use only the authorized transfer aid and staffing level.","Reassess symptoms, comfort and safety after transfer."],
-    evidenceClaims: [{ id: 'B038-C01', claim: 'Gait-belt video is CC BY 4.0 but technique is valid only for a patient assessed as suitable under local policy.', sourceIds: ["osha-safe-patient-handling-healthcare","who-gate-assistive-technology-handbook-2024","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B038-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["osha-safe-patient-handling-healthcare","who-gate-assistive-technology-handbook-2024","nmc-standards-proficiency-nurses-2024"], resolution: 'Transfer eligibility, staffing, gait-belt/standing-aid use and stop criteria are local; never infer weight-bearing status or transfer ability.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["wistech-bed-chair-gaitbelt-b038"],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    learningOutcomes: ["Confirm the patient-specific transfer plan, mobility and weight-bearing instructions.", "Select the authorized transfer aid, chair and staffing level.", "Complete the transfer with coordinated communication and reassess the patient and equipment."],
+    workingDraft: {
+      purpose: 'Assist an adult to move safely between a bed and a chair or wheelchair when the individualized mobility and handling plan authorizes the transfer method.',
+      indications: ['The patient needs assistance moving from bed to a prescribed chair or wheelchair.', 'The patient’s mobility plan identifies the appropriate transfer method, aid and staff required.', 'The patient is clinically stable for the planned transfer and can participate to the level specified in the plan.'],
+      equipment: ['The current mobility/transfer plan and any prescribed weight-bearing instructions.', 'The selected chair or wheelchair in good working order, with functioning brakes and movable/removable footrests as appropriate.', 'The exact transfer aid specified in the plan: approved gait/transfer belt, transfer board, powered standing aid or full-body hoist and compatible sling.', 'Appropriate non-slip footwear and clothing that allows safe movement.', 'PPE and hand-hygiene supplies; additional staff as specified by the plan.'],
+      steps: [
+        'Check the current mobility and transfer plan, including weight-bearing status, permitted movement, transfer direction, required staff, selected aid and any precautions. Do not infer weight-bearing ability from appearance or a previous transfer.',
+        'Confirm the patient is clinically ready for the transfer. Ask about pain, dizziness, weakness, breathlessness, nausea or new symptoms. If the patient’s condition has changed or the plan is unclear, pause and seek clinical review.',
+        'Explain the transfer, obtain consent and agree on simple instructions and a stop signal. Encourage the patient to participate only within their assessed ability.',
+        'Prepare the route and receiving chair. Position the chair as specified in the plan, apply its brakes, move footrests clear and ensure the destination is stable. Check bed brakes and adjust the bed to a safe height for the planned movement.',
+        'Perform hand hygiene and use task-appropriate PPE. Check footwear, clothing and the prescribed transfer aid. Inspect the aid and sling for damage, correct size, compatibility, safe working load and current inspection status according to local policy and manufacturer instructions.',
+        'Check oxygen tubing, IV lines, drains, catheters and other attachments. Plan how they will be supported throughout the transfer; do not disconnect or pull them to create slack.',
+        'Use only the transfer method documented in the plan. A standing pivot with or without an approved transfer belt is appropriate only when the patient meets the locally defined criteria for cooperation, sitting balance, weight-bearing, standing and stepping. A belt is a handling aid, not a lifting device.',
+        'If a powered standing aid or full-body hoist is prescribed, prepare and operate that exact device and compatible sling with trained staff, following the manufacturer instructions and local competency. Do not substitute a gait belt or manual lift.',
+        'Assist the patient to sit at the edge of the bed using the separately approved bed-mobility method. Allow time to establish sitting balance and ask about dizziness or light-headedness. Stop if symptoms develop.',
+        'For an authorized standing transfer, ensure the patient’s feet are supported and positioned as taught locally. Apply the approved transfer belt over clothing only if indicated and safe for that patient. Give the agreed cue and assist the patient to stand without pulling under the arms or lifting their body weight.',
+        'Guide the patient to turn using the prescribed small-step pivot or transfer aid. Keep the chair close and stable. Do not twist the patient’s trunk, force a step or continue if the patient cannot maintain the required weight-bearing or balance.',
+        'When the patient feels the chair behind their legs, guide them to reach for the armrests if able and lower in a controlled manner. For powered or seated transfer aids, complete the device-specific lowering and release sequence as trained.',
+        'Ensure the patient is positioned comfortably and safely in the chair. Reposition feet and footrests, support limbs as prescribed, check posture and pressure areas, and ensure all lines and devices remain secure and unobstructed.',
+        'Reassess pain, dizziness, breathlessness, fatigue, comfort and any new symptoms. Confirm brakes and chair safety, place the call bell and personal items within reach, and document the transfer and tolerance as required by local policy.',
+        'Clean, disinfect, store or return transfer equipment according to infection-prevention and equipment-management policy. Perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'The individualized transfer plan, current clinical condition, prescribed weight-bearing status, device IFU and local competency determine eligibility, technique and staffing. This procedure does not authorize a transfer simply because the patient can sit at the bedside.',
+        'Do not use a standing pivot or gait belt if the patient cannot reliably follow instructions, maintain the required sitting/standing balance, bear the prescribed weight, or take the required steps. Use the assessed alternative aid and staff.',
+        'Never use a gait/transfer belt to lift a patient or to prevent a fall when the patient is collapsing. Avoid belt use where contraindicated by the patient’s condition, injury, surgery, devices or local policy.',
+        'Use a powered standing aid only for patients who meet its clinical and device-specific criteria. Use a full-body hoist and compatible sling when prescribed for a patient who cannot safely stand or bear the required weight.',
+        'Do not improvise a transfer method, use an incompatible sling, exceed device safe working load, or proceed when required staff or equipment are unavailable.',
+        'Do not pull the patient by the arms, shoulders or clothing, or allow staff to take the patient’s body weight manually. Avoid twisting, sudden movements and unsupported standing.',
+        'Check brakes, footrests, footwear, floor hazards, chair position and attached lines before movement. Keep the transfer path clear and protect the patient from collision or entrapment.',
+        'Stop immediately for dizziness, faintness, chest pain, new breathlessness, weakness, pain, loss of balance, inability to follow cues, device malfunction or line displacement. Support the patient safely and obtain clinical review.',
+        'Do not apply a universal staff number, weight-bearing threshold or gait-belt rule. These are determined by the individualized plan, device, facility policy and staff competency.'
+      ]
+    },
+    evidenceClaims: [
+      { id: 'B038-C01', claim: 'Transfer method selection must be based on current mobility and weight-bearing ability, cooperation, balance, patient condition and prescribed clinical instructions; a standing pivot is not appropriate for every patient.', sourceIds: ['openstax-clinical-nursing-skills-transferring-patients','osha-safe-patient-handling-healthcare','worksafe-victoria-bed-chair-transfer'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B038-C02', claim: 'Gait/transfer belts are assistive handling aids for selected patients and must not be used to lift body weight; powered standing aids and full-body hoists have separate patient-selection and device requirements.', sourceIds: ['osha-safe-patient-handling-healthcare','openstax-clinical-nursing-skills-transferring-patients','nmc-standards-proficiency-nurses-2024'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B038-C03', claim: 'Transfer equipment, staffing, environmental preparation and patient participation must be individualized and consistent with device instructions and local safe-handling policy.', sourceIds: ['worksafe-victoria-bed-chair-transfer','osha-patient-handling-equipment-hospitals','who-gate-assistive-technology-handbook-2024'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B038-CONFLICT-01', topic: 'Transfer eligibility, weight-bearing and staffing', sources: ['openstax-clinical-nursing-skills-transferring-patients','osha-safe-patient-handling-healthcare'], resolution: 'Eligibility criteria, weight-bearing instructions, number of staff and transfer direction require patient-specific clinical orders and facility policy.', blocksPublication: true },
+      { id: 'B038-CONFLICT-02', topic: 'Gait belt, standing aid, transfer board and hoist selection', sources: ['osha-safe-patient-handling-healthcare','osha-patient-handling-equipment-hospitals','who-gate-assistive-technology-handbook-2024'], resolution: 'Exact patient selection, equipment compatibility, sling size, safe working load and operating steps must be confirmed against product IFUs and local competency.', blocksPublication: true },
+      { id: 'B038-CONFLICT-03', topic: 'Contraindications and clinical deterioration', sources: ['worksafe-victoria-bed-chair-transfer','nmc-standards-proficiency-nurses-2024'], resolution: 'Patient-specific contraindications, lines/devices management and escalation thresholds require local clinical review and policy.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['wistech-bed-chair-gaitbelt-b038'],
+    releaseRequirements: ['Country and subnational scope verified', 'Facility transfer policy, weight-bearing instructions and exact device IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved for each included transfer method', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-039',
