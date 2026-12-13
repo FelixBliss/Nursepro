@@ -917,3 +917,36 @@ test('B-038 assisted bed-to-chair transfer draft is practical, evidence-linked a
   assert.equal(video.status, 'editorial_review_required');
   assert.equal(governedProcedures.some(item => item.id === 'B-038'), false);
 });
+
+
+test('B-039 assisted ambulation draft is practical, evidence-linked and remains locked', () => {
+  const draft = getDraftProcedure('B-039');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /weight-bearing status/i);
+  assert.match(draft.workingDraft.steps.join(' '), /prescribed gait pattern/i);
+  assert.match(draft.workingDraft.steps.join(' '), /oxygen tubing, IV lines, drains/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /as a lifting device/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-039 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['qualitycare-walker-ambulation-b039', 'martlets-mobility-aid-b039']);
+  for (const id of draft.videoCandidateIds) {
+    const video = candidates.get(id);
+    assert.ok(video);
+    assert.equal(video.procedureId, 'B-039');
+    assert.equal(video.status, 'editorial_review_required');
+  }
+  assert.match(candidates.get('qualitycare-walker-ambulation-b039').note, /reuse rights are not established/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-039'), false);
+});
