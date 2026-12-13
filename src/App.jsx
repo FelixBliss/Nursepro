@@ -45,19 +45,34 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
   const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id);
   const relatedVideo = approvedVideosForLocation.find(video => video.procedureId === item.id);
   const sections = approved ? [
-    ['Intended learner & scope', [approved.intendedLearner, approved.scope]],
-    ['Indications & contraindications', [approved.indications, approved.contraindications]],
-    ['Equipment & preparation', [approved.equipment, approved.preparation]],
-    ['Procedure steps', approved.steps],
-    ['Infection prevention', [approved.infectionPrevention]],
-    ['Monitoring, documentation & aftercare', [approved.monitoring, approved.documentation, approved.aftercare]],
-    ['Complications, stop criteria & escalation', [approved.complications, approved.stopCriteria, approved.escalation]]
+    ['Purpose and indications', [approved.purpose, approved.indications]],
+    ['Equipment required', approved.equipment],
+    ['Step-by-step procedure', approved.steps],
+    ['Safety precautions', approved.safetyPrecautions]
   ] : [];
   return <div className="detail-view">
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Back to library</button>
     <div className="detail-hero"><div className="detail-icon"><BookOpen size={25}/></div><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><p>{item.summary}</p><StatusPill>{approved ? 'Clinically reviewed' : 'Not yet approved for learning'}</StatusPill><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save procedure'}</button></div>
-    {approved ? <>{sections.map(([heading, values]) => <section className="content-panel detail-content-section" key={heading}><h2>{heading}</h2>{Array.isArray(values) ? <ul>{values.filter(Boolean).map((value, index) => <li key={index}>{typeof value === 'string' ? value : value.text || JSON.stringify(value)}</li>)}</ul> : <p>{values}</p>}</section>)}<section className="content-panel"><h2>Sources & review</h2>{approved.sources.map(source => <p key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title} · {source.organization} <ExternalLink size={13}/></a></p>)}<p>Reviewed by {approved.review.reviewerRole} · {approved.review.approvedAt} · Version {approved.review.version}</p></section></> : <section className="content-panel"><div className="section-heading"><div><span className="eyebrow">LEARNING GUIDE</span><h2>Procedure content</h2></div><span className="review-tag"><ShieldCheck size={14}/> Review required</span></div><div className="review-notice"><ShieldCheck size={19}/><div><strong>Clinical content is being prepared</strong><p>Detailed steps are withheld until the content has been checked against current, appropriate references and approved by a qualified clinical reviewer.</p></div></div><div className="detail-row"><span>Learning objective</span><strong>Pending source review</strong></div><div className="detail-row"><span>Required equipment</span><strong>Pending clinical validation</strong></div><div className="detail-row"><span>References and review date</span><strong>Not yet published</strong></div></section>}
-    <section className="content-panel related-panel"><div><span className="eyebrow">CONTINUE LEARNING</span><h2>Related video</h2><p>{relatedVideo ? 'A clinically reviewed video is available.' : 'A reviewed video will be connected when an approved source is available.'}</p></div><button className="outline-btn" onClick={onVideo}>Open Video <ArrowRight size={15}/></button></section>
+    {approved ? <>
+      {sections.map(([heading, values]) => {
+        const items = (Array.isArray(values) ? values : [values]).filter(Boolean);
+        const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
+        return <section className="content-panel detail-content-section" key={heading}>
+          <h2>{heading}</h2>
+          <List>{items.map((value, index) => <li key={index}>{typeof value === 'string' ? value : value.text || JSON.stringify(value)}</li>)}</List>
+        </section>;
+      })}
+      <section className="content-panel detail-content-section practical-video-section">
+        <h2>Practical video</h2>
+        {relatedVideo ? <>
+          <div className="video-player-wrap"><iframe src={relatedVideo.embedUrl} title={relatedVideo.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+          <h3>{relatedVideo.title}</h3>
+          <p>{relatedVideo.description}</p>
+        </> : <p>A practical demonstration will appear here after the video has passed clinical, publisher and usage-rights review.</p>}
+      </section>
+    </> : <section className="content-panel">
+      <div className="review-notice"><ShieldCheck size={19}/><div><strong>Procedure content is under clinical review</strong><p>The practical instructions and demonstration will appear here after qualified clinical approval.</p></div></div>
+    </section>}
   </div>;
 }
 
