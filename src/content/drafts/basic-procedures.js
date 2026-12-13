@@ -856,11 +856,51 @@ export const draftProcedures = [
     contentStatus: 'draft',
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Verify the wound care plan and that the wound meets the local definition of simple.","Use the facility-approved aseptic approach and specified dressing/product IFU.","Document findings, dressing applied, patient tolerance and escalation."],
-    evidenceClaims: [{ id: 'B035-C01', claim: 'ANTT pack-opening videos are not complete wound-specific dressing-change competencies; local standard and wound plan control.', sourceIds: ["antt-clinical-practice-framework-2024","iwii-international-wound-cleansing-consensus-2025","wounds-canada-bpr-2025"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B035-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["antt-clinical-practice-framework-2024","iwii-international-wound-cleansing-consensus-2025","wounds-canada-bpr-2025"], resolution: 'Simple-wound eligibility, cleansing solution, dressing product and change interval are local; complex/cavity/NPWT/burn/diabetic-foot/pressure-injury treatment is excluded unless separately governed.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["leveluprn-sterile-dressing-change-b035", "sage-anttt-dressing-pack-b034-b035"],
+    learningOutcomes: ["Explain the purpose and indications for a simple wound dressing change.","Gather equipment specified in the wound-care plan and product instructions.","Perform a simple dressing change using the facility-approved aseptic approach.","Recognize unexpected wound changes and stop or escalate when the wound is outside the simple-wound pathway."],
+    workingDraft: {
+      purpose: 'Replace a prescribed dressing on an uncomplicated wound to protect the wound, manage exudate and maintain the wound environment specified in the approved care plan.',
+      indications: ['A simple, uncomplicated wound has a current dressing-change plan and the change is due under that plan.', 'The prescribed dressing is loose, displaced, wet, contaminated or saturated and requires replacement under local policy.', 'The wound-care plan directs a dressing replacement after an authorized wound assessment or other care episode.'],
+      equipment: [
+        'Hand-hygiene supplies and task-appropriate PPE, including apron/gown and eye/face protection when splash risk requires it.',
+        'Wound dressing pack or approved clean/sterile field supplies, with sterile gloves or forceps as required by the local ANTT policy.',
+        'The exact prescribed dressing and securement materials specified in the wound-care plan and manufacturer instructions.',
+        'The prescribed wound cleansing solution or fluid, and sterile gauze/swabs where required by the plan.',
+        'Waste bag, soiled-linen receptacle and protective bed sheet/pad.',
+        'Approved documentation chart and dressing label if required by local policy.'
+      ],
+      steps: [
+        'Confirm the current wound-care plan, the prescribed dressing and cleansing method, and that the wound is within the facility definition of a simple wound. If the plan is absent, unclear or outside your competence, stop and obtain review before proceeding.',
+        'Explain the dressing change, obtain consent, preserve privacy and ask about pain or discomfort. Provide prescribed analgesia in advance when directed by the care plan.',
+        'Gather the specified equipment and prepare a clean work surface. Check the dressing packaging, product integrity, expiry date and manufacturer instructions.',
+        'Perform hand hygiene, apply task-appropriate PPE and position the patient comfortably. Protect clothing and bedding and expose only the wound area.',
+        'Put on clean gloves and gently remove the existing dressing, supporting the surrounding skin while releasing adhesive. If the dressing adheres to the wound, moisten it with the prescribed solution and allow it to release; do not pull it away forcibly.',
+        'Observe the removed dressing and exposed wound for unexpected bleeding, increased exudate, new odour, wound separation or other deterioration. If an unexpected finding makes the wound unsuitable for the simple pathway, stop and escalate rather than continuing with a routine dressing change.',
+        'Dispose of the old dressing safely, remove gloves and perform hand hygiene. Prepare the wound-care pack and field using the facility-approved ANTT/aseptic approach, protecting key parts and key sites.',
+        'Apply the gloves or use sterile forceps required by the local technique. Cleanse the wound only with the solution and method specified in the wound-care plan and product instructions, using a fresh sterile swab/gauze for each stroke and the locally approved clean-to-less-clean sequence.',
+        'Allow the surrounding skin to dry as required by the cleansing product and dressing instructions. Avoid unnecessary friction or touching the wound bed and protected key parts.',
+        'Apply the exact prescribed dressing without stretching or contaminating its wound-contact surface. Do not substitute a different dressing or add topical products unless the care plan authorizes it.',
+        'Secure the dressing using the approved method without excessive tension or constriction. Label the dressing with date/time/initials only if required by local policy.',
+        'Dispose of used materials, clean reusable equipment and the work surface as required, remove PPE and perform hand hygiene. Re-cover the patient, ensure comfort and communicate any unexpected findings promptly.'
+      ],
+      safetyPrecautions: [
+        'This procedure is for simple wounds with a current approved dressing plan only. Complex, deep/cavity, infected, dehisced, burn, diabetic-foot, pressure-injury, surgical-complication, drain-site and negative-pressure wounds require their own governed pathway.',
+        'Do not debride, probe, pack, irrigate, swab for culture, apply compression or select/alter advanced dressings as part of this basic procedure.',
+        'Do not use wet-to-dry packing or any cavity packing. Packing/cavity care is outside B-035.',
+        'Follow the prescribed cleansing solution, dressing product and manufacturer instructions. Do not impose a universal saline, tap-water, antiseptic, dressing type or change interval.',
+        'Maintain the facility-approved ANTT/aseptic approach. Protect key parts and key sites; change gloves and perform hand hygiene at the required points in the local procedure.',
+        'Do not force an adherent dressing off the wound. Use only the prescribed method to loosen it and seek review if removal remains difficult or causes bleeding/pain.',
+        'Stop and escalate if there is unexpected bleeding, wound dehiscence, spreading inflammation, purulent drainage with systemic symptoms, severe or disproportionate pain, necrosis, exposed deep structures or other significant deterioration.',
+        'Do not continue if the wound does not meet the locally approved simple-wound criteria or if the dressing order/product instructions conflict.'
+      ]
+    },
+    evidenceClaims: [{ id: 'B035-C01', claim: 'A simple dressing change must follow the current wound-care plan, facility-approved ANTT/aseptic approach and exact dressing/cleansing product instructions; pack-opening videos alone are not complete dressing-change competencies.', sourceIds: ['antt-clinical-practice-framework-2024','iwii-international-wound-cleansing-consensus-2025','wounds-canada-bpr-2025','openrn-simple-dressing-change-nursing-skills-2023'], status: 'evidence_mapped_local_review_required' }],
+    unresolvedConflicts: [
+      { id: 'B035-CONFLICT-01', topic: 'Simple-wound eligibility and exclusion criteria', sources: ['wounds-canada-bpr-2025','iwii-international-wound-cleansing-consensus-2025'], resolution: 'Eligibility is facility-defined. Complex/cavity/NPWT/burn/diabetic-foot/pressure-injury/dehisced wounds are excluded from this basic procedure unless separately governed and competency-validated.', blocksPublication: true },
+      { id: 'B035-CONFLICT-02', topic: 'Cleansing solution, dressing product and change interval', sources: ['iwii-international-wound-cleansing-consensus-2025','openrn-simple-dressing-change-nursing-skills-2023'], resolution: 'Cleansing fluid, dressing selection, securement and change interval depend on the wound plan, local formulary and exact product IFU. No universal product or interval is prescribed.', blocksPublication: true },
+      { id: 'B035-CONFLICT-03', topic: 'Aseptic technique and packing boundaries', sources: ['antt-clinical-practice-framework-2024','openrn-simple-dressing-change-nursing-skills-2023'], resolution: 'ANTT approach and glove/forceps use depend on local policy and wound type. Packing, debridement, irrigation and cavity care remain outside B-035.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['leveluprn-sterile-dressing-change-b035','sage-anttt-dressing-pack-b034-b035'],
     releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
