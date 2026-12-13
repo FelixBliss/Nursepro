@@ -960,14 +960,54 @@ export const draftProcedures = [
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
-    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.2-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Check the patient-specific handling plan, mobility, devices and risk before movement.","Select approved handling aids and staffing level and communicate with the patient.","Reassess comfort, skin and device position after movement."],
-    evidenceClaims: [{ id: 'B037-C01', claim: 'Exclude complex spinal precautions, unstable trauma, traction and specialist handling pathways.', sourceIds: ["osha-safe-patient-handling-healthcare","osha-patient-handling-equipment-hospitals","who-gate-assistive-technology-handbook-2024"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B037-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["osha-safe-patient-handling-healthcare","osha-patient-handling-equipment-hospitals","who-gate-assistive-technology-handbook-2024"], resolution: 'Approved aids, staffing, contraindications and safe handling plans are facility-specific; manual lifting is not a default workaround.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["ttsh-bed-mobility-b037"],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    learningOutcomes: ["Explain the purpose and indications for assisted in-bed repositioning.", "Select the patient-specific handling plan, approved aid and required staff.", "Reposition the patient while reducing friction, shear and avoidable staff strain.", "Reassess comfort, alignment, skin and attached devices after movement."],
+    workingDraft: {
+      purpose: 'Reposition an adult who needs assistance to move up or across the bed, turn, or settle into a prescribed side-lying position. Appropriate aids and the patient’s own ability are used to reduce friction, shear, discomfort and staff injury.',
+      indications: ['The patient cannot independently achieve a comfortable or clinically prescribed position.', 'The patient needs assistance moving up or across the bed or turning for comfort, hygiene, care or pressure redistribution.', 'The current handling plan specifically authorizes the required technique, equipment and staffing.'],
+      equipment: ['The patient-specific moving and handling plan and any prescribed positioning plan.', 'The approved slide sheet, friction-reducing repositioning aid, powered repositioning device or other aid specified by the plan.', 'Pillows or approved positioning supports required for the prescribed final position.', 'Bed controls and brakes; a second staff member or additional trained team members as specified by the plan.', 'Hand-hygiene supplies and task-appropriate PPE.'],
+      steps: [
+        'Check the current handling and positioning plan. Confirm the intended movement, the patient’s ability to participate, required staff numbers, approved aid, weight/capacity limits and any precautions. Do not guess the technique or staffing level.',
+        'Explain the movement, obtain consent and agree on a simple communication cue. Ask about pain, fear, dizziness, breathlessness or previous difficulty with repositioning.',
+        'Check for conditions requiring a specialist pathway, including unstable spinal or pelvic injury, unstable trauma, traction, recent complex surgery, unstable fractures, or other movement restrictions. Stop and obtain the responsible clinical team’s direction if the plan is absent, unclear or unsuitable.',
+        'Prepare the bed space. Apply bed brakes, remove obstacles, arrange adequate space for all staff and set the bed to a safe working height. Adjust the bed position only as permitted by the patient’s clinical condition and handling plan.',
+        'Perform hand hygiene and use task-appropriate PPE. Check the approved aid is clean, intact, correctly sized and within its stated safe working capacity. Do not use a damaged, unsuitable or unapproved sheet or device.',
+        'Before movement, check the position and slack of oxygen tubing, IV lines, drains, catheters and other attachments. Ensure they have enough safe slack and are supported; do not disconnect or pull them to gain movement.',
+        'Position staff and equipment according to the device instructions and local competency. Explain the sequence and assign one person to lead the count and monitor the patient and attached devices.',
+        'Encourage the patient to do as much of the movement as they can safely manage. Use the approved friction-reducing aid or powered device exactly as trained. Slide or reposition using the device’s intended method; do not manually lift or drag the patient as a substitute for missing equipment or staff.',
+        'For a turn or side-lying position, use the specific approved turning method and positioning supports in the care plan. Protect the head, limbs, vulnerable skin and medical devices throughout; do not force a joint or body part beyond comfortable movement.',
+        'Move smoothly on the agreed cue. Stop immediately if the patient reports pain, distress, breathlessness, dizziness or new symptoms, or if a line, drain, catheter, skin area or device becomes trapped or under tension.',
+        'Once the patient is in the intended position, align the body comfortably and apply the prescribed supports. Check that no limb is trapped, no device is kinked or pulled, and pressure is not concentrated on a vulnerable area.',
+        'Remove the slide sheet or handling aid after the movement unless that specific product is designed and approved to remain in place. Never leave a low-friction sheet beneath the patient by default.',
+        'Reassess comfort, pain, breathing, body alignment, skin and attached devices. Ensure the bed is returned to the prescribed safe position, required rails are managed according to the individualized plan, and the call bell and personal items are accessible.',
+        'Dispose of or clean reusable equipment according to infection-prevention policy, make the patient comfortable, perform hand hygiene and record the repositioning and any concerns as required by local policy.'
+      ],
+      safetyPrecautions: [
+        'Follow the current individualized handling plan, device instructions for use, local policy and competency limits. Required staff numbers and equipment depend on the patient, movement, device and facility assessment.',
+        'Do not use this routine procedure for unstable spinal or pelvic injury, unstable trauma, traction, unstable fractures, complex post-operative restrictions or other specialist handling pathways.',
+        'Do not improvise with ordinary bed linen, an unsuitable draw sheet, a damaged slide sheet or a device that is not approved for the movement or patient size.',
+        'Never use manual lifting or dragging as a workaround when the required aid or staff are unavailable. Pause and obtain the appropriate equipment and assistance.',
+        'Use friction-reducing equipment to limit shear. Protect the head, heels, bony prominences, fragile skin, wounds and medical devices during the movement.',
+        'Check all attached lines, drains, catheters and oxygen equipment before, during and after movement. Do not disconnect, clamp, pull or reposition a device unless authorized under its separate procedure.',
+        'Remove low-friction aids after use unless the manufacturer specifically designs the product to remain under the patient. Leaving a slide sheet in place can create sliding or pressure risks.',
+        'Stop for new pain, distress, breathlessness, dizziness, skin injury, loss of balance, device displacement or any unexpected resistance. Return the patient to a safe position if possible and seek clinical review.',
+        'Do not prescribe a universal turning frequency, angle, staffing number or technique in this procedure. Follow the individualized care plan and local pressure-injury prevention and safe-handling policies.'
+      ]
+    },
+    evidenceClaims: [
+      { id: 'B037-C01', claim: 'Use an individualized patient-handling plan to select the movement, aid and staffing; do not substitute manual lifting or dragging when equipment or assistance is unavailable.', sourceIds: ['osha-safe-patient-handling-healthcare','osha-patient-handling-equipment-hospitals','international-guideline-repositioning-2025'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B037-C02', claim: 'Friction-reducing equipment and trained techniques can reduce friction, shear and caregiver effort during repositioning; equipment selection, safe capacity and local staffing rules remain device- and facility-specific.', sourceIds: ['international-guideline-repositioning-2025','who-gate-assistive-technology-handbook-2024','osha-patient-handling-equipment-hospitals'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B037-C03', claim: 'Remove slide sheets after use unless the specific product is designed to remain in place; leaving a low-friction aid beneath the patient can create sliding and pressure-related risks.', sourceIds: ['international-guideline-repositioning-2025','osha-patient-handling-equipment-hospitals'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B037-CONFLICT-01', topic: 'Patient-specific movement plan, contraindications and staffing', sources: ['osha-safe-patient-handling-healthcare','osha-patient-handling-equipment-hospitals'], resolution: 'Movement restrictions, staff numbers, escalation and permitted techniques must be set by local clinical and occupational-safety policy for the individual patient.', blocksPublication: true },
+      { id: 'B037-CONFLICT-02', topic: 'Slide-sheet and powered-device selection and use', sources: ['international-guideline-repositioning-2025','who-gate-assistive-technology-handbook-2024'], resolution: 'Device design, safe capacity, cleaning, whether the aid remains in place and exact application method require product IFU and facility approval.', blocksPublication: true },
+      { id: 'B037-CONFLICT-03', topic: 'Specialist injury and post-operative pathways', sources: ['osha-safe-patient-handling-healthcare','international-guideline-repositioning-2025'], resolution: 'Unstable trauma, spinal/pelvic precautions, traction and complex post-operative restrictions are outside this basic procedure and require an individualized specialist handling plan.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['ttsh-bed-mobility-b037'],
+    releaseRequirements: ['Country and subnational scope verified', 'Facility safe patient-handling policy and exact device IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved for each included movement and aid', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-038',
