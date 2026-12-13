@@ -683,7 +683,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B031-C01', claim: 'Routine hygiene is distinct from specialist device/wound care; protect dignity, privacy and skin.', sourceIds: ["nmc-standards-proficiency-nurses-2024","who-standard-precautions-2022","mater-dei-clinical-nursing-guide"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B031-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["nmc-standards-proficiency-nurses-2024","who-standard-precautions-2022","mater-dei-clinical-nursing-guide"], resolution: 'Bathing method/frequency, water/product requirements, chaperone, linen and isolation policy vary by facility; no universal bathing frequency.', blocksPublication: true }],
     proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["wistech-modified-bed-bath-b031"],
+    videoCandidateIds: ['wistech-full-bed-bath-b031', 'wistech-modified-bed-bath-b031'],
     releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
