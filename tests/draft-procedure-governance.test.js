@@ -345,15 +345,8 @@ test('A-009 maps only focused practical transfusion video leads and remains lock
   assert.equal(draft.review.status, 'draft');
   assert.equal(draft.availability.status, 'unavailable');
   assert.equal(draft.availability.facilityRequired, true);
-  assert.ok(draft.unresolvedConflicts.length >= 3);
-  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
   assert.ok(!Object.hasOwn(draft, 'steps'));
-  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 10);
-  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
-  assert.match(draft.workingDraft.steps.join(' '), /do not pull it away forcibly/i);
-  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Do not debride, probe, pack, irrigate/i);
-  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Do not use wet-to-dry packing/i);
-  assert.ok(sourceRegistry.some(source => source.id === 'openrn-simple-dressing-change-nursing-skills-2023'));
   for (const id of expected) {
     assert.ok(candidates.has(id), `Missing A-009 candidate: ${id}`);
     assert.equal(candidates.get(id).procedureId, 'A-009');
@@ -658,8 +651,15 @@ test('B-035 maps a full practical dressing demonstration but excludes packing an
   assert.equal(draft.review.status, 'draft');
   assert.equal(draft.availability.status, 'unavailable');
   assert.equal(draft.availability.facilityRequired, true);
-  assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
   assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 10);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /do not pull it away forcibly/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Do not debride, probe, pack, irrigate/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Do not use wet-to-dry packing/i);
+  assert.ok(sourceRegistry.some(source => source.id === 'openrn-simple-dressing-change-nursing-skills-2023'));
   for (const id of expected) {
     assert.ok(candidates.has(id), `Missing B-035 candidate: ${id}`);
     assert.equal(candidates.get(id).procedureId, 'B-035');
