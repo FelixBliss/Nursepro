@@ -5,12 +5,9 @@ const source = { id: 'src-hand-hygiene', title: 'Guideline', organization: 'Heal
 const procedure = {
   id: 'hand-hygiene', title: 'Hand hygiene', summary: 'Learning resource.', category: 'Infection prevention', level: 'Basic', population: 'Adults',
   author: 'Clinical content team', intendedLearner: 'Nursing learners', scope: 'Educational scope; follow local policy.',
-  indications: 'As indicated by the applicable procedure.', contraindications: 'Assess for relevant contraindications.',
-  equipment: 'Approved hand hygiene facilities.', preparation: 'Prepare according to local policy.',
-  steps: ['Perform the locally approved hand hygiene sequence.'], infectionPrevention: 'Follow current infection prevention guidance.',
-  monitoring: 'Observe for completion and compliance.', documentation: 'Document when required by local policy.',
-  aftercare: 'Return equipment and maintain hand hygiene.', complications: 'Escalate skin injury or product reaction.',
-  stopCriteria: 'Stop if the product causes a significant reaction.', escalation: 'Seek senior review when uncertain.',
+  purpose: 'Reduce transfer of microorganisms between care activities.', indications: 'Before clean or aseptic tasks and when indicated by infection-prevention guidance.',
+  equipment: 'Approved hand hygiene facilities or product.', steps: ['Wet hands where required by the selected method.', 'Apply product and complete the approved hand hygiene sequence.', 'Allow hands to dry fully.'],
+  safetyPrecautions: ['Do not substitute gloves for hand hygiene.', 'Use the product and technique approved by the facility.'],
   sources: [source],
   evidenceClaims: [{ id: 'claim-hh-prep', section: 'Preparation', population: 'Adults', statement: 'Hand hygiene is required before the clean procedure.', sourceId: source.id }],
   review: { status: 'approved', reviewerRole: 'Qualified clinical reviewer', approvedAt: '2026-12-10', version: '1.0', nextReviewAt: '2027-12-10' }
@@ -27,6 +24,21 @@ const question = {
   sources: [{ ...source, sourceId: source.id }],
   review: { status: 'approved', reviewerRole: 'Qualified clinical reviewer', approvedAt: '2026-12-10', version: '1.0', nextReviewAt: '2027-12-10' }
 };
+test('approved learner procedure requires only the five agreed teaching sections plus governance metadata', () => {
+  const concise = {
+    id: 'hand-hygiene-concise', title: 'Hand hygiene', summary: 'Learning resource.', category: 'Infection prevention', level: 'Basic', population: 'Adults',
+    author: 'Clinical content team', purpose: 'Reduce microorganism transmission.', indications: 'Before clean procedures.',
+    equipment: ['Approved hand hygiene product', 'Running water where required'], steps: ['Complete the approved hand hygiene sequence.'],
+    safetyPrecautions: ['Do not use gloves as a substitute for hand hygiene.'],
+    sources: [source],
+    evidenceClaims: [{ id: 'claim-concise', section: 'Step-by-step procedure', population: 'Adults', statement: 'Use the approved hand hygiene sequence.', sourceId: source.id }],
+    review: { status: 'approved', reviewerRole: 'Qualified clinical reviewer', approvedAt: '2026-12-10', version: '1.0', nextReviewAt: '2027-12-10' }
+  };
+  assert.deepEqual(validateProcedure(concise), []);
+  assert.equal(isPublishableProcedure(concise), true);
+  assert.ok(validateProcedure({ ...concise, purpose: '' }).some(error => error.includes('purpose')));
+  assert.ok(validateProcedure({ ...concise, safetyPrecautions: [] }).some(error => error.includes('safetyPrecautions')));
+});
 test('draft procedures validate but cannot publish', () => {
   const draft = { ...procedure, review: { status: 'draft' } };
   assert.deepEqual(validateProcedure(draft), []);
