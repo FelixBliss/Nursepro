@@ -40,7 +40,7 @@ export function validateProcedure(procedure) {
   if (!PROCEDURE_LEVELS.has(procedure.level)) errors.push('Procedure level must be Basic or Advanced.');
   if (!REVIEW_STATUSES.has(procedure.review?.status)) errors.push('Procedure review status is invalid.');
   if (procedure.review?.status === 'approved') {
-    for (const field of ['intendedLearner','scope','indications','contraindications','equipment','preparation','infectionPrevention','monitoring','documentation','aftercare','complications','stopCriteria','escalation']) if (!isText(procedure[field]) && !(Array.isArray(procedure[field]) && procedure[field].length)) errors.push('Approved procedure requires ' + field + '.');
+    for (const field of ['purpose','indications','equipment','safetyPrecautions']) if (!isText(procedure[field]) && !(Array.isArray(procedure[field]) && procedure[field].length)) errors.push('Approved procedure requires ' + field + '.');
     if (!hasPopulation(procedure.population)) errors.push('Approved procedure requires an explicit population label.');
     if (!Array.isArray(procedure.steps) || !procedure.steps.length) errors.push('Approved procedure requires ordered procedural steps.');
     if (!isText(procedure.author)) errors.push('Approved procedure requires an author.');
