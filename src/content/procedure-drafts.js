@@ -223,3 +223,113 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-058: surveillance and documentation of an existing adult short peripheral IV catheter.
+procedureDrafts.push({
+  id: 'B-058',
+  title: 'Assessment and documentation of an adult peripheral IV site',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused bedside surveillance of an existing short peripheral IV catheter, including patient symptoms, site and dressing observations, infusion context, escalation and documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over with an existing short peripheral intravenous catheter in an acute-care or outpatient setting',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To recognize and communicate early signs of peripheral IV catheter complications so that appropriate, timely action can reduce avoidable tissue injury, infection, treatment interruption and patient discomfort.',
+  indications: 'Perform surveillance whenever caring for an adult with an existing short peripheral IV catheter, during relevant patient interactions, before use or infusion as required by the local policy, and at the locally specified observation frequency. The assessment applies to a short peripheral IV catheter only; PICCs, midlines, central venous catheters and arterial lines require their own device-specific pathways.',
+  equipment: [
+    'Access to the patient’s current treatment plan, medication/infusion order and relevant medication or solution information.',
+    'Adequate lighting and access to the visible insertion site and surrounding limb without unnecessarily disturbing a secure dressing.',
+    'Hand-hygiene supplies and task-appropriate PPE based on standard and transmission-based precautions.',
+    'The facility-approved observation chart or electronic record and any locally approved PIVC assessment tool.',
+    'Monitoring equipment only when required by the patient’s condition or the local escalation pathway.'
+  ],
+  steps: [
+    'Confirm the patient’s identity using the required identifiers. Explain that you will check the IV site and ask the patient to report pain, burning, stinging, tightness, tenderness, swelling or any change noticed during infusion.',
+    'Identify the device as a short peripheral IV catheter and review why it remains in place, the current infusion or medication, the time of the last assessment and any previous site concerns. If the device is a PICC, midline, central line or arterial catheter, stop and use the correct device-specific assessment pathway.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions and local policy. Ensure the patient is comfortable and the limb is supported so the site can be viewed without traction on the catheter or tubing.',
+    'Inspect the dressing and visible insertion site. Check whether the dressing is clean, dry, intact, appropriately secure and allows site visibility. Look for redness, swelling, leakage, bleeding, discharge, blistering, skin blanching, dampness, dressing lift or catheter movement. Do not routinely remove an intact transparent or opaque dressing just to inspect underneath; follow the local policy if the site is obscured or there are concerning symptoms.',
+    'Ask specifically about pain or tenderness at and around the site, including pain that occurs during an infusion. Where permitted by the facility protocol, gently palpate through the intact dressing for tenderness, warmth, coolness or swelling. Do not press, massage or manipulate the catheter or a suspicious area.',
+    'Observe the surrounding vein and limb for tenderness, erythema or a palpable venous cord that may indicate phlebitis; warmth, spreading redness, purulent discharge or systemic symptoms that may indicate infection; and swelling, coolness, blanching, tightness, leakage or altered infusion flow that may indicate infiltration. Consider the possibility of vesicant extravasation whenever the infused agent can cause tissue injury.',
+    'Check catheter securement, visible tubing connections, clamps, kinks, tension, pump alarms and the prescribed infusion context. Compare the patient’s symptoms and site appearance with the previous documented assessment. Do not flush the catheter or use a test flush as part of this site-assessment procedure.',
+    'If the site is comfortable and there are no concerning findings, maintain the dressing and device according to the current local policy and continue surveillance at the required interval. Remind the patient to report new pain, swelling, wetness, leakage, burning or other changes immediately.',
+    'If a complication is suspected, stop or pause the infusion when indicated by the local emergency/infusion pathway and promptly seek clinical review. Identify the exact infusate or medication before deciding what to do with the catheter. For suspected vesicant extravasation, do not automatically remove the catheter: some agent-specific protocols require it to remain temporarily for aspiration and/or antidote administration. Follow the current drug-specific extravasation pathway and obtain urgent help.',
+    'For suspected phlebitis, infection, infiltration, occlusion, dislodgement or dressing failure, escalate and follow the locally approved management and removal/replacement pathway. Do not independently flush, remove, re-site, apply a compress or administer an antidote under this assessment procedure unless separately authorized by the relevant protocol and scope.',
+    'Reassess the patient and site after any intervention or escalation at the frequency required by the clinical pathway. Document objective site findings, patient-reported symptoms, device and infusion context, time, actions taken, who was notified, advice received, patient response and follow-up plan.'
+  ],
+  safetyPrecautions: [
+    'This procedure is limited to surveillance of an existing adult short peripheral IV catheter. It does not teach insertion, routine access, flushing, dressing replacement, catheter removal, PICC/midline/central-line care or arterial-line assessment.',
+    'Never flush a painful, swollen, leaking, resistant or otherwise suspicious catheter to test patency. A flush can worsen tissue injury and is outside the scope of this assessment procedure.',
+    'Do not use a single VIP score, phlebitis scale, threshold, observation interval or catheter-replacement schedule as a universal rule. Use only the current locally approved tool and action pathway.',
+    'Infiltration of a non-vesicant solution and extravasation of a vesicant medication are not interchangeable. The exact agent determines the immediate response; some extravasation pathways require temporary catheter retention for aspiration or antidote administration.',
+    'Do not automatically remove a catheter when extravasation is suspected. Stop/pause the infusion as directed and activate the agent-specific pathway immediately; urgent specialist/pharmacy/medical input may be required.',
+    'A transparent dressing may permit visual inspection; do not routinely remove an intact dressing to inspect an asymptomatic site. If there are concerning symptoms beneath an opaque dressing, follow the local policy for safe inspection.',
+    'New pain, swelling, coolness, blistering, leakage, spreading erythema, purulent discharge, fever or systemic deterioration requires prompt escalation under the local pathway.',
+    'Do not apply warm or cold compresses, elevate the limb as treatment, flush, remove, replace or administer an antidote based solely on this checklist. Those actions depend on the exact complication, infusate, local policy and authorized role.',
+    'This is an educational draft, not authorization to practise independently. Current facility policy, device instructions, medication-specific extravasation guidance, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-pivc-guideline-2024',
+      title: 'Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part I — Peripheral catheters',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240093829',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-05-12',
+      notes: 'Global evidence-informed guideline covering insertion, maintenance, access and removal of peripheral catheters across adult, child and neonatal populations and multiple care settings. Use the adult PIVC recommendations and preserve device/population distinctions.'
+    },
+    {
+      id: 'acsqhc-pivc-clinical-care-standard-2024',
+      title: 'Management of Peripheral Intravenous Catheters Clinical Care Standard',
+      organization: 'Australian Commission on Safety and Quality in Health Care',
+      url: 'https://www.safetyandquality.gov.au/standards/clinical-care-standards/management-peripheral-intravenous-catheters',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Australian national standard covering PIVC monitoring, assessment, maintenance, documentation and removal. It is jurisdiction-specific and does not replace local policy or professional authorization elsewhere.'
+    },
+    {
+      id: 'cdc-intravascular-catheter-infection-prevention-2024',
+      title: 'Background Information: Strategies for Prevention of Catheter-Related Infections in Adult and Pediatric Patients',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infection/prevention-strategies.html',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-01-18',
+      notes: 'CDC guidance includes daily site evaluation by palpation through the dressing and visual inspection when transparent dressings are used, and describes phlebitis/infection/malfunction signs. Its recommendations and unresolved replacement questions must not be converted into a universal international schedule.'
+    },
+    {
+      id: 'openrn-iv-therapy-management-2023',
+      title: 'Chapter 23 — IV Therapy Management, Nursing Skills 2e',
+      organization: 'Open Resources for Nursing / Chippewa Valley Technical College',
+      url: 'https://www.ncbi.nlm.nih.gov/books/NBK596734/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023',
+      notes: 'Open educational nursing text covering expected and unexpected PIV site findings, patient-reported discomfort, documentation, infiltration, extravasation, phlebitis and infection. It also includes flushing and intervention examples; those are excluded from B-058 unless separately authorized. CC BY 4.0 except where noted.'
+    },
+    {
+      id: 'nurse-niezl-vip-assessment-video-2023',
+      title: 'Visual Infusion Phlebitis (VIP) Assessment Part 1: NMC OSCE',
+      organization: 'Nurse Niezl, independent nursing education channel',
+      url: 'https://www.youtube.com/watch?v=Ucm0fzlnre4',
+      accessedAt: '2026-12-14',
+      publicationDate: 'approximately 2023',
+      notes: 'Existing practical video candidate focused on visual phlebitis assessment. Adult applicability, exact VIP scale/version, score/action mapping, complete technique, captions and rights require full review. External link only; no universal scoring system is approved.'
+    }
+  ],
+  videoCandidateId: 'nurse-niezl-vip-assessment-b058',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult vascular-access/infusion specialist and nursing educator review.',
+      'Reconcile the draft with WHO 2024, the current local PIVC pathway and device-specific policy.',
+      'Confirm assessment findings and escalation distinctions for infiltration, vesicant extravasation, phlebitis, infection, occlusion and dislodgement.',
+      'Confirm that no flushing, removal or treatment step is taught outside the correct separate pathway.',
+      'Watch the full Nurse Niezl video; verify adult applicability, VIP scale/version, captions and any reuse/embedding rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
