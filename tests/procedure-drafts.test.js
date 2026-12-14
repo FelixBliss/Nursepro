@@ -1085,3 +1085,59 @@ test('B-018 includes evidence on capillary-refill method variability and multimo
   assert.ok(item.sources.some(source => source.id === 'capillary-refill-measurement-review-2024'));
   assert.match(item.safetyPrecautions.join(' ').toLowerCase(), /not be used alone/);
 });
+
+ 
+for (const id of ['B-019', 'B-026', 'B-027']) {
+  test(`${id} exists as an adult practical assessment/specimen-collection draft`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.ok(item);
+    assert.equal(item.level, 'Basic');
+    assert.match(item.population, /Adults aged 18 years and over/);
+    assert.ok(item.purpose);
+    assert.ok(item.indications);
+    assert.ok(item.equipment.length >= 3);
+    assert.ok(item.steps.length >= 8);
+    assert.ok(item.safetyPrecautions.length >= 5);
+  });
+
+  test(`${id} remains locked and outside learner-publishable procedures`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.equal(item.reviewStatus, 'draft');
+    assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+    assert.equal(item.review.status, 'draft');
+    assert.equal(governedProcedures.some(procedure => procedure.id === id), false);
+    assert.deepEqual(validateProcedure(item), []);
+  });
+}
+
+test('B-019 avoids diagnosing the cause or applying an unapproved oedema grade', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-019');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not diagnose deep-vein thrombosis/);
+  assert.match(text, /do not use an unapproved pitting scale/);
+  assert.match(text, /new unilateral swelling/);
+  assert.match(text, /acute breathlessness or chest pain/);
+});
+
+test('B-026 preserves assay-specific midstream urine collection and excludes catheter sampling', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-026');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /receiving laboratory/);
+  assert.match(text, /midstream portion/);
+  assert.match(text, /do not add antiseptic/);
+  assert.match(text, /does not cover catheter urine/);
+  assert.match(text, /do not publish universal collection quantities/);
+  assert.equal(item.videoCandidateId, undefined);
+  assert.equal(item.supplementaryVideoCandidateIds.length, 2);
+});
+
+test('B-027 preserves assay-specific stool handling and prevents urine/toilet-water contamination', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-027');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not use one generic container/);
+  assert.match(text, /toilet water/);
+  assert.match(text, /do not publish universal quantities/);
+  assert.match(text, /preservative/);
+  assert.match(text, /contact\/enteric precautions/);
+  assert.ok(item.sources.some(source => source.id === 'who-stool-specimen-processing-sop-2026'));
+});
