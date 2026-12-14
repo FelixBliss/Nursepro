@@ -1077,3 +1077,11 @@ test('B-018 avoids universal capillary refill thresholds and standalone diagnosi
   assert.match(text, /must not be used alone to diagnose shock/);
   assert.match(text, /cold hands/);
 });
+
+ 
+test('B-018 includes evidence on capillary-refill method variability and multimodal assessment', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-018');
+  assert.ok(item.sources.some(source => source.id === 'ncbi-capillary-refill-time-2023'));
+  assert.ok(item.sources.some(source => source.id === 'capillary-refill-measurement-review-2024'));
+  assert.match(item.safetyPrecautions.join(' ').toLowerCase(), /not be used alone/);
+});
