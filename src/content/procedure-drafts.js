@@ -1490,3 +1490,203 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-057: routine adult peripheral venepuncture for laboratory blood sampling only.
+procedureDrafts.push({
+  id: 'B-057',
+  title: 'Adult venepuncture for routine diagnostic blood sampling',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused venous blood collection for routine laboratory tests, with patient/site checks, specimen quality, bedside labelling, transport and complication management; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring an authorized routine peripheral venous blood specimen',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To collect an appropriately identified venous blood specimen from an adult using a safe, aseptic technique and the receiving laboratory’s requirements.',
+  indications: 'Use when a valid laboratory request or authorized pathway requires a routine peripheral venous blood specimen and the patient is suitable for venepuncture. Confirm the exact tests, specimen tubes, collection requirements and receiving laboratory before starting. This procedure excludes blood cultures, arterial sampling, central-line sampling, blood donation, therapeutic phlebotomy and specialized collection pathways.',
+  equipment: [
+    'The valid laboratory request and current receiving-laboratory specimen collection instructions.',
+    'A compatible approved venepuncture system, sterile single-use needle/device, holder or syringe as locally authorized.',
+    'The exact required blood collection tubes/containers and patient-identification labels.',
+    'Approved skin antiseptic, clean gauze, dressing and tourniquet or approved vein-visualization aid.',
+    'Clean gloves and any additional PPE required by standard or transmission-based precautions.',
+    'A puncture-resistant sharps container within immediate reach and the approved specimen transport bag.'
+  ],
+  steps: [
+    'Review the laboratory request and confirm the exact tests, specimen type, tube/container requirements, any special patient preparation, collection timing, order of draw, fill requirements and transport conditions with the receiving laboratory. Do not infer tube sequence or specimen volume from a generic chart.',
+    'Identify the patient using the required identifiers and compare them with the request. Explain the procedure, obtain consent and ask about previous difficult venepuncture, fainting, bleeding problems, allergies to antiseptic/adhesives, current IV infusions and any limb/site restrictions.',
+    'Check the patient’s clinical record and local policy for unsuitable or restricted limbs/sites, including existing infusion devices, vascular access devices, fistula/graft, lymphoedema, wounds, infection, injury, previous surgery or other patient-specific restrictions. Seek guidance when the preferred site is not clearly suitable.',
+    'Perform hand hygiene and apply gloves and any additional PPE required by the patient’s precautions. Assemble the correct equipment and tubes before puncture. Check packaging integrity, expiry and compatibility of the needle/device and collection system.',
+    'Position the patient safely with the arm supported. Select a suitable peripheral vein using the facility-approved assessment method and the patient’s anatomy. Apply a tourniquet or approved aid only as directed by local policy; avoid excessive constriction and release it according to the approved collection technique.',
+    'Select the needle/device and collection method appropriate to the vein, requested tests, specimen volume and local competency framework. Needle gauge, collection device, tourniquet duration and number of attempts are not universal; follow the approved local procedure.',
+    'Clean the selected site with the approved antiseptic and allow it to dry fully. Do not repalpate the cleaned site unless using an approved aseptic method or re-cleaning according to local policy. Do not touch the prepared site with non-sterile gloves or equipment.',
+    'Perform venepuncture using the facility-approved technique and collect blood into the correct tubes/containers in the laboratory-prescribed order and fill range. Follow the collection system instructions for tube changes and mixing. Do not force blood into a tube, transfer between containers or improvise a tube sequence.',
+    'Release the tourniquet at the locally specified point, withdraw the needle/device safely and apply clean gauze pressure until bleeding has stopped. Activate the safety mechanism and dispose of the entire used needle/device immediately into the sharps container without recapping, bending or manually removing the needle.',
+    'Apply an appropriate dressing once haemostasis is achieved. Check the patient for bleeding, pain, swelling, dizziness, pallor, faintness or other immediate complication. If the patient becomes faint or unwell, stop, protect them from injury and follow the local response pathway.',
+    'Label every specimen at the bedside immediately after collection using the required identifiers, specimen type, collection date/time and collector details. Verify each label against the patient and request before leaving the bedside; do not pre-label empty tubes or leave an unlabelled specimen.',
+    'Place specimens in the approved leak-proof transport packaging with request paperwork separated as required. Send promptly under the receiving laboratory’s test-specific time, temperature, containment and transport instructions. Do not assume one universal transport condition.',
+    'Perform hand hygiene, clean the work area and document the collection, site, date/time, number of attempts where required, patient tolerance, specimen identifiers, any difficulty/complication, people notified and dispatch/transport details.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine adult peripheral venepuncture for diagnostic blood sampling only. It does not cover blood cultures, arterial blood sampling, central-line/PICC sampling, blood donation, therapeutic phlebotomy or specialized collection.',
+    'Follow the current receiving-laboratory instructions for tube order, fill volume, mixing, special preparation, transport time, temperature and rejection criteria. These are test- and laboratory-specific; do not publish a universal order of draw or transport schedule.',
+    'Confirm patient identity and label each specimen at the bedside immediately after collection. An incorrectly labelled or unlabelled specimen can cause serious diagnostic and treatment error.',
+    'Check patient-specific limb restrictions and avoid sites affected by an existing infusion, vascular access device, fistula/graft, lymphoedema, infection, wound, injury or other local contraindication under the facility policy.',
+    'Do not repalpate a cleaned site with non-sterile gloves or equipment. Allow antiseptic to dry and maintain the approved aseptic technique.',
+    'Do not probe blindly, redirect a needle repeatedly, force blood into a collection tube or exceed the local maximum number of attempts. Stop and seek assistance according to local competency and escalation rules.',
+    'Use a single-use sterile device for each attempt. Never recap, bend, break or manually remove used needles. Dispose of sharps immediately at the point of use and follow the needlestick/exposure pathway after an injury.',
+    'Monitor for bleeding, haematoma, nerve-like pain, faintness or other complications. Stop and escalate rather than continuing through severe pain, swelling or patient deterioration.',
+    'This is an educational draft, not authorization to practise independently. Current professional scope, facility venepuncture policy, CLSI/laboratory instructions, device IFU and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'clsi-pre02-venous-blood-collection-2025',
+      title: 'PRE02 — Collection of Diagnostic Venous Blood Specimens, Eighth Edition',
+      organization: 'Clinical and Laboratory Standards Institute',
+      url: 'https://clsi.org/shop/standards/pre02/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-02-13',
+      notes: 'Current CLSI standard replaces GP41-Ed7 and covers diagnostic venous blood collection, line draws and special circumstances. Licensed full text is required for detailed claim extraction; receiving-laboratory workflow remains controlling.'
+    },
+    {
+      id: 'who-phlebotomy-best-practices-2010',
+      title: 'WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/9789241599221',
+      accessedAt: '2026-12-14',
+      publicationDate: '2010-01-06',
+      notes: 'Foundational WHO guidance on safe blood collection, patient/worker safety, specimen quality and transport. Older publication; supplement with current CLSI and local laboratory SOP.'
+    },
+    {
+      id: 'cdc-safe-injection-practices-2026',
+      title: 'Preventing Unsafe Injection Practices',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/injection-safety/hcp/clinical-safety/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-12-02',
+      notes: 'CDC provider guidance on aseptic preparation, single-use needles/syringes and prevention of cross-patient contamination. US guidance; local blood-collection policy controls.'
+    },
+    {
+      id: 'cec-adult-venepuncture-b057',
+      title: 'Adult Venepuncture — Competency Learning and Video Demonstration',
+      organization: 'Northern Ireland Clinical Education Centre',
+      url: 'https://ceceducation.hscni.net/Course/Details/3615',
+      accessedAt: '2026-12-14',
+      notes: 'Adult professional course includes a video demonstration and subsequent supervised practice. Confirm current access, exact competency content, local laboratory requirements and reuse/accessibility terms.'
+    }
+  ],
+  videoCandidateId: 'cec-adult-venepuncture-b057',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator, phlebotomy lead and laboratory professional review.',
+      'Confirm the current receiving-laboratory tube order, fill requirements, special preparation, specimen labelling and transport for each enabled jurisdiction.',
+      'Confirm limb/site restrictions, device options, local competency, attempt limits and escalation rules.',
+      'Review the complete CEC video/course, access requirements, adult applicability, supervised practice and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-059',
+  title: 'Removal of an authorized adult short peripheral IV cannula',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused routine removal of an authorized short peripheral IV catheter, including infusion/medication checks, catheter integrity, site care, escalation and documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over with an existing short peripheral intravenous catheter approved for removal',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To remove an adult short peripheral IV catheter safely when it is no longer required or removal is indicated under an authorized local pathway, while checking catheter integrity and recognizing complications.',
+  indications: 'Use when a short peripheral IV catheter is no longer required or removal is indicated and the nurse is authorized under the current facility policy. Confirm ongoing treatment, medication/infusion implications and the reason for removal before starting. This procedure excludes PICCs, midlines, central venous catheters, arterial lines, dialysis access and management of suspected catheter fracture or complex complications.',
+  equipment: [
+    'The patient’s current treatment plan, medication/infusion record and local PIVC removal policy.',
+    'Clean gloves and any additional PPE required by the patient’s precautions.',
+    'Approved dressing-removal supplies if required by the dressing system.',
+    'Clean gauze or sterile dressing material and an approved dressing for the removal site.',
+    'Hand-hygiene supplies, waste container and a puncture-resistant sharps container if the device design requires sharps disposal.'
+  ],
+  steps: [
+    'Confirm the device is a short peripheral IV catheter and that removal is authorized by the prescription, care plan or local nurse-led removal criteria. If it is a PICC, midline, central line, arterial line or dialysis access, stop and use the correct device-specific procedure.',
+    'Review the reason for removal and confirm whether IV medication, fluid, contrast or another treatment is still required. Check for any medication or infusion implications and ensure an alternative access/treatment plan is arranged when clinically necessary.',
+    'Identify the patient using the required identifiers. Explain the removal, obtain consent and ask about pain, swelling, leakage, burning, tenderness, numbness or other symptoms at the site.',
+    'Before removing the catheter, inspect and assess the site and surrounding limb. If vesicant extravasation is suspected, do not automatically remove the catheter: stop/pause the infusion as directed and follow the agent-specific pathway, which may require temporary catheter retention for aspiration and/or antidote. Escalate promptly.',
+    'Perform hand hygiene and apply clean gloves and any additional PPE required by the patient’s precautions. Position and support the limb so the catheter and tubing are not under tension.',
+    'Stop the infusion and clamp/disconnect the administration set using the facility-approved aseptic process. Manage the tubing, pump and remaining medication/solution according to the medication and local disposal policy.',
+    'Carefully loosen and remove the dressing while stabilizing the catheter and skin. Avoid pulling the catheter during dressing removal. If the dressing adheres to the catheter or skin, use the approved removal method and seek assistance rather than applying force.',
+    'Stabilize the catheter hub and withdraw the catheter smoothly and steadily along the insertion path according to the device instructions. Do not force removal against resistance, cut the catheter, or manipulate the site. Stop and escalate if resistance, unexpected pain or suspected catheter damage occurs.',
+    'Immediately inspect the removed catheter and confirm that the catheter tip and full device appear intact. If the catheter is incomplete or fracture is suspected, do not probe the site or massage the limb; secure the patient, seek urgent clinical review and follow the local retained-fragment pathway.',
+    'Apply clean gauze or the locally approved dressing and gentle pressure until bleeding has stopped. Use additional pressure or escalation according to the patient’s bleeding risk and local policy. Apply a suitable dressing once haemostasis is achieved.',
+    'Inspect the site after removal for bleeding, swelling, redness, discharge, pain or other abnormal findings. If infection, phlebitis, infiltration or another complication is suspected, follow the relevant local assessment/escalation pathway. Do not routinely send the catheter tip for culture unless clinically indicated and ordered under local policy.',
+    'Dispose of the catheter, tubing, dressing and any sharps according to the device and facility waste policy. Perform hand hygiene and ensure the patient is comfortable and understands when to report bleeding, pain, swelling or other changes.',
+    'Document the indication and authorization for removal, device/site, date/time, catheter integrity, site appearance, patient tolerance, dressing applied, infusion/medication actions, complications, people notified and follow-up plan.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine adult short peripheral IV catheter removal only. It does not cover PICC, midline, central venous, arterial or dialysis catheter removal, insertion, flushing or replacement.',
+    'Confirm that IV therapy and medication implications have been reviewed before removal. Do not interrupt essential treatment or remove access needed for an imminent prescribed therapy without an authorized plan.',
+    'If vesicant extravasation is suspected, do not automatically remove the catheter. Some drug-specific protocols require temporary retention for aspiration and/or antidote administration; follow the exact agent-specific pathway.',
+    'Do not force a catheter against resistance, cut it, probe the insertion site or massage a suspected retained-fragment area. Stop and escalate if the catheter is damaged, incomplete or difficult to remove.',
+    'Inspect the removed catheter for integrity. If the tip is not intact, treat this as an urgent complication and follow the local retained-fragment pathway.',
+    'Use appropriate PPE and aseptic technique when disconnecting the infusion and handling the catheter. Follow local precautions for suspected infection or contaminated devices.',
+    'Do not culture catheter tips routinely or prescribe a universal post-removal observation interval, dressing duration or removal schedule. Follow the local policy and clinical indication.',
+    'Monitor bleeding risk and site response. Apply pressure until haemostasis is achieved and escalate persistent bleeding, significant swelling, pain, infection signs or patient deterioration.',
+    'This is an educational draft, not authorization to practise independently. Current local PIVC policy, medication/infusion plan, device IFU, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-pivc-guideline-2024',
+      title: 'Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part I — Peripheral catheters',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240093829',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-05-12',
+      notes: 'Global evidence-informed guideline for peripheral catheter insertion, maintenance, access and removal. Adult recommendations require separate extraction and local review.'
+    },
+    {
+      id: 'acsqhc-pivc-clinical-care-standard-2024',
+      title: 'Management of Peripheral Intravenous Catheters Clinical Care Standard',
+      organization: 'Australian Commission on Safety and Quality in Health Care',
+      url: 'https://www.safetyandquality.gov.au/standards/clinical-care-standards/management-peripheral-intravenous-catheters',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Australian national PIVC standard covering indication, insertion, maintenance, assessment and removal. Jurisdiction-specific; local authorization and device IFUs remain necessary.'
+    },
+    {
+      id: 'cdc-intravascular-catheter-prevention-summary-2024',
+      title: 'Prevention of Intravascular Catheter-Related Infections: Summary of Recommendations',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html',
+      accessedAt: '2026-12-14',
+      notes: 'CDC recommendations cover education, catheter site assessment and infection prevention/removal when no longer needed. US guidance; local vascular-access policy and device IFUs remain necessary.'
+    },
+    {
+      id: 'openrn-piv-removal-b059',
+      title: 'Peripheral IV Removal — Clinical Nursing Skills Reference',
+      organization: 'Open RN / NCBI Bookshelf',
+      url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK594499/',
+      accessedAt: '2026-12-14',
+      notes: 'Open RN reference includes a peripheral IV removal checklist and a linked instructor demonstration. Verify the exact video, current local ANTT/removal policy and catheter scope before learner use.'
+    }
+  ],
+  videoCandidateId: 'openrn-piv-removal-b059',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult vascular-access/infusion nurse and nursing educator review.',
+      'Confirm local authorization criteria, infusion/medication checks and post-removal dressing/observation policy.',
+      'Confirm the extravasation retention/aspiration/antidote boundary and retained-fragment escalation pathway.',
+      'Watch the complete Open RN linked demonstration; verify exact removal technique, adult applicability, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
