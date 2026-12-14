@@ -1111,3 +1111,35 @@ test('B-044 prescribed adult nasal-cannula oxygen draft is practical, prescripti
   assert.match(video.note, /nasal-cannula segment separately from the simple-mask segment/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-044'), false);
 });
+
+
+test('B-045 prescribed adult simple-mask oxygen draft is practical, device-specific and remains locked', () => {
+  const draft = getDraftProcedure('B-045');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /minimum operating flow stated by the exact mask manufacturer/i);
+  assert.match(draft.workingDraft.steps.join(' '), /carbon dioxide rebreathing/i);
+  assert.match(draft.workingDraft.steps.join(' '), /exhalation openings remain uncovered and unobstructed/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /never run a simple face mask below the minimum operating flow/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /Venturi masks, non-rebreather/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-045 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['doctor-aliya-simple-mask-oxygen-b045']);
+  const video = candidates.get('doctor-aliya-simple-mask-oxygen-b045');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-045');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.match(video.note, /simple-mask segment separately from the nasal-cannula segment/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-045'), false);
+});
