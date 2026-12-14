@@ -7,6 +7,7 @@ export const procedureDrafts = [
     title: 'Administration of a prescribed nebulized treatment',
     level: 'Basic',
     category: 'Respiratory and basic diagnostics',
+    summary: 'Adult-focused practical draft for administering a prescribed small-volume nebulized medicine using a compatible device; held from publication pending clinical review.',
     population: 'Adults receiving a prescribed small-volume nebulized medication in a healthcare setting',
     reviewStatus: 'draft',
     publicationStatus: 'locked_pending_clinical_review',
