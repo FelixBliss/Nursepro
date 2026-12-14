@@ -27,7 +27,7 @@ UI foundation preview. Verified video publishers, reviewed procedure content, qu
 
 
 
-- Current content drafting milestone: B-042/B-043 adult inpatient falls assessment and individualized prevention planning, B-046 nebulized treatment, B-047 incentive-spirometry coaching, B-049 standard 12-lead ECG acquisition, B-054 otic medication administration and B-058 peripheral IV site assessment are non-publishable drafts. They remain outside the learner-publishable procedure collection pending qualified clinical review; video candidates are not approved.
+- Current content drafting milestone: B-042/B-043 adult inpatient falls assessment and individualized prevention planning, B-046 nebulized treatment, B-047 incentive-spirometry coaching, B-048 peak expiratory flow measurement, B-049 standard 12-lead ECG acquisition, B-050 sputum collection, B-054 otic medication administration and B-058 peripheral IV site assessment are non-publishable drafts. They remain outside the learner-publishable procedure collection pending qualified clinical review; video candidates are not approved.
 
 - Current content drafting milestone: B-047 adult incentive-spirometry coaching has been added as a non-publishable draft. It explicitly avoids routine prophylactic claims and generic target/frequency instructions; clinical review and video screening remain outstanding.
 

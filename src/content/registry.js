@@ -545,3 +545,36 @@ sourceRegistry.push(
     notes: 'External candidate for the post-fall response subsection of B-042 only, not a full comprehensive falls assessment. Complete content, local equivalence, captions and rights require review.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'cdc-npin-sputum-collection-b050',
+    title: 'Collecting Your Sputum Sample',
+    organization: 'County of San Diego Health and Human Services Agency / CDC National Prevention Information Network',
+    url: 'https://npin.cdc.gov/publication/collecting-your-sputum-sample-video',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Patient-facing TB sputum collection video. Supplementary education only, not a professional nursing skills demonstration. Verify current local TB/lab workflow and accessibility.'
+  },
+  {
+    id: 'cdc-npin-good-sputum-b050',
+    title: 'Good Sputum, Correct Diagnosis — Sputum Collection',
+    organization: 'In Tune For Life / CDC National Prevention Information Network',
+    url: 'https://npin.cdc.gov/publication/good-sputum-correct-diagnosis-sputum-collection-0',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Patient-facing animated TB sputum collection resource. Not a hands-on professional nursing competency demonstration.'
+  }
+);
+
+ 
+sourceRegistry.push({
+  id: 'euforea-peak-flow-b048',
+  title: 'How to Measure Your Peak Flow Correctly — Step-by-Step Guide',
+  organization: 'European Forum for Research and Education in Allergy and Airway Diseases (EUFOREA)',
+  url: 'https://www.euforea.org/news/how-to-measure-your-peak-flow-correctly-step-by-step-guide/',
+  accessedAt: '2026-12-14',
+  verificationStatus: 'candidate_video_metadata_verified',
+  notes: 'Practical demonstration candidate with device preparation, measurement and recording. Full clinical applicability, device match, captions and rights require review; local action plan controls interpretation.'
+});
