@@ -1070,13 +1070,11 @@ test('B-043 individualized falls-prevention plan is practical, patient-centred a
     assert.ok(claim.sourceIds.length > 0);
     for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-043 missing source: ${id}`);
   }
-  assert.deepEqual(draft.videoCandidateIds, ['ahrq-fall-tips-care-planning-b043', 'falltips-nurse-workflow-b043']);
-  for (const id of draft.videoCandidateIds) {
-    const video = candidates.get(id);
-    assert.ok(video);
-    assert.equal(video.procedureId, 'B-043');
-    assert.equal(video.status, 'editorial_review_required');
-  }
-  assert.match(candidates.get('falltips-nurse-workflow-b043').note, /must not be altered without written permission/i);
+  assert.deepEqual(draft.videoCandidateIds, ['ahrq-fall-tips-care-planning-b043']);
+  const video = candidates.get('ahrq-fall-tips-care-planning-b043');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-043');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.match(video.note, /not a bedside demonstration/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-043'), false);
 });
