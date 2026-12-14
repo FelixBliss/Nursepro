@@ -1406,7 +1406,7 @@ export const draftProcedures = [
       { id: 'B044-CONFLICT-03', topic: 'Pulse oximetry accuracy and escalation', sources: ['fda-pulse-oximeter-basics', 'bts-adult-oxygen-guideline'], resolution: 'Use clinical assessment, signal quality and local escalation criteria; do not rely on a single pulse-oximeter value.', blocksPublication: true }
     ],
     proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
-    videoCandidateIds: ['doctor-aliya-simple-mask-oxygen-b045'],
+    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045'],
     releaseRequirements: ['Jurisdiction and adult oxygen guideline verified', 'Prescription, target range and authorized titration rules configured locally', 'Exact nasal cannula and oxygen-source IFU confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full with relevant nasal-cannula segment identified and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
@@ -1465,7 +1465,7 @@ export const draftProcedures = [
       { id: 'B045-CONFLICT-03', topic: 'Mask tolerance, eating/drinking and alternative oxygen interface', sources: ['bts-adult-oxygen-guideline', 'tsanz-acute-oxygen-adults-position-statement'], resolution: 'Follow the patient-specific plan and local policy for alternative interfaces and supervision; do not leave a patient without prescribed oxygen.', blocksPublication: true }
     ],
     proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
-    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045'],
+    videoCandidateIds: ['doctor-aliya-simple-mask-oxygen-b045'],
     releaseRequirements: ['Jurisdiction and adult oxygen guideline verified', 'Prescription, target range and authorized titration rules configured locally', 'Exact simple-mask model and manufacturer minimum operating flow confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full with simple-mask segment identified and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
