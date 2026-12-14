@@ -550,7 +550,7 @@ test('B-042 and B-043 remain locked and require local adult inpatient falls path
     assert.equal(draft.review.status, 'draft');
     assert.equal(draft.availability.status, 'unavailable');
     assert.equal(draft.availability.facilityRequired, true);
-    assert.deepEqual(draft.videoCandidateIds, []);
+    assert.deepEqual(draft.videoCandidateIds, id === 'B-042' ? ['cec-post-fall-management-adult-b042'] : []);
     assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
     assert.ok(!Object.hasOwn(draft, 'steps'));
     for (const claim of draft.evidenceClaims) {
@@ -563,9 +563,10 @@ test('B-042 and B-043 remain locked and require local adult inpatient falls path
 test('B-042 and B-043 incorporate current international inpatient falls guidance without unlocking content', () => {
   const sourceIds = new Set(sourceRegistry.map(source => source.id));
   const expected = {
-    'B-042': ['australia-hospital-falls-guidelines-2025', 'ontario-health-falls-adults-quality-standard-2026', 'wa-health-post-fall-multidisciplinary-guidelines-2023'],
+    'B-042': ['nice-ng249-falls-2025', 'wa-health-post-fall-multidisciplinary-guidelines-2023', 'cec-post-fall-adult-assessment-2025', 'rcp-post-fall-medical-examination-2025'],
     'B-043': ['australia-hospital-falls-guidelines-2025', 'ontario-health-falls-adults-quality-standard-2026', 'nice-ng249-falls-2025']
   };
+  const expectedVideos = { 'B-042': ['cec-post-fall-management-adult-b042'], 'B-043': [] };
   for (const [id, requiredSources] of Object.entries(expected)) {
     const draft = getDraftProcedure(id);
     const mappedSources = new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds));
@@ -575,7 +576,7 @@ test('B-042 and B-043 incorporate current international inpatient falls guidance
     }
     assert.equal(draft.review.status, 'draft');
     assert.equal(draft.availability.status, 'unavailable');
-    assert.deepEqual(draft.videoCandidateIds, []);
+    assert.deepEqual(draft.videoCandidateIds, expectedVideos[id]);
     assert.ok(!Object.hasOwn(draft, 'steps'));
     assert.equal(governedProcedures.some(item => item.id === id), false);
   }
@@ -1013,4 +1014,35 @@ test('B-041 prescribed crutch-use draft is practical, weight-bearing-specific an
     assert.equal(video.status, 'editorial_review_required');
   }
   assert.equal(governedProcedures.some(item => item.id === 'B-041'), false);
+});
+
+
+test('B-042 adult post-fall assessment draft is practical, escalation-focused and remains locked', () => {
+  const draft = getDraftProcedure('B-042');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /do not lift, pull, sit or stand the patient/i);
+  assert.match(draft.workingDraft.steps.join(' '), /anticoagulant or antiplatelet medicines/i);
+  assert.match(draft.workingDraft.steps.join(' '), /head-injury pathway/i);
+  assert.match(draft.workingDraft.steps.join(' '), /spinal injury is suspected/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /do not use a falls risk score/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-042 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['cec-post-fall-management-adult-b042']);
+  const video = candidates.get('cec-post-fall-management-adult-b042');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-042');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.equal(governedProcedures.some(item => item.id === 'B-042'), false);
 });
