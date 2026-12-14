@@ -1124,18 +1124,60 @@ export const draftProcedures = [
   },
   {
     id: 'B-040',
-    title: 'Safe use of a walking frame',
+    title: 'Assisting an adult to use a non-wheeled walking frame',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
-    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.2-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Confirm the prescribed frame type, fit and mobility plan.","Inspect frame condition and teach only the prescribed gait pattern.","Recognize unsafe technique, poor fit or instability and escalate."],
-    evidenceClaims: [{ id: 'B040-C01', claim: 'Do not generalize non-wheeled frame technique to wheeled/rollator models.', sourceIds: ["nhs-walking-aids-overview","nhs-inform-falls-walking-aids-safety","who-gate-assistive-technology-handbook-2024"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B040-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["nhs-walking-aids-overview","nhs-inform-falls-walking-aids-safety","who-gate-assistive-technology-handbook-2024"], resolution: 'Frame model, height adjustment, gait sequence and weight-bearing status must match the prescription and manufacturer IFU.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["southtees-walking-frame-b040"],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    learningOutcomes: ['Confirm the prescribed non-wheeled frame, fit and mobility instructions.', 'Assist the patient to stand, step, turn and sit using the prescribed frame technique.', 'Recognize unsafe frame use, instability and intolerance and stop appropriately.'],
+    workingDraft: {
+      purpose: 'Assist an adult who has been prescribed a standard non-wheeled walking frame to use it safely for standing and short-distance mobility, while following the patient-specific mobility and weight-bearing plan.',
+      indications: ['The current mobility plan specifically prescribes a non-wheeled walking frame and states the required assistance and gait sequence.', 'The patient requires the frame for supported standing or walking during routine care or planned mobility.', 'The patient can participate within the limits of the documented plan and current clinical condition.'],
+      equipment: ['Current individualized mobility and handling plan, including frame type, weight-bearing instructions, gait sequence, assistance level and permitted activity.', 'The patient’s prescribed non-wheeled walking frame, correctly adjusted and in good repair.', 'Secure, well-fitting non-slip footwear.', 'Suitable chair or bed at the planned destination, positioned securely.', 'Approved gait/transfer belt only if specifically indicated, not contraindicated and staff are trained to use it.', 'PPE and hand-hygiene supplies; appropriate support for oxygen, IV lines and drainage devices when present.'],
+      steps: [
+        'Check the current mobility plan. Confirm that a standard non-wheeled frame is prescribed, the permitted weight-bearing status, the specific step sequence, assistance level, any restrictions and the planned destination. This procedure does not authorize substituting a wheeled frame or rollator.',
+        'Confirm the patient’s current readiness to mobilize. Ask about pain, dizziness, faintness, weakness, breathlessness and fatigue; review relevant changes or restrictions. If the plan is missing, unclear or no longer matches the patient’s condition, pause and obtain clinical review.',
+        'Explain the task and agreed stop signal, obtain consent and encourage the patient to participate at their safe level. Ensure appropriate clothing and privacy.',
+        'Prepare a clear, well-lit route and a secure destination seat. Remove clutter, spills, loose rugs and trailing cables. Ensure there is enough space to move the frame without striking furniture or other people.',
+        'Perform hand hygiene and use task-appropriate PPE. Assist the patient to put on secure footwear. Check the frame against the prescription and manufacturer instructions. Inspect the handgrips, frame joints, locking clips or adjustment buttons, rubber ferrules and all legs for looseness, wear, cracks or damage. Confirm that the frame is stable and all four feet contact the floor evenly when placed upright.',
+        'Confirm that the frame height and configuration have been set by an appropriately trained professional or according to the documented prescription and manufacturer instructions. Do not independently alter the frame height or add accessories. Do not use a frame that rocks, is unstable or has worn/missing ferrules.',
+        'Organize oxygen tubing, IV lines, drains and other attachments so they will not catch on the frame or pull during movement. Keep drainage devices in their prescribed position and obtain help to manage equipment when needed.',
+        'Assist the patient to sit at the edge of the bed or in the starting chair using the approved transfer technique. Allow them to establish sitting balance and check for postural symptoms. Do not proceed if they are dizzy, faint, newly breathless or unable to maintain the required balance.',
+        'Place the frame in front of the patient, facing the direction of travel, with all feet securely on the floor. Do not allow the patient to pull on the frame to stand. Assist the patient to stand using the approved transfer method and stable support surface; once upright and steady, guide them to place both hands on the frame handgrips as prescribed.',
+        'Before walking, confirm that the patient is balanced, the frame is correctly positioned and they can follow the prescribed sequence. Recheck symptoms. If they are unstable or symptomatic, assist them back to a safe seated or lying position and seek review.',
+        'Cue the patient to move the frame forward only the short distance specified in their taught technique, keeping it level and all four feet on the floor. The patient should not lift it excessively, tip it onto two legs or push it so far ahead that they must reach or lean forward.',
+        'Guide the patient to step into the frame using the exact gait pattern prescribed by the rehabilitation professional and consistent with weight-bearing instructions. Do not teach a generic “weak leg then strong leg” or other sequence where it conflicts with the patient’s plan. Keep the patient within the frame rather than walking behind it or placing the frame too far ahead.',
+        'Remain close and provide the planned level of support without pulling the patient or obstructing their feet. Observe posture, balance, foot clearance, frame placement, step sequence, pain, breathing, alertness and fatigue. Check lines and attachments throughout.',
+        'For a turn, cue the patient to use the prescribed small-step turning technique, moving the frame and feet in a controlled sequence. Do not twist on a planted foot, pivot sharply, or rotate the frame while the patient is leaning on it. Follow the rehabilitation plan for thresholds or changes in surface.',
+        'At the destination, guide the patient until they are positioned in front of the seat. Ensure the chair is stable. Assist them to turn and sit using the approved transfer method; have them reach for the chair arms or stable seating surface as instructed rather than pulling on the frame to lower themselves.',
+        'Ensure the patient is comfortable and safely positioned. Place the frame within easy reach without creating a trip hazard, make the call bell accessible and secure lines and drainage devices. Reassess symptoms and tolerance, and report/document the activity, assistance, device and any concerns according to local policy.',
+        'Clean and store the frame and reusable equipment according to manufacturer instructions and facility infection-prevention policy. Perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'This procedure applies only to a standard non-wheeled walking frame. Wheeled frames and rollators have different handling, brake and turning requirements and must be taught separately using their own device instructions and patient-specific plan.',
+        'Never use the frame as a lifting device or allow the patient to pull up on it to stand. The frame may tip or move; use the approved transfer method and stable support surface.',
+        'Do not independently select the frame, change its height, alter the gait sequence or change weight-bearing instructions. Fit, frame type and technique must be confirmed by the responsible rehabilitation professional and manufacturer instructions.',
+        'Do not proceed if the frame is damaged, unstable, incorrectly adjusted or has worn/missing ferrules. Do not use it on an unsuitable or slippery surface.',
+        'Do not allow the patient to push the frame too far forward, walk outside its support area, lift it excessively or lean heavily on an unstable frame. Follow the specific prescribed sequence rather than assuming one gait pattern suits every patient.',
+        'Protect oxygen, IV lines, drains and catheter tubing. Do not disconnect, clamp, drag or reposition attachments outside your scope or the prescribed plan.',
+        'Stop for dizziness, faintness, chest pain, new or worsening breathlessness, marked weakness, pain, pallor, reduced responsiveness, loss of balance, inability to follow the prescribed sequence, frame instability or line displacement. Support the patient safely, use the planned recovery method and obtain clinical review.',
+        'If the patient begins to fall, do not attempt to hold or lift their full body weight. Follow current facility-approved assisted-fall training and summon help; do not improvise a catch or recovery technique.',
+        'No universal frame-height measurement, step sequence, walking distance, staff number or weight-bearing allowance is specified. Follow the patient-specific prescription, exact frame instructions and local policy.'
+      ]
+    },
+    evidenceClaims: [
+      { id: 'B040-C01', claim: 'Walking-frame type, fit and use technique must match the individual’s function, prescribed weight-bearing status and the exact device; non-wheeled frames must not be conflated with wheeled frames or rollators.', sourceIds: ['nhs-walking-aids-overview', 'nhs-inform-falls-walking-aids-safety', 'who-gate-assistive-technology-handbook-2024', 'southtees-walking-frame-guidance'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B040-C02', claim: 'The patient should not pull on a walking frame to stand or use an unstable or damaged frame; equipment inspection and safe transfer technique are essential.', sourceIds: ['southtees-walking-frame-guidance', 'openstax-clinical-nursing-skills-ambulation'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B040-CONFLICT-01', topic: 'Frame height, adjustment and exact device model', sources: ['southtees-walking-frame-guidance', 'nhs-walking-aids-overview'], resolution: 'Confirm frame adjustment and configuration against the prescribed fitting record, trained rehabilitation professional and exact manufacturer IFU. Do not publish a universal measurement.', blocksPublication: true },
+      { id: 'B040-CONFLICT-02', topic: 'Gait sequence and weight-bearing pattern', sources: ['who-gate-assistive-technology-handbook-2024', 'nhs-walking-aids-overview'], resolution: 'Use the patient-specific gait sequence and weight-bearing instructions; no generic sequence is presented as universal.', blocksPublication: true },
+      { id: 'B040-CONFLICT-03', topic: 'Non-wheeled versus wheeled frame technique and fall response', sources: ['southtees-walking-frame-guidance', 'nhs-inform-falls-walking-aids-safety'], resolution: 'Keep wheeled frames/rollators outside this procedure and require local device-specific training and assisted-fall policy.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['southtees-walking-frame-b040'],
+    releaseRequirements: ['Jurisdiction and facility mobility policy verified', 'Exact frame model, adjustment and technique matched to prescription and device IFU', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-041',
