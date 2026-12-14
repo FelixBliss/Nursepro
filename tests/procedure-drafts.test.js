@@ -251,3 +251,50 @@ test('B-043 does not falsely map an educational webinar as a practical video', (
   assert.equal(item.videoCandidateId, undefined);
   assert.equal(item.videoStatus, 'no_equivalent_bedside_practical_video_original_ward_simulation_required');
 });
+
+ 
+test('B-054 exists as an adult-focused prescribed otic medication procedure draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-054 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-054'), false);
+});
+
+test('B-054 preserves otic medication and ear-condition safeguards', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /correct ear/);
+  assert.match(text, /tympanic-membrane perforation/);
+  assert.match(text, /tympanostomy tubes/);
+  assert.match(text, /do not touch the dropper tip/);
+  assert.match(text, /do not.*irrigate/);
+  assert.match(text, /do not.*cotton/);
+  assert.match(text, /product information/);
+});
+
+test('B-054 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-054 maps to its existing CC BY video candidate pending clinical review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-054');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
