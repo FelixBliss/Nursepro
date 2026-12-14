@@ -911,3 +911,69 @@ test('B-045 maps to its existing external simple-mask candidate pending review',
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+for (const id of ['B-002', 'B-003', 'B-004', 'B-005', 'B-006', 'B-007']) {
+  test(`${id} exists as an adult-care infection-prevention practical draft`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.ok(item);
+    assert.equal(item.level, 'Basic');
+    assert.ok(item.purpose);
+    assert.ok(item.indications);
+    assert.ok(item.equipment.length >= 4);
+    assert.ok(item.steps.length >= 8);
+    assert.ok(item.safetyPrecautions.length >= 5);
+  });
+
+  test(`${id} remains locked and outside learner-publishable procedures`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.equal(item.reviewStatus, 'draft');
+    assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+    assert.equal(item.review.status, 'draft');
+    assert.equal(governedProcedures.some(procedure => procedure.id === id), false);
+    assert.deepEqual(validateProcedure(item), []);
+  });
+}
+
+test('B-002 and B-003 do not create a universal PPE donning or doffing sequence', () => {
+  const don = procedureDrafts.find(procedure => procedure.id === 'B-002');
+  const doff = procedureDrafts.find(procedure => procedure.id === 'B-003');
+  assert.match([...don.steps, ...don.safetyPrecautions].join(' ').toLowerCase(), /no universal ppe ensemble or donning sequence/);
+  assert.match([...doff.steps, ...doff.safetyPrecautions].join(' ').toLowerCase(), /no universal doffing sequence/);
+  assert.match([...don.steps, ...don.safetyPrecautions].join(' ').toLowerCase(), /fit testing/);
+});
+
+test('B-004 prohibits unsafe sharps handling and protects the exposure response', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-004');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not recap/);
+  assert.match(text, /point of use/);
+  assert.match(text, /do not overfill/);
+  assert.match(text, /post-exposure management/);
+});
+
+test('B-005 uses exact device IFUs and product-label contact times', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-005');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /device ifu/);
+  assert.match(text, /full label contact time/);
+  assert.match(text, /do not mix cleaning chemicals/);
+  assert.match(text, /single-use devices/);
+});
+
+test('B-006 escalates specialist spills and avoids improvised chemical use', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-006');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /chemical or cytotoxic/);
+  assert.match(text, /do not pick them up by hand/);
+  assert.match(text, /do not mix chemicals/);
+  assert.match(text, /contact time/);
+});
+
+test('B-007 distinguishes a clean bedside area from a sterile field', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-007');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /not a sterile field/);
+  assert.match(text, /clean and dirty/);
+  assert.match(text, /product-specific/);
+});
