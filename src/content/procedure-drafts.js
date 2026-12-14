@@ -665,3 +665,141 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-049: standard diagnostic 12-lead ECG acquisition only; no waveform interpretation.
+procedureDrafts.push({
+  id: 'B-049',
+  title: 'Acquisition of a standard adult 12-lead ECG',
+  level: 'Basic',
+  category: 'Respiratory and basic diagnostics',
+  summary: 'Adult-focused practical acquisition of a standard diagnostic 12-lead ECG, including anatomical electrode placement, signal capture, quality check, correct record association and communication; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring an authorized standard diagnostic 12-lead ECG',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain and correctly associate a technically adequate standard 12-lead electrocardiogram for review by an appropriately qualified clinician.',
+  indications: 'Perform when a standard diagnostic 12-lead ECG has been requested or is authorized by the applicable emergency/clinical pathway. The acquisition process does not include interpretation, diagnosis, treatment decisions, continuous telemetry, exercise ECG or modified right-sided/posterior lead recordings.',
+  equipment: [
+    'A functioning 12-lead ECG machine with the correct patient-record workflow and manufacturer instructions.',
+    'The machine-compatible 10-electrode set and labelled lead wires.',
+    'Approved skin-preparation supplies and replacement electrodes if needed.',
+    'A bed or examination couch that permits safe, comfortable positioning and access to the chest and limbs.',
+    'Hand-hygiene supplies, task-appropriate PPE and the approved electronic/printed ECG record.'
+  ],
+  steps: [
+    'Confirm the ECG request or authorized pathway, the reason for recording and the required urgency. Identify the patient using the required identifiers and verify the ECG machine’s patient-record details before acquisition.',
+    'Explain the procedure, answer questions, obtain consent according to local policy and protect privacy. Expose only the areas needed for accurate electrode placement and offer appropriate support/chaperoning in line with facility policy.',
+    'Position the patient supine and relaxed when tolerated and clinically appropriate. If another position is necessary, follow the local procedure and record the patient’s position because it can affect the tracing.',
+    'Perform hand hygiene and apply task-appropriate PPE. Check that the ECG machine, cable, connectors, electrodes, power/battery and recording paper or digital capture system are ready and compatible. Identify lead wires by their printed labels and the machine reference; do not rely on colour alone.',
+    'Prepare the skin using the facility-approved method. Ensure electrode sites are clean and dry; manage perspiration or excessive hair only with approved methods that protect skin integrity. Do not shave or abrade fragile or damaged skin unless the local procedure specifically authorizes an appropriate method.',
+    'Place the limb electrodes at the standard approved limb sites using the facility’s current diagnostic 12-lead placement reference. Do not substitute torso positions used for continuous monitoring. If a limb cannot be used or an approved alternative position is required, follow the local modified-placement protocol and ensure the variation is recorded.',
+    'Locate the chest landmarks and place the precordial electrodes using the current facility/device reference: V1 at the fourth intercostal space at the right sternal border; V2 at the fourth intercostal space at the left sternal border; V4 at the fifth intercostal space at the left midclavicular line; V3 midway between V2 and V4; V5 at the left anterior axillary line level with V4; and V6 at the left midaxillary line level with V4. Use anatomical landmarks rather than visual estimates.',
+    'Connect each lead wire to its matching electrode by the printed lead label. Check that all electrodes adhere securely, cables are not pulling on the skin and the connections match the machine display. Follow the device instructions for any patient-specific or equipment-specific variation.',
+    'Ask the patient to remain still and relaxed, avoid talking and breathe normally while the tracing is recorded. Acquire the standard 12-lead tracing using the machine’s approved recording workflow. Do not delay urgent clinical assessment or treatment solely to complete a routine recording.',
+    'Review the tracing only for technical completeness and recording quality within your role. Check for disconnected leads, excessive movement artefact, baseline instability or an incomplete recording. Correct technical causes and repeat the acquisition when appropriate under local policy. Do not interpret waveforms or use automated machine statements as a diagnosis.',
+    'Verify the patient identifiers, date/time, indication and any required symptoms, position or modified electrode placement on the saved tracing. Save or transmit it to the correct patient record using the approved system and confirm that the transmission/storage succeeded.',
+    'Remove the electrodes, check the skin for irritation or discomfort, assist the patient to dress and return to a comfortable position, dispose of used materials safely and perform hand hygiene. Document the acquisition, technical limitations, any repeat or modified placement and the destination of the tracing.',
+    'Communicate urgent symptoms, clinical deterioration or technical inability to obtain an adequate tracing promptly through the local escalation pathway. The person acquiring the ECG must not delay escalation while attempting repeated recordings or independently interpret the tracing.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers standard adult diagnostic 12-lead ECG acquisition only. It does not include interpretation, diagnosis, telemetry, exercise/stress testing, Holter monitoring or modified right-sided/posterior lead recordings.',
+    'Correct anatomical electrode placement is essential. Use the current facility placement chart and device instructions; do not substitute torso-monitoring electrode positions for standard diagnostic limb placement.',
+    'AHA and IEC lead-wire colour conventions differ. Verify the printed lead labels and actual machine reference rather than memorizing or assuming a universal colour code.',
+    'Do not estimate chest landmarks by eye. Use anatomical landmarks and seek assistance if the intercostal spaces or midclavicular/axillary lines cannot be identified reliably.',
+    'Protect dignity and skin integrity. Adapt positioning and skin preparation to the patient’s condition, wounds, dressings, breast tissue, mobility limitations and fragile skin using the approved local method.',
+    'Any modified electrode placement must be authorized under local policy and clearly identified on the tracing/record. Do not silently compare a modified tracing with a standard-placement recording.',
+    'Do not interpret the ECG, diagnose a rhythm or condition, or treat an automated machine interpretation as a substitute for qualified clinical review.',
+    'Do not delay emergency assessment or treatment to complete a routine ECG. Escalate urgent symptoms or deterioration through the local pathway.',
+    'This is an educational draft, not authorization to practise independently. Current professional scope, local acquisition standard, ECG machine instructions and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nursing-standard-12lead-ecg-2025',
+      title: 'How to accurately record a 12-lead ECG',
+      organization: 'Nursing Standard',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/40583460/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025',
+      notes: 'Nursing practical article on 12-lead acquisition, anatomical electrode placement and common recording errors. Confirm the full text and current local ECG machine policy.'
+    },
+    {
+      id: 'uhb-nhs-ecg-recording-training-2025',
+      title: 'Electrocardiogram Recording — Clinical Skills and Simulation',
+      organization: 'University Hospitals Birmingham NHS Foundation Trust',
+      url: 'https://education.uhb.nhs.uk/education/clinical-education/clinical-skills-and-simulation/clinical-skills/electrocardiogram-recording/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-07-08',
+      notes: 'Trust training outcomes include pre-checks, privacy/dignity, limb and chest electrode placement using anatomical landmarks and recording information. UK institutional training model, not a universal protocol.'
+    },
+    {
+      id: 'openrn-ecg-recording-skill-2023',
+      title: 'Nursing Skills 2e — Chapter 7: Obtain a 12-Lead Electrocardiogram',
+      organization: 'Open RN / Chippewa Valley Technical College',
+      url: 'https://www.ncbi.nlm.nih.gov/books/NBK594493/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023',
+      notes: 'Open educational nursing skill with instructor demonstration, acquisition, quality-check and documentation context. Confirm the complete video and current local placement standard. CC BY 4.0 except where noted.'
+    },
+    {
+      id: 'scst-recording-12-lead-ecg-consensus-2014',
+      title: 'Clinical Guidelines by Consensus: Recording a 12-Lead Electrocardiogram',
+      organization: 'Society for Cardiological Science and Technology',
+      url: 'https://www.bmj.com/sites/default/files/response_attachments/2016/09/CAC_SCST_Recording_a_12-lead_ECG_final_version_2014_CS2v2.0.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2014',
+      notes: 'Technical consensus guidance for identity, consent, privacy, preparation, anatomical electrode placement, recording quality and documentation. Older technical comparator; verify against current local policy and device IFU.'
+    },
+    {
+      id: 'aha-ecg-standardization-electrode-placement-2007',
+      title: 'Recommendations for the Standardization and Interpretation of the Electrocardiogram: Part I — The Electrocardiogram and Its Technology',
+      organization: 'American Heart Association / American College of Cardiology Foundation / Heart Rhythm Society',
+      url: 'https://www.jacc.org/doi/10.1016/j.jacc.2007.01.024',
+      accessedAt: '2026-12-14',
+      publicationDate: '2007',
+      notes: 'Technical background on lead systems and the effect of electrode-placement variability. Older statement; not a substitute for current local standards or the exact machine IFU.'
+    },
+    {
+      id: 'wistech-12lead-ecg-b049',
+      title: 'Obtaining a 12-Lead ECG — Instructor Demonstration',
+      organization: 'WisTech Open / Chippewa Valley Technical College',
+      url: 'https://www.youtube.com/watch?v=Ud6nr-hxA80',
+      accessedAt: '2026-12-14',
+      notes: 'Existing instructor demonstration cited by Open RN as CC BY 4.0. Full footage, adult applicability, electrode placement, accessibility and any third-party exclusions require review; retain required attribution if reuse is approved.'
+    },
+    {
+      id: 'leveluprn-12lead-electrode-b049',
+      title: 'Applying Electrodes for a 12-Lead EKG',
+      organization: 'Level Up RN',
+      url: 'https://leveluprn.com/blogs/clinical-nursing-skills/19-applying-electrodes-for-a-12-lead-ekg',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-09',
+      notes: 'Practical electrode-placement candidate. Full video review and comparison with the target facility placement reference required; no reuse rights inferred.'
+    },
+    {
+      id: 'foamfrat-12lead-ecg-b049',
+      title: 'How to Acquire a Clean 12-Lead ECG',
+      organization: 'FOAMfrat',
+      url: 'https://www.youtube.com/watch?v=nUFijcs6oU0',
+      accessedAt: '2026-12-14',
+      notes: 'Practical placement and artefact-reduction candidate. Validate the complete technique against the facility standard; no reuse rights inferred.'
+    }
+  ],
+  videoCandidateId: 'wistech-12lead-ecg-b049',
+  additionalVideoCandidateIds: ['leveluprn-12lead-electrode-b049', 'foamfrat-12lead-ecg-b049'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified ECG educator/cardiac clinician review of the exact adult electrode landmarks and local machine workflow.',
+      'Confirm the current AHA or IEC lead-wire convention used by each enabled facility and ensure the app teaches label verification rather than a universal colour scheme.',
+      'Confirm standard diagnostic limb placement and any local exceptions; do not substitute torso-monitoring placement.',
+      'Watch all candidate videos in full and compare every placement detail with the target facility standard.',
+      'Verify captions/accessibility, CC BY attribution for the Open RN video and rights for any third-party elements.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});

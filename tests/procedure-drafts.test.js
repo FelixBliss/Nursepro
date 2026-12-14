@@ -298,3 +298,49 @@ test('B-054 maps to its existing CC BY video candidate pending clinical review',
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-049 exists as an adult-focused standard 12-lead ECG acquisition draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-049');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-049 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-049');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-049'), false);
+});
+
+test('B-049 includes standard chest landmarks and separates diagnostic ECG from telemetry', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-049');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  for (const landmark of ['v1 at the fourth intercostal space', 'v2 at the fourth intercostal space', 'v4 at the fifth intercostal space', 'v3 midway between v2 and v4', 'v5 at the left anterior axillary line', 'v6 at the left midaxillary line']) {
+    assert.ok(text.includes(landmark), `Missing landmark: ${landmark}`);
+  }
+  assert.match(text, /do not substitute torso positions/);
+  assert.match(text, /do not interpret waveforms/);
+  assert.match(text, /aha and iec/);
+});
+
+test('B-049 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-049');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-049 maps to an existing external instructor demonstration pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-049');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-049');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
