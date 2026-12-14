@@ -1289,3 +1289,205 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-055: routine adult subcutaneous injection only; high-alert/specialist medicine pathways excluded.
+procedureDrafts.push({
+  id: 'B-055',
+  title: 'Administration of a prescribed adult subcutaneous injection',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused administration of an authorized routine subcutaneous medication using the exact product/device instructions and local injection-safety policy; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed a routine subcutaneous medication within the learner’s authorized scope',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To administer an authorized medication into subcutaneous tissue using a product-appropriate device and aseptic technique while reducing medication error, tissue injury and infection transmission.',
+  indications: 'Use only when a current prescription or authorized protocol specifies the subcutaneous route and the medication is within the learner’s scope and competency. Confirm the exact medicine, concentration, dose, device, site and product-specific instructions. Insulin dose titration, anticoagulant dose decisions, biologics, specialist medicines, infusion devices and other high-alert pathways require separate authorization and procedures.',
+  equipment: [
+    'The prescribed medication in its original labelled vial, ampoule, prefilled syringe or manufacturer-approved delivery device.',
+    'The current medication administration record, prescription and product/device instructions.',
+    'A sterile single-use needle and syringe or approved single-use injection device appropriate to the medication and patient.',
+    'Approved skin antiseptic and clean gauze where required by the local procedure.',
+    'A puncture-resistant sharps container within immediate reach, hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Review the valid prescription and medication record. Confirm patient identity, medicine, concentration, prescribed dose, subcutaneous route, timing, allergy status, expiry, product integrity and any required independent checks or monitoring under local policy.',
+    'Verify that the medication and injection device are within this routine subcutaneous procedure and the learner’s authorization. If the medication is insulin, an anticoagulant, biologic, high-alert medicine or another specialist product, use its separate approved procedure and dose-check pathway.',
+    'Explain the injection, confirm consent and ask about previous reactions, bleeding concerns, skin problems and preferred suitable sites. Preserve privacy and provide support for anxiety or difficulty self-positioning.',
+    'Select an appropriate subcutaneous site using the exact product instructions and local policy. Inspect the area and avoid skin that is inflamed, infected, bruised, scarred, edematous, damaged or otherwise unsuitable. Consider previous injection sites and any locally approved rotation plan.',
+    'Perform hand hygiene and apply PPE required by the medication and local policy. Prepare the dose using aseptic technique and the correct calibrated device. Disinfect vial septa when required and allow them to dry. Never reuse a needle or syringe, enter a vial with used equipment or use a single-dose container for more than one patient.',
+    'Check the prepared medication against the prescription again. Do not calculate, dilute, mix, draw up from multiple containers or alter the dose unless specifically authorized and supported by the exact product information and local medication policy.',
+    'Select the needle/device and insertion angle according to the medication, device instructions, subcutaneous tissue depth, patient body habitus and local protocol. Needle length, gauge and angle are not universal; use the approved product/device combination.',
+    'Clean the selected skin site with the approved antiseptic when required and allow it to dry. Position or gently lift the skin only as directed by the device and local procedure. Avoid unnecessary touching of the prepared site.',
+    'Insert and administer the medication using the exact device instructions and locally approved subcutaneous technique. Do not aspirate unless the specific medication instructions and current local protocol explicitly require it. Do not massage the site unless the product-specific instructions direct it.',
+    'Withdraw the needle/device as instructed, activate the safety mechanism and dispose of the entire used needle/syringe immediately into the sharps container without recapping, bending or manually removing the needle.',
+    'Observe the site and patient for bleeding, pain, swelling, local reaction or other immediate adverse response. Apply only the locally approved simple pressure or response; escalate significant bleeding, allergic reaction or deterioration.',
+    'Document the medicine, concentration, prescribed dose, route, site, date/time, device where required, relevant site condition, patient tolerance, monitoring, any omitted/withheld dose and any adverse reaction or escalation.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine adult subcutaneous medication administration only. It does not authorize insulin titration, anticoagulant dose decisions, biologics, vaccines, emergency medication, infusion devices, specialist/high-alert medicines or independent prescribing.',
+    'Dose, concentration, dilution, mixing, needle length, gauge, insertion angle, site rotation, aspiration and injection speed are product- and patient-dependent. Do not hard-code universal parameters.',
+    'Do not reuse needles or syringes, share injection equipment, re-enter a vial with used equipment or use single-dose medication containers for multiple patients.',
+    'Use only a device and site approved for the exact medication and patient. Avoid skin that is infected, inflamed, bruised, scarred, edematous or damaged and follow any product-specific site restrictions.',
+    'Do not aspirate or massage routinely. Follow the exact medication instructions and local policy; some products and devices have specific requirements or contraindications.',
+    'Do not recap, bend, break or manually remove used needles. Dispose of sharps immediately at the point of use and follow the local exposure/needlestick pathway after an injury.',
+    'Do not administer a dose when the prescription, concentration, calculation, device or patient identity is uncertain. Stop and clarify with the authorized prescriber/pharmacist.',
+    'Monitor for immediate hypersensitivity, bleeding, tissue injury or other medication-specific adverse effects and escalate promptly.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, product/device IFU, professional scope, pharmacy guidance and local injection policy take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nmc-medication-proficiency-2024',
+      title: 'Standards of proficiency for registered nurses',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-of-proficiency-for-nurses.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Professional medication accountability and administration competency standard. UK-specific; not cross-border authorization.'
+    },
+    {
+      id: 'who-medication-without-harm-policy-2024',
+      title: 'Medication without harm: Policy brief',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240062764',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-03-07',
+      notes: 'Global medication-safety policy reference; not a product-specific injection technique.'
+    },
+    {
+      id: 'cdc-safe-injection-practices-2026',
+      title: 'Preventing Unsafe Injection Practices',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/injection-safety/hcp/clinical-safety/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-12-02',
+      notes: 'Current US provider guidance on aseptic injection preparation, single-use needles/syringes, vial safety and cross-patient contamination prevention. Apply local policy and product instructions.'
+    },
+    {
+      id: 'leveluprn-injections-b055-b056',
+      title: 'Subcutaneous and Intramuscular Injections — Clinical Nursing Skills',
+      organization: 'Level Up RN',
+      url: 'https://www.medicalvideos.com/watch/intradermal-subcutaneous-and-intramuscular-injections-clinical-nursing-skills-leveluprn_CC9QOy7nhHhlc2J.html',
+      accessedAt: '2026-12-14',
+      notes: 'Existing SC/IM skills video mirror. Prefer the original publisher where available; full technique, medication examples, captions and reuse rights require review.'
+    }
+  ],
+  videoCandidateId: 'leveluprn-injections-b055-b056',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator and pharmacist review.',
+      'Confirm which medication classes are included/excluded and the separate insulin/anticoagulant/biologic pathways.',
+      'Confirm product-specific needle/device, site, angle, aspiration and injection-speed requirements.',
+      'Watch the complete SC segment and compare with current device instructions; confirm original publisher rights and accessibility.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-056',
+  title: 'Administration of a prescribed adult intramuscular injection',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused administration of an authorized routine intramuscular medication with site/anatomy checks, product-specific needle selection, aseptic technique and sharps safety; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed a routine intramuscular medication within the learner’s authorized scope',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To administer an authorized medication into an appropriate adult muscle using the product- and patient-specific technique while preventing wrong-site administration, tissue injury, medication error and infection transmission.',
+  indications: 'Use only when a current prescription or authorized protocol specifies the intramuscular route and the medicine is within the learner’s scope and competency. Confirm the exact medication, dose, volume, site, needle/device and product-specific instructions. Vaccines, emergency medicines, depot preparations, immunoglobulins and other specialist products require their separate approved pathways.',
+  equipment: [
+    'The prescribed medication in its original labelled vial, ampoule, prefilled syringe or manufacturer-approved delivery device.',
+    'The current medication administration record, prescription and exact product/device instructions.',
+    'A sterile single-use syringe and needle or approved injection device appropriate to the medication, site and patient.',
+    'Approved skin antiseptic and clean gauze where required by the local procedure.',
+    'A puncture-resistant sharps container within immediate reach, hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Review the valid prescription and medication record. Confirm patient identity, medicine, concentration, prescribed dose and volume, intramuscular route, timing, allergies, expiry, product integrity and any required independent checks or monitoring.',
+    'Verify that the medication is within this routine IM procedure and the learner’s authorization. If it is a vaccine, emergency medicine, depot preparation, immunoglobulin or other specialist/high-alert product, use the specific approved procedure and current product instructions.',
+    'Explain the injection, confirm consent and ask about previous reactions, bleeding risk, anticoagulant use, muscle or nerve problems, local pain, surgery, implants and prior injection complications. Obtain clinical review when these factors affect safe site selection.',
+    'Select an authorized injection site using the exact product information, patient anatomy, muscle mass, prescribed volume and current local policy. Use the facility-approved anatomical landmarks and site-selection method; do not default to one site for every adult or use a site that is injured, inflamed, infected or unsuitable.',
+    'Perform hand hygiene and apply PPE required by the medication and local policy. Prepare the medication using aseptic technique and the correct calibrated device. Disinfect vial septa when required and allow them to dry. Never reuse a needle or syringe, enter a vial with used equipment or use a single-dose container for more than one patient.',
+    'Select the needle length, gauge, syringe/device and maximum volume according to the exact medication, viscosity, selected muscle, patient body habitus and local protocol. These parameters are not universal. Clarify any mismatch between the prescribed volume and the available approved site/device.',
+    'Check the prepared medication against the prescription again. Do not calculate, dilute, mix or alter the dose unless specifically authorized and supported by product information and local medication policy.',
+    'Position and support the patient to expose the selected muscle while maintaining privacy and allowing the muscle to relax. Identify the approved anatomical landmarks carefully and avoid nearby nerves, major vessels, bones, wounds, scars and other restricted areas.',
+    'Clean the site with the approved antiseptic when required and allow it to dry. Stabilize the skin and administer the medication at the angle and with the technique specified by the current local IM procedure and exact product/device instructions. Use a Z-track or other modified method only when specifically indicated and taught under local policy.',
+    'Aspiration is not a universal step. Follow the current product instructions and local protocol for the specific medication and site; do not apply a generic aspiration rule to all IM injections.',
+    'Withdraw the needle/device as instructed, activate the safety mechanism and dispose of the entire used needle/syringe immediately into the sharps container without recapping, bending or manually removing the needle. Apply only the locally approved post-injection care; do not massage unless the product and local protocol permit it.',
+    'Observe the patient and site for bleeding, pain, swelling, immediate reaction or other adverse response. Escalate significant bleeding, suspected nerve/vascular injury, allergic reaction or deterioration promptly.',
+    'Document the medicine, concentration, dose, route, site, date/time, device/needle details where required, patient tolerance, monitoring, any omitted/withheld dose and any adverse reaction or escalation.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine adult IM medication administration only. It does not authorize vaccination, emergency medication, depot injection, immunoglobulin, specialist/high-alert products or independent prescribing.',
+    'There is no universal IM injection site, volume limit, needle length/gauge, aspiration rule, Z-track indication or massage instruction. Follow the exact product information, patient anatomy and current local policy.',
+    'Assess bleeding risk, anticoagulant use, muscle mass, body habitus, local skin condition, prior surgery/implants and anatomical landmarks before selecting a site. Seek clinical review if suitability is uncertain.',
+    'Never reuse needles or syringes, share injection equipment, re-enter a vial with used equipment or use single-dose medication containers for multiple patients.',
+    'Do not inject into infected, inflamed, injured, scarred or otherwise restricted tissue. Avoid anatomical structures that could be injured and use the locally approved landmarking method.',
+    'Do not aspirate or massage as a universal practice. Use only the method required by the exact medication and local protocol.',
+    'Do not recap, bend, break or manually remove used needles. Dispose of sharps immediately at the point of use and follow the local exposure/needlestick pathway after an injury.',
+    'Do not administer if the order, dose, concentration, site, volume or device is uncertain. Stop and clarify with the authorized prescriber/pharmacist.',
+    'Monitor for bleeding, tissue/nerve injury, hypersensitivity and other medication-specific adverse effects; escalate promptly.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, product/device IFU, professional scope, pharmacy guidance and local injection policy take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nmc-medication-proficiency-2024',
+      title: 'Standards of proficiency for registered nurses',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-of-proficiency-for-nurses.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Professional medication accountability and administration competency standard. UK-specific; not cross-border authorization.'
+    },
+    {
+      id: 'who-medication-without-harm-policy-2024',
+      title: 'Medication without harm: Policy brief',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240062764',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-03-07',
+      notes: 'Global medication-safety policy reference; not a product-specific injection technique.'
+    },
+    {
+      id: 'cdc-safe-injection-practices-2026',
+      title: 'Preventing Unsafe Injection Practices',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/injection-safety/hcp/clinical-safety/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-12-02',
+      notes: 'Current US provider guidance on aseptic injection preparation, single-use needles/syringes, vial safety and cross-patient contamination prevention. Apply local policy and product instructions.'
+    },
+    {
+      id: 'doctor-education-im-injection-b056',
+      title: 'Intramuscular Injection Demonstration — Nursing Practical Skill',
+      organization: 'Doctor Education Life',
+      url: 'https://www.youtube.com/watch?v=E0B0D11QqG0',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026',
+      notes: 'Existing adult IM injection video candidate. Full site/needle/volume/aspiration technique, patient applicability, captions and rights require clinical review.'
+    }
+  ],
+  videoCandidateId: 'doctor-education-im-injection-b056',
+  additionalVideoCandidateIds: ['leveluprn-injections-b055-b056'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator, pharmacist and relevant injection-safety reviewer approval.',
+      'Confirm which medication classes are included/excluded and separate vaccine/depot/emergency pathways.',
+      'Confirm local anatomical site chart, site/volume limits, needle/device selection and product-specific technique.',
+      'Watch both candidate videos in full; verify anatomical accuracy, product applicability, captions/accessibility and reuse rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
