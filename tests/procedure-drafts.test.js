@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { procedureDrafts } from '../src/content/procedure-drafts.js';
+
+test('B-046 exists as an adult-focused practical procedure draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 5);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 5);
+});
+
+test('B-046 remains locked and is not marked clinically approved', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(item.review.reviewerRole, null);
+  assert.equal(item.review.approvedAt, null);
+});
+
+test('B-046 preserves device-, medicine- and jurisdiction-specific boundaries', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
+  const text = [...item.equipment, ...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /manufacturer/);
+  assert.match(text, /prescription/);
+  assert.match(text, /oxygen/);
+  assert.match(text, /hypercapnic/);
+  assert.match(text, /do not mix/);
+  assert.match(text, /do not.*generic flow|generic flow/);
+  assert.ok(item.sources.some(source => source.id === 'bts-oxygen-guideline-adults-2017'));
+  assert.ok(item.sources.some(source => source.id === 'msf-nebulizer-administration-video-2025'));
+});
