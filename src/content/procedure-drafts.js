@@ -3158,6 +3158,24 @@ procedureDrafts.push({
   ],
   sources: [
     {
+      id: 'ncbi-capillary-refill-time-2023',
+      title: 'Capillary Refill Time',
+      organization: 'NCBI Bookshelf / StatPearls',
+      url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK557753/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023-04-23',
+      notes: 'Adult and paediatric overview of CRT technique, limitations and contextual interpretation. Do not adopt its threshold or frequency as a universal adult ward rule.'
+    },
+    {
+      id: 'capillary-refill-measurement-review-2024',
+      title: 'Research Progress on the Measurement Methods and Clinical Significance of Capillary Refill Time',
+      organization: 'Sensors',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11679391/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Review discusses method variation and challenges to a single CRT cut-off across age groups and clinical conditions. Supports documenting context and using CRT as one component of multimodal assessment.'
+    },
+    {
       id: 'registerednurserern-capillary-refill-video-2022',
       title: 'Capillary Refill Time Test: Normal vs Abnormal',
       organization: 'RegisteredNurseRN',
