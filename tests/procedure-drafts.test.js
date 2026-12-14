@@ -446,3 +446,51 @@ test('B-048 maps to its existing external practical demonstration candidate pend
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-051 exists as an adult-focused routine oral medication administration draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-051');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-051 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-051');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-051'), false);
+});
+
+test('B-051 protects swallowing safety, formulation integrity and dose handling', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-051');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /npo/);
+  assert.match(text, /swallowing/);
+  assert.match(text, /do not crush/);
+  assert.match(text, /modified-release/);
+  assert.match(text, /oral syringe/);
+  assert.match(text, /do not automatically repeat/);
+  assert.match(text, /do not conceal medication/);
+  assert.match(text, /high-alert/);
+});
+
+test('B-051 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-051');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-051 maps to its existing external oral-medication video candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-051');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-051');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
