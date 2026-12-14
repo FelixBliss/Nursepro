@@ -766,3 +766,59 @@ test('B-059 maps to its existing external PIV removal reference candidate pendin
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-060 exists as an adult-focused BLS and AED procedure draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-060');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 5);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-060 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-060');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-060'), false);
+});
+
+test('B-060 requires a single locally adopted guideline and AED variant', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-060');
+  assert.equal(item.guidelineVariants.length, 2);
+  assert.match(item.releaseGate, /one_guideline_variant/);
+  assert.match(item.releaseGate, /exact_aed_model/);
+  assert.ok(item.sources.some(source => source.id === 'aha-2025-adult-bls-guideline'));
+  assert.ok(item.sources.some(source => source.id === 'erc-2025-adult-bls-guideline'));
+});
+
+test('B-060 includes core adult CPR and AED safety without ALS content', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-060');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /100–120 per minute/);
+  assert.match(text, /5–6 cm/);
+  assert.match(text, /30:2/);
+  assert.match(text, /nobody is touching the patient/);
+  assert.match(text, /do not mix aha, erc/);
+  assert.match(text, /advanced life support/);
+  assert.match(text, /video exposure alone does not establish competency/);
+});
+
+test('B-060 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-060');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-060 maps to the restricted official AHA provider video candidate pending access review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-060');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-060');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
