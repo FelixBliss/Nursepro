@@ -468,3 +468,37 @@ sourceRegistry.push(
     notes: 'Guideline advises against routine prophylactic postoperative incentive spirometry and recommends early mobility/ambulation. Older guidance; reconcile with current specialty and local recommendations.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'who-pivc-guideline-2024',
+    title: 'Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part I — Peripheral catheters',
+    organization: 'World Health Organization',
+    url: 'https://www.who.int/publications/i/item/9789240093829',
+    accessedAt: '2026-12-14',
+    publicationDate: '2024-05-12',
+    verificationStatus: 'verified_reference',
+    notes: 'Global evidence-informed guideline covering peripheral catheter insertion, maintenance, access and removal across age groups and care settings. Adult recommendations require separate extraction and local review.'
+  },
+  {
+    id: 'cdc-intravascular-catheter-infection-prevention-2024',
+    title: 'Background Information: Strategies for Prevention of Catheter-Related Infections in Adult and Pediatric Patients',
+    organization: 'US Centers for Disease Control and Prevention',
+    url: 'https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infection/prevention-strategies.html',
+    accessedAt: '2026-12-14',
+    publicationDate: '2024-01-18',
+    verificationStatus: 'verified_reference',
+    notes: 'CDC site-assessment and catheter-complication recommendations. US guidance; do not generalize its unresolved catheter replacement interval question to all jurisdictions.'
+  },
+  {
+    id: 'openrn-iv-therapy-management-2023',
+    title: 'Chapter 23 — IV Therapy Management, Nursing Skills 2e',
+    organization: 'Open Resources for Nursing / Chippewa Valley Technical College',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK596734/',
+    accessedAt: '2026-12-14',
+    publicationDate: '2023',
+    verificationStatus: 'verified_reference',
+    notes: 'Open educational nursing text covering expected/unexpected IV site findings, assessment, documentation and complications. It includes separate access/flush/intervention content that must not be generalized to B-058. CC BY 4.0 except where noted.'
+  }
+);
