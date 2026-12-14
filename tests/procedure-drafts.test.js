@@ -675,3 +675,94 @@ test('B-056 maps to its existing external IM injection candidate pending review'
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-057 exists as an adult-focused routine venepuncture draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-057');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 5);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-057 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-057');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-057'), false);
+});
+
+test('B-057 preserves laboratory-specific tube, label and transport requirements', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-057');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not infer tube sequence/);
+  assert.match(text, /label.*at the bedside/);
+  assert.match(text, /receiving-laboratory/);
+  assert.match(text, /do not publish a universal order of draw/);
+  assert.match(text, /single-use sterile device/);
+  assert.ok(item.sources.some(source => source.id === 'clsi-pre02-venous-blood-collection-2025'));
+  assert.ok(item.sources.some(source => source.id === 'who-phlebotomy-best-practices-2010'));
+});
+
+test('B-057 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-057');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-057 maps to its existing external adult venepuncture course candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-057');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-057');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
+
+test('B-059 exists as an adult-focused short peripheral IV removal draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-059');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-059 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-059');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-059'), false);
+});
+
+test('B-059 does not automatically remove a catheter during extravasation or suspected fracture', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-059');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not automatically remove the catheter/);
+  assert.match(text, /aspiration and\/or antidote/);
+  assert.match(text, /catheter tip/);
+  assert.match(text, /do not force removal/);
+  assert.match(text, /retained-fragment pathway/);
+});
+
+test('B-059 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-059');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-059 maps to its existing external PIV removal reference candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-059');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-059');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
