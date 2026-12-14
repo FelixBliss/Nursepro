@@ -659,3 +659,46 @@ sourceRegistry.push(
     notes: 'Open RN reference includes a peripheral IV removal checklist and a linked instructor demonstration. Verify exact video, local ANTT/removal policy and rights before learner use.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'aha-2025-adult-bls-guideline',
+    title: 'Part 7: Adult Basic Life Support — 2025 AHA Guidelines for CPR and ECC',
+    organization: 'American Heart Association',
+    url: 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support',
+    accessedAt: '2026-12-14',
+    publicationDate: '2025-10-22',
+    verificationStatus: 'verified_reference',
+    notes: 'Current AHA adult BLS guideline; use only when AHA is locally adopted and select the correct healthcare-professional algorithm.'
+  },
+  {
+    id: 'erc-2025-adult-bls-guideline',
+    title: 'European Resuscitation Council Guidelines 2025: Adult Basic Life Support',
+    organization: 'European Resuscitation Council',
+    url: 'https://www.erc.edu/media/wrhj5sye/gl2025-04-bls-e.pdf',
+    accessedAt: '2026-12-14',
+    publicationDate: '2025-06',
+    verificationStatus: 'verified_reference',
+    notes: 'Current ERC adult BLS guideline; keep its response sequence distinct from AHA and select only where ERC is locally adopted.'
+  },
+  {
+    id: 'aha-2025-bls-guideline-highlights',
+    title: 'Highlights of the 2025 AHA Guidelines for CPR and ECC',
+    organization: 'American Heart Association',
+    url: 'https://cpr.heart.org/-/media/CPR-Files/2025-documents-for-cpr-heart-edits-posting/Resuscitation-Science/252500_Hghlghts_2025ECCGuidelines.pdf',
+    accessedAt: '2026-12-14',
+    publicationDate: '2025',
+    verificationStatus: 'verified_reference',
+    notes: 'Official summary of major guideline changes and common adult BLS performance parameters; full guideline controls.'
+  },
+  {
+    id: 'aha-2025-bls-provider-practice-videos-b060',
+    title: 'BLS Provider Course Videos: Digital & Streaming (2025 Guidelines)',
+    organization: 'American Heart Association',
+    url: 'https://shopcpr.heart.org/bls-digital-video',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'restricted_candidate_video_metadata_verified',
+    notes: 'Official instructor/course video resource. Restricted access; general learner playback and commercial reuse rights are not established.'
+  }
+);

@@ -1690,3 +1690,124 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-060: adult healthcare-provider BLS and AED skills. Local guideline/AED variant required before release.
+procedureDrafts.push({
+  id: 'B-060',
+  title: 'Adult basic life support and automated external defibrillator use',
+  level: 'Basic',
+  category: 'Emergency and resuscitation',
+  summary: 'Adult-focused BLS and AED practical draft covering arrest recognition, emergency activation, high-quality CPR, AED safety, team coordination and documentation. Learner release requires one locally adopted 2025 guideline variant, exact AED model and practical competency assessment.',
+  population: 'Adults aged 18 years and over with suspected cardiac arrest in a healthcare or approved first-responder setting',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To recognize suspected adult cardiac arrest, activate the local emergency response, initiate high-quality cardiopulmonary resuscitation and use an AED safely while the resuscitation team is mobilized.',
+  indications: 'Use when an adult is unresponsive and not breathing normally, including abnormal gasping, or when the locally adopted adult BLS algorithm otherwise identifies suspected cardiac arrest. In healthcare settings, activate the facility emergency/resuscitation response and follow the locally adopted healthcare-professional algorithm. This draft is not a substitute for a current accredited BLS course or supervised manikin/AED competency assessment.',
+  equipment: [
+    'The facility emergency-call/code activation system and locally approved resuscitation response pathway.',
+    'An available AED or AED trainer with the exact manufacturer instructions and pad set.',
+    'Adult AED pads compatible with the device and patient; additional pads or accessories only when specified by the AED IFU.',
+    'A firm support surface or facility-approved bed/CPR support system when available without delaying compressions.',
+    'Appropriate PPE and barrier/ventilation equipment as specified by the selected BLS guideline and local infection-prevention policy.',
+    'A resuscitation record or approved emergency documentation system.'
+  ],
+  steps: [
+    'Ensure the immediate area is safe for the rescuer, patient and bystanders. Apply the local emergency PPE/infection-prevention precautions without creating avoidable delay in time-critical resuscitation.',
+    'Recognize an unresponsive adult and activate the facility emergency response immediately using the sequence in the single guideline variant adopted by the facility. Shout for help and direct a named person to bring the AED/resuscitation equipment. Do not use a different council’s sequence as a substitute.',
+    'Assess breathing and, for a trained healthcare professional where required by the selected algorithm, pulse within the time limit specified by that algorithm. Treat absent or abnormal breathing, including agonal gasping, as suspected cardiac arrest when the selected algorithm directs. If uncertain, activate the response and begin CPR according to the adopted pathway rather than delaying for repeated checks.',
+    'Position the patient for effective CPR using the facility’s approved approach. Use a firm surface or bed/CPR support function when available, but do not delay initial compressions by moving the patient from a bed to the floor unless the selected guideline/local protocol specifically requires movement for effective resuscitation.',
+    'Begin chest compressions on the lower half of the sternum using the heel of one hand with the other hand placed on top. Keep the arms straight, shoulders over the chest, compress at 100–120 per minute to a depth of approximately 5–6 cm in an average adult, allow full chest recoil and minimize interruptions. Follow the selected guideline for any patient-specific considerations.',
+    'Provide ventilation and compression cycles according to the locally selected healthcare-professional BLS algorithm and the rescuer’s current training. For a trained provider using the standard adult 30:2 approach, give each breath over about one second and only enough to produce visible chest rise; avoid excessive ventilation. If unable or not trained to provide breaths, use the compression-only pathway allowed by the adopted guideline while help is summoned.',
+    'As soon as the AED arrives, switch it on and follow its voice/visual prompts. Expose and prepare the chest as directed by the AED manufacturer. Apply the pads to the positions shown on the pads/device and ensure firm skin contact. Use an alternative approved pad position only when required by patient/device circumstances and the selected protocol.',
+    'Ensure nobody is touching the patient while the AED analyses the rhythm or before a shock. If the AED advises a shock, make a clear verbal/visual safety check, confirm everyone is clear and deliver the shock exactly as directed by the device. If no shock is advised, follow the AED prompt. Do not delay the next CPR cycle for unnecessary checks.',
+    'Immediately resume chest compressions after a shock or a no-shock instruction and continue CPR/AED cycles as directed by the AED and adopted algorithm. Keep interruptions as short as possible and coordinate compressor changes and role allocation according to local team policy.',
+    'Continue until the patient shows signs of life/return of spontaneous circulation, the resuscitation team or EMS takes over, the scene becomes unsafe, the rescuer is physically unable to continue, or an authorized clinician terminates efforts under the local protocol. Do not independently decide to terminate resuscitation.',
+    'If return of spontaneous circulation occurs or the patient begins breathing normally, stop compressions as directed by the selected algorithm, maintain appropriate airway/respiratory support within scope and transfer immediately to the local post-cardiac-arrest care pathway. Post-arrest treatment is outside this BLS procedure.',
+    'Communicate clearly with the team using closed-loop communication and assigned roles. Record key times, recognition, emergency activation, CPR/AED actions, device prompts/shock delivery if available, response, handover and any deviations or complications in the approved resuscitation record.',
+    'After the event, participate in the facility debrief and equipment reset/replacement process. Offer or access psychological support for staff and others affected by the resuscitation as appropriate.'
+  ],
+  safetyPrecautions: [
+    'This draft covers adult BLS and AED use only. It excludes paediatric/neonatal algorithms, advanced life support, manual defibrillation, airway adjunct insertion, intubation, resuscitation medication, post-cardiac-arrest treatment and foreign-body airway obstruction management.',
+    'Do not mix AHA, ERC or another national resuscitation council’s algorithms. Before learner release, the facility must select one current guideline edition and healthcare-professional algorithm for the jurisdiction and configure the exact local emergency-call process.',
+    'The common adult compression targets in this draft do not replace the full selected algorithm, accredited training, device feedback or patient-specific local guidance. Use the AED manufacturer instructions for pad position, analysis and shock delivery.',
+    'Do not delay emergency activation, CPR or AED use to complete documentation, obtain equipment that is not immediately available or perform repeated pulse/breathing checks.',
+    'Do not touch the patient during AED rhythm analysis or shock delivery. Ensure all rescuers and bystanders are clear before a shock and resume CPR immediately when instructed.',
+    'Remove or manage clothing, moisture, medication patches, jewellery or excess chest hair only as directed by the AED manufacturer and local protocol; ensure pads adhere correctly and do not place pads directly over an implanted device or medication patch when the device instructions specify an alternative position.',
+    'Use appropriate barrier/PPE precautions while avoiding unnecessary delay. The selected guideline and local infection-prevention policy determine ventilation/barrier options and any special exposure controls.',
+    'Do not independently interpret rhythms, use manual defibrillation, administer resuscitation medicines, insert advanced airway devices or terminate resuscitation under this BLS procedure.',
+    'Video exposure alone does not establish competency. Learners require current instructor-led or otherwise formally assessed manikin CPR and AED-trainer practice, feedback, and local authorization.',
+    'This is an educational draft, not authorization to practise independently. Current adopted resuscitation guideline, local emergency response plan, AED IFU, professional scope and formal competency validation take precedence.'
+  ],
+  sources: [
+    {
+      id: 'aha-2025-adult-bls-guideline',
+      title: 'Part 7: Adult Basic Life Support — 2025 AHA Guidelines for CPR and ECC',
+      organization: 'American Heart Association',
+      url: 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-10-22',
+      notes: 'Current AHA adult BLS guideline for healthcare professionals and lay responders. It supersedes the 2020 full guideline except where specified; use only when AHA is the locally adopted council and choose the correct healthcare-professional algorithm.'
+    },
+    {
+      id: 'erc-2025-adult-bls-guideline',
+      title: 'European Resuscitation Council Guidelines 2025: Adult Basic Life Support',
+      organization: 'European Resuscitation Council',
+      url: 'https://www.erc.edu/media/wrhj5sye/gl2025-04-bls-e.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-06',
+      notes: 'Current ERC adult BLS guideline. Its response sequence and operational details must remain a distinct variant; do not blend with AHA. Select only where ERC is the locally adopted council.'
+    },
+    {
+      id: 'aha-2025-bls-guideline-highlights',
+      title: 'Highlights of the 2025 AHA Guidelines for CPR and ECC',
+      organization: 'American Heart Association',
+      url: 'https://cpr.heart.org/-/media/CPR-Files/2025-documents-for-cpr-heart-edits-posting/Resuscitation-Science/252500_Hghlghts_2025ECCGuidelines.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025',
+      notes: 'Official summary of major changes and common adult BLS performance parameters. The full guideline and selected local algorithm remain controlling.'
+    },
+    {
+      id: 'aha-2025-bls-provider-practice-videos-b060',
+      title: 'BLS Provider Course Videos: Digital & Streaming (2025 Guidelines)',
+      organization: 'American Heart Association',
+      url: 'https://shopcpr.heart.org/bls-digital-video',
+      accessedAt: '2026-12-14',
+      notes: 'Official instructor/course video resource for adult healthcare-provider BLS and AED skills. Restricted course/instructor access; commercial reuse and general learner playback rights are not established. Link-only candidate pending review.'
+    }
+  ],
+  videoStatus: 'restricted_official_course_video_candidate_practical_manikin_assessment_required',
+  videoCandidateId: 'aha-2025-bls-provider-practice-videos-b060',
+  guidelineVariants: [
+    {
+      id: 'aha-2025-hcp',
+      guidelineId: 'aha-2025-adult-bls-guideline',
+      audience: 'Healthcare professionals',
+      releaseGate: 'Select only when the facility/jurisdiction adopts AHA 2025 and configure the in-hospital or out-of-hospital HCP algorithm plus exact AED IFU.'
+    },
+    {
+      id: 'erc-2025-adult',
+      guidelineId: 'erc-2025-adult-bls-guideline',
+      audience: 'Healthcare professionals',
+      releaseGate: 'Select only when the facility/jurisdiction adopts ERC 2025; retain the ERC response sequence and local emergency activation process without mixing AHA content.'
+    }
+  ],
+  releaseGate: 'blocked_until_one_guideline_variant_and_exact_aed_model_are_selected_and_manikin_competency_is_approved',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Resuscitation council instructor and multidisciplinary resuscitation committee review.',
+      'Select one locally adopted guideline variant (AHA 2025, ERC 2025 or another national council) and write/approve its exact healthcare-professional algorithm separately.',
+      'Confirm the facility emergency-call/code activation sequence, in-hospital response roles and local AED/defibrillator model.',
+      'Watch the official AHA video resource only if access/licensing permits; obtain an equivalent locally approved ERC/national-council video where required.',
+      'Build instructor-led or formally assessed manikin CPR/AED practice and competency criteria; video-only completion is insufficient.',
+      'Confirm paediatric/neonatal, FBAO, respiratory arrest with pulse, ALS and post-arrest content remain in separate governed procedures.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
