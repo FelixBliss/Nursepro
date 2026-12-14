@@ -397,6 +397,50 @@ export const sourceRegistry = [
   { id: 'lecturio-wound-assessment-video-2023', title: 'How To Perform a Wound Assessment — Nursing School Clinical Skills', organization: 'Lecturio Nursing', url: 'https://www.youtube.com/watch?v=HAu_NsOnFlc', accessedAt: '2026-12-13', publicationDate: '2023-09-09', verificationStatus: 'verified_reference', notes: 'Public chapter list covers wound location/type, tissue, measurement, exudate, periwound skin and abnormal findings. Copyright/reuse rights are not established; full video must be reviewed for clinical scope and currency before use.' },
   { id: 'openrn-simple-dressing-change-nursing-skills-2023', title: 'Chapter 20 — Wound Care: Simple Dressing Change Checklist', organization: 'WisTech Open / Open RN', url: 'https://www.ncbi.nlm.nih.gov/books/NBK593201/', accessedAt: '2026-12-13', publicationDate: '2023', verificationStatus: 'verified_reference', notes: 'Open educational nursing text includes a simple dressing-change checklist, equipment and facility-policy caveats. CC BY 4.0 except where otherwise noted. It includes content for more complex wound care elsewhere in the chapter; B-035 is restricted to uncomplicated wounds and the current local care plan.' },
 ];
+
+sourceRegistry.push(
+  {
+    id: 'openstax-clinical-nursing-skills-inhaled-medications-2023',
+    title: '14.4 Administering Inhaled Medications — Clinical Nursing Skills',
+    organization: 'OpenStax / Rice University',
+    url: 'https://openstax.org/books/clinical-nursing-skills/pages/14-4-administering-inhaled-medications',
+    accessedAt: '2026-12-14',
+    publicationDate: '2023',
+    verificationStatus: 'verified_reference',
+    notes: 'Nursing education reference for nebulizer purpose, equipment, upright positioning, device-guided setup, monitoring, reassessment and medication-specific adverse effects. Review all medicine- and device-specific statements before local adoption.'
+  },
+  {
+    id: 'utoledo-nebulizer-policy-3364-125-23',
+    title: 'Use of Aerosols/Nebulizers for Delivery of Respiratory Medications to the Upper Airway, Policy 3364-125-23',
+    organization: 'University of Toledo Medical Center',
+    url: 'https://www.utoledo.edu/policies/utmc/nursing/unit/PACU_OPS/pdfs/3364-125-23-use-of-aerosols-nebulizers-for-delivery-of-respiratory-medications-to-the-upper-airway.pdf',
+    accessedAt: '2026-12-14',
+    publicationDate: '2023-06-01',
+    verificationStatus: 'verified_reference',
+    notes: 'Facility-specific PACU/POH nursing policy supporting written-order verification, patient identification, aseptic handling, monitoring, documentation, adverse-response escalation and competency. Not a universal protocol.'
+  },
+  {
+    id: 'bts-oxygen-guideline-adults-2017',
+    title: 'British Thoracic Society Guideline for oxygen use in adults in healthcare and emergency settings',
+    organization: 'British Thoracic Society / BMJ Open Respiratory Research',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/',
+    accessedAt: '2026-12-14',
+    publicationDate: '2017',
+    verificationStatus: 'verified_reference',
+    notes: 'Guidance distinguishes oxygen-driven from air-driven nebulization and highlights oxygenation safeguards for patients at risk of hypercapnic respiratory failure. Reconcile with current local oxygen policy and newer guidance.'
+  },
+  {
+    id: 'south-africa-respiratory-devices-appendix-vi-2026',
+    title: 'Appendix VI — Devices for Respiratory Conditions, review version 1.2',
+    organization: 'South African National Department of Health',
+    url: 'https://www.health.gov.za/wp-content/uploads/2026/10/Appendix-VI-Devices-for-Respiratory-Conditions-2025-9-Review-Version-1.2-29-September-2026.pdf',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026-09-29',
+    verificationStatus: 'verified_reference',
+    notes: 'Recent public-sector jet-nebulizer device guidance. Device-specific flow and fill recommendations are not copied as universal settings; verify the final national publication and local device instructions.'
+  }
+);
+
 export const governedProcedures = [];
 export const governedQuestions = [];
 export const governedVideos = [];
