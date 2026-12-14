@@ -1181,18 +1181,60 @@ export const draftProcedures = [
   },
   {
     id: 'B-041',
-    title: 'Safe use of crutches or a walking stick',
+    title: 'Assisting an adult to use prescribed crutches',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
-    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.2-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Confirm prescribed aid, side, fit, weight-bearing status and gait pattern.","Inspect equipment and teach only the prescribed sequence, including stairs if authorized.","Recognize pain, instability, poor fit and unsafe technique."],
-    evidenceClaims: [{ id: 'B041-C01', claim: 'Never infer non-weight-bearing, partial-weight-bearing or full-weight-bearing status from a generic video.', sourceIds: ["nhs-inform-crutch-use-2026","nhs-walking-aids-overview","who-gate-assistive-technology-handbook-2024"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B041-CONFLICT-01', topic: 'Local procedure, equipment, scope and escalation requirements', sources: ["nhs-inform-crutch-use-2026","nhs-walking-aids-overview","who-gate-assistive-technology-handbook-2024"], resolution: 'Crutch and walking-stick patterns are not interchangeable; gait and stair sequences must match prescribed weight-bearing instructions.', blocksPublication: true }],
-    proposedSections: ['Pre-procedure assessment and scope', 'Preparation and patient communication', 'Locally approved practical technique', 'Reassessment and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["openrn-crutches-gait-b041"],
-    releaseRequirements: ['Country and subnational scope verified', 'Facility policy and device/product IFUs confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
+    learningOutcomes: ['Confirm the prescribed crutch type, fit, side and weight-bearing instructions.', 'Assist the patient using only the prescribed crutch gait and transfer sequence.', 'Recognize unsafe technique, pain, instability and intolerance and stop appropriately.'],
+    workingDraft: {
+      purpose: 'Assist an adult who has been assessed and prescribed crutches to use the specified device and gait pattern for planned mobility while maintaining the prescribed weight-bearing restrictions and level of support.',
+      indications: ['A qualified rehabilitation or treating professional has prescribed crutches and documented the appropriate gait pattern and weight-bearing status.', 'The patient needs assistance to practise or perform the prescribed crutch mobility during routine care or a planned mobility activity.', 'The patient can participate within the limits of the current mobility plan and clinical condition.'],
+      equipment: ['Current individualized mobility plan stating the crutch type, side or pair, weight-bearing status, gait sequence, assistance level and any stair restrictions.', 'The prescribed pair of axillary or forearm crutches, correctly fitted and in good condition.', 'Secure, well-fitting non-slip footwear.', 'Stable chair or bed at the planned starting point and destination.', 'Approved gait/transfer belt only when indicated, not contraindicated and staff are trained to use it.', 'PPE and hand-hygiene supplies; appropriate support for oxygen, IV lines or drainage devices when present.'],
+      steps: [
+        'Check the current mobility plan and confirm that crutches are prescribed. Identify the exact crutch type, whether one or two crutches are required, the prescribed side, weight-bearing status, gait sequence, assistance level and whether stairs are included. Do not infer these from the injury, operation or a video.',
+        'Confirm the patient’s current readiness to mobilize. Ask about pain, dizziness, faintness, weakness, breathlessness and fatigue; review relevant restrictions and changes in condition. If the plan is absent, unclear or inconsistent with current ability, pause and obtain clinical review.',
+        'Explain the activity and agreed stop signal, obtain consent and encourage the patient to participate at their safe level. Ensure suitable clothing and privacy.',
+        'Prepare a clear, well-lit route and a stable destination. Remove clutter, spills, loose rugs and trailing cables. Do not practise stairs unless the patient’s plan specifically authorizes stair mobility and the staff member is trained in the prescribed technique.',
+        'Perform hand hygiene and use task-appropriate PPE. Assist the patient to put on secure footwear. Inspect crutch shafts, handgrips, cuffs or axillary pads, adjustment locks and rubber tips. Check for cracks, looseness, damaged locks, worn tips or instability; do not use defective crutches.',
+        'Confirm crutch height and handgrip position against the documented fitting and exact manufacturer instructions. A trained rehabilitation professional must confirm fit. Do not independently adjust the crutches or use axillary pads as weight-bearing surfaces.',
+        'Organize oxygen tubing, IV lines, drains and other attachments so they cannot catch on the crutches or pull during movement. Obtain help to manage equipment if the patient cannot safely control the crutches and attachments together.',
+        'Assist the patient to sit at the edge of the bed or in the starting chair using the approved transfer method. Allow sitting balance to settle and check for postural symptoms. Do not proceed if the patient is dizzy, faint, newly breathless or unable to maintain the required balance.',
+        'Explain and demonstrate the exact prescribed standing method. Position crutches as directed by the rehabilitation plan; use a stable support surface and approved transfer technique to stand. Do not allow the patient to pull on crutches to rise. Once upright, place the crutches in the prescribed position and confirm balance before stepping.',
+        'Reconfirm the prescribed gait pattern and weight-bearing instructions before the first step. This may be non-weight-bearing, partial-weight-bearing or weight-bearing as tolerated/full weight-bearing, but the patient’s actual prescribed category and technique must govern. Do not teach one pattern as suitable for all.',
+        'Assist the patient to move the crutches and affected or stronger leg in the exact sequence taught by the rehabilitation professional. Give clear cues and allow time to coordinate the hand and foot movements. Do not improvise a three-point, two-point, four-point, swing-to or swing-through pattern.',
+        'Stay close at the planned assistance level without pulling the patient or obstructing crutch placement. Observe posture, balance, hand control, foot clearance, coordination, pain, breathing, alertness and fatigue. Confirm the rubber tips remain secure and the crutches are placed on a stable surface.',
+        'For turning, use the prescribed controlled sequence and small steps. Do not pivot sharply on a planted limb or twist while the crutches are fixed. Avoid wet, loose, uneven or slippery surfaces unless the rehabilitation plan specifically addresses them.',
+        'At the destination, position a stable chair or bed. Assist the patient to turn and sit using the prescribed transfer technique. Place crutches safely within reach after the patient is seated; do not leave them leaning where they can fall or create a trip hazard.',
+        'If stair use is specifically authorized, follow the exact stair sequence taught by the rehabilitation professional and local policy, using a handrail and assistance as prescribed. Do not teach a generic “up with the good, down with the bad” sequence without confirming it matches the patient’s restrictions and device technique.',
+        'Reposition the patient comfortably, make the call bell accessible and secure lines and drainage devices. Reassess symptoms, pain, breathlessness, fatigue and mobility tolerance. Document the activity, prescribed aid, assistance, tolerance and concerns according to local policy.',
+        'Clean and store crutches and reusable equipment according to manufacturer instructions and facility infection-prevention policy. Perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'Crutch use is only for a patient with an individualized prescription and confirmed fitting. Do not select crutches, decide weight-bearing status or prescribe a gait pattern independently.',
+        'Never support body weight through the axillae. Pressure on the axillary area can injure nerves and blood vessels; weight should be supported through the hands on the handgrips as taught for the exact crutch model.',
+        'Do not use crutches with damaged shafts, loose locks, unstable handgrips or worn/missing rubber tips. Recheck adjustment locks after any authorized fitting change.',
+        'Do not allow the patient to pull on crutches to stand or sit. Use the prescribed stable support surface and transfer method.',
+        'Do not progress to stairs, ramps, uneven ground or a different gait pattern unless this is explicitly included in the patient’s plan and the staff member is competent in that technique.',
+        'Protect oxygen, IV lines, drains and catheter tubing. Do not disconnect, clamp, drag or reposition attachments outside your scope or the prescribed plan.',
+        'Stop for dizziness, faintness, chest pain, new or worsening breathlessness, marked weakness, pain, pallor, reduced responsiveness, loss of balance, inability to maintain the prescribed weight-bearing pattern, equipment failure or line displacement. Support the patient safely, use the planned recovery method and obtain clinical review.',
+        'If the patient begins to fall, do not attempt to hold or lift their full body weight. Follow current facility-approved assisted-fall training and summon help; do not improvise a catch or recovery technique.',
+        'No universal crutch height, weight-bearing pattern, stair sequence, walking distance or staffing number is specified. Follow the patient-specific prescription, exact device instructions and local policy.'
+      ]
+    },
+    evidenceClaims: [
+      { id: 'B041-C01', claim: 'Crutch gait and stair techniques depend on the prescribed weight-bearing status and must not be inferred from generic educational demonstrations.', sourceIds: ['nhs-inform-crutch-use-2026', 'who-gate-assistive-technology-handbook-2024', 'openstax-clinical-nursing-skills-ambulation'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B041-C02', claim: 'Crutch fitting, device condition and correct hand support are necessary for safe use; axillary pressure should be avoided.', sourceIds: ['nhs-inform-crutch-use-2026', 'nhs-walking-aids-overview', 'who-gate-assistive-technology-handbook-2024'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B041-CONFLICT-01', topic: 'Weight-bearing category and crutch gait pattern', sources: ['nhs-inform-crutch-use-2026', 'who-gate-assistive-technology-handbook-2024'], resolution: 'The treating/rehabilitation professional’s current prescription controls; do not provide a generic gait pattern or infer loading category.', blocksPublication: true },
+      { id: 'B041-CONFLICT-02', topic: 'Crutch fitting and device-specific adjustments', sources: ['nhs-inform-crutch-use-2026', 'nhs-walking-aids-overview'], resolution: 'Confirm fit against the exact crutch model, manufacturer IFU and trained rehabilitation professional; no universal measurement is published.', blocksPublication: true },
+      { id: 'B041-CONFLICT-03', topic: 'Stair technique, transfer method and fall response', sources: ['nhs-inform-crutch-use-2026', 'openstax-clinical-nursing-skills-ambulation'], resolution: 'Stairs and transfers require patient-specific authorization, direct training and local competency validation.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['openrn-crutches-gait-b041', 'nhs-crutches-video-b041'],
+    releaseRequirements: ['Jurisdiction and facility mobility policy verified', 'Crutch type, fitting and gait pattern matched to prescription and device IFU', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical videos reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-042',
