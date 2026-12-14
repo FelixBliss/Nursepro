@@ -613,7 +613,7 @@ test('B-055 keeps medication/device-specific parameters non-universal', () => {
   assert.match(text, /not universal/);
   assert.match(text, /do not aspirate unless/);
   assert.match(text, /do not reuse needles or syringes/);
-  assert.match(text, /insulin dose titration/);
+  assert.match(text, /insulin titration/);
   assert.match(text, /sharps container/);
 });
 
