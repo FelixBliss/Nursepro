@@ -803,3 +803,122 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-050: spontaneous expectorated sputum only; induced and artificial-airway samples are separate pathways.
+procedureDrafts.push({
+  id: 'B-050',
+  title: 'Collection of an adult expectorated sputum specimen',
+  level: 'Basic',
+  category: 'Respiratory and basic diagnostics',
+  summary: 'Adult-focused bedside collection of a spontaneously expectorated sputum specimen using the receiving laboratory’s assay-specific requirements and infection-prevention pathway; locked pending clinical review.',
+  population: 'Adults aged 18 years and over who can spontaneously expectorate a sputum specimen',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain a correctly identified, uncontaminated expectorated lower-respiratory specimen for the laboratory test requested by the responsible clinician.',
+  indications: 'Use when a clinician or approved pathway requests an expectorated sputum specimen and the patient can produce one spontaneously. Confirm the exact assay and receiving laboratory requirements before collection. This procedure does not cover induced sputum, tracheal aspirate, bronchoalveolar lavage or other specimens obtained through an artificial airway or invasive procedure.',
+  equipment: [
+    'The exact laboratory-approved sterile, leak-proof sputum container with a secure screw cap.',
+    'The current laboratory request and specimen-collection instructions for the requested assay.',
+    'Patient-identification labels and the approved specimen transport bag with separate paperwork compartment where required.',
+    'Hand-hygiene supplies and PPE specified by the patient’s infection-prevention/isolation pathway, including a fit-tested respirator when required.',
+    'Access to the facility-designated collection location with ventilation and environmental controls appropriate to the suspected infection.'
+  ],
+  steps: [
+    'Confirm the specimen request, exact assay and receiving laboratory. Check the laboratory’s current instructions for specimen type, container, any required volume or number of samples, collection timing, patient preparation, storage and transport. Do not use a generic sputum checklist in place of the assay-specific requirements.',
+    'Identify the patient using the required identifiers. Explain why the specimen is needed and how to produce sputum from the chest rather than saliva. Confirm the patient can understand and physically perform spontaneous expectoration; if not, contact the responsible clinician for an appropriate alternative pathway.',
+    'Check whether tuberculosis or another transmissible respiratory infection is suspected and apply the current local infection-prevention pathway before collection. Use the designated collection location and required ventilation/airborne precautions. Do not collect a potentially infectious sputum sample in a shared patient area when the local pathway requires a designated room or outdoor collection area.',
+    'Perform hand hygiene and put on the PPE required by the local risk assessment and isolation policy. For suspected or confirmed airborne infection, use the required fit-tested respiratory protection and other specified controls. Do not substitute a surgical mask for a required respirator.',
+    'Prepare the correct sterile, leak-proof container. Check that it is intact, within expiry if applicable and labelled or ready for bedside labelling according to local policy. Explain that the inside of the container and the inside of its lid must not be touched.',
+    'Position the patient upright in the designated collection location, as tolerated. If the receiving laboratory instructions direct a plain-water mouth rinse, assist the patient to do this and spit out the rinse before collection. Do not use antiseptic mouthwash or add water to the specimen unless the exact laboratory method instructs otherwise.',
+    'Ask the patient to take several slow deep breaths and then cough deeply from the chest to bring up sputum. Ask them to expectorate directly into the container without touching the inside rim or lid. The specimen should be sputum from the lower respiratory tract, not saliva or nasal/oral secretions.',
+    'Collect only the specimen type and amount requested by the receiving laboratory. Do not invent a universal volume, number of samples, timing or repeat schedule. If the patient produces only saliva, cannot expectorate or becomes distressed, stop and seek advice rather than repeatedly forcing the attempt.',
+    'Close the container securely without contaminating the outside or the lid interior. If the outside is visibly contaminated, follow the local spill/cleaning procedure while maintaining PPE. Label the specimen at the bedside immediately after collection according to policy, verifying patient identifiers, specimen type, collection date/time and collector details.',
+    'Place the container in the approved leak-proof specimen bag and keep the request form separate from the specimen compartment. Maintain any required containment and transport conditions, then send it promptly to the receiving laboratory within the assay-specific time and temperature requirements.',
+    'Remove PPE safely, perform hand hygiene and clean the collection area according to the infection-prevention pathway. Document the specimen type, assay, collection date/time, patient tolerance, any difficulty or deviation, infection-control measures and dispatch/transport details.',
+    'If the patient cannot produce a suitable specimen, the sample is contaminated or collection cannot be completed safely, notify the responsible clinician and laboratory. Do not independently induce sputum, perform suctioning or obtain a tracheal specimen under this procedure.'
+  ],
+  safetyPrecautions: [
+    'This procedure is limited to spontaneous expectoration of sputum by an adult. It does not cover induced sputum, bronchoscopy, tracheal aspirate, endotracheal/tracheostomy suction specimens or other invasive/artificial-airway collection.',
+    'Follow the receiving laboratory’s assay-specific instructions for container, specimen amount, number of samples, timing, preparation, storage and transport. These requirements differ by test and jurisdiction; do not hard-code universal values.',
+    'Sputum is not saliva. A saliva-only or visibly unsuitable sample may be rejected or provide misleading results. Do not add water or other fluid to the specimen.',
+    'Suspected tuberculosis or another airborne infection requires the current local respiratory infection-control pathway, designated collection location, ventilation and appropriate respiratory protection. Do not expose other patients, visitors or staff by collecting in an unsuitable shared area.',
+    'Do not substitute a surgical mask for a fit-tested respirator when the local airborne-precaution pathway requires a respirator. Follow fit-testing, seal-check and PPE policies.',
+    'Do not force repeated coughing or continue if the patient becomes breathless, dizzy, distressed or clinically worse. Seek clinical review and an appropriate alternative specimen pathway.',
+    'Do not induce sputum using nebulized saline, medication or other methods under this procedure. Induced sputum requires a separate order, trained staff, dedicated environment and approved protocol.',
+    'Maintain specimen identity and containment throughout collection, labelling, packaging and transport. Do not leave an unlabelled specimen or place paperwork inside the specimen compartment.',
+    'This is an educational draft, not authorization to practise independently. Current laboratory SOP, national infection-control/TB guidance, facility policy, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-afro-ipc-guideline-sputum-2023',
+      title: 'Infection Prevention and Control Guideline, Third Edition — sputum specimen collection',
+      organization: 'World Health Organization Regional Office for Africa',
+      url: 'https://www.afro.who.int/sites/default/files/2024-03/IPC%20Guideline%203rd%20edition_final_31%20Oct%202023.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023',
+      notes: 'Regional IPC guideline with sputum collection, labelling and transport principles. Distinguish spontaneous expectoration from induced sputum and confirm adoption in the applicable national TB/laboratory programme.'
+    },
+    {
+      id: 'msf-tb-respiratory-specimen-guidance-2023',
+      title: 'Collection, storage, and shipment of respiratory specimens',
+      organization: 'Médecins Sans Frontières',
+      url: 'https://medicalguidelines.msf.org/en/viewport/TUB/english/appendix-3-sputum-specimen-collection-storage-and-shipment-20323709.html',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023-09',
+      notes: 'TB-focused respiratory specimen guidance covering respiratory protection, containers, labelling, storage and shipment. Apply the local national TB programme and receiving laboratory SOP.'
+    },
+    {
+      id: 'johns-hopkins-microbiology-specimen-manual-2024',
+      title: 'Specimen Collection Guidelines',
+      organization: 'Johns Hopkins Medical Microbiology',
+      url: 'https://pathology.jhu.edu/build/assets/department/files/Specimen-Collection-Guidelines-new.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-11',
+      notes: 'Institutional laboratory manual with sputum adequacy and transport examples, including TB-specific handling. It is not a universal or national protocol.'
+    },
+    {
+      id: 'ghana-moh-national-ipc-policy-2015-specimens',
+      title: 'National Policy and Guidelines for Infection Prevention and Control in Health Care Settings',
+      organization: 'Ghana Ministry of Health',
+      url: 'https://ghs.gov.gh/wp-content/uploads/2022/10/IPC-Policy-and-Guidelines-FINAL-15517-1.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2015',
+      notes: 'Ghana-specific IPC policy includes microbiology specimen collection and sputum collection environment, container and transport principles. Dated source; verify current Ghana TB and laboratory SOPs before local activation.'
+    },
+    {
+      id: 'cdc-npin-sputum-collection-b050',
+      title: 'Collecting Your Sputum Sample',
+      organization: 'County of San Diego Health and Human Services Agency / CDC National Prevention Information Network',
+      url: 'https://npin.cdc.gov/publication/collecting-your-sputum-sample-video',
+      accessedAt: '2026-12-14',
+      notes: 'Patient-facing TB sputum collection video. Supplementary education only, not a professional nursing skills demonstration; verify current assay, local laboratory requirements, respiratory precautions and accessibility.'
+    },
+    {
+      id: 'cdc-npin-good-sputum-b050',
+      title: 'Good Sputum, Correct Diagnosis — Sputum Collection',
+      organization: 'In Tune For Life / CDC National Prevention Information Network',
+      url: 'https://npin.cdc.gov/publication/good-sputum-correct-diagnosis-sputum-collection-0',
+      accessedAt: '2026-12-14',
+      notes: 'Patient-facing animated TB sputum collection resource. Supplementary education only; it is not a hands-on professional competency demonstration.'
+    }
+  ],
+  videoStatus: 'patient_education_only_no_professional_practical_video_selected',
+  supplementaryVideoCandidateIds: ['cdc-npin-sputum-collection-b050', 'cdc-npin-good-sputum-b050'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult respiratory/IPC nurse and laboratory microbiology review.',
+      'Confirm assay-specific container, specimen amount, sample number, timing, storage and transport requirements for each enabled jurisdiction.',
+      'Confirm local airborne infection precautions, designated collection location, ventilation and respiratory protection requirements.',
+      'Watch both patient-facing videos in full and verify language/accessibility; do not treat them as nurse competency demonstrations.',
+      'Produce a Nursepro practical bedside simulation showing safe spontaneous sputum collection, infection prevention, labelling and transport after jurisdictional review.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
