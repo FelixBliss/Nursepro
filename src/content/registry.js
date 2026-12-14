@@ -736,3 +736,36 @@ sourceRegistry.push(
     notes: 'Independent adult simple-mask demonstration candidate. Review exact manufacturer minimum flow, device and local policy; no reuse rights assumed.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'who-environmental-cleaning-2019',
+    title: 'Environmental Cleaning and Infection Prevention and Control in Health Care Facilities in Resource-Limited Settings',
+    organization: 'World Health Organization',
+    url: 'https://www.who.int/publications/i/item/9789241515085',
+    accessedAt: '2026-12-14',
+    publicationDate: '2019',
+    verificationStatus: 'verified_reference',
+    notes: 'WHO technical guidance for environmental cleaning programmes and processes in healthcare facilities. Does not replace device-specific reprocessing instructions.'
+  },
+  {
+    id: 'cdc-environmental-cleaning-2024',
+    title: 'Environmental Cleaning Procedures and Disinfection in Healthcare Settings',
+    organization: 'US Centers for Disease Control and Prevention',
+    url: 'https://www.cdc.gov/infection-control/hcp/environmental-control/cleaning-and-disinfecting-environmental-surfaces.html',
+    accessedAt: '2026-12-14',
+    publicationDate: '2024',
+    verificationStatus: 'verified_reference',
+    notes: 'CDC guidance on environmental cleaning/disinfection in healthcare. US reference; product label, device IFU and facility policy control exact implementation.'
+  },
+  {
+    id: 'osha-bloodborne-pathogens-standard-2026',
+    title: 'Bloodborne Pathogens Standard, 29 CFR 1910.1030',
+    organization: 'US Occupational Safety and Health Administration',
+    url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'verified_reference',
+    notes: 'US occupational safety regulation covering exposure control, safer devices, sharps containers and post-exposure follow-up. US law only; not a global legal standard.'
+  }
+);
