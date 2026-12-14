@@ -1078,3 +1078,36 @@ test('B-043 individualized falls-prevention plan is practical, patient-centred a
   assert.match(video.note, /not a bedside demonstration/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-043'), false);
 });
+
+
+test('B-044 prescribed adult nasal-cannula oxygen draft is practical, prescription-led and remains locked', () => {
+  const draft = getDraftProcedure('B-044');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /prescribed flow or titration instructions/i);
+  assert.match(draft.workingDraft.steps.join(' '), /do not delay emergency treatment/i);
+  assert.match(draft.workingDraft.steps.join(' '), /verify that oxygen is flowing/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /risk of hypercapnic respiratory failure/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /oil, grease, petroleum jelly/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /skin pigmentation/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-044 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['doctor-aliya-oxygen-therapy-b044-b045']);
+  const video = candidates.get('doctor-aliya-oxygen-therapy-b044-b045');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-044');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.match(video.note, /nasal-cannula segment separately from the simple-mask segment/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-044'), false);
+});
