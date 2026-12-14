@@ -1013,3 +1013,279 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-051: routine adult oral tablets, capsules and liquids only; special medication pathways excluded.
+procedureDrafts.push({
+  id: 'B-051',
+  title: 'Administration of routine prescribed oral medication to an adult',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused bedside administration of routine prescribed oral tablets, capsules and liquids, including medication verification, swallowing safety, formulation checks, documentation and monitoring; locked pending clinical review.',
+  population: 'Adults aged 18 years and over who have an authorized prescription for a routine oral medication and can safely receive it by mouth',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To administer an authorized oral medication to the correct adult patient using the prescribed formulation, dose and timing while preventing avoidable medication errors and recognizing when oral administration is unsafe.',
+  indications: 'Use when a current valid prescription or authorized medication protocol specifies an oral tablet, capsule or liquid and the patient is able to receive it safely by mouth. Confirm that the medication and formulation are appropriate for the patient’s current swallowing status, food/fluid restrictions and clinical condition. Use a separate approved pathway for enteral-tube, buccal, sublingual, controlled, high-alert or other specialist medication administration.',
+  equipment: [
+    'The current medication administration record/eMAR and valid prescription or authorized medication protocol.',
+    'The correct medication in its original labelled packaging or approved dispensing system.',
+    'A clean medication cup or approved oral dosing syringe for liquid medication; never use a parenteral syringe for oral dosing.',
+    'A suitable drink or approved vehicle only when compatible with the medicine and patient’s fluid/diet restrictions.',
+    'Hand-hygiene supplies, task-appropriate PPE and any locally required medication-preparation equipment.'
+  ],
+  steps: [
+    'Review the valid prescription and current medication administration record before preparing the dose. Confirm patient, medication, formulation, oral route, prescribed dose, timing, indication where required, allergies, relevant cautions and any required monitoring or independent checks under local policy.',
+    'Identify the patient using the required identifiers and explain the medication and administration process. Confirm consent and ask about previous reactions, concerns, ability to swallow and any difficulty taking tablets or liquids.',
+    'Check the patient’s current condition and whether oral administration is safe. Confirm NPO status, swallowing/dysphagia precautions, level of alertness, nausea/vomiting, aspiration risk, fluid restrictions and any relevant care-plan instructions. If the patient cannot swallow safely, is drowsy or deteriorating, or the order conflicts with NPO/swallowing instructions, withhold the dose and seek clarification; do not improvise another route.',
+    'Perform hand hygiene and apply PPE required by the medication and local precautions. Prepare medication for one patient at a time in the designated clean area, following local medication-security and preparation policy. Do not leave prepared medication unattended or share medication cups between patients.',
+    'Check the medication name, strength, dosage form, route, expiry and packaging integrity against the prescription and patient record. Confirm that the tablet/capsule/liquid is the exact prescribed formulation and that there is no unresolved discrepancy, allergy or product-specific warning.',
+    'Do not crush tablets, split tablets, open capsules, mix medication into food/drink or substitute a liquid formulation unless the exact product information and an authorized prescriber/pharmacist or approved local protocol confirm that the action is safe and appropriate. Modified-release, enteric-coated and other special formulations may be altered by crushing or opening.',
+    'Prepare the prescribed dose using the approved method. For an oral liquid, check whether the product requires shaking and measure the dose with a calibrated oral syringe or medicine measure at eye level. Use an oral/enteral-only syringe clearly distinguished from parenteral syringes. Do not estimate a liquid dose using a household spoon.',
+    'Position the patient upright or in the safest posture specified by the swallowing plan. Provide an appropriate drink only if permitted by the patient’s fluid restrictions and swallowing plan. Offer tablets/capsules one at a time or use the approved patient-specific method; do not force medication into the mouth.',
+    'Observe that the patient takes the medication and swallows it as intended, while preserving dignity and privacy. Do not conceal medication in food or drink without the required capacity, consent, legal and facility process. If the patient refuses, spits out, drops or cannot take the dose, do not repeat or replace it automatically.',
+    'If the dose is refused, omitted, dropped, vomited or only partly taken, follow the local omitted/refused-dose pathway. Clarify whether any replacement dose is appropriate with the prescriber or pharmacist; never assume that repeating a dose is safe.',
+    'Observe for immediate intolerance or an adverse reaction and complete any medication-specific monitoring required by the prescription or local policy. Stop and escalate suspected allergic reaction, choking, aspiration, acute deterioration or other serious adverse event through the emergency pathway.',
+    'Document administration promptly in the medication record, including medication, dose, oral route, time, any required site/formulation details, refusal/omission or partial dose, patient response, monitoring and any clarification or escalation. Secure medication supplies, dispose of waste safely and perform hand hygiene.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine adult oral tablets, capsules and liquids only. It does not cover enteral-tube, buccal, sublingual, rectal, inhaled, topical, otic, ophthalmic, injectable, controlled-drug or specialist/high-alert medication pathways.',
+    'A valid prescription, professional authorization and local scope are required. Do not prescribe, independently alter a dose, change a route, calculate an unapproved dose or administer from an unresolved order discrepancy.',
+    'Do not administer orally when the patient is unable to swallow safely, has an incompatible NPO order, has reduced consciousness or has a relevant aspiration precaution. Clarify with the responsible clinician and use only an authorized alternative route.',
+    'Do not crush, split, open or mix a medication unless the exact product information and authorized pharmacy/prescriber guidance confirm that the formulation permits it. Never assume that a liquid is interchangeable with a tablet on a volume-for-volume basis.',
+    'High-alert, controlled, hazardous, cytotoxic, modified-release, enteric-coated and other special medicines require their separate medication-specific checks and local procedures. Do not treat this routine oral procedure as sufficient authorization.',
+    'Do not use household spoons for liquid measurement or parenteral syringes for oral medication. Use calibrated oral dosing equipment and the correct units.',
+    'Do not leave prepared medication unattended, pre-pour for multiple patients or document a dose as administered when swallowing has not been confirmed.',
+    'Do not automatically repeat a dose after vomiting, spitting out, dropping or uncertain ingestion. Seek prescriber/pharmacist guidance and follow the local omitted-dose pathway.',
+    'Respect informed refusal, capacity, consent, privacy and the facility’s legal process for covert administration. Never conceal medication in food or drink as an informal workaround.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, exact product information, professional scope, pharmacy guidance and local medication policy take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nmc-medication-proficiency-2024',
+      title: 'Standards of proficiency for registered nurses',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-of-proficiency-for-nurses.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'UK professional proficiency standard includes medication checks, accountability, route-specific administration, adverse reaction response and medication handling. It is not cross-border authorization.'
+    },
+    {
+      id: 'who-medication-without-harm-policy-2024',
+      title: 'Medication without harm: Policy brief',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240062764',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-03-07',
+      notes: 'Global patient-safety policy brief supporting system-wide prevention of medication-related harm. It is not a product-specific oral administration procedure.'
+    },
+    {
+      id: 'registerednurserern-medication-administration-b051',
+      title: 'Medication Administration — Oral Medication Skills Demonstration',
+      organization: 'RegisteredNurseRN',
+      url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026',
+      notes: 'Existing compilation includes oral liquid and general medication-safety segments. Full segment review required to confirm adult oral scope and exclude unapproved generic medication-rights claims; external link only.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-medication-administration-b051',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator and pharmacist review.',
+      'Confirm the exact oral medication scope and excluded high-alert/controlled/specialist pathways.',
+      'Reconcile swallowing, NPO, aspiration, formulation alteration, omitted-dose and covert-administration safeguards with local policy.',
+      'Watch the exact RegisteredNurseRN oral segment in full; verify adult relevance, medication examples, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+ 
+// B-052: topical cutaneous creams, ointments and lotions only; transdermal patches are separate.
+procedureDrafts.push({
+  id: 'B-052',
+  title: 'Application of prescribed topical medication to adult skin',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused application of prescribed topical cutaneous medication to intact or specifically ordered skin areas, with site/formulation checks, contamination prevention and documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed a topical cutaneous cream, ointment or lotion',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To apply a prescribed topical cutaneous medication to the correct patient and site using the product-specific method while preventing contamination, unintended exposure and medication error.',
+  indications: 'Use when a current prescription or authorized protocol specifies a topical cutaneous cream, ointment or lotion for a defined skin site. Confirm the formulation, site, dose/application amount, frequency, skin condition and any product-specific precautions. Transdermal patches, wound dressings, ophthalmic/otic products and mucosal applications require separate procedures.',
+  equipment: [
+    'The prescribed topical medication in its original labelled container or approved single-use pack.',
+    'The current medication administration record and product information.',
+    'Clean gloves and any additional PPE required by standard or transmission-based precautions or the medication hazard classification.',
+    'A clean approved applicator or gauze where required by the product or local policy.',
+    'Hand-hygiene supplies, waste container and approved documentation system.'
+  ],
+  steps: [
+    'Review the valid prescription and medication record. Confirm patient identity, medication, formulation, topical route, correct anatomical site, prescribed amount or application instruction, frequency, timing, allergies and any required monitoring or independent check.',
+    'Explain the medication and application, confirm consent and protect privacy. Ask about previous reactions, sensitivity, discomfort and any product-specific concerns.',
+    'Check the exact product information for the intended site, skin condition, amount, application method, precautions, contact time and whether gloves or an applicator are required. Clarify discrepancies or unclear directions with the prescriber or pharmacist before use.',
+    'Assess the intended skin area for visible irritation, rash, broken skin, infection concerns, existing medication residue, dressings or other features that may affect safe application. Do not independently diagnose or apply a product to a different site or wound than prescribed.',
+    'Perform hand hygiene and apply clean gloves and any additional PPE required by the product hazard assessment and local policy. Prepare medication for one patient at a time and avoid contaminating the container or applicator.',
+    'Clean and dry the skin only as directed by the product information or local care plan. Do not scrub, abrade or remove an existing dressing or another topical product unless this is specifically authorized.',
+    'Apply the prescribed product to the correct site using the product-directed amount and method. Use a clean applicator or gloved hand as directed; spread gently and evenly without vigorous rubbing. Do not invent a universal fingertip-unit, layer thickness or amount.',
+    'Avoid contact with eyes, mouth, mucous membranes, broken skin or other restricted areas unless the exact product and prescription specifically authorize that use. Prevent transfer to the nurse, other patients, clothing or unintended body areas.',
+    'Do not cover the site with an occlusive dressing, bandage or clothing barrier unless prescribed or directed by the product instructions. Allow the product to remain or dry for the product-specific period and follow any handwashing or contact precautions.',
+    'Remove gloves safely, dispose of used applicators and waste according to local policy, perform hand hygiene and secure the medication container. Do not return contaminated applicators to a multi-dose container.',
+    'Observe the patient for local irritation, burning, rash or other unexpected reaction. Stop and seek clinical review if a significant reaction occurs or the patient reports worsening symptoms.',
+    'Document the medication, formulation, dose/application amount as prescribed, exact site, date/time, skin response, patient tolerance, any omitted or withheld dose, advice obtained and any adverse reaction or escalation.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers topical cutaneous creams, ointments and lotions only. It does not cover transdermal patches, wound dressing selection, ophthalmic/otic medication, mucosal/vaginal/rectal medication or specialist skin procedures.',
+    'Do not assume that topical and transdermal products are interchangeable. Patch application, removal, disposal, site rotation and old-patch checks require a separate product-specific procedure.',
+    'The product, formulation, skin site and condition determine the correct amount, frequency, gloves/applicator, contact time and whether a covering is appropriate. Do not apply universal amounts or occlusion instructions.',
+    'Do not apply a product to broken, infected, inflamed or otherwise restricted skin unless the prescription and product information explicitly support that use.',
+    'Use appropriate PPE for the exact product, including hazardous or cytotoxic preparations. Do not expose the patient or staff to unintended medication transfer.',
+    'Avoid contact with eyes, mucous membranes and unintended sites. If accidental exposure occurs, follow the product-specific first-aid and local escalation pathway.',
+    'Do not mix topical products, layer preparations or remove existing treatments unless the care plan and product information authorize the sequence.',
+    'Stop and seek review for significant burning, swelling, rash, worsening skin condition or suspected allergic reaction.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, exact product information, professional scope, pharmacy guidance and local medication policy take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nmc-medication-proficiency-2024',
+      title: 'Standards of proficiency for registered nurses',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-of-proficiency-for-nurses.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Professional accountability and safe medication administration standard. UK-specific professional standard, not cross-border authorization.'
+    },
+    {
+      id: 'who-medication-without-harm-policy-2024',
+      title: 'Medication without harm: Policy brief',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240062764',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-03-07',
+      notes: 'Global medication-safety policy reference. It does not replace exact topical product instructions or local medication policy.'
+    },
+    {
+      id: 'registerednurserern-topical-medication-b052',
+      title: 'Medication Administration — Topical Ointment and Patch Examples',
+      organization: 'RegisteredNurseRN',
+      url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026',
+      notes: 'Existing compilation includes topical ointment and transdermal patch segments. Only the topical cutaneous segment may be relevant to B-052; patch handling is a separate procedure. Full segment review and rights check required.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-topical-medication-b052',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified nursing educator and pharmacist/dermatology review.',
+      'Confirm the topical-only scope and distinguish it clearly from transdermal patch management.',
+      'Verify product-specific site restrictions, amount, application technique, PPE and contact/occlusion instructions.',
+      'Watch the exact topical segment in full; verify adult context, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-053',
+  title: 'Administration of prescribed ophthalmic medication to an adult',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused administration of prescribed eye drops or ophthalmic ointment to the correct eye using clean technique and formulation-specific precautions; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed ophthalmic drops or ointment',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To administer prescribed ophthalmic medication to the correct eye while preventing wrong-eye errors, contamination, avoidable ocular injury and medication-related harm.',
+  indications: 'Use when a current prescription or authorized protocol specifies an ophthalmic preparation for the right eye, left eye or both eyes. Confirm the exact product, formulation, dose, frequency, eye, contact-lens instructions and any postoperative or injury-related precautions before administration.',
+  equipment: [
+    'The prescribed ophthalmic medication in its original labelled container or approved single-use unit.',
+    'The current medication administration record and product information.',
+    'Clean gloves and any additional PPE required by local infection-prevention precautions.',
+    'Clean gauze or tissue for external wiping only, if required.',
+    'Hand-hygiene supplies and the approved documentation system.'
+  ],
+  steps: [
+    'Review the valid prescription and medication record. Confirm patient identity, exact ophthalmic product, formulation, route, correct eye (right, left or both), prescribed dose, timing, expiry, allergies and any product-specific checks.',
+    'Explain the procedure, confirm consent and protect privacy. Ask about eye pain, recent injury or surgery, allergies, contact lenses, visual changes and any difficulty keeping the eye open.',
+    'Clarify any uncertainty about the correct eye, product, recent eye surgery, injury, infection precautions or contact-lens restrictions with the prescriber/pharmacist or ophthalmology team before administration.',
+    'Perform hand hygiene and apply clean gloves and any additional PPE required by local policy. Prepare the medication for one patient only and check that the container and tip are intact, clean and suitable for the prescribed eye.',
+    'Position the patient sitting or lying with the head supported and tilted back as tolerated. Ask the patient to look upward if able. Remove contact lenses only when required by the exact product instructions or care plan; do not reinsert them until the product-specific interval and advice permit.',
+    'If discharge or crusting is present, clean the external eyelid/skin only as directed by the care plan using clean material and a separate clean area for each eye. Do not use the medication dropper to clean the eye or perform eye irrigation under this procedure.',
+    'For eye drops, ask the patient to look upward and gently draw down the lower eyelid to form a conjunctival pocket. Hold the dropper above the pocket without touching the tip to the eye, eyelid, eyelashes, fingers or another surface, then instil only the prescribed number of drops.',
+    'For ophthalmic ointment, apply the prescribed amount along the lower conjunctival pocket using the product instructions, keeping the tube tip from touching the eye or surrounding surfaces. Do not substitute ointment technique for drops or use a product not prescribed for the eye.',
+    'Ask the patient to close the eye gently without squeezing or rubbing. Apply gentle punctal pressure only when the product instructions or local protocol direct it and it is appropriate for the patient; do not make this a universal step.',
+    'If more than one ophthalmic product is prescribed, follow the product-specific and local instructions for order and spacing between preparations. Do not assume a universal interval; ointment may affect subsequent drop absorption and sequence must be checked.',
+    'Wipe excess medication from the external skin with clean gauze if needed. Do not touch or wipe the eye surface with the container or a reused material. Dispose of single-use units and other materials according to product and local policy.',
+    'Observe for immediate discomfort, irritation, allergic reaction, sudden visual change or other unexpected response. Stop and seek urgent clinical review for severe pain, sudden loss/change of vision, significant trauma or serious reaction.',
+    'Document the product, dose, route, correct eye, date/time, patient tolerance, any omitted/withheld dose, contact-lens or postoperative considerations, advice obtained and any adverse reaction or escalation.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers prescribed ophthalmic drops and ointments only. It does not cover eye irrigation, foreign-body removal, diagnostic eye examination, contact-lens insertion/removal as a separate skill or treatment of an undiagnosed eye condition.',
+    'Wrong-eye administration is a significant medication error. Verify the exact eye against the prescription, patient record and patient confirmation before every administration.',
+    'Never touch the dropper or ointment tube tip to the eye, eyelid, eyelashes, fingers or another surface. Do not share multi-dose containers between patients unless product and infection-prevention policy explicitly allow it.',
+    'Contact-lens removal/reinsertion instructions, product compatibility, interval between products, dose and application technique vary by formulation. Follow the exact product information and local protocol.',
+    'Do not instil an unprescribed product or use a non-ophthalmic formulation in the eye. Clarify any route or formulation discrepancy before administration.',
+    'Do not force the eyelid open or apply pressure to an injured, painful or recently operated eye. Obtain the relevant specialist or prescriber instructions.',
+    'Punctal occlusion, the order of drops/ointments and spacing between products are not universal. Apply only when the product instructions or local protocol direct it.',
+    'Stop and escalate severe pain, sudden visual change, significant swelling, suspected injury or allergic reaction urgently.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, product information, professional scope, ophthalmology/pharmacy advice and local medication policy take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nmc-medication-proficiency-2024',
+      title: 'Standards of proficiency for registered nurses',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-of-proficiency-for-nurses.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'Professional accountability and safe medication administration standard. UK-specific professional standard, not cross-border authorization.'
+    },
+    {
+      id: 'who-medication-without-harm-policy-2024',
+      title: 'Medication without harm: Policy brief',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240062764',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-03-07',
+      notes: 'Global medication-safety policy reference. It does not replace exact ophthalmic product instructions or local medication policy.'
+    },
+    {
+      id: 'registerednurserern-eye-drops-b053',
+      title: 'Eye Drop Administration — Nursing Skills Demonstration',
+      organization: 'RegisteredNurseRN',
+      url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026',
+      notes: 'Existing compilation includes an adult eye-drop demonstration segment. Full segment review required for correct-eye checks, contamination prevention, product-specific instructions, captions/accessibility and rights.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-eye-drops-b053',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified nursing educator and pharmacist/ophthalmology clinician review.',
+      'Confirm product-specific technique, contact-lens restrictions, postoperative precautions and route verification.',
+      'Confirm local policy for external cleaning, punctal occlusion, order/spacing of multiple products and documentation.',
+      'Watch the exact eye-drop segment in full; verify adult applicability, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
