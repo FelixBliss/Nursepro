@@ -17,12 +17,12 @@ Learning outcomes: verify prescription, target, mask type and device-specific op
 ## B-046 — Administration of a prescribed nebulized treatment
 Learning outcomes: verify medication order, patient, dose/formulation, route and device compatibility; prepare approved nebulizer setup; apply infection prevention and equipment reprocessing; monitor and document response/adverse effects. Excludes prescribing, dose selection, medication substitution and independent driving-gas decisions. Medication, dilution, interface, gas source, duration and cleaning are product/facility-specific.
 
-**Practical video candidate:** none selected yet. A drug/device-specific demonstration must be found and reviewed against the exact medication, nebulizer model, driving gas and infection-control process; generic inhaler videos are not suitable.
+**Practical video candidate:** MSF Academy for Healthcare — “Nebulizer administration method” (https://www.youtube.com/watch?v=7OPBP_DCY-c). Candidate only; complete footage, adult applicability, exact medicine/device, driving source, monitoring, cleaning, captions and reuse rights remain to be reviewed.
 
 ## B-047 — Coaching and monitoring use of an incentive spirometer
 Learning outcomes: confirm indication and device within approved care plan; assess ability to participate; demonstrate manufacturer-approved use; check technique/tolerance and document. Excludes independent selection, setting targets or substituting it for mobilization, analgesia or other respiratory care. Evidence and local recommendations vary; do not present routine use for every postoperative patient or a universal repetition target.
 
-**Practical video candidate:** no candidate selected pending an authoritative adult demonstration matched to the prescribed device and local protocol.
+**Practical video candidates:** RegisteredNurseRN — “Incentive Spirometry Demonstration Instruction” (https://www.youtube.com/watch?v=pZxq6oroGhk) and Archer Review — “Nursing Clinical Skill: Incentive Spirometer” (https://www.youtube.com/watch?v=VhgSgXAdGzk). Both remain external editorial candidates; full technique, adult applicability, individualized target-setting, monitoring, captions and reuse rights require review.
 
 ## B-048 — Adult peak expiratory flow measurement
 Learning outcomes: check patient suitability and meter; follow meter IFU and local technique; record units/context; recognize unreliable effort/device issues; communicate results through the local asthma/respiratory pathway. Excludes diagnosis and independent action-plan changes. Meter type, repeat method, best-of readings, predicted/personal-best references and thresholds must follow the approved pathway.
