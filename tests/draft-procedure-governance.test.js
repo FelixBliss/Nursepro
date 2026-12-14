@@ -1030,7 +1030,7 @@ test('B-042 adult post-fall assessment draft is practical, escalation-focused an
   assert.match(draft.workingDraft.steps.join(' '), /do not lift, pull, sit or stand the patient/i);
   assert.match(draft.workingDraft.steps.join(' '), /anticoagulant or antiplatelet medicines/i);
   assert.match(draft.workingDraft.steps.join(' '), /head-injury pathway/i);
-  assert.match(draft.workingDraft.steps.join(' '), /suspected spinal injury/i);
+  assert.match(draft.workingDraft.steps.join(' '), /spinal injury is suspected/i);
   assert.match(draft.workingDraft.safetyPrecautions.join(' '), /do not use a falls risk score/i);
   assert.ok(draft.unresolvedConflicts.length >= 3);
   assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
