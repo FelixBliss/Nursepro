@@ -502,3 +502,46 @@ sourceRegistry.push(
     notes: 'Open educational nursing text covering expected/unexpected IV site findings, assessment, documentation and complications. It includes separate access/flush/intervention content that must not be generalized to B-058. CC BY 4.0 except where noted.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'nice-ng249-falls-guideline-2025',
+    title: 'Falls: assessment and prevention in older people and in people 50 and over at higher risk (NG249)',
+    organization: 'National Institute for Health and Care Excellence',
+    url: 'https://www.nice.org.uk/guidance/ng249/chapter/recommendations',
+    accessedAt: '2026-12-14',
+    publicationDate: '2025-04-29',
+    verificationStatus: 'verified_reference',
+    notes: 'UK guideline for defined older/high-risk populations; comprehensive assessment in hospital inpatients and tailored inpatient interventions. Do not generalize age-specific recommendations to every adult or every jurisdiction.'
+  },
+  {
+    id: 'ontario-falls-quality-standard-2026',
+    title: 'Falls in Adults: Care in All Settings — Quality Standard',
+    organization: 'Ontario Health',
+    url: 'https://www.ontariohealth.ca/clinical/quality-standards/falls-in-adults',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026-09-10',
+    verificationStatus: 'verified_reference',
+    notes: 'Ontario provincial quality standard for adults with focus on older adults; includes multifactorial assessment and collaborative individualized plans. Not a national Canadian policy.'
+  },
+  {
+    id: 'australian-falls-guidelines-hospitals-2025',
+    title: 'Preventing Falls and Harm from Falls in Older People: Best Practice Guidelines for Australian Hospitals',
+    organization: 'Australian Commission on Safety and Quality in Health Care',
+    url: 'https://www.safetyandquality.gov.au/resources/falls-guidelines-hospitals',
+    accessedAt: '2026-12-14',
+    publicationDate: '2025',
+    verificationStatus: 'verified_reference',
+    notes: 'Australian national hospital guidance for older people; person-centred and tailored prevention. Jurisdictional comparator only.'
+  },
+  {
+    id: 'cec-post-fall-management-adult-b042',
+    title: 'Post Fall Management',
+    organization: 'Clinical Excellence Commission, NSW Health',
+    url: 'https://www.youtube.com/watch?v=oD6Z1t-ZUzg',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'External candidate for the post-fall response subsection of B-042 only, not a full comprehensive falls assessment. Complete content, local equivalence, captions and rights require review.'
+  }
+);

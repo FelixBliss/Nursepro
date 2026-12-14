@@ -163,3 +163,138 @@ test('B-058 maps to its existing external VIP video candidate pending full revie
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-042 exists as an adult-focused inpatient falls-assessment draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-042');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-042 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-042');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-042'), false);
+});
+
+test('B-042 distinguishes immediate post-fall response from comprehensive falls assessment', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-042');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /post-fall/);
+  assert.match(text, /do not move or mobilize/);
+  assert.match(text, /do not use a numerical prediction score/);
+  assert.match(text, /local pathway/);
+  assert.ok(item.sources.some(source => source.id === 'nice-ng249-falls-guideline-2025'));
+  assert.ok(item.sources.some(source => source.id === 'ontario-falls-quality-standard-2026'));
+});
+
+test('B-042 maps its video only to the post-fall subsection, not the full assessment', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-042');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-042');
+  assert.match(item.videoStatus, /post_fall_candidate_only/);
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
+
+test('B-043 exists as an adult-focused individualized falls-prevention plan draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-043');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 9);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-043 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-043');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-043'), false);
+});
+
+test('B-043 uses patient-centred individualized actions and avoids blanket restrictive interventions', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-043');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /patient/);
+  assert.match(text, /individualized/);
+  assert.match(text, /do not prescribe blanket bed rest/);
+  assert.match(text, /bed rails/);
+  assert.match(text, /do not independently change medicines/);
+  assert.match(text, /communicate/);
+  assert.ok(item.sources.some(source => source.id === 'ahrq-fall-tips-acute-care-toolkit'));
+  assert.ok(item.sources.some(source => source.id === 'australian-falls-guidelines-hospitals-2025'));
+});
+
+test('B-042 and B-043 draft records satisfy the shared procedure schema without approval', () => {
+  for (const id of ['B-042', 'B-043']) {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.deepEqual(validateProcedure(item), []);
+  }
+});
+
+test('B-043 does not falsely map an educational webinar as a practical video', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-043');
+  assert.equal(item.videoCandidateId, undefined);
+  assert.equal(item.videoStatus, 'no_equivalent_bedside_practical_video_original_ward_simulation_required');
+});
+
+ 
+test('B-054 exists as an adult-focused prescribed otic medication procedure draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-054 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-054'), false);
+});
+
+test('B-054 preserves otic medication and ear-condition safeguards', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /correct ear/);
+  assert.match(text, /tympanic-membrane perforation/);
+  assert.match(text, /tympanostomy tubes/);
+  assert.match(text, /do not touch the dropper tip/);
+  assert.match(text, /do not.*irrigate/);
+  assert.match(text, /do not.*cotton/);
+  assert.match(text, /product information/);
+});
+
+test('B-054 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-054 maps to its existing CC BY video candidate pending clinical review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-054');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-054');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
