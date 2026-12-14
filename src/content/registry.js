@@ -614,3 +614,26 @@ sourceRegistry.push(
     notes: 'Compilation includes an adult eye-drop demonstration segment. Full review for clinical accuracy, captions/accessibility and rights required.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'leveluprn-injections-b055-b056',
+    title: 'Subcutaneous and Intramuscular Injections — Clinical Nursing Skills',
+    organization: 'Level Up RN',
+    url: 'https://www.medicalvideos.com/watch/intradermal-subcutaneous-and-intramuscular-injections-clinical-nursing-skills-leveluprn_CC9QOy7nhHhlc2J.html',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Video mirror of Level Up RN tutorial. Prefer the original publisher where available; confirm reuse rights and product-specific technique.'
+  },
+  {
+    id: 'doctor-education-im-injection-b056',
+    title: 'Intramuscular Injection Demonstration — Nursing Practical Skill',
+    organization: 'Doctor Education Life',
+    url: 'https://www.youtube.com/watch?v=E0B0D11QqG0',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Existing adult IM injection video candidate. Full site/needle/volume/aspiration technique, patient applicability, captions and rights require clinical review.'
+  }
+);
