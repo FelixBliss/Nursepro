@@ -793,3 +793,26 @@ sourceRegistry.push(
     notes: 'Review discusses method variation and challenges to a single CRT cut-off across age groups and clinical conditions. Supports context-aware multimodal assessment.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'aafp-peripheral-edema-evaluation-2022',
+    title: 'Peripheral Edema: Evaluation and Management in Primary Care',
+    organization: 'American Family Physician',
+    url: 'https://www.aafp.org/afp/2022/1100/peripheral-edema',
+    accessedAt: '2026-12-11',
+    publicationDate: '2022-11',
+    verificationStatus: 'verified_reference',
+    notes: 'Clinical review emphasizes onset, laterality and location; acute unilateral oedema may require urgent diagnostic evaluation. Not a nursing procedure or local escalation policy.'
+  },
+  {
+    id: 'medbridge-peripheral-edema-assessment-video',
+    title: 'Lower Extremity Peripheral Edema Assessment',
+    organization: 'Medbridge',
+    url: 'https://www.medbridge.com/educate/courses/lower-extremity-peripheral-edema-assessment-amanda-fay',
+    accessedAt: '2026-12-11',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Subscription course includes practical video demonstration and RN/PhD review. Commercial access/reuse rights are not established; confirm licence and local documentation scale.'
+  }
+);
