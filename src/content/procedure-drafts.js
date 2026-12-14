@@ -922,3 +922,94 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-048: adult peak expiratory flow measurement only; no diagnosis or action-plan changes.
+procedureDrafts.push({
+  id: 'B-048',
+  title: 'Measurement and recording of adult peak expiratory flow',
+  level: 'Basic',
+  category: 'Respiratory and basic diagnostics',
+  summary: 'Adult-focused practical measurement of peak expiratory flow using the patient’s approved meter and respiratory action plan, with technique, quality and documentation safeguards; locked pending clinical review.',
+  population: 'Adults aged 18 years and over for whom peak expiratory flow measurement is indicated in an approved respiratory/asthma care pathway',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain and document an effort-dependent peak expiratory flow measurement using the correct meter and patient-specific clinical context, supporting review through the authorized respiratory pathway.',
+  indications: 'Perform when requested by the responsible clinician or included in the patient’s current asthma/respiratory action plan or local assessment pathway. In acute asthma or respiratory distress, use only when clinically appropriate and do not delay urgent assessment or treatment to obtain a reading. Peak flow is not required for every adult exacerbation.',
+  equipment: [
+    'The patient’s approved peak expiratory flow meter, preferably the same meter used for personal-best/action-plan comparison where specified.',
+    'The correct manufacturer instructions and the patient’s current written asthma/respiratory action plan or local clinical pathway.',
+    'A clean, compatible mouthpiece and any approved single-patient or reprocessed accessories.',
+    'Hand-hygiene supplies and task-appropriate PPE under the local infection-prevention policy.',
+    'The approved observation chart or electronic record for recording the value, units, context and patient response.'
+  ],
+  steps: [
+    'Confirm the indication and the current patient-specific plan. Check the meter type and scale, units, any prescribed reference value or personal best, the required timing in relation to symptoms or treatment, and how the result is to be recorded and communicated.',
+    'Identify the patient using the required identifiers. Explain the measurement and demonstrate the technique. Confirm that the patient is alert, can understand instructions and can make a forceful expiratory effort safely. If the patient is severely breathless, exhausted, confused or deteriorating, stop and follow the urgent respiratory pathway rather than forcing the test.',
+    'Perform hand hygiene and apply task-appropriate PPE. Inspect the meter and mouthpiece for cleanliness, damage, correct assembly and suitability for the patient. Use a patient-dedicated or appropriately cleaned device according to the manufacturer and infection-prevention policy.',
+    'Set the meter indicator to the manufacturer’s starting position/zero and check that it moves freely. Confirm the scale and units before the patient performs the manoeuvre; do not compare values from incompatible meter scales as if they were identical.',
+    'Position the patient upright, standing if safe and tolerated or sitting upright when necessary. Keep the meter horizontal in the orientation specified by the manufacturer. Remove anything that prevents a good mouth seal if it is safe and appropriate.',
+    'Ask the patient to take a full breath in, place the mouthpiece in the mouth and seal the lips tightly around it without covering the opening with the tongue or fingers. Coach the patient to blow out once as hard and fast as possible through the mouthpiece, rather than slowly exhaling or coughing into the meter.',
+    'Read and record the displayed value and units. Reset the indicator before each further attempt. Allow recovery between attempts and repeat only the number of times specified by the patient’s plan, device instructions or local pathway; many protocols use repeated efforts, but no universal attempt count is imposed by this draft.',
+    'Check that the efforts were technically acceptable and not obviously affected by coughing, a poor mouth seal, tongue obstruction, meter movement or misunderstanding. If the reading appears unreliable, explain and repeat only when clinically safe and permitted by the local pathway.',
+    'Record all readings or the best value according to the exact local protocol, together with the meter type/scale, units, time, patient position, relevant symptoms and whether the measurement was before or after treatment when that information is required.',
+    'Compare the result only with the patient-specific personal best, predicted reference or action-plan zones specified by the authorized care plan. Do not create a threshold, diagnose asthma severity or independently change medication or treatment from the reading.',
+    'Communicate results and any concerning symptoms or unexpected change to the responsible clinician using the local asthma/respiratory pathway. If the patient is deteriorating, prioritize urgent assessment and treatment rather than repeating measurements.',
+    'Clean, disinfect or replace the mouthpiece and meter components exactly as the manufacturer and facility infection-prevention policy require. Perform hand hygiene and document the measurement, technique limitations, patient tolerance, communication and follow-up.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers adult peak expiratory flow measurement only. It does not include spirometry, bronchodilator reversibility testing, diagnosis, interpretation of a full pulmonary-function test or independent changes to an asthma action plan.',
+    'Peak expiratory flow is effort-dependent. A poor technique, fatigue, cough, leak, device obstruction or incompatible meter scale can produce an unreliable result; record limitations and seek clinical review rather than treating the number as definitive.',
+    'Do not require peak flow measurement for every adult asthma exacerbation. In acute distress, do not delay urgent assessment, oxygen/medication or escalation to obtain a reading.',
+    'Use the same meter and scale for comparison with a patient-specific personal best when the care plan requires it. Do not compare incompatible devices or assume that one universal predicted value or action threshold applies to every adult.',
+    'Attempt number, rest interval, timing relative to medication, interpretation zones and escalation criteria must follow the exact patient plan and local pathway. Do not hard-code generic thresholds or schedules.',
+    'Do not force repeated maximal efforts in a patient who is exhausted, severely breathless, dizzy, distressed or unable to cooperate safely.',
+    'Do not independently diagnose, prescribe, withhold medication or change the patient’s action plan based on the result. Refer findings to the authorized clinician.',
+    'Use a patient-dedicated or properly reprocessed meter and mouthpiece. Follow manufacturer instructions for cleaning, storage and replacement.',
+    'This is an educational draft, not authorization to practise independently. Current professional scope, device IFU, patient-specific plan, local respiratory pathway and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'acep-adult-pef-policy-2025',
+      title: 'Use of Peak Expiratory Flow Rate Monitoring for the Management of Asthma in Adults in the Emergency Department',
+      organization: 'American College of Emergency Physicians',
+      url: 'https://www.acep.org/siteassets/new-pdfs/preps/use-of-peak-expiratory-flow-rate-monitoring-for-the-mgmt.-of-asthma-in-adults-in-the-emergency-department.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-01 reaffirmation',
+      notes: 'US emergency medicine policy states adult acute-asthma PEF use should be individualized and is not required for every exacerbation. US ED policy; local pathway and patient condition govern.'
+    },
+    {
+      id: 'ncbi-peak-flow-measurement-2024',
+      title: 'Peak Flow Rate Measurement',
+      organization: 'NCBI Bookshelf',
+      url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK459325/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-10-06',
+      notes: 'Clinical overview of peak-flow measurement technique and interpretation context. Do not adopt generic predicted values, action thresholds or schedules without the patient’s approved plan and local guidance.'
+    },
+    {
+      id: 'euforea-peak-flow-b048',
+      title: 'How to Measure Your Peak Flow Correctly — Step-by-Step Guide',
+      organization: 'European Forum for Research and Education in Allergy and Airway Diseases (EUFOREA)',
+      url: 'https://www.euforea.org/news/how-to-measure-your-peak-flow-correctly-step-by-step-guide/',
+      accessedAt: '2026-12-14',
+      notes: 'Existing practical demonstration candidate with device preparation, measurement and recording. Full content, exact meter, adult applicability, captions and rights require review; local action plan controls interpretation.'
+    }
+  ],
+  videoCandidateId: 'euforea-peak-flow-b048',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult respiratory nurse/clinician review of patient selection, technique and acute-care limitations.',
+      'Confirm the exact peak-flow meter model, scale, units and cleaning instructions used in each enabled facility.',
+      'Confirm patient-specific reference/personal-best values, timing and action-plan pathway; do not create universal thresholds.',
+      'Watch the complete EUFOREA demonstration and verify device match, adult applicability, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
