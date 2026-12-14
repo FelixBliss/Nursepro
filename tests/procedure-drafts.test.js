@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { procedureDrafts } from '../src/content/procedure-drafts.js';
 import { validateProcedure } from '../src/content/schema.js';
-import { governedProcedures } from '../src/content/registry.js';
+import { governedProcedures, sourceRegistry } from '../src/content/registry.js';
 import { videoResourceCandidates } from '../src/content/video-resources.js';
 
 test('B-046 exists as an adult-focused practical procedure draft', () => {
@@ -1140,4 +1140,10 @@ test('B-027 preserves assay-specific stool handling and prevents urine/toilet-wa
   assert.match(text, /preservative/);
   assert.match(text, /contact\/enteric precautions/);
   assert.ok(item.sources.some(source => source.id === 'who-stool-specimen-processing-sop-2026'));
+});
+
+ 
+test('B-019 oedema evidence is present in the governed source registry', () => {
+  assert.ok(sourceRegistry.some(source => source.id === 'aafp-peripheral-edema-evaluation-2022'));
+  assert.ok(sourceRegistry.some(source => source.id === 'medbridge-peripheral-edema-assessment-video'));
 });
