@@ -333,3 +333,242 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-042: adult inpatient falls assessment using a locally approved pathway.
+procedureDrafts.push({
+  id: 'B-042',
+  title: 'Adult inpatient falls assessment using a locally approved pathway',
+  level: 'Basic',
+  category: 'Mobility and safety',
+  summary: 'Practical adult inpatient falls assessment draft that distinguishes prospective multifactorial assessment from the immediate post-fall response, avoids universal risk scores and routes urgent concerns through local pathways.',
+  population: 'Adults aged 18 years and over receiving inpatient care; evidence is strongest for older adults and adults with identified fall-risk factors',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To identify an adult inpatient’s relevant fall-risk factors and immediate safety needs, support individualized prevention planning, and recognize when a separate urgent post-fall or clinical deterioration pathway is required.',
+  indications: 'Use when the facility’s current adult inpatient pathway requires a comprehensive falls assessment, including on admission or when clinical status, mobility, cognition or care needs change. After an actual fall, first activate the local immediate post-fall response; the broader falls assessment may then inform reassessment and prevention planning. A risk score alone is not a substitute for clinical assessment.',
+  equipment: [
+    'The current facility-approved adult inpatient falls assessment pathway and any locally approved assessment form or electronic record.',
+    'Access to relevant clinical history, current medication list, mobility plan and previous falls documentation.',
+    'Communication aids or interpreter support when required to obtain the patient’s account and preferences.',
+    'Hand-hygiene supplies and task-appropriate PPE according to the patient’s precautions.',
+    'Monitoring equipment only when indicated by the patient’s condition and the locally approved assessment pathway.'
+  ],
+  steps: [
+    'Confirm the patient’s identity, explain the purpose of the assessment and obtain consent to proceed. Use the current pathway approved for the ward, patient group and jurisdiction; do not substitute an online checklist or a different facility’s risk score.',
+    'Clarify why the assessment is being performed: admission or routine pathway review, a change in condition or mobility, or an actual fall/near-fall. If an actual fall has occurred, immediately follow the local post-fall safety and escalation pathway before continuing the broader assessment.',
+    'For a patient who has fallen, establish immediate safety and call for appropriate help. Do not move or mobilize the patient if injury, instability, reduced consciousness, severe pain or the local pathway makes movement unsafe. Do not delay urgent escalation to complete the falls form.',
+    'Obtain the patient’s account and, where available and appropriate, witness information. Record the circumstances of any previous or recent falls, what the patient was doing, symptoms before or after the event, possible loss of consciousness, injury concerns and any change from their usual function. Distinguish reported information from what you directly observed.',
+    'Review relevant clinical factors within your role, including mobility and transfer ability, gait or balance concerns, muscle weakness, pain, dizziness, cognition or acute confusion, vision and hearing, continence/toileting needs, footwear, nutrition/hydration concerns and relevant medical history. Use the appropriate clinician or multidisciplinary service for domains outside your competence.',
+    'Review the current medication list for potential fall-risk-increasing medicines and recent changes. Communicate concerns for a structured medication review by the authorized prescriber or pharmacist; do not independently stop, reduce or change prescribed medicines.',
+    'Measure blood pressure, including lying/standing measurements, or perform functional/mobility checks only when clinically indicated, safe and authorized by the local pathway. Do not attempt a standing test, gait test or transfer when the patient is unstable, injured or unable to participate safely.',
+    'Use the facility-approved assessment framework to organize the findings and identify modifiable and non-modifiable factors. Do not use a numerical prediction score as proof that a person will or will not fall, and do not apply one jurisdiction’s tool or threshold as a universal rule.',
+    'Discuss the findings and the patient’s goals, concerns and preferences with the patient. Involve family or care partners only with the patient’s consent or under the applicable legal and local decision-making framework. Identify social, communication, environmental or cultural factors that affect safe care.',
+    'Document the assessment promptly and objectively in the approved record, including the reason for assessment, relevant findings, patient/witness statements, risks or needs identified, any actual fall and immediate actions, people notified, referrals and the agreed reassessment plan.',
+    'Communicate the findings and any immediate safety actions to the responsible clinician and care team using the local handover method. Reassess when the patient’s condition, mobility, cognition, medicines, environment or care setting changes, and after a further fall as required by the local pathway.'
+  ],
+  safetyPrecautions: [
+    'This draft is not a universal post-fall algorithm, head-injury protocol, syncope work-up, neurological observation chart or imaging decision pathway. Follow the current local protocol and obtain urgent clinical review when injury or deterioration is suspected.',
+    'Do not move or mobilize a patient after a fall when injury, instability or the local pathway makes movement unsafe. Do not delay emergency escalation while completing an assessment tool.',
+    'Do not use a scored fall-risk prediction tool as a stand-alone prediction of who will fall or as a substitute for comprehensive clinical assessment. Use only a tool or pathway that is currently approved for the named jurisdiction and facility.',
+    'Evidence and guideline populations differ. Several major recommendations focus on older adults; do not assume that every age-specific recommendation applies identically to all adults aged 18 years and over.',
+    'Do not infer mobility, weight-bearing status, orthostatic testing eligibility, transfer ability or the need for restrictions. Confirm the current authorized plan and seek appropriate clinical or therapy review.',
+    'Do not independently change medicines, prescribe mobility restrictions, apply restrictive interventions or order specialist investigations. Refer concerns to the authorized clinician or service.',
+    'A normal or incomplete score does not rule out injury, acute illness, delirium, syncope or deterioration. Respond to the patient’s clinical condition and local escalation criteria.',
+    'This is an educational draft, not authorization to practise independently. Local scope, current facility pathway, professional standards and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nice-ng249-falls-guideline-2025',
+      title: 'Falls: assessment and prevention in older people and in people 50 and over at higher risk (NG249)',
+      organization: 'National Institute for Health and Care Excellence',
+      url: 'https://www.nice.org.uk/guidance/ng249/chapter/recommendations',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-04-29',
+      notes: 'UK guideline recommends comprehensive assessment and management in hospital inpatients and advises against falls prediction tools. Its stated population is adults aged 65 and over and people aged 50–64 with risk factors; do not present it as an all-adult global rule.'
+    },
+    {
+      id: 'ontario-falls-quality-standard-2026',
+      title: 'Falls in Adults: Care in All Settings — Quality Standard',
+      organization: 'Ontario Health',
+      url: 'https://www.ontariohealth.ca/clinical/quality-standards/falls-in-adults',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-09-10',
+      notes: 'Ontario provincial quality standard covering adults 18+, with emphasis on older adults; includes comprehensive multifactorial assessment and individualized planning. It is not a national Canadian policy.'
+    },
+    {
+      id: 'australian-falls-guidelines-hospitals-2025',
+      title: 'Preventing Falls and Harm from Falls in Older People: Best Practice Guidelines for Australian Hospitals',
+      organization: 'Australian Commission on Safety and Quality in Health Care',
+      url: 'https://www.safetyandquality.gov.au/resources/falls-guidelines-hospitals',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025',
+      notes: 'Australian hospital guidance supports person-centred, tailored prevention for older people. Use as a jurisdictional comparator, not as a universal adult pathway.'
+    },
+    {
+      id: 'world-falls-guidelines-2022',
+      title: 'World guidelines for falls prevention and management for older adults: a global initiative',
+      organization: 'Global multidisciplinary expert group / Age and Ageing',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9523684/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global consensus includes multifactorial assessment for hospitalized older adults and reassessment after a fall. Older-adult focus; recommendations require local adaptation.'
+    },
+    {
+      id: 'ahrq-fall-tips-acute-care-toolkit',
+      title: 'Fall TIPS: A Patient-Centered Fall Prevention Toolkit',
+      organization: 'Agency for Healthcare Research and Quality',
+      url: 'https://www.ahrq.gov/patient-safety/settings/hospital/fall-tips/index.html',
+      accessedAt: '2026-12-14',
+      notes: 'US hospital implementation model links assessment, personalized prevention planning and consistent bedside execution. Adapt the workflow and tools to the named local facility.'
+    },
+    {
+      id: 'geriward-falls-bedside-assessment-2019',
+      title: 'GeriWard Falls: An Interprofessional Team-Based Curriculum on Falls in the Hospitalized Older Adult',
+      organization: 'Journal of the American Geriatrics Society / PubMed Central',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6464557/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2019',
+      notes: 'Educational curriculum supports bedside history, observing transfers/gait when safe and interprofessional communication. Older-adult educational resource, not a universal assessment tool.'
+    },
+    {
+      id: 'cec-post-fall-management-adult-b042',
+      title: 'Post Fall Management',
+      organization: 'Clinical Excellence Commission, NSW Health',
+      url: 'https://www.youtube.com/watch?v=oD6Z1t-ZUzg',
+      accessedAt: '2026-12-14',
+      notes: 'Existing external video candidate for the post-fall response subsection only. It is not a complete comprehensive falls assessment demonstration; full content, local equivalence, captions and reuse rights require review. External link only.'
+    }
+  ],
+  videoStatus: 'supplementary_post_fall_candidate_only_full_practical_video_not_approved',
+  videoCandidateId: 'cec-post-fall-management-adult-b042',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult inpatient falls specialist, nursing educator and relevant medical/therapy review.',
+      'Confirm local admission, change-in-condition and post-fall assessment pathways for each enabled jurisdiction/facility.',
+      'Confirm which domains may be assessed by the intended learner role and when specialist referral is required.',
+      'Watch the complete Clinical Excellence Commission video and decide whether the post-fall subsection is clinically equivalent; do not treat it as full-procedure coverage.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-043',
+  title: 'Developing and implementing an individualized adult falls-prevention care plan',
+  level: 'Basic',
+  category: 'Mobility and safety',
+  summary: 'Practical adult inpatient skill for translating approved assessment findings into patient-centred interventions, bedside communication, implementation and reassessment; locked pending clinical review.',
+  population: 'Adults aged 18 years and over receiving inpatient care; evidence is strongest for older adults and adults with identified fall-risk factors',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To agree, communicate and implement practical interventions that address an individual adult inpatient’s identified fall-risk factors while preserving dignity, autonomy and safe mobility.',
+  indications: 'Use after a locally approved falls assessment identifies factors that can be addressed during the admission, or when the patient’s condition, mobility, cognition, medicines or environment changes. The plan must be individualized with the patient and appropriate members of the care team; it is not a generic bundle or a substitute for the authorized mobility and treatment plan.',
+  equipment: [
+    'The current approved falls assessment findings and individualized care-plan template or electronic record.',
+    'The patient’s current mobility/transfer plan and any prescribed walking aid or approved equipment.',
+    'Patient-specific communication aids, interpreter support or accessible education materials as required.',
+    'Environmental safety resources available in the facility, such as call bell, suitable footwear, lighting and approved mobility aids.',
+    'Hand-hygiene supplies and task-appropriate PPE according to the patient’s precautions.'
+  ],
+  steps: [
+    'Review the approved falls assessment, current clinical record and mobility/transfer plan. Confirm which risks are relevant now, which can be modified during the admission and which require referral or further assessment by another professional.',
+    'Discuss the findings with the patient in language and a format they can understand. Ask about their goals, concerns, preferred routines, previous strategies, barriers to asking for help and what support they consider acceptable.',
+    'With the patient’s consent and where appropriate, involve family or care partners in understanding the plan and reinforcing agreed actions. Respect the patient’s choices and the applicable capacity, consent and privacy requirements.',
+    'Prioritize the patient-specific factors that need action. Link every proposed intervention to an identified need; do not select actions solely because a score, coloured sign or generic ward bundle recommends them.',
+    'Agree the mobility and transfer support that is already authorized for the patient. Confirm weight-bearing status, assistance level and approved aids with the responsible clinician or therapy plan. Do not independently impose bed rest, restrict mobility or change transfer instructions.',
+    'Select practical actions that match the identified risks and the patient’s preferences. Depending on the individual plan, these may include keeping the call bell and personal items within reach, demonstrating how to request assistance, agreeing a toileting support plan, ensuring prescribed mobility aids are available, improving lighting or removing environmental obstacles, checking appropriate footwear, and arranging review by physiotherapy, occupational therapy, pharmacy or another service when indicated.',
+    'Provide tailored education about moving safely in the ward, using unfamiliar bed controls or call bells, asking for help when needed and reporting new dizziness, weakness, confusion, pain or mobility changes. Use teach-back or demonstration to check understanding without blaming or frightening the patient.',
+    'Record each agreed action clearly, including the specific need it addresses, who is responsible for implementing it, when it should occur, what equipment or referral is required and what change should trigger reassessment. Do not document an intervention as completed when it is only planned.',
+    'Communicate the individualized plan during bedside handover and with relevant team members. Confirm that required equipment, referrals and staff support are actually available; escalate barriers that prevent the agreed plan from being delivered.',
+    'Check during routine care that interventions remain suitable and are being implemented. Reassess with the patient when their condition, mobility, cognition, medication, continence, environment or care setting changes, and after any further fall or near-fall. Update the plan and hand over changes.'
+  ],
+  safetyPrecautions: [
+    'Do not use one universal falls-prevention bundle. Every intervention must be linked to the patient’s assessed needs, goals, current clinical condition and local pathway.',
+    'Do not prescribe blanket bed rest, unnecessary mobility restriction, bed rails, alarms, constant observation, coloured signs or wristbands as automatic solutions. Restrictive interventions require separate legal, clinical and facility governance.',
+    'Do not independently change medicines, prescribe mobility restrictions, change weight-bearing status or select a new walking aid. Refer concerns to the authorized prescriber, pharmacist, physiotherapist, occupational therapist or responsible clinician.',
+    'Preserve the patient’s dignity, independence, cultural preferences, informed choice and safe activity. Involve family or care partners only with consent or under the applicable decision-making framework.',
+    'Do not assume that the same intervention is appropriate for all adults, older adults, people with disabilities, people with delirium or people receiving palliative care. Specialist needs require the relevant pathway.',
+    'A planned intervention is not complete until it is available, communicated and implemented. Escalate staffing, equipment or environmental barriers that make the plan unworkable.',
+    'Reassess after changes in condition or another fall. A care plan must not remain unchanged when the patient’s needs or environment have changed.',
+    'This is an educational draft, not authorization to practise independently. Current local policy, professional scope, authorized mobility plan and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nice-ng249-falls-guideline-2025',
+      title: 'Falls: assessment and prevention in older people and in people 50 and over at higher risk (NG249)',
+      organization: 'National Institute for Health and Care Excellence',
+      url: 'https://www.nice.org.uk/guidance/ng249/chapter/recommendations',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-04-29',
+      notes: 'UK guideline supports comprehensive hospital inpatient assessment and individually tailored inpatient interventions and education. Its population is age- and risk-defined; do not treat as a universal all-adult global rule.'
+    },
+    {
+      id: 'ontario-falls-quality-standard-2026',
+      title: 'Falls in Adults: Care in All Settings — Quality Standard',
+      organization: 'Ontario Health',
+      url: 'https://www.ontariohealth.ca/clinical/quality-standards/falls-in-adults',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-09-10',
+      notes: 'Ontario provincial standard for adults, with emphasis on older adults; supports collaborative individualized care plans, tailored interventions and medication review. Not a national Canadian policy.'
+    },
+    {
+      id: 'australian-falls-guidelines-hospitals-2025',
+      title: 'Preventing Falls and Harm from Falls in Older People: Best Practice Guidelines for Australian Hospitals',
+      organization: 'Australian Commission on Safety and Quality in Health Care',
+      url: 'https://www.safetyandquality.gov.au/resources/falls-guidelines-hospitals',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025',
+      notes: 'Australian hospital guideline supports person-centred and tailored interventions for older adults. Use as a jurisdictional comparator, not as a universal care bundle.'
+    },
+    {
+      id: 'world-falls-guidelines-2022',
+      title: 'World guidelines for falls prevention and management for older adults: a global initiative',
+      organization: 'Global multidisciplinary expert group / Age and Ageing',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9523684/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global consensus on multifactorial assessment and individualized falls prevention in older adults. Older-adult focus; adapt to local population and policy.'
+    },
+    {
+      id: 'ahrq-fall-tips-acute-care-toolkit',
+      title: 'Fall TIPS: A Patient-Centered Fall Prevention Toolkit',
+      organization: 'Agency for Healthcare Research and Quality',
+      url: 'https://www.ahrq.gov/patient-safety/settings/hospital/fall-tips/index.html',
+      accessedAt: '2026-12-14',
+      notes: 'US hospital model linking assessment, personalized prevention planning and consistent bedside execution. Supports patient-specific communication, not a universal risk score or intervention bundle.'
+    },
+    {
+      id: 'nurse-led-acute-care-falls-review-2025',
+      title: 'Nurse-led fall prevention programs in acute care settings: An integrative review',
+      organization: 'Peer-reviewed open-access review / PubMed Central',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12615328/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025',
+      notes: 'Acute-care review emphasizes individualized nursing assessment, tailored plans, patient education and multidisciplinary work. Review limitations and study heterogeneity before adopting any intervention.'
+    }
+  ],
+  videoStatus: 'no_equivalent_bedside_practical_video_original_ward_simulation_required',
+  supplementaryResourceId: 'ahrq-fall-tips-care-planning-b043',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult inpatient falls specialist, nursing educator and relevant medical/therapy review.',
+      'Confirm local intervention options, scope, delegation, mobility plans and restrictive-intervention safeguards.',
+      'Confirm the plan can be implemented with the actual ward resources and staffing model.',
+      'Do not map the AHRQ webinar as a practical bedside demonstration; produce and review a Nursepro ward simulation using the approved production brief.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
