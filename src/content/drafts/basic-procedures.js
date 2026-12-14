@@ -1347,7 +1347,7 @@ export const draftProcedures = [
       { id: 'B043-CONFLICT-03', topic: 'Implementation frequency, documentation and staffing resources', sources: ['ahrq-fall-tips-acute-care-toolkit', 'ontario-health-falls-adults-quality-standard-2026'], resolution: 'Configure the bedside workflow, reassessment frequency and escalation route to each facility’s approved model and available resources.', blocksPublication: true }
     ],
     proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
-    videoCandidateIds: ['ahrq-fall-tips-care-planning-b043', 'falltips-nurse-workflow-b043'],
+    videoCandidateIds: ['ahrq-fall-tips-care-planning-b043'],
     releaseRequirements: ['Jurisdiction and facility falls-prevention pathway verified', 'Approved assessment and intervention mapping configured locally', 'Patient/carer communication and privacy workflow validated', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical videos reviewed in full and rights/accessibility cleared', 'Governed facility profile active']
   },
 
