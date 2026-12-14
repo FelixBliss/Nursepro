@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { procedureDrafts } from '../src/content/procedure-drafts.js';
+import { validateProcedure } from '../src/content/schema.js';
 
 test('B-046 exists as an adult-focused practical procedure draft', () => {
   const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
@@ -34,4 +35,9 @@ test('B-046 preserves device-, medicine- and jurisdiction-specific boundaries', 
   assert.match(text, /do not.*generic flow|generic flow/);
   assert.ok(item.sources.some(source => source.id === 'bts-oxygen-guideline-adults-2017'));
   assert.ok(item.sources.some(source => source.id === 'msf-nebulizer-administration-video-2025'));
+});
+
+test('B-046 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
+  assert.deepEqual(validateProcedure(item), []);
 });
