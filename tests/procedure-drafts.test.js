@@ -105,3 +105,61 @@ test('B-047 maps to an existing external video candidate pending review', () => 
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-058 exists as an adult-focused practical peripheral IV site-assessment draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-058');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-058 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-058');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(item.review.reviewerRole, null);
+  assert.equal(item.review.approvedAt, null);
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-058'), false);
+});
+
+test('B-058 separates assessment from flushing, removal and extravasation treatment', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-058');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not flush/);
+  assert.match(text, /do not automatically remove/);
+  assert.match(text, /vesicant/);
+  assert.match(text, /aspiration and\/or antidote/);
+  assert.match(text, /device-specific/);
+  assert.match(text, /local policy/);
+});
+
+test('B-058 uses international evidence and does not universalize local scoring or intervals', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-058');
+  const text = [...item.indications, ...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not use a single vip/);
+  assert.match(text, /observation interval/);
+  assert.ok(item.sources.some(source => source.id === 'who-pivc-guideline-2024'));
+  assert.ok(item.sources.some(source => source.id === 'acsqhc-pivc-clinical-care-standard-2024'));
+  assert.ok(item.sources.some(source => source.id === 'cdc-intravascular-catheter-infection-prevention-2024'));
+});
+
+test('B-058 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-058');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-058 maps to its existing external VIP video candidate pending full review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-058');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-058');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
