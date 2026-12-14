@@ -2013,3 +2013,504 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-002: donning task-appropriate PPE; exact ensemble and sequence are local-policy controlled.
+procedureDrafts.push({
+  id: 'B-002',
+  title: 'Donning task-appropriate personal protective equipment',
+  level: 'Basic',
+  category: 'Infection prevention and control',
+  summary: 'Adult-care practical draft for selecting and putting on PPE according to task exposure and transmission precautions, with local ensemble/sequence and respirator-fit gates; locked pending clinical review.',
+  population: 'Healthcare personnel providing care to adults aged 18 years and over',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To select and don the PPE required for a specific care activity and patient precaution while reducing occupational exposure and preventing contamination.',
+  indications: 'Use before a care activity when the task-based risk assessment, standard precautions or transmission-based precautions require one or more PPE items. The PPE ensemble, product standards, donning sequence and respiratory protection requirements must come from the current jurisdiction/facility policy and exact product instructions.',
+  equipment: [
+    'The current facility PPE matrix, task risk assessment and any transmission-based isolation instruction.',
+    'The exact locally approved PPE ensemble: gloves, gown/apron, mask or respirator, eye/face protection and any other required items.',
+    'Respirator fit-test record and model/size approved under the facility respiratory-protection programme when a tight-fitting respirator is required.',
+    'A designated clean donning area with mirror or observer support where the local procedure requires it.',
+    'Hand-hygiene supplies and the approved waste container for damaged or unsuitable PPE.'
+  ],
+  steps: [
+    'Identify the planned care activity and patient precautions. Assess anticipated contact with blood/body fluids, mucous membranes, non-intact skin, contaminated equipment, splash/spray and respiratory/infectious exposure. Check the current facility PPE matrix rather than selecting every PPE item by default.',
+    'Confirm the required PPE ensemble, product standard, size and donning sequence for the exact setting and task. If the required item is unavailable, damaged or the sequence is unclear, stop and obtain the approved alternative or IPC guidance before entering the exposure area.',
+    'Perform hand hygiene and ensure hands are dry before handling PPE. Remove or secure items that may interfere with fit or become contaminated, following local policy.',
+    'Inspect each PPE item for correct type, size, integrity, expiry where applicable and compatibility with other items. Check that a respirator is an approved model/size for which the wearer has passed the required fit test.',
+    'Don the gown/apron and other body protection in the exact order specified by the local procedure. Secure fastenings without leaving unintended skin/clothing exposure and avoid touching the contaminated outer surfaces after donning.',
+    'Don the mask or respirator according to its manufacturer instructions and the facility sequence. For a tight-fitting respirator, perform the required user seal check each time it is donned; a seal check does not replace formal fit testing.',
+    'Apply eye/face protection and any other required PPE in the locally approved sequence. Ensure goggles/face shield do not displace the mask/respirator or interfere with vision and communication.',
+    'Don gloves last or at the point specified by the facility sequence. Select the glove type and size appropriate to the task; extend cuffs over gown sleeves only when the approved ensemble requires it.',
+    'Check the complete ensemble with a mirror or trained observer when required. Confirm coverage, fit, mobility, vision, respirator seal and that no item is damaged or incompatible. Correct problems before patient contact.',
+    'Perform hand hygiene at any additional point required by the local procedure and proceed with the planned activity while avoiding unnecessary contact with clean PPE surfaces or environmental contamination.',
+    'If PPE tears, becomes wet/contaminated, loses fit or is displaced during care, stop safely and follow the local replacement/doffing pathway before continuing.'
+  ],
+  safetyPrecautions: [
+    'There is no universal PPE ensemble or donning sequence for every task, organism, country or facility. Do not publish a single global sequence; the approved local matrix and transmission-based precautions control.',
+    'Gloves do not replace hand hygiene. Perform hand hygiene at the required moments before and after PPE use and patient-care activities.',
+    'A surgical mask is not interchangeable with a fit-tested respirator. Use the respiratory protection programme and exact local airborne-precaution requirements.',
+    'A user seal check is not a substitute for formal respirator fit testing. Facial hair, eyewear, head coverings and other items may affect fit; follow the local respiratory-protection programme.',
+    'Do not reuse or extend use of single-use PPE unless a formally approved contingency policy and manufacturer/regulatory requirements authorize it.',
+    'Do not enter an isolation or exposure area with missing, damaged, incorrectly sized or incompatible PPE. Seek the approved alternative and IPC advice.',
+    'This is an educational draft, not authorization to practise independently. Current local IPC policy, occupational-safety law, PPE standards, manufacturer IFU and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-standard-precautions-2022',
+      title: 'Standard precautions for the prevention and control of infections: aide-memoire',
+      organization: 'World Health Organization',
+      url: 'https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global standard-precautions framework including risk-based PPE and hand hygiene. It does not establish a universal PPE ensemble or donning sequence.'
+    },
+    {
+      id: 'cdc-core-infection-prevention-practices',
+      title: 'Core Infection Prevention and Control Practices for Safe Healthcare Delivery in All Settings',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/core-practices/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024 page; current page checked 2026-12-14',
+      notes: 'US public-health framework for standard precautions, PPE risk assessment, respiratory hygiene, cleaning and reprocessing. Local policy and occupational-safety rules remain controlling.'
+    }
+  ],
+  videoStatus: 'no_video_approved_original_local_ensemble_demonstration_required',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Local infection-prevention lead approval of the exact PPE matrix, product standards and donning sequence.',
+      'Respiratory-protection programme approval for fit testing, seal checks, respirator model and use conditions.',
+      'Verify the ensemble against local product inventory and manufacturer instructions.',
+      'Produce a practical video using the approved local ensemble and sequence; no universal sequence should be implied.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-003',
+  title: 'Doffing personal protective equipment safely',
+  level: 'Basic',
+  category: 'Infection prevention and control',
+  summary: 'Adult-care practical draft for removing task-specific PPE while minimizing self-contamination, with exact sequence, location and respirator-removal rules controlled by local policy; locked pending clinical review.',
+  population: 'Healthcare personnel completing care of adults aged 18 years and over',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To remove and dispose of task-specific PPE in a controlled manner while reducing contamination of skin, clothing, mucous membranes and the environment.',
+  indications: 'Use after a care activity or when PPE must be changed, following the exact doffing sequence and location approved for the patient precautions, PPE ensemble and facility. Doffing is ensemble- and setting-specific; this draft does not define a universal numbered order.',
+  equipment: [
+    'The current facility doffing procedure for the exact PPE ensemble and transmission precautions.',
+    'The designated doffing area and any observer/checklist required by local policy.',
+    'Approved waste containers and any reusable-PPE collection/reprocessing container.',
+    'Hand-hygiene supplies and approved skin/occupational-health supplies for contamination events.',
+    'The exact PPE manufacturer instructions where removal technique is product-specific.'
+  ],
+  steps: [
+    'Before leaving the care area, identify the exact PPE ensemble and check the facility procedure for where each item must be removed. Confirm whether the respirator must remain in place until after leaving the room or designated contaminated area.',
+    'Move to the designated doffing location and avoid touching clean surfaces, personal items or the face. If a trained observer or buddy is required, use the local checklist and verbal prompts.',
+    'Remove PPE in the exact sequence specified for the ensemble and organism. Do not substitute a generic online sequence or combine steps from a different PPE set.',
+    'Use the approved technique to remove gloves and other contaminated items without touching exposed skin or clothing with contaminated outer surfaces. If skin or clothing is contaminated, stop and follow the local exposure/contamination response.',
+    'Remove gown/apron and eye/face protection using the designated straps, ties or clean areas specified by the manufacturer and local procedure. Avoid snapping, shaking or creating splash/aerosol contamination.',
+    'Perform hand hygiene at each point specified by the local sequence, including immediately after removal of contaminated gloves or other high-risk items when required.',
+    'Remove the mask/respirator at the location and time specified by the transmission-based precaution and respiratory-protection policy. Do not touch the front/filter surface; handle by straps or designated clean parts.',
+    'Discard single-use PPE into the correct waste stream and place reusable PPE in the approved closed collection container for reprocessing. Do not carry contaminated PPE into clean areas or take it home.',
+    'Perform final hand hygiene after all PPE has been removed and before touching clean equipment, documentation devices or personal items. Follow local instructions for changing contaminated clothing or showering after a significant exposure.',
+    'If a breach, splash, tear, needlestick or suspected self-contamination occurs, stop and activate the facility occupational exposure/IPC pathway promptly. Record and report the incident as required.',
+    'Check that the doffing area is left safe and that reusable equipment is sent for approved reprocessing. Document/report completion only where local policy requires a record.'
+  ],
+  safetyPrecautions: [
+    'There is no universal doffing sequence. The exact order, location, observer requirement and point of respirator removal depend on the PPE ensemble, organism, task and local policy.',
+    'Avoid touching the front of a mask/respirator, contaminated glove surfaces, gown exterior or eye protection surfaces. Do not shake or snap contaminated PPE.',
+    'Hand hygiene is required at the locally specified points and after complete PPE removal. Gloves do not replace hand hygiene.',
+    'Do not reuse single-use PPE or carry contaminated PPE into clean areas unless a formally approved contingency policy and product requirements explicitly authorize it.',
+    'For high-consequence pathogens or enhanced PPE ensembles, use the dedicated trained-observer procedure and competency validation; this basic draft is not sufficient.',
+    'Report any exposure or contamination breach immediately through occupational health and IPC pathways. Do not delay post-exposure assessment.',
+    'This is an educational draft, not authorization to practise independently. Current local IPC policy, occupational-safety law, PPE manufacturer instructions and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-standard-precautions-2022',
+      title: 'Standard precautions for the prevention and control of infections: aide-memoire',
+      organization: 'World Health Organization',
+      url: 'https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global standard-precautions framework. Specific doffing sequences remain governed by national/facility PPE policy and product instructions.'
+    },
+    {
+      id: 'cdc-core-infection-prevention-practices',
+      title: 'Core Infection Prevention and Control Practices for Safe Healthcare Delivery in All Settings',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/core-practices/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024 page; current page checked 2026-12-14',
+      notes: 'US public-health framework for PPE and standard precautions. It does not replace local doffing policy.'
+    }
+  ],
+  videoStatus: 'no_video_approved_original_local_doffing_sequence_demonstration_required',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Local infection-prevention lead approval of the exact doffing sequence and location for each PPE ensemble.',
+      'Respiratory-protection programme confirmation of respirator-removal location/timing.',
+      'Confirm observer requirements, reusable PPE collection and occupational-exposure pathway.',
+      'Produce a practical video using the approved local sequence; do not imply one universal sequence.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-004',
+  title: 'Safe handling and disposal of clinical sharps',
+  level: 'Basic',
+  category: 'Infection prevention and control',
+  summary: 'Practical draft for safe point-of-use handling and disposal of clinical sharps, with local container and exposure-response requirements; locked pending clinical review.',
+  population: 'Healthcare personnel handling clinical sharps during care of adults aged 18 years and over',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To prevent sharps injuries and bloodborne pathogen exposure through safe preparation, handling, immediate disposal and prompt response to sharps incidents.',
+  indications: 'Use whenever a needle, lancet, scalpel or other sharp instrument is prepared, used, passed, transported or discarded during clinical care. Follow the local sharps safety policy and the specific device instructions.',
+  equipment: [
+    'An approved, puncture-resistant, leak-resistant and closable sharps container of the correct type and size for the device.',
+    'A designated point-of-use container position within safe reach and below any local height/reach limit.',
+    'Safety-engineered sharps devices where available and approved.',
+    'Task-appropriate PPE and hand-hygiene supplies.',
+    'Access to the facility needlestick/sharps exposure and occupational-health pathway.'
+  ],
+  steps: [
+    'Before starting the procedure, identify the correct sharps container and place it at the point of use where it can be reached without carrying an exposed sharp. Check that the container is stable, correctly assembled, not damaged and below its locally defined fill line.',
+    'Select and inspect the correct safety-engineered device for the procedure. Activate the safety feature according to the manufacturer instructions as soon as the sharp has completed its intended use.',
+    'Keep the sharp visible and under control throughout the task. Do not pass an exposed sharp hand-to-hand when an approved neutral-zone or tray method is available; follow the local safe-passing procedure.',
+    'Do not recap, bend, break, shear, remove or manually manipulate a used needle. Do not leave an exposed sharp on a bed, trolley, tray, linen or work surface.',
+    'Dispose of the entire used sharp immediately into the correct sharps container at the point of use. Keep hands behind the sharp tip and do not force an item into a full or obstructed container.',
+    'Close or replace the sharps container when it reaches the manufacturer/facility fill line or the local replacement criterion. Do not shake, compress, reopen or push down contents to create more space.',
+    'If a sharp is found loose or in an unsafe location, restrict access and use the approved trained-person recovery method and equipment. Do not pick up an exposed sharp by hand or ask an untrained person to handle it.',
+    'If a needlestick or sharps injury occurs, stop the task, provide immediate first aid as specified by the facility protocol and report promptly to occupational health/IPC for risk assessment and time-critical post-exposure management.',
+    'Perform hand hygiene and dispose of PPE/waste according to local policy. Document the sharps injury or near miss using the facility reporting system and participate in follow-up review.'
+  ],
+  safetyPrecautions: [
+    'Never recap, bend, break, shear or manually remove a used needle. Do not leave sharps unattended or carry an exposed sharp across the clinical area.',
+    'Use the correct approved container at point of use. Container type, mounting height, fill line, closure and replacement arrangements are jurisdiction/facility and manufacturer-specific.',
+    'Do not overfill or push contents down. Never reach into a sharps container or attempt to retrieve an item by hand.',
+    'Use safety-engineered devices and neutral-zone passing where approved. Training and device-specific competency are required.',
+    'Do not handle an exposed sharp found in linen, waste or on the floor by hand. Isolate the area and follow the trained recovery procedure.',
+    'Treat every sharps injury as time-sensitive. Immediate first aid and urgent occupational-health assessment must follow the local exposure pathway; do not delay reporting.',
+    'This is an educational draft, not authorization to practise independently. Current occupational-safety law, facility sharps policy, container IFU, device instructions and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-standard-precautions-2022',
+      title: 'Standard precautions for the prevention and control of infections: aide-memoire',
+      organization: 'World Health Organization',
+      url: 'https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global standard precautions include safe injection practices and sharps safety; local occupational-safety rules control container specifications and exposure management.'
+    },
+    {
+      id: 'cdc-safe-injection-practices-2026',
+      title: 'Preventing Unsafe Injection Practices',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/injection-safety/hcp/clinical-safety/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-12-02',
+      notes: 'CDC provider guidance on safe injection equipment and prevention of bloodborne pathogen transmission. Local sharps and occupational-safety policy remains controlling.'
+    },
+    {
+      id: 'osha-bloodborne-pathogens-standard-2026',
+      title: 'Bloodborne Pathogens Standard, 29 CFR 1910.1030',
+      organization: 'US Occupational Safety and Health Administration',
+      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030',
+      accessedAt: '2026-12-14',
+      notes: 'US occupational safety regulation covering exposure control, safer devices, sharps containers and post-exposure follow-up. US law only; not a global legal standard.'
+    }
+  ],
+  videoStatus: 'no_video_approved_original_point_of_use_sharps_demo_required',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Local IPC/occupational-health review of container type, fill line, placement, safety devices and exposure pathway.',
+      'Confirm jurisdictional occupational-safety rules and approved post-exposure workflow.',
+      'Produce a practical video showing point-of-use disposal and prohibited handling practices using local equipment.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-005',
+  title: 'Cleaning and disinfection of reusable healthcare equipment between patients',
+  level: 'Basic',
+  category: 'Infection prevention and control',
+  summary: 'Practical draft for between-patient cleaning and disinfection of reusable non-critical healthcare equipment using exact manufacturer instructions and facility-approved products; locked pending clinical review.',
+  population: 'Healthcare personnel responsible for reusable equipment used in adult patient care',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To reduce cross-transmission by cleaning and disinfecting reusable healthcare equipment between patients using the correct product, method and contact time.',
+  indications: 'Use after each patient use or at the frequency specified by the device manufacturer and facility IPC policy for reusable equipment. Confirm the device classification, whether it is single-use or reusable, and the required level of reprocessing before starting.',
+  equipment: [
+    'The exact equipment manufacturer instructions for use and facility reprocessing/cleaning policy.',
+    'The facility-approved compatible detergent/disinfectant with current label and safety data sheet.',
+    'Manufacturer-approved wipes, cloths, brushes or other cleaning accessories.',
+    'PPE specified by the product safety data and local IPC risk assessment.',
+    'A designated dirty-to-clean workflow area, waste containers and hand-hygiene supplies.'
+  ],
+  steps: [
+    'Identify the equipment, its intended patient contact and whether it is single-use, reusable non-critical or requires specialist reprocessing. Check the device IFU and facility policy for the required cleaning/disinfection method before use.',
+    'Remove the equipment from patient use and transport it to the designated cleaning area using the facility’s safe dirty-equipment pathway. Do not place contaminated equipment on a clean trolley or clean storage surface.',
+    'Perform hand hygiene and don PPE required by the contamination risk, product safety data and local policy. Inspect the device for damage, cracks, fluid ingress or other defects that may prevent safe cleaning.',
+    'Select only a facility-approved cleaning/disinfection product that is compatible with the device material and intended pathogen-risk level. Verify dilution, expiry, required wet contact time, rinsing and drying instructions on the exact product label and device IFU.',
+    'Remove visible soil and organic material using the approved detergent and cleaning method before disinfection when required. Pay attention to joints, handles, buttons, probes and other high-touch areas without immersing or wetting components that the IFU identifies as non-immersible.',
+    'Apply the approved disinfectant to all required surfaces using the product-specific method. Keep the surface visibly wet for the full label contact time; do not estimate or shorten the time. Reapply product as directed if the surface dries before the required contact time is complete.',
+    'Rinse, dry or allow the equipment to air-dry only as directed by the device IFU and disinfectant label. Do not use an unapproved chemical, heat source or compressed-air method that may damage the device or create exposure.',
+    'Inspect the equipment after cleaning for residual soil, moisture, damage or malfunction. Remove defective equipment from service and report it through the facility maintenance/IPC pathway.',
+    'Store or return the clean equipment to the designated clean area in a way that prevents recontamination. Keep clean and dirty equipment physically separated and identify reprocessed equipment where local policy requires.',
+    'Remove PPE safely, perform hand hygiene and document cleaning/reprocessing where the device or facility requires a record. Report product incompatibility, supply problems or a missed cleaning step before the equipment is reused.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers reusable non-critical equipment between patients only. Critical/semi-critical devices, endoscopes, respiratory circuits, surgical instruments, ultrasound probes requiring high-level disinfection and single-use devices require separate reprocessing procedures.',
+    'The exact disinfectant, concentration, wet contact time, rinsing, drying and compatibility are product- and device-specific. Do not publish a universal chemical concentration or contact time.',
+    'Cleaning must remove visible soil before disinfection when required. Disinfection does not compensate for inadequate cleaning.',
+    'Never mix cleaning chemicals or decant them into unlabelled containers. Follow the safety data sheet, ventilation and PPE instructions.',
+    'Do not immerse electronic devices, probes or components unless the manufacturer IFU explicitly permits it. Remove damaged equipment from service.',
+    'Keep dirty and clean equipment separate throughout transport, cleaning and storage. Do not return a device to patient care until all required steps are complete.',
+    'This is an educational draft, not authorization to practise independently. Current device IFU, approved disinfectant label, facility reprocessing policy, occupational-safety rules and qualified IPC approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-standard-precautions-2022',
+      title: 'Standard precautions for the prevention and control of infections: aide-memoire',
+      organization: 'World Health Organization',
+      url: 'https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global standard-precautions framework includes environmental cleaning and equipment reprocessing. Exact products, contact times and device compatibility remain local/IFU controlled.'
+    },
+    {
+      id: 'who-environmental-cleaning-2019',
+      title: 'Environmental Cleaning and Infection Prevention and Control in Health Care Facilities in Resource-Limited Settings',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789241515085',
+      accessedAt: '2026-12-14',
+      publicationDate: '2019',
+      notes: 'WHO technical guidance for environmental cleaning programmes and processes in healthcare facilities. It does not replace device-specific reprocessing instructions.'
+    },
+    {
+      id: 'cdc-environmental-cleaning-2024',
+      title: 'Environmental Cleaning Procedures and Disinfection in Healthcare Settings',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/environmental-control/cleaning-and-disinfecting-environmental-surfaces.html',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'CDC guidance on environmental cleaning and disinfection in healthcare. US reference; product label, device IFU and facility policy control exact implementation.'
+    }
+  ],
+  videoStatus: 'no_video_approved_original_device_specific_cleaning_demo_required',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Local IPC/reprocessing and biomedical engineering review of device classifications and approved products.',
+      'Verify exact device IFUs, disinfectant label contact times, compatibility, rinse/dry and storage instructions.',
+      'Confirm role boundaries between bedside cleaning, environmental services and specialist reprocessing staff.',
+      'Produce a practical video using an approved non-critical device and local disinfectant; no generic chemical settings.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-006',
+  title: 'Management of a blood or body-fluid spill in a healthcare area',
+  level: 'Basic',
+  category: 'Infection prevention and control',
+  summary: 'Practical draft for securing and managing routine blood/body-fluid spills using the facility-approved spill kit, PPE, disinfectant and waste pathway; locked pending clinical review.',
+  population: 'Healthcare personnel authorized to manage routine blood/body-fluid spills in adult-care areas',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To contain and safely clean a blood or body-fluid spill while protecting patients, staff and the environment from exposure and preventing cross-contamination.',
+  indications: 'Use when a routine blood/body-fluid spill occurs in a clinical area and the staff member is trained and authorized under the local spill policy. Large spills, chemical/cytotoxic spills, mercury, infectious high-consequence materials, broken glass/sharps or spills beyond the available spill-kit capacity require the designated specialist response.',
+  equipment: [
+    'The facility-approved spill response procedure and the correct spill kit for the spill type and size.',
+    'PPE selected from the spill risk assessment and local IPC policy.',
+    'Facility-approved absorbent materials, disposable scraper/tongs where required and waste bags/containers.',
+    'The exact approved detergent/disinfectant, label and safety data sheet.',
+    'Hand-hygiene supplies, warning signage/barrier and incident reporting access.'
+  ],
+  steps: [
+    'Secure the area immediately. Warn others, prevent patient/visitor access and display the local wet-floor/contamination warning. Do not walk through or spread the spill.',
+    'Assess the spill type, approximate extent, location, presence of sharps/broken glass, chemical or cytotoxic material and any special infectious risk. If it is large, hazardous, contains sharps or exceeds your training/spill kit, isolate the area and call the designated response team.',
+    'Check the facility spill procedure and the exact spill-kit instructions. Select PPE for the exposure risk, including eye/face protection or respiratory protection when the local risk assessment requires it.',
+    'Perform hand hygiene and don the required PPE. Prepare the approved spill kit and waste containers without touching contaminated materials with unprotected hands.',
+    'If sharps or broken glass are present, do not pick them up by hand or use absorbent material to conceal them. Use the approved forceps/tongs and sharps container method or call the trained specialist response.',
+    'Contain and absorb the spill using the kit’s approved method, working from the outer edge toward the centre when the product/procedure directs. Avoid splashing, spraying or actions that spread contamination.',
+    'Remove visible organic material with the approved detergent/absorbent process. Apply the approved disinfectant to the affected surface using the exact product label and facility procedure, ensuring the required wet contact time is achieved.',
+    'Do not mix chemicals, improvise a dilution or use bleach/chlorine unless the facility procedure and exact product label specify that product and method. Do not shorten the contact time or use an incompatible product on the surface.',
+    'Dispose of contaminated absorbent materials, PPE and waste in the correct facility waste stream and packaging. Close and label waste containers according to local policy; do not compress waste by hand.',
+    'Inspect the area to confirm visible contamination has been removed and the required disinfection process is complete. Remove barriers only when the area is safe and dry according to the product instructions.',
+    'Remove PPE using the local doffing sequence, perform hand hygiene and clean/replenish reusable spill-kit items only as instructed. Report any exposure, sharps injury, kit deficiency or unusual spill through the facility incident/IPC pathway.',
+    'Document the event and response where local policy requires, including spill type/location, approximate extent, product used, contact time, waste route, people notified and any exposure or injury.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine blood/body-fluid spills only. Chemical, cytotoxic, mercury, large-volume, high-consequence pathogen and sharps-containing spills require separate specialist response.',
+    'Do not enter an unsafe area or clean a spill without the PPE and training required by the local risk assessment.',
+    'Never pick up broken glass or sharps by hand. Use approved tools and a sharps container or call the trained response team.',
+    'Use only the facility-approved disinfectant and exact label dilution/contact time. Never mix chemicals or use unlabelled decanted products.',
+    'Do not spray or use methods that create splashes/aerosols unless the exact product and local protocol authorize them.',
+    'Treat any splash to eyes/mucosa, broken skin exposure or needlestick as an urgent occupational exposure and follow the local first-aid and post-exposure pathway.',
+    'This is an educational draft, not authorization to practise independently. Current facility spill policy, chemical safety data, product label, waste regulations and qualified IPC approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-standard-precautions-2022',
+      title: 'Standard precautions for the prevention and control of infections: aide-memoire',
+      organization: 'World Health Organization',
+      url: 'https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global standard precautions include environmental cleaning, safe waste management and exposure risk reduction. Local spill procedure and product label control exact response.'
+    },
+    {
+      id: 'who-environmental-cleaning-2019',
+      title: 'Environmental Cleaning and Infection Prevention and Control in Health Care Facilities in Resource-Limited Settings',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789241515085',
+      accessedAt: '2026-12-14',
+      publicationDate: '2019',
+      notes: 'WHO environmental cleaning guidance supports structured cleaning processes; facility spill policy and chemical safety data control the exact spill method.'
+    },
+    {
+      id: 'osha-bloodborne-pathogens-standard-2026',
+      title: 'Bloodborne Pathogens Standard, 29 CFR 1910.1030',
+      organization: 'US Occupational Safety and Health Administration',
+      url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030',
+      accessedAt: '2026-12-14',
+      notes: 'US occupational exposure standard for bloodborne pathogens; jurisdiction-specific legal reference.'
+    }
+  ],
+  videoStatus: 'no_video_approved_original_spill_response_demo_required',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Local IPC/occupational health/environmental services review of spill-size thresholds and response roles.',
+      'Confirm exact spill kits, PPE, disinfectant products, label contact times, waste routes and exposure pathway.',
+      'Confirm specialist escalation for sharps, chemical/cytotoxic and large spills.',
+      'Produce a practical video using the facility-approved spill kit and product; do not teach universal chemical settings.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-007',
+  title: 'Preparation of a clean bedside procedure area',
+  level: 'Basic',
+  category: 'Infection prevention and control',
+  summary: 'Practical draft for preparing a clean bedside work area and separating clean/contaminated items before routine care, without implying that a clean area is a sterile field; locked pending clinical review.',
+  population: 'Healthcare personnel preparing bedside work areas for routine adult patient care',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To organize a clean, uncluttered bedside work area that reduces avoidable contamination of equipment and supplies before a routine clinical task.',
+  indications: 'Use before routine bedside care or a non-sterile procedure when a clean work area is required. Sterile procedures, aseptic non-touch technique, medication preparation areas and specialist device reprocessing require their own approved standards and are not replaced by this preparation skill.',
+  equipment: [
+    'The planned procedure’s equipment list and local clean/dirty workflow policy.',
+    'Facility-approved detergent/disinfectant wipes or products compatible with the work surface.',
+    'Clean tray or designated clean surface and separate container for used/contaminated items.',
+    'Clean gloves and other PPE only when indicated by the task and cleaning-product risk assessment.',
+    'Hand-hygiene supplies and appropriate waste containers.'
+  ],
+  steps: [
+    'Identify the planned task and the level of cleanliness/asepsis it requires. Confirm that this is a routine clean bedside work area, not a sterile field or medication-preparation zone.',
+    'Explain the preparation to the patient, obtain cooperation and protect privacy. Move or cover personal items and patient belongings without placing them on contaminated surfaces.',
+    'Perform hand hygiene and apply PPE required for the cleaning product and anticipated exposure. Check the local cleaning policy and exact product label for surface compatibility, dilution, wet contact time and any rinse/dry requirements.',
+    'Remove clutter and used/contaminated equipment from the work area using the designated dirty-equipment and waste routes. Do not place clean supplies on a surface that has not been cleaned and disinfected as required.',
+    'Inspect the bedside surface and nearby equipment for visible soil, spills or damage. If a spill, sharps hazard or high-risk contamination is present, stop and follow the specific spill/sharps response procedure.',
+    'Clean visible soil using the approved method before disinfection where required. Apply the facility-approved surface disinfectant to the required surfaces and maintain the full label contact time; do not estimate or shorten it.',
+    'Allow surfaces to dry or rinse only as directed by the product label and local policy. Do not mix cleaning chemicals or use a product incompatible with the surface or nearby equipment.',
+    'Prepare a clean tray or designated clean surface. Arrange required clean supplies so that sterile items, if separately required for a later aseptic task, remain protected in their packaging and are not confused with a sterile field.',
+    'Separate clean equipment from used/contaminated items throughout the procedure. Keep waste and specimen containers within the planned workflow but away from clean supplies and medication preparation areas.',
+    'Perform hand hygiene again before handling clean equipment or commencing the patient-care task. Check that required supplies are available and that the area is uncluttered, dry and safe.',
+    'After the procedure, move used equipment to the designated dirty route and restore the bedside area according to the facility cleaning policy. Report any product incompatibility, environmental defect or unavailable cleaning supply.'
+  ],
+  safetyPrecautions: [
+    'A clean bedside work area is not a sterile field. Do not use this procedure as a substitute for aseptic non-touch technique, sterile-field preparation, medication preparation or device reprocessing.',
+    'The cleaning product, dilution, contact time, surface compatibility, rinsing and drying instructions are product-specific. Do not publish universal concentrations or times.',
+    'Do not mix cleaning chemicals or use unlabelled decanted products. Follow the product safety data and local PPE requirements.',
+    'Keep clean supplies separate from used/contaminated equipment and waste. Do not place clean trays or supplies on an uncleaned surface.',
+    'Stop and follow the dedicated spill/sharps response if blood/body fluid, broken glass or sharps are found in the work area.',
+    'Do not use damaged or visibly contaminated equipment. Send reusable devices through the approved reprocessing route before reuse.',
+    'This is an educational draft, not authorization to practise independently. Current local IPC policy, product label, equipment IFU and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-standard-precautions-2022',
+      title: 'Standard precautions for the prevention and control of infections: aide-memoire',
+      organization: 'World Health Organization',
+      url: 'https://iris.who.int/bitstream/handle/10665/356855/WHO-UHL-IHS-IPC-2022.1-eng.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022',
+      notes: 'Global standard-precautions framework includes environmental cleaning and safe care workflows.'
+    },
+    {
+      id: 'cdc-core-infection-prevention-practices',
+      title: 'Core Infection Prevention and Control Practices for Safe Healthcare Delivery in All Settings',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/core-practices/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024 page; current page checked 2026-12-14',
+      notes: 'US public-health framework for clean environment, equipment reprocessing and standard precautions. Facility policy and product IFUs control exact workflow.'
+    },
+    {
+      id: 'who-environmental-cleaning-2019',
+      title: 'Environmental Cleaning and Infection Prevention and Control in Health Care Facilities in Resource-Limited Settings',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789241515085',
+      accessedAt: '2026-12-14',
+      publicationDate: '2019',
+      notes: 'WHO environmental cleaning guidance supports structured preparation and cleaning of healthcare environments.'
+    }
+  ],
+  videoStatus: 'no_video_approved_original_clean_bedside_setup_demo_required',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Local IPC lead approval of the exact clean/dirty workflow, approved products and work-area requirements.',
+      'Confirm boundaries with sterile-field preparation, ANTT and medication preparation.',
+      'Verify product contact times and surface compatibility from current local products and IFUs.',
+      'Produce a practical video using the local bedside layout and approved cleaning products.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
