@@ -1013,3 +1013,96 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-051: routine adult oral tablets, capsules and liquids only; special medication pathways excluded.
+procedureDrafts.push({
+  id: 'B-051',
+  title: 'Administration of routine prescribed oral medication to an adult',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused bedside administration of routine prescribed oral tablets, capsules and liquids, including medication verification, swallowing safety, formulation checks, documentation and monitoring; locked pending clinical review.',
+  population: 'Adults aged 18 years and over who have an authorized prescription for a routine oral medication and can safely receive it by mouth',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To administer an authorized oral medication to the correct adult patient using the prescribed formulation, dose and timing while preventing avoidable medication errors and recognizing when oral administration is unsafe.',
+  indications: 'Use when a current valid prescription or authorized medication protocol specifies an oral tablet, capsule or liquid and the patient is able to receive it safely by mouth. Confirm that the medication and formulation are appropriate for the patient’s current swallowing status, food/fluid restrictions and clinical condition. Use a separate approved pathway for enteral-tube, buccal, sublingual, controlled, high-alert or other specialist medication administration.',
+  equipment: [
+    'The current medication administration record/eMAR and valid prescription or authorized medication protocol.',
+    'The correct medication in its original labelled packaging or approved dispensing system.',
+    'A clean medication cup or approved oral dosing syringe for liquid medication; never use a parenteral syringe for oral dosing.',
+    'A suitable drink or approved vehicle only when compatible with the medicine and patient’s fluid/diet restrictions.',
+    'Hand-hygiene supplies, task-appropriate PPE and any locally required medication-preparation equipment.'
+  ],
+  steps: [
+    'Review the valid prescription and current medication administration record before preparing the dose. Confirm patient, medication, formulation, oral route, prescribed dose, timing, indication where required, allergies, relevant cautions and any required monitoring or independent checks under local policy.',
+    'Identify the patient using the required identifiers and explain the medication and administration process. Confirm consent and ask about previous reactions, concerns, ability to swallow and any difficulty taking tablets or liquids.',
+    'Check the patient’s current condition and whether oral administration is safe. Confirm NPO status, swallowing/dysphagia precautions, level of alertness, nausea/vomiting, aspiration risk, fluid restrictions and any relevant care-plan instructions. If the patient cannot swallow safely, is drowsy or deteriorating, or the order conflicts with NPO/swallowing instructions, withhold the dose and seek clarification; do not improvise another route.',
+    'Perform hand hygiene and apply PPE required by the medication and local precautions. Prepare medication for one patient at a time in the designated clean area, following local medication-security and preparation policy. Do not leave prepared medication unattended or share medication cups between patients.',
+    'Check the medication name, strength, dosage form, route, expiry and packaging integrity against the prescription and patient record. Confirm that the tablet/capsule/liquid is the exact prescribed formulation and that there is no unresolved discrepancy, allergy or product-specific warning.',
+    'Do not crush tablets, split tablets, open capsules, mix medication into food/drink or substitute a liquid formulation unless the exact product information and an authorized prescriber/pharmacist or approved local protocol confirm that the action is safe and appropriate. Modified-release, enteric-coated and other special formulations may be altered by crushing or opening.',
+    'Prepare the prescribed dose using the approved method. For an oral liquid, check whether the product requires shaking and measure the dose with a calibrated oral syringe or medicine measure at eye level. Use an oral/enteral-only syringe clearly distinguished from parenteral syringes. Do not estimate a liquid dose using a household spoon.',
+    'Position the patient upright or in the safest posture specified by the swallowing plan. Provide an appropriate drink only if permitted by the patient’s fluid restrictions and swallowing plan. Offer tablets/capsules one at a time or use the approved patient-specific method; do not force medication into the mouth.',
+    'Observe that the patient takes the medication and swallows it as intended, while preserving dignity and privacy. Do not conceal medication in food or drink without the required capacity, consent, legal and facility process. If the patient refuses, spits out, drops or cannot take the dose, do not repeat or replace it automatically.',
+    'If the dose is refused, omitted, dropped, vomited or only partly taken, follow the local omitted/refused-dose pathway. Clarify whether any replacement dose is appropriate with the prescriber or pharmacist; never assume that repeating a dose is safe.',
+    'Observe for immediate intolerance or an adverse reaction and complete any medication-specific monitoring required by the prescription or local policy. Stop and escalate suspected allergic reaction, choking, aspiration, acute deterioration or other serious adverse event through the emergency pathway.',
+    'Document administration promptly in the medication record, including medication, dose, oral route, time, any required site/formulation details, refusal/omission or partial dose, patient response, monitoring and any clarification or escalation. Secure medication supplies, dispose of waste safely and perform hand hygiene.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine adult oral tablets, capsules and liquids only. It does not cover enteral-tube, buccal, sublingual, rectal, inhaled, topical, otic, ophthalmic, injectable, controlled-drug or specialist/high-alert medication pathways.',
+    'A valid prescription, professional authorization and local scope are required. Do not prescribe, independently alter a dose, change a route, calculate an unapproved dose or administer from an unresolved order discrepancy.',
+    'Do not administer orally when the patient is unable to swallow safely, has an incompatible NPO order, has reduced consciousness or has a relevant aspiration precaution. Clarify with the responsible clinician and use only an authorized alternative route.',
+    'Do not crush, split, open or mix a medication unless the exact product information and authorized pharmacy/prescriber guidance confirm that the formulation permits it. Never assume that a liquid is interchangeable with a tablet on a volume-for-volume basis.',
+    'High-alert, controlled, hazardous, cytotoxic, modified-release, enteric-coated and other special medicines require their separate medication-specific checks and local procedures. Do not treat this routine oral procedure as sufficient authorization.',
+    'Do not use household spoons for liquid measurement or parenteral syringes for oral medication. Use calibrated oral dosing equipment and the correct units.',
+    'Do not leave prepared medication unattended, pre-pour for multiple patients or document a dose as administered when swallowing has not been confirmed.',
+    'Do not automatically repeat a dose after vomiting, spitting out, dropping or uncertain ingestion. Seek prescriber/pharmacist guidance and follow the local omitted-dose pathway.',
+    'Respect informed refusal, capacity, consent, privacy and the facility’s legal process for covert administration. Never conceal medication in food or drink as an informal workaround.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, exact product information, professional scope, pharmacy guidance and local medication policy take precedence.'
+  ],
+  sources: [
+    {
+      id: 'nmc-medication-proficiency-2024',
+      title: 'Standards of proficiency for registered nurses',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-of-proficiency-for-nurses.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024',
+      notes: 'UK professional proficiency standard includes medication checks, accountability, route-specific administration, adverse reaction response and medication handling. It is not cross-border authorization.'
+    },
+    {
+      id: 'who-medication-without-harm-policy-2024',
+      title: 'Medication without harm: Policy brief',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240062764',
+      accessedAt: '2026-12-14',
+      publicationDate: '2024-03-07',
+      notes: 'Global patient-safety policy brief supporting system-wide prevention of medication-related harm. It is not a product-specific oral administration procedure.'
+    },
+    {
+      id: 'registerednurserern-medication-administration-b051',
+      title: 'Medication Administration — Oral Medication Skills Demonstration',
+      organization: 'RegisteredNurseRN',
+      url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026',
+      notes: 'Existing compilation includes oral liquid and general medication-safety segments. Full segment review required to confirm adult oral scope and exclude unapproved generic medication-rights claims; external link only.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-medication-administration-b051',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator and pharmacist review.',
+      'Confirm the exact oral medication scope and excluded high-alert/controlled/specialist pathways.',
+      'Reconcile swallowing, NPO, aspiration, formulation alteration, omitted-dose and covert-administration safeguards with local policy.',
+      'Watch the exact RegisteredNurseRN oral segment in full; verify adult relevance, medication examples, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
