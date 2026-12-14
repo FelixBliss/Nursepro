@@ -1353,18 +1353,61 @@ export const draftProcedures = [
 
   {
     id: 'B-044',
-    title: 'Administration of prescribed oxygen by nasal cannula',
+    title: 'Administering prescribed oxygen by standard nasal cannula to an adult',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
-    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.2-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ["Verify the valid prescription or authorized protocol, target and device.","Set up and apply the prescribed nasal cannula system using its IFU.","Monitor response, skin comfort and safety; document and escalate concerns."],
-    evidenceClaims: [{ id: 'B044-C01', claim: 'Independent initiation/titration, target selection and high-flow nasal oxygen are excluded.', sourceIds: ["bts-adult-oxygen-guideline","tsanz-acute-oxygen-adults-position-statement","fda-pulse-oximeter-basics"], status: 'evidence_mapped_local_review_required' }],
-    unresolvedConflicts: [{ id: 'B044-CONFLICT-01', topic: 'Prescription, device, laboratory and local escalation requirements', sources: ["bts-adult-oxygen-guideline","tsanz-acute-oxygen-adults-position-statement","fda-pulse-oximeter-basics"], resolution: 'Target, flow, who may adjust, monitoring, humidification and escalation are prescription/facility-specific; no universal oxygen target or flow rate.', blocksPublication: true }],
-    proposedSections: ['Order/prescription and patient verification', 'Device/specimen preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["doctor-aliya-oxygen-therapy-b044-b045"],
-    releaseRequirements: ['Country/subnational policy and learner scope verified', 'Prescription or requested test requirements confirmed', 'Exact device IFU or laboratory manual matched', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
+    learningOutcomes: ['Verify the oxygen prescription, target range and prescribed delivery device.', 'Set up and apply a standard nasal cannula safely using the exact device instructions.', 'Monitor the patient’s response and oxygen safety and escalate deterioration or inadequate response.'],
+    workingDraft: {
+      purpose: 'Deliver a prescribed low-flow supplemental oxygen therapy to an adult using a standard nasal cannula, while maintaining the prescribed oxygen target and monitoring for response and complications.',
+      indications: ['A valid prescription or locally authorized protocol specifies oxygen by standard nasal cannula, including the prescribed flow or titration instructions and target oxygen saturation range.', 'The patient requires supplemental oxygen and is clinically appropriate for standard nasal cannula under the current treatment plan.', 'The patient is being maintained on an established nasal-cannula oxygen prescription and requires routine setup, replacement or device checks.'],
+      equipment: ['Valid oxygen prescription or authorized protocol specifying the delivery device, flow or titration instructions, target saturation range and monitoring plan.', 'Wall oxygen outlet or approved oxygen cylinder with the correct compatible flowmeter/regulator.', 'Standard adult nasal cannula and compatible oxygen tubing.', 'Pulse oximeter and other observation equipment required by the prescribed monitoring plan.', 'Oxygen-in-use signage and fire-safety equipment or precautions required by facility policy.', 'PPE and hand-hygiene supplies; skin-protection supplies if indicated by the patient’s plan and local policy.'],
+      steps: [
+        'Review the oxygen prescription or authorized protocol. Confirm the patient, indication, standard nasal cannula device, prescribed flow or titration instructions, target oxygen saturation range, monitoring frequency and any special precautions. Do not choose a target range or flow rate independently.',
+        'Identify the patient using the approved identifiers, explain the treatment and obtain consent where possible. Check for relevant allergies or sensitivities to device materials and assess the patient’s ability to tolerate a nasal cannula.',
+        'Assess and record the patient’s respiratory status before application as clinically appropriate: respiratory rate and effort, work of breathing, colour, level of consciousness, relevant observations and oxygen saturation. Confirm that the oximeter signal is reliable and interpret the reading alongside the clinical picture.',
+        'If the patient is acutely deteriorating or has a life-threatening breathing problem, activate the emergency response and follow the local emergency oxygen protocol immediately. Do not delay emergency treatment while seeking a routine prescription; obtain urgent clinician review and a documented ongoing plan.',
+        'Perform hand hygiene and use task-appropriate PPE. Check that the oxygen source is approved and functioning. Inspect the flowmeter/regulator, tubing and cannula for damage, contamination, kinks, loose connections or obstruction. Use equipment compatible with the oxygen outlet or cylinder.',
+        'Connect the oxygen tubing to the prescribed oxygen source and the nasal cannula. Keep the oxygen source off until ready to apply and set the prescribed flow in accordance with the device instructions and local policy. Do not use a flow setting copied from another patient or video.',
+        'Position the patient comfortably, usually upright or in the position prescribed for their condition. Gently place the cannula prongs into the nostrils in the orientation indicated by the manufacturer. Route the tubing over the ears or by the device’s designed method and adjust the slider or securing mechanism so it is secure without excessive pressure.',
+        'Connect or confirm the oxygen source and set the prescribed flow using the calibrated flowmeter or cylinder regulator. Verify that oxygen is flowing through the cannula using the manufacturer-approved method; do not use a flame or other ignition source to test flow.',
+        'Check that the cannula remains correctly positioned, the tubing is not kinked or trapped, and the patient is comfortable. Ensure the tubing does not create a trip or entanglement hazard and does not pull on the patient’s ears, nose or face.',
+        'Reassess oxygen saturation, respiratory rate, work of breathing, colour, alertness and patient comfort at the time and frequency specified by the prescription and local monitoring protocol. Compare the response with the prescribed target range and the patient’s baseline.',
+        'If the saturation is outside the prescribed target, the patient’s respiratory effort worsens or the patient becomes confused, drowsy, cyanosed or otherwise deteriorates, promptly assess equipment and cannula position while escalating to the responsible clinician/emergency response. Do not independently increase the flow beyond the authorized titration protocol.',
+        'Inspect the nose, cheeks and areas around the ears for pressure, irritation or skin breakdown at the frequency appropriate to the patient and device. Reposition or protect the skin according to the device instructions and local policy, ensuring the cannula remains correctly placed.',
+        'Provide oral/nasal comfort care as appropriate and check for dryness, irritation, bleeding or discomfort. Use humidification only when prescribed or required by the specific device/patient plan and local policy; do not add water or improvised substances to the oxygen system.',
+        'Maintain oxygen fire-safety precautions. Keep oxygen away from smoking, flames, sparks, heat sources, oil, grease and petroleum-based products. Ensure the patient and visitors understand the no-smoking rule and local fire response instructions.',
+        'Document the indication/prescription, device, prescribed setting, target range, baseline and follow-up observations, patient response, skin/device checks, education, escalation and any authorized changes according to local policy. Confirm that the ongoing oxygen plan is handed over.',
+        'When oxygen is discontinued, do so only under the prescription or authorized protocol. Remove and dispose of single-use equipment or clean reusable components according to manufacturer instructions and infection-prevention policy. Perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'This procedure is limited to a standard low-flow nasal cannula for adults. It does not cover high-flow nasal oxygen, neonatal or paediatric oxygen, tracheostomy oxygen, masks, non-invasive ventilation, ventilators or emergency airway management.',
+        'Oxygen is a prescribed treatment. Confirm the prescription or authorized protocol, target saturation range, device and flow/titration instructions. Do not select a target or independently titrate outside the authorized protocol.',
+        'Adult target ranges vary by jurisdiction and clinical condition, including risk of hypercapnic respiratory failure. Do not copy numeric target ranges or flow rates from another country, patient or video.',
+        'Do not delay emergency response for a patient with life-threatening respiratory compromise. Follow the local emergency oxygen protocol and obtain urgent clinician review for the ongoing prescription.',
+        'Do not use oil, grease, petroleum jelly or petroleum-based products on oxygen equipment or near oxygen delivery. Keep oxygen away from flames, smoking, sparks and heat sources.',
+        'Do not use damaged, contaminated, incompatible or obstructed equipment. Do not improvise connectors, add water or use unprescribed humidification.',
+        'Pulse oximetry is an estimate and can be affected by poor perfusion, movement, nail products, device factors and skin pigmentation. Assess the patient and signal quality; do not rely on a single SpO2 value when the clinical picture suggests deterioration.',
+        'Monitor for worsening work of breathing, altered consciousness, cyanosis, chest pain, inadequate response, pressure injury, nasal irritation or bleeding. Escalate promptly according to local policy.',
+        'Do not discontinue prescribed oxygen simply because a single saturation reading is within range. Weaning and discontinuation require an authorized plan and appropriate reassessment.',
+        'No universal flow rate, saturation target, humidification rule, monitoring interval or weaning threshold is specified. Follow the patient-specific prescription, device IFU and local jurisdiction/facility policy.'
+      ]
+    },
+    evidenceClaims: [
+      { id: 'B044-C01', claim: 'Oxygen delivery requires a valid prescription or authorized protocol with a patient-appropriate target saturation range and device/flow instructions; targets differ across jurisdictions and clinical conditions.', sourceIds: ['bts-adult-oxygen-guideline', 'tsanz-acute-oxygen-adults-position-statement'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B044-C02', claim: 'Standard nasal cannula setup, application, monitoring and skin checks must follow the exact device instructions and patient response; pulse oximetry must be interpreted with clinical assessment.', sourceIds: ['bts-adult-oxygen-guideline', 'tsanz-acute-oxygen-adults-position-statement', 'fda-pulse-oximeter-basics'], status: 'evidence_mapped_local_review_required' },
+      { id: 'B044-C03', claim: 'Oxygen-enriched environments increase fire risk; oxygen equipment and surrounding materials must be kept away from ignition sources, oil and grease.', sourceIds: ['bts-adult-oxygen-guideline', 'tsanz-acute-oxygen-adults-position-statement'], status: 'evidence_mapped_local_review_required' }
+    ],
+    unresolvedConflicts: [
+      { id: 'B044-CONFLICT-01', topic: 'Adult oxygen target saturation and flow/titration instructions', sources: ['bts-adult-oxygen-guideline', 'tsanz-acute-oxygen-adults-position-statement'], resolution: 'Configure target ranges and authorized titration from the current jurisdiction/facility guideline and patient-specific prescription; no numeric default is published.', blocksPublication: true },
+      { id: 'B044-CONFLICT-02', topic: 'Humidification and device configuration', sources: ['bts-adult-oxygen-guideline', 'tsanz-acute-oxygen-adults-position-statement'], resolution: 'Follow the exact cannula/flowmeter IFU and local policy; humidification is not treated as universally required.', blocksPublication: true },
+      { id: 'B044-CONFLICT-03', topic: 'Pulse oximetry accuracy and escalation', sources: ['fda-pulse-oximeter-basics', 'bts-adult-oxygen-guideline'], resolution: 'Use clinical assessment, signal quality and local escalation criteria; do not rely on a single pulse-oximeter value.', blocksPublication: true }
+    ],
+    proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
+    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045'],
+    releaseRequirements: ['Jurisdiction and adult oxygen guideline verified', 'Prescription, target range and authorized titration rules configured locally', 'Exact nasal cannula and oxygen-source IFU confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full with relevant nasal-cannula segment identified and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
     id: 'B-045',
