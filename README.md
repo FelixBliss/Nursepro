@@ -56,4 +56,4 @@ Nursing content must be sourced, attributed, jurisdiction-aware and clinically r
 - No live AI answer-generation/retrieval service has been connected. The assistant currently performs grounded catalogue lookup only.
 - Manual browser/device visual QA, Android WebView testing, offline testing, accessibility audit and release packaging remain to be completed.
 
-- Infection-prevention drafts B-002 to B-007, B-008 to B-014, B-017/B-018 and B-019/B-026/B-027 are being prepared as non-publishable content. B-001 hand hygiene remains blocked because the Ghana-specific duration/classification conflict is unresolved; no universal timing or blended method is being published.
+- Infection-prevention drafts B-002 to B-007, B-008 to B-014, B-017/B-018 and B-019/B-026/B-027 and B-020/B-021/B-022/B-023/B-024/B-025 are being prepared as non-publishable content. B-001 hand hygiene remains blocked because the Ghana-specific duration/classification conflict is unresolved; no universal timing or blended method is being published.
