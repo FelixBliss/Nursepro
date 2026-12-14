@@ -1475,7 +1475,6 @@ procedureDrafts.push({
     }
   ],
   videoCandidateId: 'doctor-education-im-injection-b056',
-  additionalVideoCandidateIds: ['leveluprn-injections-b055-b056'],
   review: {
     status: 'draft',
     reviewerRole: null,
