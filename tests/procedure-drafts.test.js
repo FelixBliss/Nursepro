@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { procedureDrafts } from '../src/content/procedure-drafts.js';
 import { validateProcedure } from '../src/content/schema.js';
+import { governedProcedures } from '../src/content/registry.js';
+import { videoResourceCandidates } from '../src/content/video-resources.js';
 
 test('B-046 exists as an adult-focused practical procedure draft', () => {
   const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
@@ -40,4 +42,17 @@ test('B-046 preserves device-, medicine- and jurisdiction-specific boundaries', 
 test('B-046 draft satisfies the shared procedure content schema without approval', () => {
   const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
   assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-046 remains outside the learner-publishable procedure collection', () => {
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-046'), false);
+});
+
+test('B-046 maps to its existing screened external video candidate, not an approved feed item', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-046');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-046');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
 });
