@@ -1147,3 +1147,69 @@ test('B-019 oedema evidence is present in the governed source registry', () => {
   assert.ok(sourceRegistry.some(source => source.id === 'aafp-peripheral-edema-evaluation-2022'));
   assert.ok(sourceRegistry.some(source => source.id === 'medbridge-peripheral-edema-assessment-video'));
 });
+
+ 
+for (const id of ['B-020', 'B-021', 'B-022', 'B-023', 'B-024', 'B-025']) {
+  test(`${id} exists as an adult fluid-balance/catheter-care practical draft`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.ok(item);
+    assert.equal(item.level, 'Basic');
+    assert.match(item.population, /Adults aged 18 years and over/);
+    assert.ok(item.purpose);
+    assert.ok(item.indications);
+    assert.ok(item.equipment.length >= 4);
+    assert.ok(item.steps.length >= 8);
+    assert.ok(item.safetyPrecautions.length >= 5);
+  });
+
+  test(`${id} remains locked and outside learner-publishable procedures`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.equal(item.reviewStatus, 'draft');
+    assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+    assert.equal(item.review.status, 'draft');
+    assert.equal(governedProcedures.some(procedure => procedure.id === id), false);
+    assert.deepEqual(validateProcedure(item), []);
+  });
+}
+
+test('B-020 and B-021 distinguish actual intake from offered/prescribed volume', () => {
+  const oral = procedureDrafts.find(procedure => procedure.id === 'B-020');
+  const parenteral = procedureDrafts.find(procedure => procedure.id === 'B-021');
+  const oralText = [...oral.steps, ...oral.safetyPrecautions].join(' ').toLowerCase();
+  const ivText = [...parenteral.steps, ...parenteral.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(oralText, /actual intake, not merely the amount offered/);
+  assert.match(ivText, /prescribed volume alone as proof/);
+  assert.match(ivText, /blood components/);
+  assert.match(ivText, /does not authorize prescribing/);
+});
+
+test('B-022 and B-023 avoid universal urine thresholds and fluid-balance charts', () => {
+  const urine = procedureDrafts.find(procedure => procedure.id === 'B-022');
+  const balance = procedureDrafts.find(procedure => procedure.id === 'B-023');
+  const urineText = [...urine.steps, ...urine.safetyPrecautions].join(' ').toLowerCase();
+  const balanceText = [...balance.steps, ...balance.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(urineText, /do not use a universal urine-output threshold/);
+  assert.match(urineText, /do not enter an assumed zero/);
+  assert.match(balanceText, /total recorded intake minus total recorded output/);
+  assert.match(balanceText, /no universal fluid-balance chart/);
+  assert.match(balanceText, /does not diagnose fluid overload/);
+});
+
+test('B-024 preserves jurisdiction-specific catheter bag positioning and closed-system boundaries', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-024');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /maintain the closed drainage system/);
+  assert.match(text, /wording differs across national guidance/);
+  assert.match(text, /do not combine or substitute/);
+  assert.match(text, /does not cover insertion, removal, replacement, irrigation/);
+  assert.match(text, /do not change the catheter or drainage bag at a fixed interval/);
+});
+
+test('B-025 empties the bag without disconnecting and avoids universal fill/interval rules', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-025');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /never disconnect the catheter/);
+  assert.match(text, /patient-dedicated receptacle/);
+  assert.match(text, /no universal bag fill percentage or emptying interval/);
+  assert.match(text, /do not collect a diagnostic urine specimen from the drainage bag/);
+});
