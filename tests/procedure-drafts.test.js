@@ -398,3 +398,51 @@ test('B-050 does not misrepresent patient education videos as practical nursing 
   assert.match(item.videoStatus, /patient_education_only/);
   assert.equal(item.supplementaryVideoCandidateIds.length, 2);
 });
+
+ 
+test('B-048 exists as an adult-focused peak expiratory flow measurement draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-048');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-048 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-048');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-048'), false);
+});
+
+test('B-048 uses effort-dependent technique and patient-specific action-plan interpretation', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-048');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /hard and fast/);
+  assert.match(text, /same meter and scale/);
+  assert.match(text, /do not require peak flow measurement for every adult asthma exacerbation/);
+  assert.match(text, /do not independently diagnose/);
+  assert.match(text, /patient-specific/);
+  assert.match(text, /do not delay urgent/);
+  assert.ok(item.sources.some(source => source.id === 'acep-adult-pef-policy-2025'));
+  assert.ok(item.sources.some(source => source.id === 'ncbi-peak-flow-measurement-2024'));
+});
+
+test('B-048 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-048');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-048 maps to its existing external practical demonstration candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-048');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-048');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
