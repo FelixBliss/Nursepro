@@ -55,3 +55,5 @@ Nursing content must be sourced, attributed, jurisdiction-aware and clinically r
 - The supplied source leads are not yet verified or clinically approved. The approved procedure, question and video collections remain empty; therefore no clinical instructions, scored quizzes or playable procedure videos are currently released.
 - No live AI answer-generation/retrieval service has been connected. The assistant currently performs grounded catalogue lookup only.
 - Manual browser/device visual QA, Android WebView testing, offline testing, accessibility audit and release packaging remain to be completed.
+
+- Infection-prevention drafts B-002 to B-007 are being prepared as non-publishable content. B-001 hand hygiene remains blocked because the Ghana-specific duration/classification conflict is unresolved; no universal timing or blended method is being published.
