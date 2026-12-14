@@ -231,7 +231,7 @@ test('B-043 uses patient-centred individualized actions and avoids blanket restr
   const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
   assert.match(text, /patient/);
   assert.match(text, /individualized/);
-  assert.match(text, /do not use blanket bed rest/);
+  assert.match(text, /do not prescribe blanket bed rest/);
   assert.match(text, /bed rails/);
   assert.match(text, /do not independently change medicines/);
   assert.match(text, /communicate/);
