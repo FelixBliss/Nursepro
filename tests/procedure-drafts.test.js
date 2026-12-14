@@ -609,7 +609,8 @@ test('B-055 remains locked and outside learner-publishable procedures', () => {
 test('B-055 keeps medication/device-specific parameters non-universal', () => {
   const item = procedureDrafts.find(procedure => procedure.id === 'B-055');
   const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
-  assert.match(text, /needle length, gauge and angle are not universal/);
+  assert.match(text, /needle length, gauge, insertion angle/);
+  assert.match(text, /not universal/);
   assert.match(text, /do not aspirate unless/);
   assert.match(text, /do not reuse a needle or syringe/);
   assert.match(text, /insulin dose titration/);
