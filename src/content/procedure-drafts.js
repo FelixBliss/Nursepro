@@ -2514,3 +2514,680 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-008: adult temperature measurement using the facility-approved route/device.
+procedureDrafts.push({
+  id: 'B-008',
+  title: 'Measurement and documentation of adult body temperature',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused temperature measurement using the approved thermometer and route, with route-specific precautions, device hygiene and accurate documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring a temperature measurement',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain and record an adult temperature using an appropriate approved device and anatomical route while minimizing measurement error and cross-infection.',
+  indications: 'Use when temperature measurement is requested, scheduled by the facility observation plan or clinically indicated. Select the route and device according to patient condition, the exact thermometer IFU and local policy. Do not apply universal conversion factors between routes.',
+  equipment: [
+    'A validated, maintained thermometer approved by the facility for the selected route.',
+    'The correct manufacturer-compatible probe cover or single-use sensor accessory where required.',
+    'Approved cleaning/disinfection supplies for the thermometer and accessories.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'The approved observation chart or electronic record.'
+  ],
+  steps: [
+    'Confirm the patient’s identity using the required identifiers. Explain the measurement, obtain cooperation and consider privacy, comfort, cognition, ability to follow instructions and any route-specific contraindication.',
+    'Select the measurement route and thermometer according to the patient’s condition, the facility observation chart and the exact device IFU. Confirm that the selected route is authorized and that the device is designed for that route.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Inspect the thermometer for damage, cleanliness, battery/function status and correct probe/sensor. Use the correct single-use cover or accessory where specified.',
+    'Prepare the patient and measurement site as directed by the device IFU. For an oral route, confirm the patient can safely keep the probe in place and follow local restrictions after recent hot/cold intake, smoking or oral procedures. For other routes, follow the specific device and facility instructions.',
+    'Position the thermometer at the correct anatomical site and orientation for the selected route. Do not estimate placement or substitute a different route because it is more convenient. Maintain the position for the device-indicated measurement cycle.',
+    'Wait for the device completion signal and read the displayed result. If the device shows an error, poor contact or an implausible value, troubleshoot using the IFU and repeat only when clinically appropriate and safe.',
+    'Remove and discard the probe cover or single-use accessory without contaminating the device or environment. Clean/disinfect the thermometer and reusable components using the approved product and contact time in the IFU and facility policy.',
+    'Record the actual temperature value, units, route/site, date/time and device/context required by the observation chart. Do not convert one route to another using an unapproved factor or compare different routes as if they were directly interchangeable.',
+    'Consider the result alongside the patient’s symptoms, overall condition and trend. Repeat or verify an unexpected result according to the approved local observation pathway and communicate concerning change promptly.',
+    'Return the patient to a comfortable position, perform hand hygiene and document any technical limitation, repeat measurement, patient tolerance and escalation.'
+  ],
+  safetyPrecautions: [
+    'Temperature routes and devices are not interchangeable. Do not apply a universal conversion factor or combine readings from different sites as if directly equivalent.',
+    'Do not use a route that is contraindicated by the patient’s condition, recent surgery/injury, oral status, cognition or the device IFU. Use the locally approved alternative.',
+    'Use a clean probe cover/sensor and disinfect reusable equipment between patients using the exact product/device instructions.',
+    'Do not force an oral probe into a patient who is confused, unable to cooperate, at aspiration risk or unable to close the mouth safely.',
+    'Record the route/site and units with the result. A number without route/context may be misinterpreted.',
+    'Do not use a temperature value alone to diagnose infection or initiate treatment. Follow the local clinical assessment and escalation pathway.',
+    'This is an educational draft, not authorization to practise independently. Current thermometer IFU, local observation chart, IPC policy and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openstax-vital-signs-2023',
+      title: 'Fundamentals of Nursing: How to Perform Vital Signs',
+      organization: 'OpenStax',
+      url: 'https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs',
+      accessedAt: '2026-12-10',
+      publicationDate: '2023',
+      notes: 'Open educational nursing text covering vital-sign measurement and temperature routes. Separate adult/paediatric recommendations and use exact device IFUs.'
+    },
+    {
+      id: 'ncbi-temperature-documentation-ch7',
+      title: 'Chapter 7: Demonstrate Reporting and Documentation of Client Data',
+      organization: 'NCBI Bookshelf / Open RN Nursing Skills',
+      url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK599391/',
+      accessedAt: '2026-12-10',
+      notes: 'Temperature route selection depends on patient factors and agency policy; route must be documented because site readings vary.'
+    }
+  ],
+  videoCandidateId: 'leveluprn-temperature-measurement-b008',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator and infection-prevention review of route selection, technique and device cleaning.',
+      'Confirm the exact thermometer models and approved routes in each facility profile.',
+      'Watch each route segment and compare with the exact thermometer IFU; confirm captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-009',
+  title: 'Assessment and recording of an adult radial pulse',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused radial pulse palpation and documentation of rate, rhythm and locally adopted pulse characteristics; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring a peripheral pulse assessment',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To assess and document an adult radial pulse accurately and recognize when an abnormal or changing finding requires further clinical assessment.',
+  indications: 'Use when pulse assessment is requested, included in the facility observation plan or clinically indicated. This procedure covers radial pulse palpation only; apical pulse, pulse deficit, advanced rhythm interpretation and vascular assessment are separate competencies.',
+  equipment: [
+    'A watch or approved timing device with a seconds display.',
+    'The current observation chart/electronic record and locally approved pulse terminology.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'A stethoscope only if a separately authorized apical pulse procedure is required.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers. Explain the assessment and position the patient comfortably with the arm supported and relaxed.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Ensure the wrist and radial area are accessible without constrictive clothing or jewellery.',
+    'Place the pads of the index and middle fingers over the radial artery on the thumb side of the wrist. Do not use your thumb because its own pulsation can be mistaken for the patient’s pulse.',
+    'Apply gentle pressure until the pulse is felt clearly. Avoid pressing so firmly that the artery is occluded or the patient experiences discomfort.',
+    'Assess the pulse rate and rhythm using the timing interval specified by the local observation chart. If the rhythm is irregular, the pulse is weak or difficult to count, or the patient is symptomatic, count for the full interval required by local policy and seek appropriate clinical review.',
+    'Assess pulse volume/strength only using the facility’s approved grading terminology and method. Do not introduce an unfamiliar scale or convert a descriptive finding into an unapproved numeric grade.',
+    'Compare with the patient’s previous observations and current clinical presentation. If the pulse is absent, newly irregular, markedly changed or associated with chest pain, breathlessness, syncope or deterioration, escalate promptly.',
+    'Record the actual rate, rhythm and any locally required strength/volume description, the site, date/time and relevant symptoms. Do not document a normal finding when the pulse could not be reliably assessed.',
+    'Return the patient to a comfortable position, perform hand hygiene and communicate concerning findings using the local observation/escalation pathway.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers radial pulse palpation only. It does not teach apical pulse measurement, pulse deficit, ECG interpretation or advanced vascular assessment.',
+    'Do not use the thumb to palpate the pulse. Use gentle pressure and avoid occluding the artery.',
+    'Counting intervals, strength grades, normal ranges and escalation thresholds must follow the facility’s approved adult observation chart; do not import a foreign chart or universal threshold.',
+    'An irregular or difficult-to-palpate pulse, or a pulse change with symptoms, requires appropriate clinical review rather than repeated undocumented estimates.',
+    'This is an educational draft, not authorization to practise independently. Current local observation chart, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openstax-vital-signs-2023',
+      title: 'Fundamentals of Nursing: How to Perform Vital Signs',
+      organization: 'OpenStax',
+      url: 'https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs',
+      accessedAt: '2026-12-10',
+      publicationDate: '2023',
+      notes: 'Open educational nursing text covering pulse assessment and vital-sign technique; local chart terminology and timing remain controlling.'
+    },
+    {
+      id: 'torontomu-radial-pulse-oer-video',
+      title: 'Radial Pulse — Introduction to Health Assessment for the Nursing Professional',
+      organization: 'Toronto Metropolitan University',
+      url: 'https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/radial-pulse/',
+      accessedAt: '2026-12-11',
+      publicationDate: '2024',
+      notes: 'Canadian nursing OER with radial-pulse demonstration and technique discussion. Check current facility grading/counting method and OER license.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-radial-pulse-b009',
+  additionalVideoCandidateIds: ['torontomu-radial-pulse-b009'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator review of palpation, timing and local pulse-strength terminology.',
+      'Confirm the facility observation chart’s pulse count interval and escalation rules.',
+      'Watch both candidates in full; confirm technique, adult relevance, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-010',
+  title: 'Measurement and recording of adult respiratory rate and effort',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused observation of respiratory rate, rhythm, depth and effort, with unobtrusive counting and documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring respiratory observation',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To measure and document adult respiratory rate and observe the quality and effort of breathing so that deterioration is recognized and communicated.',
+  indications: 'Use when respiratory observation is requested, scheduled by the facility plan or clinically indicated. Respiratory rate must be considered with work of breathing, mental status, oxygen therapy and the patient’s overall condition; it is not a standalone score.',
+  equipment: [
+    'A watch or approved timing device with a seconds display.',
+    'The approved adult observation chart/electronic record and locally adopted terminology.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'Pulse oximeter or other monitoring equipment only when separately indicated by the patient’s plan.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers and explain the observation without creating unnecessary anxiety. Position the patient comfortably and ensure the chest/abdomen can be observed without compromising dignity.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Observe the patient at rest where clinically appropriate; do not delay urgent assessment if they are visibly distressed.',
+    'Observe the pattern of breathing, chest/abdominal movement, symmetry, depth, rhythm, pauses, accessory muscle use, posture, audible sounds, colour and ability to speak. Record relevant signs of increased work of breathing.',
+    'Count each complete respiratory cycle using the approved timing method. A full 60-second count is the preferred adult acute-care method in the cited nursing review; follow the facility chart and repeat/extend the count when rhythm is irregular or the reading is uncertain.',
+    'Avoid asking the patient to deliberately change their breathing during the count. If you have just assessed the pulse, you may continue observing chest movement discreetly if this is appropriate and does not compromise patient interaction.',
+    'If breathing is irregular, shallow, laboured, interrupted or difficult to count, record the observed pattern and seek clinical review according to the local pathway. Do not estimate or enter a rounded value to make the chart appear complete.',
+    'Compare the result with previous observations and the patient’s clinical presentation, including mental status, oxygen therapy and symptoms. Escalate new or worsening respiratory distress, altered consciousness, cyanosis or other concerning change immediately.',
+    'Record the actual respiratory rate, counting interval, rhythm/effort findings, position, date/time and oxygen/device context where required. Document any limitation or reason a reliable count could not be obtained.',
+    'Return the patient to a comfortable position, perform hand hygiene and communicate concerning findings through the facility’s approved observation and escalation pathway.'
+  ],
+  safetyPrecautions: [
+    'Do not use a short visual estimate or rely on the monitor’s displayed rate without checking the patient and signal quality when the clinical picture is concerning.',
+    'A full-minute count is supported for adult acute-care measurement; follow local policy for irregular breathing and any device-assisted observation.',
+    'Do not apply NEWS2, MEWS, TEWS thresholds, observation intervals or escalation times unless that exact system is formally adopted by the facility and separately configured.',
+    'Do not delay urgent clinical assessment or escalation to finish a routine count when the patient is deteriorating.',
+    'Record work of breathing and mental-status changes, not just the numerical rate. A normal-looking number does not exclude serious respiratory compromise.',
+    'This is an educational draft, not authorization to practise independently. Current adult observation chart, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'ncbi-respiratory-assessment-ch10',
+      title: 'Chapter 10: Respiratory Assessment',
+      organization: 'NCBI Bookshelf / Open RN Nursing Skills',
+      url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK593192/',
+      accessedAt: '2026-12-10',
+      notes: 'Adult respiratory assessment source covering rate, rhythm, depth, symmetry, work of breathing, accessory muscle use and documentation.'
+    },
+    {
+      id: 'jocn-respiratory-rate-integrative-review-2022',
+      title: 'How registered nurses are measuring respiratory rates in adult acute care health settings: an integrative review',
+      organization: 'Journal of Clinical Nursing',
+      url: 'https://doi.org/10.1111/jocn.16522',
+      accessedAt: '2026-12-10',
+      publicationDate: '2022',
+      notes: 'Review supports full 60-second counting as more accurate than short counts in adult acute care; local policy and clinical judgment remain controlling.'
+    }
+  ],
+  videoCandidateId: 'nurseminder-respiratory-rate-b010',
+  additionalVideoCandidateIds: ['uab-vital-signs-b010'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator review of respiratory observation and full-minute counting.',
+      'Confirm local adult observation chart, monitoring frequency and escalation thresholds without importing a foreign score.',
+      'Watch both candidate videos and compare technique with the adopted local chart; verify captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-011',
+  title: 'Measurement of adult blood pressure using a manual auscultatory method',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused manual blood-pressure measurement using a validated cuff/device and standardized auscultatory technique, with patient positioning and context documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring manual blood-pressure measurement',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain and document an adult blood-pressure measurement using a correctly sized cuff and approved manual auscultatory technique.',
+  indications: 'Use when manual BP measurement is requested, required by the facility observation plan or needed to verify an automated reading under local policy. This procedure does not diagnose hypertension, determine treatment or define universal normal/abnormal thresholds.',
+  equipment: [
+    'A validated, maintained manual sphygmomanometer with aneroid or approved column gauge.',
+    'A calibrated stethoscope and a range of manufacturer-compatible cuffs to fit the patient’s arm.',
+    'A supported chair/bed and arm support to achieve the locally approved measurement position.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'The approved adult observation chart/electronic record.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers. Explain the measurement and allow the patient to rest in the position and for the period specified by the facility’s adopted technique when clinically appropriate.',
+    'Check for factors that may affect the selected arm or site, including IV infusion, vascular access, fistula/graft, injury, surgery, lymphoedema or other local restriction. Follow the patient-specific plan and facility policy when selecting the arm.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Inspect the sphygmomanometer, tubing, valve, gauge and stethoscope for damage, calibration status and function.',
+    'Select a cuff with bladder dimensions and range appropriate for the patient’s measured arm circumference and the device manufacturer’s instructions. Do not use a cuff that is too small or too large for the arm.',
+    'Position the patient and arm according to the facility’s approved method: support the back and arm, place the arm at the specified heart-level position, keep feet/legs as required by the local technique and apply the cuff to the bare upper arm without constrictive clothing.',
+    'Locate the brachial artery and place the cuff marker/tubing according to the cuff instructions. Position the stethoscope over the brachial artery without placing it under the cuff or applying excessive pressure.',
+    'Estimate systolic pressure by the locally approved palpatory method where required to reduce auscultatory gap error. Inflate and deflate the cuff according to the calibrated device instructions and the facility manual-BP procedure.',
+    'Listen for the Korotkoff sounds and identify systolic and diastolic points using the method taught and authorized by the facility. Deflate at the locally specified controlled rate and avoid rapid or repeated inflation that causes discomfort.',
+    'If the result is unexpected, technically poor or inconsistent with the patient’s condition, repeat or verify according to the approved local protocol after the required interval and with correct cuff/position. Do not average or discard readings outside the facility rule.',
+    'Remove the cuff and restore patient comfort. Record the actual systolic/diastolic values, units, arm/site, patient position, cuff/device context, date/time and repeat/verification details required by the observation chart.',
+    'Compare the result with the patient’s prior measurements and clinical presentation. Communicate concerning findings through the locally adopted escalation pathway; do not diagnose or initiate treatment from this measurement alone.',
+    'Clean the cuff and stethoscope using the approved product and contact time, perform hand hygiene and document any technical limitation or escalation.'
+  ],
+  safetyPrecautions: [
+    'Cuff size, patient position, arm support, device validation/calibration and technique affect measurement accuracy. Follow the exact device IFU and current facility standard.',
+    'Do not measure on a restricted arm/site, over clothing or with a cuff outside the manufacturer’s arm-circumference range.',
+    'Do not apply hypertension diagnostic thresholds, treatment decisions, repeat intervals or escalation thresholds from another country’s guideline.',
+    'If a result is unexpected or conflicts with the patient’s condition, verify using the approved technique and escalate rather than entering an unverified value.',
+    'Do not delay urgent clinical response for a routine manual BP when the patient is unstable or deteriorating.',
+    'This is an educational draft, not authorization to practise independently. Current validated device, local BP policy, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'aha-bp-measurement-scientific-statement-2019',
+      title: 'Measurement of Blood Pressure in Humans: A Scientific Statement',
+      organization: 'American Heart Association',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/30827125/',
+      accessedAt: '2026-12-10',
+      publicationDate: '2019-03-04',
+      notes: 'Evidence-based statement on standardized BP measurement, patient positioning, rest, cuff sizing, validated devices, repeated measurements and observer training. US professional guidance; adapt only after local clinical review.'
+    },
+    {
+      id: 'who-automated-bp-device-specifications-2020',
+      title: 'Technical specifications for automated non-invasive blood pressure measuring devices with cuff',
+      organization: 'World Health Organization',
+      url: 'https://www.who.int/publications/i/item/9789240002654',
+      accessedAt: '2026-12-10',
+      publicationDate: '2020',
+      notes: 'WHO technical specification for device procurement and validation; not a substitute for manual technique training or the device IFU.'
+    }
+  ],
+  videoCandidateId: 'bihs-manual-bp-tutorials-b011',
+  additionalVideoCandidateIds: ['nottingham-manual-bp-video-b011'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator and biomedical engineering review of cuff sizing, gauge calibration and manual technique.',
+      'Confirm arm/site restrictions and standardized position for each facility.',
+      'Watch both manual-BP video candidates and verify technique against local device IFU and current policy; confirm accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-012',
+  title: 'Measurement and recording of adult oxygen saturation by pulse oximetry',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused pulse-oximetry measurement with probe placement, signal-quality checks, oxygen context and accuracy limitations; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring pulse-oximetry monitoring',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain and document a reliable peripheral oxygen saturation estimate using an approved pulse oximeter while recognizing device limitations and assessing the patient clinically.',
+  indications: 'Use when SpO2 monitoring is requested, included in the patient observation plan or clinically indicated. This procedure measures and records SpO2 only; it does not prescribe oxygen, select target ranges, titrate oxygen or diagnose hypoxaemia.',
+  equipment: [
+    'A validated and maintained pulse oximeter approved for the intended clinical use.',
+    'A compatible probe/sensor suitable for the patient and measurement site.',
+    'The device IFU, including signal-quality and cleaning instructions.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'The approved observation chart/electronic record and current oxygen prescription/device information.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers. Explain the measurement and check the patient’s symptoms, current oxygen delivery device/flow and prescribed target range where applicable.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Inspect the pulse oximeter and probe for damage, cleanliness, correct compatibility, battery and function.',
+    'Select a suitable measurement site according to the device IFU and patient condition. Consider perfusion, temperature, movement, nail products, skin integrity, edema, sensor size and any site restriction. Use an approved alternative site/probe when the usual site is unsuitable.',
+    'Prepare the site and position the probe exactly as shown by the manufacturer. Ensure correct alignment of emitter and detector, appropriate fit and no excessive pressure. Shield from ambient light only when the IFU directs.',
+    'Ask the patient to remain still and allow the device to acquire a stable signal. Check the displayed pulse/signal-quality indicator or waveform where available and confirm that the displayed pulse is plausible in relation to the patient’s actual pulse.',
+    'Wait for a stable reading according to the device instructions. If the signal is poor or the value conflicts with the clinical picture, check probe position, perfusion, movement, temperature, sensor compatibility and device function; repeat at an appropriate alternative site or use another approved method as directed by local policy.',
+    'Observe the patient’s work of breathing, colour, mental status, perfusion and symptoms alongside the displayed SpO2. Do not rely on the number alone, especially when the patient appears unwell or the signal is unreliable.',
+    'Record the actual SpO2 value, date/time, site/probe where required, signal-quality limitation, pulse reading if used, oxygen device/flow or room-air status and the prescribed target context. Do not document a room-air value when oxygen is being delivered.',
+    'Compare the result with the patient-specific prescribed target and previous trend. Escalate concerning symptoms, deterioration or a reading that conflicts with clinical presentation through the local pathway; do not independently change oxygen flow or target.',
+    'Remove the probe, inspect the skin, clean/disinfect reusable components according to the IFU and facility policy, perform hand hygiene and document any repeat, limitation or escalation.'
+  ],
+  safetyPrecautions: [
+    'Pulse oximetry estimates arterial oxygen saturation and must not be interpreted in isolation. A normal-looking reading does not exclude serious illness or tissue hypoxia.',
+    'Motion, poor peripheral perfusion, cold extremities, probe misposition, ambient light, nail products, skin characteristics and device quality can affect accuracy.',
+    'Some pulse oximeters may overestimate oxygenation in people with darker skin pigmentation, risking occult hypoxaemia. Consider the patient’s clinical condition and approved confirmatory pathway when readings are discordant.',
+    'Do not use a universal SpO2 target, hypoxaemia threshold or oxygen flow. Follow the patient-specific prescription and local oxygen policy.',
+    'Do not independently initiate, titrate or discontinue oxygen based only on the displayed reading unless authorized by the prescription or standing protocol.',
+    'Use the correct sensor for the device and patient; monitor for pressure injury or skin irritation during prolonged use.',
+    'This is an educational draft, not authorization to practise independently. Current device IFU, local observation chart, oxygen prescription, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'fda-pulse-oximeter-basics',
+      title: 'Pulse Oximeter Basics',
+      organization: 'US Food and Drug Administration',
+      url: 'https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics',
+      accessedAt: '2026-12-10',
+      notes: 'Explains pulse-oximeter limitations and factors affecting accuracy including poor circulation, skin pigmentation, temperature and nail polish. Patient-facing US regulatory resource, not a clinical protocol.'
+    },
+    {
+      id: 'fda-pulse-oximeter-draft-guidance-2025',
+      title: 'FDA proposed recommendations to improve pulse oximeter performance across skin tones',
+      organization: 'US Food and Drug Administration',
+      url: 'https://www.fda.gov/news-events/press-announcements/fda-proposes-updated-recommendations-help-improve-performance-pulse-oximeters-across-skin-tones',
+      accessedAt: '2026-12-10',
+      publicationDate: '2025-01-06',
+      notes: 'FDA draft manufacturer guidance addressing validation across skin pigmentation. It is proposed device guidance, not a bedside measurement protocol.'
+    }
+  ],
+  videoCandidateId: 'who-pulse-oximeter-setup-b012',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator/respiratory clinician and biomedical engineering review.',
+      'Confirm approved devices, probe types, site alternatives, signal-quality criteria and cleaning requirements.',
+      'Review current regulatory evidence on skin pigmentation, device accuracy and limitations; do not create universal targets.',
+      'Watch the exact WHO training video and verify device version, accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-013',
+  title: 'Adult pain assessment and documentation',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused structured pain assessment using self-report where possible, an appropriate validated tool and contextual documentation; locked pending clinical review.',
+  population: 'Adults aged 18 years and over who report pain or require pain assessment',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To understand and document the patient’s pain experience, identify changes and communicate findings to support an appropriate clinician-led management plan.',
+  indications: 'Use when an adult reports pain, has a condition/procedure likely to cause pain, shows possible pain-related distress or requires reassessment under the facility plan. Select a tool appropriate to the patient’s ability to communicate, cognition, language and clinical setting.',
+  equipment: [
+    'The facility-approved adult pain assessment tool or chart appropriate to the patient’s communication/cognitive status.',
+    'Interpreter or communication aids when needed.',
+    'The current clinical record and medication/analgesia plan for context only.',
+    'Hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers. Introduce the assessment, explain why pain information is being collected and ask permission to discuss the patient’s experience.',
+    'Ask the patient to describe the pain in their own words. Prioritize self-report whenever the patient can communicate reliably; do not substitute staff opinion or a behavioural score for a valid self-report.',
+    'Use an appropriate locally approved scale that the patient understands, such as a numeric, verbal descriptor or visual scale. If the patient cannot self-report, use the facility-approved observational tool for the relevant population and document why self-report was not possible.',
+    'Explore the pain using a structured interview such as onset, location, duration, character, aggravating/relieving factors, radiation, timing and impact on function. Adapt questions to the patient’s language, culture, communication needs and condition.',
+    'Ask about associated symptoms, previous pain history, current treatments, allergies or adverse effects and the patient’s goals/concerns. Do not make assumptions based on facial expression, diagnosis, age, disability, ethnicity or perceived pain tolerance.',
+    'Observe relevant non-verbal cues and functional impact, including movement, sleep, breathing, activity, distress or guarding, while recognizing that behaviour alone does not prove or exclude pain.',
+    'Record the patient’s reported score/descriptor, tool used, site, character, onset/timing, functional impact, relevant context and whether self-report or an observational tool was used. Record the patient’s own words when useful.',
+    'Communicate the findings and any concerning change to the responsible clinician and care team. Follow the authorized pain-management plan; do not prescribe, select a dose or independently alter analgesic treatment under this procedure.',
+    'Reassess after an intervention at the interval and using the tool specified by the facility plan, considering pain relief, function and adverse effects. Document the response and escalate persistent, worsening or unexplained pain.',
+    'Provide privacy, reassurance and appropriate non-pharmacological comfort measures only when within scope and the care plan. Document patient preferences, education, communication and any refusal or limitation.'
+  ],
+  safetyPrecautions: [
+    'Pain is a personal experience. Self-report is preferred when the patient can communicate; use a validated observational tool only when self-report is not reliable or possible.',
+    'Do not assume absence of pain because the patient is quiet, sleeping, cognitively impaired, non-verbal or has no visible distress. Equally, do not infer a numeric score from behaviour alone.',
+    'Use the tool approved for the patient population and setting. Do not apply one scale or numeric threshold universally across adults, people with dementia, communication impairment or critical illness.',
+    'Consider language, culture, disability, cognition and communication access. Use an interpreter or communication aid when required.',
+    'Do not prescribe, withhold or change analgesics based solely on this assessment. Follow the authorized medication and escalation pathways.',
+    'Reassess after intervention according to the facility plan and report worsening, persistent or unexplained pain promptly.',
+    'This is an educational draft, not authorization to practise independently. Current facility pain policy, validated tool, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'iasp-pain-assessment-measurements',
+      title: 'Pain Assessment and Measurements',
+      organization: 'International Association for the Study of Pain',
+      url: 'https://www.iasp-pain.org/resources/topics/pain-assessment-and-measurements/',
+      accessedAt: '2026-12-11',
+      notes: 'International professional resource on self-report, standardized tools, non-verbal cues, multidimensional pain and cultural considerations.'
+    },
+    {
+      id: 'nmc-adult-pain-assessment-marking-criteria',
+      title: 'Adult Nursing — Pain Assessment Marking Criteria',
+      organization: 'Nursing and Midwifery Council, United Kingdom',
+      url: 'https://www.nmc.org.uk/contentassets/01447f02aa1d4a4581bcc66360450d0c/rn1-adult-nursing-marking-criteria.pdf',
+      accessedAt: '2026-12-11',
+      notes: 'UK adult nursing assessment criteria include structured pain interview, scale use, comfort, reassessment and documentation. Not a universal pain scale or analgesic protocol.'
+    },
+    {
+      id: 'eusem-acute-pain-guideline-2025',
+      title: 'Guidelines for the management of acute pain in emergency situations — 2025 update',
+      organization: 'European Society for Emergency Medicine / European Pain Initiative',
+      url: 'https://eusem.org/images/251104_EUSEM_European_Pain_Initiative_Guidelines_Updated_Oct_2025.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2025-10',
+      notes: 'European emergency-medicine guideline update on acute pain assessment. Recommends tools by ability to self-report and context; not a global analgesic protocol.'
+    }
+  ],
+  videoCandidateId: 'thatnursingprof-pain-assessment-b013',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator and pain specialist review of scale choice, interview content and reassessment.',
+      'Confirm validated tools and local documentation for self-report and non-verbal patients.',
+      'Watch the role-played video and verify cultural/language accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-014',
+  title: 'Adult level-of-consciousness assessment using the locally adopted tool',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused assessment and documentation of responsiveness/consciousness using the facility-adopted tool, with confounder and escalation safeguards; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring a level-of-consciousness observation',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To identify and document a change in an adult patient’s responsiveness or level of consciousness using the tool adopted by the facility and to communicate deterioration promptly.',
+  indications: 'Use when level of consciousness is part of the patient’s observation plan, after a clinical event or when a change in responsiveness is suspected. Confirm whether the facility uses AVPU/ACVPU, Glasgow Coma Scale or another approved tool. This draft does not select one score for all jurisdictions.',
+  equipment: [
+    'The facility-approved adult consciousness assessment chart/tool and current baseline documentation.',
+    'A watch/timing device if required by the adopted neurological observation chart.',
+    'Pen or approved electronic record for component-level documentation.',
+    'Hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers where possible and explain the assessment if the patient is responsive. Review the documented baseline, recent observations, relevant clinical events and factors that may affect responsiveness.',
+    'Confirm the exact consciousness tool required by the facility and the patient’s care plan. Do not switch between AVPU/ACVPU, GCS or another scale without authorization or combine scores from different tools.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Observe the patient before stimulation, noting spontaneous eye opening, speech, movement, posture, breathing and any obvious change from baseline.',
+    'Assess response to voice using the locally adopted tool and the exact approved instructions. Speak clearly, identify yourself and give a simple instruction or request appropriate to the tool; do not use painful stimulation when the patient responds appropriately to voice.',
+    'If the patient does not respond as expected, proceed only with the stimulation method and sequence specified by the adopted tool and your competency. Do not improvise painful stimuli, apply excessive force or use a method that could cause injury.',
+    'If the facility has adopted GCS, assess and record eye, verbal and motor components separately using the official structured method. Record non-testable components and confounders such as sedation, intubation, language barrier, hearing impairment or facial injury; do not report only a total score when components cannot be tested.',
+    'If the facility uses AVPU/ACVPU or another tool, record the exact category and any additional components required by that chart. Do not convert a category into an unapproved numeric score.',
+    'Compare the result with the patient’s baseline and previous observations. Consider potential confounders and the overall clinical picture, but do not dismiss a new change as medication or sleep without appropriate clinical review.',
+    'Escalate a new reduction in responsiveness, failure to respond, seizure, abnormal breathing, new focal change or other deterioration immediately using the local emergency/neurological pathway. Do not delay escalation to complete repeated scoring.',
+    'Document the tool/version, each required component, actual response, confounders, date/time, comparison with baseline, people notified and actions taken. Reassess only at the frequency specified by the authorized clinical plan.'
+  ],
+  safetyPrecautions: [
+    'There is no universal consciousness score or observation frequency. Use the exact facility-adopted tool and version; do not mix GCS with AVPU/ACVPU or import NEWS2/MEWS/TEWS thresholds.',
+    'GCS is a structured tool with separate eye, verbal and motor components. Record non-testable components and confounders; a total score alone can conceal important information.',
+    'Do not use painful stimulation when the patient responds appropriately to voice. Use only the approved stimulation method within your training and avoid injury.',
+    'A new change in consciousness is a potential emergency. Activate the local response pathway promptly rather than delaying for repeated assessment or documentation.',
+    'Do not independently diagnose the cause of reduced consciousness or change sedation/analgesic medication under this procedure.',
+    'This is an educational draft, not authorization to practise independently. Current facility neurological observation chart, professional scope and qualified clinical approval take precedence.'
+  ],
+  videoCandidateId: 'glasgow-coma-scale-assessment-b014',
+  videoStatus: 'candidate_only_if_facility_adopts_gcs_other_tools_require_separate_demo',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator, emergency clinician and neurological specialist review.',
+      'Confirm the exact facility-adopted tool and version (AVPU/ACVPU, GCS or other) before learner release.',
+      'Confirm the local stimulation method, observation frequency and escalation pathway.',
+      'Watch the GCS video only for facilities adopting GCS; produce a separate AVPU/ACVPU demonstration where those tools are used.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-017',
+  title: 'Adult capillary blood glucose measurement using a professional-use meter',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused point-of-care capillary glucose collection and meter operation with POCT quality-control, infection-prevention and escalation boundaries; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring an authorized point-of-care capillary glucose measurement',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain and document an adult capillary blood glucose result using a facility-approved professional-use meter and quality-controlled testing process.',
+  indications: 'Use when a valid order or approved clinical pathway requires point-of-care glucose monitoring. Confirm the patient-specific monitoring plan, meter authorization, test-strip compatibility and any symptoms or clinical context. This procedure does not diagnose diabetes, prescribe treatment or authorize insulin dose adjustment.',
+  equipment: [
+    'A facility-approved professional-use blood glucose meter enrolled in the POCT quality-control programme.',
+    'The exact compatible test strips, control solution and manufacturer instructions.',
+    'A single-use safety lancet and approved sharps container at the point of use.',
+    'Gloves, hand-hygiene supplies and approved skin-cleaning materials.',
+    'The approved POCT record/electronic chart and local result/escalation pathway.'
+  ],
+  steps: [
+    'Confirm the order or authorized monitoring pathway and identify the patient using the required identifiers. Check the patient’s symptoms, relevant clinical context, prescribed monitoring plan and any local restrictions on capillary sampling.',
+    'Confirm that you are trained and authorized for the exact professional-use meter. Check meter quality-control status, maintenance/lockout messages, strip lot/expiry, storage conditions, compatibility and the manufacturer instructions before testing.',
+    'Perform hand hygiene and apply gloves and any additional PPE required by local policy. Prepare the meter, compatible strip and single-use safety lancet at a clean work surface; keep clean supplies separate from used sharps.',
+    'Select an appropriate fingertip site according to the meter IFU and local policy. Avoid a site that is cold, poorly perfused, swollen, infected, damaged or otherwise unsuitable. Use an approved alternative site only if the device and local pathway permit it.',
+    'Clean the site using the approved method and allow it to dry completely. Do not puncture through wet antiseptic or contaminate the sample with food, lotion, sugar or water residue.',
+    'Insert the compatible strip and prepare the meter as directed. Use a new single-use safety lancet and puncture the approved area, typically the lateral fingertip, using the device instructions. Do not reuse a lancet or share a lancing device between patients.',
+    'Obtain the blood sample using the exact meter/lancet instructions. Avoid excessive squeezing or milking of the finger, which can contaminate or dilute the sample. Wipe or retain the first drop only as the meter IFU and facility POCT procedure specify; do not assume one universal rule.',
+    'Apply the blood sample to the strip as directed and wait for the meter result. If the meter reports an error, insufficient sample or an implausible result, follow the POCT troubleshooting and repeat/confirmatory testing pathway rather than entering an estimated value.',
+    'Apply clean gauze and pressure until bleeding stops. Dispose of the lancet immediately into the sharps container and the strip/materials into the correct waste stream. Do not leave sharps or contaminated items on the bedside surface.',
+    'Record the actual result, units, date/time, meter/device identifier where required, sample site, operator and any relevant symptoms/clinical context. Verify that the result is transmitted to the correct patient record.',
+    'Compare the result with the patient-specific prescribed action/monitoring plan and local escalation criteria. Communicate unexpected, critical or symptom-discordant results promptly. Do not independently diagnose diabetes or adjust insulin/other medication under this procedure.',
+    'Clean/disinfect the meter and reusable accessories exactly as the manufacturer and facility POCT policy require. Perform hand hygiene and document errors, repeat/confirmatory tests, quality-control issues and escalation.'
+  ],
+  safetyPrecautions: [
+    'Only trained and authorized staff may operate the facility professional-use meter under the POCT quality-control programme. A consumer home meter is not automatically approved for inpatient clinical use.',
+    'Use only the compatible strip, correct lot/expiry and device-specific instructions. Follow quality-control lockouts, maintenance and result-reporting requirements.',
+    'Never share lancets or lancing devices between patients. Use a new single-use safety lancet for every patient and dispose of it immediately.',
+    'Do not use an unsuitable or poorly perfused sampling site. Cold, oedematous, infected or contaminated fingers may produce unreliable results.',
+    'Do not force a sample by excessive squeezing or apply a universal first-drop rule; follow the exact device IFU and facility procedure.',
+    'Point-of-care glucose may be unreliable in critically ill patients or in conditions affecting peripheral perfusion. Follow the facility confirmatory laboratory pathway when the result conflicts with the clinical picture.',
+    'Do not use this procedure to diagnose diabetes, calculate insulin doses, titrate medication or set universal glucose thresholds. Follow the patient-specific order and local hypoglycaemia/hyperglycaemia protocol.',
+    'This is an educational draft, not authorization to practise independently. Current POCT governance, device IFU, infection-prevention policy, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'clsi-poct12-professional-blood-glucose-2013',
+      title: 'POCT12-A3 — Point-of-Care Blood Glucose Testing in Acute and Chronic Care Facilities',
+      organization: 'Clinical and Laboratory Standards Institute',
+      url: 'https://clsi.org/shop/standards/poct12/',
+      accessedAt: '2026-12-12',
+      publicationDate: '2013-01-30',
+      notes: 'Professional-use hospital POCT guideline covering governance, operator authorization, meter verification, quality assurance, reporting and procedures. Older edition; confirm the current CLSI edition and local accreditation requirements.'
+    },
+    {
+      id: 'clsi-poct17-glucose-critically-ill-2016',
+      title: 'POCT17 — Use of Glucose Meters for Critically Ill Patients',
+      organization: 'Clinical and Laboratory Standards Institute',
+      url: 'https://clsi.org/shop/standards/poct17/',
+      accessedAt: '2026-12-12',
+      publicationDate: '2016; reaffirmed 2023',
+      notes: 'Guidance on limitations of glucose meters in critically ill patients and need for appropriate confirmatory testing. Confirm current edition and local laboratory policy.'
+    },
+    {
+      id: 'leveluprn-capillary-glucose-video-2022',
+      title: 'Clinical Skills — Capillary Blood Glucose Sample',
+      organization: 'Level Up RN',
+      url: 'https://leveluprn.com/blogs/clinical-nursing-skills/9-capillary-blood-glucose-sample',
+      accessedAt: '2026-12-11',
+      publicationDate: '2022-02-10; updated 2025-09-12',
+      notes: 'Practical capillary glucose collection and glucometer demonstration. Review against exact professional-use meter, POCT policy and current device IFU.'
+    }
+  ],
+  videoCandidateId: 'leveluprn-capillary-glucose-b017',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'POCT coordinator, laboratory professional and adult nursing educator review.',
+      'Confirm the exact professional-use meter, strip, QC, operator authorization and confirmatory testing requirements.',
+      'Confirm site selection, first-drop policy, infection prevention, result reporting and critical-value escalation.',
+      'Watch the video and verify current device applicability, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-018',
+  title: 'Assessment of adult peripheral perfusion using capillary refill and related signs',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused bedside assessment of peripheral perfusion using capillary refill and contextual skin/pulse findings, without a universal numeric threshold; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring peripheral perfusion assessment',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To assess and document selected signs of adult peripheral perfusion and recognize changes that require further clinical assessment.',
+  indications: 'Use when peripheral perfusion is part of the patient’s assessment or observation plan, or when there is a concern about circulation, shock, limb perfusion or clinical deterioration. This procedure is not a standalone shock diagnosis or vascular examination.',
+  equipment: [
+    'The approved adult observation/vascular assessment chart and locally adopted terminology.',
+    'A watch or timing device if the local capillary-refill method requires timed observation.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'Additional monitoring equipment only when separately indicated by the clinical plan.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers. Explain the assessment and obtain cooperation. Review the patient’s baseline, symptoms, relevant limb history and any local restrictions.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Observe the patient’s general appearance, skin colour, temperature, moisture, discomfort and signs of distress in the context of the full clinical picture.',
+    'Select the capillary-refill site and technique specified by the facility chart. Ensure the area is not excessively cold and consider ambient temperature, peripheral vasoconstriction, skin characteristics, nail condition and local injury that may affect the result.',
+    'Apply the locally approved brief pressure to the selected nail bed or skin site to blanch it, then release and observe return of colour using the timing method specified by the local tool. Do not use excessive pressure or cause pain.',
+    'Record the observed response and exact site/context. Do not convert the finding into a universal pass/fail threshold; thresholds vary by population, site, temperature and local assessment method.',
+    'Assess related signs within your competence and local chart, such as skin temperature/colour, peripheral pulse presence/quality, limb symmetry, sensation, pain, swelling and movement. Do not perform advanced vascular tests or interpret findings outside your scope.',
+    'Compare findings between sides where clinically appropriate and with the patient’s previous observations. Consider cold environment, pain, medication, peripheral vascular disease and other factors that may influence the findings.',
+    'Escalate delayed or absent refill, a cool/pale/mottled limb, new severe pain, sensory or movement change, weak/absent pulse or other signs of deterioration promptly through the local emergency/vascular pathway.',
+    'Document the exact site, technique/tool, observed response, associated findings, symptoms, date/time, comparison with baseline, people notified and actions taken.'
+  ],
+  safetyPrecautions: [
+    'Capillary refill is one clinical sign and must not be used alone to diagnose shock, hypoperfusion or limb ischaemia.',
+    'There is no single universal adult capillary-refill cut-off. Use the facility-adopted method and interpret in the context of age, temperature, site, skin characteristics and overall condition.',
+    'Cold hands, ambient temperature, peripheral vasoconstriction, nail products, skin injury and technique can affect the result. Record limitations and assess other signs.',
+    'Do not delay urgent escalation for a deteriorating patient or a threatened limb while repeating capillary refill measurements.',
+    'Do not apply paediatric threshold rules to adults or import another facility’s scale without approval.',
+    'This is an educational draft, not authorization to practise independently. Current local adult observation/vascular assessment chart, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'registerednurserern-capillary-refill-video-2022',
+      title: 'Capillary Refill Time Test: Normal vs Abnormal',
+      organization: 'RegisteredNurseRN',
+      url: 'https://www.youtube.com/watch?v=EwaDSZRH1LE',
+      accessedAt: '2026-12-11',
+      publicationDate: '2022-03-21',
+      notes: 'Practical capillary refill demonstration. The video describes more than one threshold depending on population; do not import a single numeric cut-off into global content.'
+    },
+    {
+      id: 'torontomu-capillary-refill-oer-video',
+      title: 'Testing Capillary Refill — Peripheral Vascular Assessment',
+      organization: 'Toronto Metropolitan University',
+      url: 'https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/inspection-and-palpation-of-hands-and-arms/',
+      accessedAt: '2026-12-11',
+      notes: 'Canadian nursing OER includes capillary refill video and context factors such as cold hands. Local assessment method and thresholds remain controlling.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-capillary-refill-b018',
+  additionalVideoCandidateIds: ['torontomu-capillary-refill-b018'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator, emergency/critical-care clinician and vascular specialist review.',
+      'Confirm local adult capillary-refill method, site, charting and escalation pathway.',
+      'Watch both candidate videos and verify adult applicability, context, captions/accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
