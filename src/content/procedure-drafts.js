@@ -572,3 +572,96 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-054: prescribed otic drops only; irrigation and wick insertion are separate skills.
+procedureDrafts.push({
+  id: 'B-054',
+  title: 'Administration of prescribed otic medication drops to an adult',
+  level: 'Basic',
+  category: 'Medication and basic vascular care',
+  summary: 'Adult-focused practical procedure for administering prescribed ear drops to the correct ear, with medication checks, product-specific precautions and safe handling; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed otic medication drops',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To administer a prescribed otic medication to the specified ear using a clean technique and the exact product instructions, supporting safe localized treatment and reducing medication error or contamination.',
+  indications: 'Use only when a current prescription or authorized medication protocol specifies an otic preparation, the correct ear, dose and timing. Confirm that the product is suitable for the patient’s ear condition and any known tympanic-membrane, tympanostomy-tube or postoperative status. Clarify uncertain ear status or product suitability before administration.',
+  equipment: [
+    'The prescribed otic medication in its original labelled container and current medication administration record.',
+    'The product information and any facility-approved otic medication procedure.',
+    'Clean gloves and any additional PPE required by standard or transmission-based precautions.',
+    'Clean gauze or tissue for wiping excess medication from the external ear only.',
+    'Hand-hygiene supplies and the approved documentation/eMAR system.'
+  ],
+  steps: [
+    'Verify the current prescription and medication record. Apply medication-administration rights and identify the patient with the required identifiers. Confirm the medication, otic route, correct ear (right, left or both as prescribed), dose/number of drops, timing, expiry, formulation and any product-specific instructions.',
+    'Ask about medication or component allergies and confirm relevant ear history, including known or suspected tympanic-membrane perforation, tympanostomy tubes, previous ear surgery, recent ear trauma, discharge, marked pain or a change in hearing. If the ear status is uncertain or the product may be unsuitable, withhold and clarify with the prescriber/pharmacist before administration.',
+    'Explain the medication and procedure, confirm consent and preserve privacy. Ask the patient to report pain, dizziness, burning, rash, hearing change or other unexpected symptoms during or after administration.',
+    'Check the medication label, container integrity, solution appearance and product information. Prepare the prescribed dose without contaminating the dropper. Allow the medication to reach room temperature only as directed by the product information; do not microwave it or use uncontrolled hot water.',
+    'Perform hand hygiene and apply clean gloves and any additional PPE required by local precautions. Position the patient sitting with the head tilted so the treated ear faces upward, or side-lying with the treated ear uppermost, as tolerated and consistent with the product instructions.',
+    'Observe the external ear for visible discharge, skin irritation or other changes that may affect safe administration. Do not perform diagnostic otoscopy, ear irrigation, foreign-body removal or other ear procedures as part of this skill unless separately trained and authorized.',
+    'For an adult, gently draw the auricle upward and backward only when appropriate for the patient’s anatomy and consistent with the product instructions and local policy. Do not force the ear or manipulate it when trauma, surgery, severe pain or another condition makes this unsafe; seek clinical clarification.',
+    'Hold the dropper above the ear canal without touching the dropper tip to the ear, skin, hair, fingers or any surface. Instil only the prescribed number of drops into the specified ear, taking care not to contaminate the container or exceed the prescribed dose.',
+    'Ask the patient to maintain the position for the period stated in the product instructions or local medication protocol. Do not impose a universal retention time. Apply gentle pressure to the tragus only if the specific product instructions and local procedure direct it and the patient has no relevant contraindication or pain.',
+    'Wipe excess medication from the outer ear with clean gauze or tissue. Do not insert cotton buds, swabs or packing into the ear canal and do not irrigate the ear. Refit a hearing aid only when appropriate under the product instructions and care plan.',
+    'Dispose of used materials, remove gloves safely and perform hand hygiene. Observe the patient for immediate intolerance or an unexpected reaction, and escalate new severe pain, vertigo, rash, swelling, hearing change or other concerning symptoms according to the local pathway.',
+    'Document the medication, dose, route, correct ear, date/time, relevant checks, patient tolerance/response, any omitted or withheld dose, clarification obtained and any adverse reaction or escalation in the medication record and clinical notes.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers prescribed otic drops only. It does not cover ear irrigation, ear-wick insertion, foreign-body removal, diagnostic otoscopy, suction, independent prescribing or treatment of an undiagnosed ear condition.',
+    'The tympanic membrane may be perforated or non-intact, tympanostomy tubes may be present, or prior surgery/trauma may alter product suitability. Some preparations are not appropriate in these circumstances. Confirm the exact medicine’s current product information and obtain prescriber/pharmacist or specialist advice when uncertain.',
+    'Never assume that all ear drops have the same contraindications, warming method, dose, number of drops, positioning or retention time. Follow the exact prescription, product instructions and local policy.',
+    'Use the otic route only. Check the label carefully to avoid wrong-route administration, including confusion between otic and ophthalmic preparations.',
+    'Do not touch the dropper tip to the ear or another surface. Do not share multi-dose containers between patients unless the product and infection-prevention policy explicitly allow the practice.',
+    'Do not force auricle movement when the patient has pain, trauma, altered anatomy or a relevant surgical history. Clarify technique and suitability before proceeding.',
+    'Do not insert cotton buds, swabs or cotton packing into the ear canal and do not perform irrigation under this procedure.',
+    'Stop and seek clinical review if administration causes severe pain, vertigo, sudden hearing change, allergic reaction or other unexpected deterioration.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, product information, professional scope, local medication policy and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openrn-ear-medication-administration-2023',
+      title: 'Chapter 16 — Administration of Medications Via Other Routes, Nursing Skills 2e',
+      organization: 'WisTech Open / Open Resources for Nursing',
+      url: 'https://www.ncbi.nlm.nih.gov/books/NBK596720/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023',
+      notes: 'Open educational nursing text covering prescribed otic drops, adult/paediatric auricle handling, contamination prevention, positioning, tolerance and documentation. Ear irrigation and wick placement are separate skills and excluded from B-054. CC BY 4.0 except where noted.'
+    },
+    {
+      id: 'openstax-administering-ear-medications-2023',
+      title: '14.2 Administering Ear Medications — Clinical Nursing Skills',
+      organization: 'OpenStax / Rice University',
+      url: 'https://openstax.org/books/clinical-nursing-skills/pages/14-2-administering-ear-medications',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023',
+      notes: 'Nursing education reference for otic medication administration, adult versus paediatric technique and product-related precautions. CC BY-NC-SA 4.0; do not assume commercial reuse permission.'
+    },
+    {
+      id: 'openrn-ear-drops-administration-video-cc-by-2021',
+      title: 'Nursing Skills Demonstrations: Ear Drops Administration',
+      organization: 'WisTech Open / Chippewa Valley Technical College — Open RN Project',
+      url: 'https://www.youtube.com/watch?v=3fxgxiJQIa0',
+      accessedAt: '2026-12-14',
+      publicationDate: '2021-11-11',
+      notes: 'Publisher description explicitly states CC BY 4.0 and supplies attribution. Full video review, adult applicability, technique, accessibility and any third-party exclusions remain outstanding; licence permission does not establish clinical approval.'
+    }
+  ],
+  videoCandidateId: 'openrn-ear-drops-administration-b054',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified nursing educator and pharmacist/ENT clinician review as appropriate.',
+      'Confirm adult-specific auricle handling and exact product-specific precautions.',
+      'Verify current product information for perforated tympanic membrane, tympanostomy tubes, previous surgery and other ear conditions.',
+      'Watch the complete Open RN video; verify adult applicability, captions/accessibility and any third-party elements.',
+      'Preserve the stated CC BY 4.0 attribution if reuse is approved; confirm licence scope before remixing or embedding.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
