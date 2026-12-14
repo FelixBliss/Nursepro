@@ -584,3 +584,93 @@ test('B-053 maps to its existing external eye-drop candidate pending review', ()
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-055 exists as an adult-focused subcutaneous injection draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-055');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-055 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-055');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-055'), false);
+});
+
+test('B-055 keeps medication/device-specific parameters non-universal', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-055');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /needle length, gauge and angle are not universal/);
+  assert.match(text, /do not aspirate unless/);
+  assert.match(text, /do not reuse a needle or syringe/);
+  assert.match(text, /insulin dose titration/);
+  assert.match(text, /sharps container/);
+});
+
+test('B-055 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-055');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-055 maps to its existing external subcutaneous injection candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-055');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-055');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
+
+test('B-056 exists as an adult-focused intramuscular injection draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-056');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-056 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-056');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-056'), false);
+});
+
+test('B-056 avoids universal site, volume, needle and aspiration rules', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-056');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /no universal im injection site/);
+  assert.match(text, /volume limit/);
+  assert.match(text, /aspiration rule/);
+  assert.match(text, /do not aspirate or massage as a universal practice/);
+  assert.match(text, /anatomical landmarks/);
+  assert.match(text, /vaccine/);
+});
+
+test('B-056 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-056');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-056 maps to its existing external IM injection candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-056');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-056');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
