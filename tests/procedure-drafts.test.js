@@ -344,3 +344,57 @@ test('B-049 maps to an existing external instructor demonstration pending review
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-050 exists as an adult-focused spontaneous sputum collection draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-050');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 4);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 7);
+});
+
+test('B-050 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-050');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-050'), false);
+});
+
+test('B-050 separates spontaneous sputum from saliva and induced/artificial-airway specimens', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-050');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /not saliva/);
+  assert.match(text, /do not induce sputum/);
+  assert.match(text, /artificial-airway/);
+  assert.match(text, /assay-specific/);
+  assert.match(text, /receiving laboratory/);
+  assert.match(text, /fit-tested respirator/);
+});
+
+test('B-050 avoids universal specimen volumes and transport schedules', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-050');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not invent a universal volume/);
+  assert.match(text, /storage and transport/);
+  assert.ok(item.sources.some(source => source.id === 'who-afro-ipc-guideline-sputum-2023'));
+  assert.ok(item.sources.some(source => source.id === 'msf-tb-respiratory-specimen-guidance-2023'));
+  assert.ok(item.sources.some(source => source.id === 'johns-hopkins-microbiology-specimen-manual-2024'));
+});
+
+test('B-050 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-050');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-050 does not misrepresent patient education videos as practical nursing demonstrations', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-050');
+  assert.equal(item.videoCandidateId, undefined);
+  assert.match(item.videoStatus, /patient_education_only/);
+  assert.equal(item.supplementaryVideoCandidateIds.length, 2);
+});
