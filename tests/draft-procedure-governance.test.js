@@ -1135,8 +1135,8 @@ test('B-045 prescribed adult simple-mask oxygen draft is practical, device-speci
     assert.ok(claim.sourceIds.length > 0);
     for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-045 missing source: ${id}`);
   }
-  assert.deepEqual(draft.videoCandidateIds, ['doctor-aliya-oxygen-therapy-b044-b045']);
-  const video = candidates.get('doctor-aliya-oxygen-therapy-b044-b045');
+  assert.deepEqual(draft.videoCandidateIds, ['doctor-aliya-simple-mask-oxygen-b045']);
+  const video = candidates.get('doctor-aliya-simple-mask-oxygen-b045');
   assert.ok(video);
   assert.equal(video.procedureId, 'B-045');
   assert.equal(video.status, 'editorial_review_required');
