@@ -1046,3 +1046,37 @@ test('B-042 adult post-fall assessment draft is practical, escalation-focused an
   assert.equal(video.status, 'editorial_review_required');
   assert.equal(governedProcedures.some(item => item.id === 'B-042'), false);
 });
+
+
+test('B-043 individualized falls-prevention plan is practical, patient-centred and remains locked', () => {
+  const draft = getDraftProcedure('B-043');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /patient and.*family/carer/i);
+  assert.match(draft.workingDraft.steps.join(' '), /toileting and continence support plan/i);
+  assert.match(draft.workingDraft.steps.join(' '), /prescriber or pharmacist/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /do not use bed rest, blanket mobility restriction/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /risk score does not replace clinical judgement/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-043 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['ahrq-fall-tips-care-planning-b043', 'falltips-nurse-workflow-b043']);
+  for (const id of draft.videoCandidateIds) {
+    const video = candidates.get(id);
+    assert.ok(video);
+    assert.equal(video.procedureId, 'B-043');
+    assert.equal(video.status, 'editorial_review_required');
+  }
+  assert.match(candidates.get('falltips-nurse-workflow-b043').note, /must not be altered without written permission/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-043'), false);
+});
