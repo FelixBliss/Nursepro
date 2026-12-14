@@ -550,7 +550,7 @@ test('B-042 and B-043 remain locked and require local adult inpatient falls path
     assert.equal(draft.review.status, 'draft');
     assert.equal(draft.availability.status, 'unavailable');
     assert.equal(draft.availability.facilityRequired, true);
-    assert.deepEqual(draft.videoCandidateIds, id === 'B-042' ? ['cec-post-fall-management-adult-b042'] : []);
+    assert.deepEqual(draft.videoCandidateIds, id === 'B-042' ? ['cec-post-fall-management-adult-b042'] : ['ahrq-fall-tips-care-planning-b043']);
     assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
     assert.ok(!Object.hasOwn(draft, 'steps'));
     for (const claim of draft.evidenceClaims) {
@@ -566,7 +566,7 @@ test('B-042 and B-043 incorporate current international inpatient falls guidance
     'B-042': ['nice-ng249-falls-2025', 'wa-health-post-fall-multidisciplinary-guidelines-2023', 'cec-post-fall-adult-assessment-2025', 'rcp-post-fall-medical-examination-2025'],
     'B-043': ['australia-hospital-falls-guidelines-2025', 'ontario-health-falls-adults-quality-standard-2026', 'nice-ng249-falls-2025']
   };
-  const expectedVideos = { 'B-042': ['cec-post-fall-management-adult-b042'], 'B-043': [] };
+  const expectedVideos = { 'B-042': ['cec-post-fall-management-adult-b042'], 'B-043': ['ahrq-fall-tips-care-planning-b043'] };
   for (const [id, requiredSources] of Object.entries(expected)) {
     const draft = getDraftProcedure(id);
     const mappedSources = new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds));
@@ -1045,4 +1045,36 @@ test('B-042 adult post-fall assessment draft is practical, escalation-focused an
   assert.equal(video.procedureId, 'B-042');
   assert.equal(video.status, 'editorial_review_required');
   assert.equal(governedProcedures.some(item => item.id === 'B-042'), false);
+});
+
+
+test('B-043 individualized falls-prevention plan is practical, patient-centred and remains locked', () => {
+  const draft = getDraftProcedure('B-043');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /patient and.*family\/carer/i);
+  assert.match(draft.workingDraft.steps.join(' '), /toileting and continence support plan/i);
+  assert.match(draft.workingDraft.steps.join(' '), /prescriber or pharmacist/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /do not use bed rest, blanket mobility restriction/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /risk score does not replace clinical judgement/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-043 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['ahrq-fall-tips-care-planning-b043']);
+  const video = candidates.get('ahrq-fall-tips-care-planning-b043');
+  assert.ok(video);
+  assert.equal(video.procedureId, 'B-043');
+  assert.equal(video.status, 'editorial_review_required');
+  assert.match(video.note, /not a bedside demonstration/i);
+  assert.equal(governedProcedures.some(item => item.id === 'B-043'), false);
 });
