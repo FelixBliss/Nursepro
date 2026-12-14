@@ -957,7 +957,7 @@ test('B-005 uses exact device IFUs and product-label contact times', () => {
   const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
   assert.match(text, /device ifu/);
   assert.match(text, /full label contact time/);
-  assert.match(text, /do not mix cleaning chemicals/);
+  assert.match(text, /never mix cleaning chemicals/);
   assert.match(text, /single-use devices/);
 });
 
@@ -974,6 +974,6 @@ test('B-007 distinguishes a clean bedside area from a sterile field', () => {
   const item = procedureDrafts.find(procedure => procedure.id === 'B-007');
   const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
   assert.match(text, /not a sterile field/);
-  assert.match(text, /clean and dirty/);
+  assert.match(text, /separate clean equipment from used/);
   assert.match(text, /product-specific/);
 });
