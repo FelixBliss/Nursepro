@@ -977,3 +977,111 @@ test('B-007 distinguishes a clean bedside area from a sterile field', () => {
   assert.match(text, /separate clean equipment from used/);
   assert.match(text, /product-specific/);
 });
+
+ 
+for (const id of ['B-008', 'B-009', 'B-010', 'B-011', 'B-012', 'B-013', 'B-014', 'B-017', 'B-018']) {
+  test(`${id} exists as an adult physiological-observation practical draft`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.ok(item);
+    assert.equal(item.level, 'Basic');
+    assert.match(item.population, /Adults aged 18 years and over/);
+    assert.ok(item.purpose);
+    assert.ok(item.indications);
+    assert.ok(item.equipment.length >= 3);
+    assert.ok(item.steps.length >= 8);
+    assert.ok(item.safetyPrecautions.length >= 5);
+  });
+
+  test(`${id} remains locked and outside learner-publishable procedures`, () => {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.equal(item.reviewStatus, 'draft');
+    assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+    assert.equal(item.review.status, 'draft');
+    assert.equal(governedProcedures.some(procedure => procedure.id === id), false);
+    assert.deepEqual(validateProcedure(item), []);
+  });
+}
+
+test('B-008 preserves route-specific temperature technique and documentation', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-008');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /routes and devices are not interchangeable/);
+  assert.match(text, /record the actual temperature value/);
+  assert.match(text, /route\/site/);
+  assert.match(text, /device ifu/);
+});
+
+test('B-009 uses radial palpation without universal pulse timing or grading', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-009');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not use your thumb/);
+  assert.match(text, /irregular/);
+  assert.match(text, /facility’s approved grading terminology/);
+});
+
+test('B-010 preserves full-minute adult counting and avoids foreign escalation scores', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-010');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /full 60-second count/);
+  assert.match(text, /do not apply news2, mews, tews thresholds/);
+  assert.match(text, /work of breathing/);
+});
+
+test('B-011 protects manual BP cuff sizing and avoids diagnosis thresholds', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-011');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /cuff.*arm circumference/);
+  assert.match(text, /brachial artery/);
+  assert.match(text, /do not apply hypertension diagnostic thresholds/);
+});
+
+test('B-012 includes pulse-oximetry signal and skin-pigmentation limitations', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-012');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /signal-quality/);
+  assert.match(text, /darker skin pigmentation/);
+  assert.match(text, /do not use a universal spo2 target/);
+});
+
+test('B-013 prioritizes patient self-report and excludes analgesic prescribing', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-013');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /self-report/);
+  assert.match(text, /validated observational tool/);
+  assert.match(text, /do not prescribe/);
+  assert.match(text, /language, culture/);
+});
+
+test('B-014 requires the locally adopted consciousness tool and component recording', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-014');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /avpu\/acvpu/);
+  assert.match(text, /gcs/);
+  assert.match(text, /eye, verbal and motor components/);
+  assert.match(text, /do not switch between/);
+});
+
+test('B-017 protects POCT governance and single-use lancet safety', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-017');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /professional-use meter/);
+  assert.match(text, /quality-control programme/);
+  assert.match(text, /never share lancets/);
+  assert.match(text, /do not use this procedure to diagnose diabetes/);
+});
+
+test('B-018 avoids universal capillary refill thresholds and standalone diagnosis', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-018');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /no single universal adult capillary-refill cut-off/);
+  assert.match(text, /must not be used alone to diagnose shock/);
+  assert.match(text, /cold hands/);
+});
+
+ 
+test('B-018 includes evidence on capillary-refill method variability and multimodal assessment', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-018');
+  assert.ok(item.sources.some(source => source.id === 'ncbi-capillary-refill-time-2023'));
+  assert.ok(item.sources.some(source => source.id === 'capillary-refill-measurement-review-2024'));
+  assert.match(item.safetyPrecautions.join(' ').toLowerCase(), /not be used alone/);
+});
