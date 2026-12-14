@@ -1059,7 +1059,7 @@ test('B-043 individualized falls-prevention plan is practical, patient-centred a
   assert.ok(!Object.hasOwn(draft, 'steps'));
   assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 14);
   assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
-  assert.match(draft.workingDraft.steps.join(' '), /patient and.*family/carer/i);
+  assert.match(draft.workingDraft.steps.join(' '), /patient and.*family\/carer/i);
   assert.match(draft.workingDraft.steps.join(' '), /toileting and continence support plan/i);
   assert.match(draft.workingDraft.steps.join(' '), /prescriber or pharmacist/i);
   assert.match(draft.workingDraft.safetyPrecautions.join(' '), /do not use bed rest, blanket mobility restriction/i);
