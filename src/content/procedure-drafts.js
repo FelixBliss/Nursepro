@@ -1811,3 +1811,205 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-044: prescribed adult oxygen by standard nasal cannula only.
+procedureDrafts.push({
+  id: 'B-044',
+  title: 'Administration of prescribed oxygen by adult nasal cannula',
+  level: 'Basic',
+  category: 'Respiratory and basic diagnostics',
+  summary: 'Adult-focused setup and monitoring of prescribed oxygen via a standard low-flow nasal cannula, with explicit target, authorization, device and fire-safety boundaries; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed supplemental oxygen by a standard nasal cannula',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To deliver prescribed supplemental oxygen through a standard nasal cannula using the authorized oxygen source and device settings while monitoring the patient and preventing oxygen-related harm.',
+  indications: 'Use when a valid prescription or authorized standing protocol specifies a standard nasal cannula, target oxygen saturation range, flow or authorized titration instructions and monitoring plan. The procedure does not authorize independent oxygen initiation, target selection, flow titration, high-flow nasal oxygen or other oxygen interfaces.',
+  equipment: [
+    'A valid oxygen prescription or authorized protocol specifying the target saturation range, device, flow/authorized titration and monitoring plan.',
+    'A compatible standard adult nasal cannula and oxygen tubing with the manufacturer instructions.',
+    'A functioning wall oxygen outlet or approved cylinder and compatible flowmeter/regulator.',
+    'Pulse oximeter and other monitoring equipment required by the patient’s plan and clinical condition.',
+    'Oxygen-in-use/fire-safety signage and approved skin/pressure protection supplies when required.',
+    'Hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Review the valid oxygen prescription or authorized protocol. Confirm patient identity, indication, target saturation range, device, prescribed flow or authorized titration instructions, monitoring frequency and escalation criteria. If any element is absent or unclear, clarify before routine setup; in an emergency, activate the local emergency pathway.',
+    'Explain the oxygen therapy and the nasal cannula, confirm consent and ask about nasal discomfort, skin sensitivity, previous oxygen use and any device-related concern. Check the patient’s current respiratory condition and oxygen saturation against the prescribed target without delaying urgent escalation.',
+    'Perform hand hygiene and apply task-appropriate PPE. Check that the oxygen source, flowmeter/regulator, tubing and cannula are compatible, intact, clean and within service requirements. Confirm that the oxygen outlet/cylinder is functioning and the cylinder has sufficient supply if used.',
+    'Select the prescribed standard nasal cannula and inspect the prongs, tubing and connectors for damage, obstruction, contamination or kinks. Do not substitute a high-flow nasal cannula, humidified high-flow system or another oxygen interface under this procedure.',
+    'Connect the cannula tubing to the approved oxygen source and flowmeter. Set the flow only to the prescribed value or the value permitted by the authorized titration protocol. Confirm that oxygen is flowing using the approved method and that the tubing is not kinked or disconnected. Do not infer a flow from a generic chart.',
+    'Position the prongs gently in the nostrils in the orientation shown by the device instructions. Route the tubing over or around the ears and adjust the slider/securement for a stable, comfortable fit without excessive tension or pressure on the ears, cheeks or nares.',
+    'Check that the cannula remains correctly positioned, the patient can speak and breathe comfortably, the tubing is not trapped or pulled, and the oxygen source continues to deliver the prescribed flow. Address pressure areas or nasal irritation using the approved local method.',
+    'Recheck oxygen saturation and the patient’s work of breathing, comfort, colour, mental status and response at the interval specified by the clinical plan and local policy. Compare the saturation with the prescribed target range; do not create a universal target or observation interval.',
+    'If the saturation remains outside the prescribed target, the patient deteriorates, or the cannula/source fails, escalate promptly using the local oxygen/respiratory pathway. Change the flow or device only if authorized by the prescription or standing protocol; otherwise seek urgent clinical review.',
+    'Use humidification only when it is prescribed or specifically indicated by the facility policy and compatible device instructions. Do not add water, saline or other fluid to the oxygen system unless the approved humidification device and local procedure direct it.',
+    'Reinforce oxygen fire safety: no smoking, vaping, open flames or ignition sources near the patient or oxygen equipment; keep oils, grease and petroleum-based products away from oxygen equipment and follow the facility’s approved skin-care products and cylinder-storage policy.',
+    'Document the prescription/target, device, prescribed flow or authorized change, oxygen source, saturation and patient response, monitoring, skin/comfort findings, education, any escalation and the person authorizing any change.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers a standard adult nasal cannula only. It does not cover high-flow nasal oxygen, Venturi masks, simple masks, non-rebreather/reservoir masks, tracheostomy oxygen, NIV or ventilator oxygen.',
+    'Oxygen is a prescribed medication/therapy in many jurisdictions. Do not independently initiate, titrate, discontinue or select target saturation unless authorized by the current prescription, standing order and professional scope.',
+    'Target saturation ranges differ by clinical condition and risk of hypercapnic respiratory failure. Use the patient-specific prescribed target and local pathway; do not hard-code a universal target.',
+    'Do not infer or copy a universal flow rate from an online video, chart or another facility. The exact prescription, authorized titration pathway and cannula/device IFU control.',
+    'Do not substitute a standard nasal cannula for a patient who requires a different delivery system or escalation of respiratory support. Recognize high inspiratory demand, severe distress or inadequate oxygenation and escalate.',
+    'Check for pressure injury or irritation at the nares, cheeks and ears. Use only approved skin protection; avoid petroleum-based products around oxygen equipment.',
+    'Oxygen supports combustion. Enforce no-smoking/no-flame precautions and keep oils, grease and ignition sources away from oxygen equipment. Secure cylinders and use approved regulators.',
+    'Humidification, water type, bottle change and cleaning requirements are device- and policy-specific. Do not improvise a humidifier or add fluid to the system.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, local oxygen policy, device IFU, fire-safety requirements, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'aarc-adult-oxygen-acute-care-2022',
+      title: 'AARC Clinical Practice Guideline: Management of Adult Patients With Oxygen in the Acute Care Setting',
+      organization: 'American Association for Respiratory Care',
+      url: 'https://www.aarc.org/wp-content/uploads/2022/10/cpg-clinical-mangement-adult-o2-acute-settings.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022-01',
+      notes: 'Evidence-based adult acute-care oxygen guideline covering targets, monitoring, high-flow escalation and humidification. Its suggested target ranges are not copied as universal instructions; patient-specific prescription and local policy control.'
+    },
+    {
+      id: 'bts-oxygen-guideline-adults-2017',
+      title: 'British Thoracic Society Guideline for oxygen use in adults in healthcare and emergency settings',
+      organization: 'British Thoracic Society / BMJ Open Respiratory Research',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2017',
+      notes: 'UK adult oxygen guidance covering controlled oxygen, target ranges, device selection, monitoring and safety. Older guidance; reconcile with current jurisdictional policy and newer evidence.'
+    },
+    {
+      id: 'south-africa-respiratory-devices-appendix-vi-2026',
+      title: 'Appendix VI — Devices for Respiratory Conditions, review version 1.2',
+      organization: 'South African National Department of Health',
+      url: 'https://www.health.gov.za/wp-content/uploads/2026/10/Appendix-VI-Devices-for-Respiratory-Conditions-2025-9-Review-Version-1.2-29-September-2026.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-09-29',
+      notes: 'South African national device guidance for respiratory equipment, including nasal cannula and oxygen delivery. Jurisdiction-specific; device IFU and local prescription remain controlling.'
+    },
+    {
+      id: 'doctor-aliya-oxygen-therapy-b044-b045',
+      title: 'Oxygen Therapy — Nasal Cannula and Simple Mask Setup',
+      organization: 'DOCTOR ALIYA',
+      url: 'https://www.youtube.com/watch?v=fQBuETHDGBU',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-11',
+      notes: 'Independent adult device demonstration candidate covering both cannula and simple-mask segments. Review the cannula segment separately against the exact local prescription/device IFU; no reuse rights assumed.'
+    }
+  ],
+  videoCandidateId: 'doctor-aliya-oxygen-therapy-b044-b045',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult respiratory nurse/respiratory therapist and prescribing clinician review.',
+      'Confirm target saturation, flow/authorized titration, monitoring and escalation controls for each enabled jurisdiction/facility.',
+      'Confirm exact nasal cannula, flowmeter, cylinder and humidification device instructions.',
+      'Watch the full nasal-cannula segment and verify every setting against the selected local policy and device IFU; verify captions and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-045',
+  title: 'Administration of prescribed oxygen by adult simple face mask',
+  level: 'Basic',
+  category: 'Respiratory and basic diagnostics',
+  summary: 'Adult-focused setup and monitoring of prescribed oxygen via a standard simple face mask, with explicit manufacturer minimum-flow, target, authorization and fire-safety boundaries; locked pending clinical review.',
+  population: 'Adults aged 18 years and over prescribed supplemental oxygen by a standard simple face mask',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To deliver prescribed supplemental oxygen through a standard simple face mask using the correct device and manufacturer-approved operating conditions while monitoring patient response and preventing avoidable harm.',
+  indications: 'Use only when a valid prescription or authorized protocol specifies a standard simple face mask, target oxygen saturation range, flow and monitoring plan. Confirm the mask is appropriate for the patient and the prescribed flow meets the exact manufacturer minimum. This procedure excludes Venturi masks, non-rebreather/reservoir masks, aerosol masks, NIV and high-flow systems.',
+  equipment: [
+    'A valid oxygen prescription or authorized protocol specifying target saturation range, simple-mask device, prescribed flow and monitoring plan.',
+    'A compatible standard adult simple face mask with elastic strap, oxygen tubing and manufacturer instructions.',
+    'A functioning wall oxygen outlet or approved cylinder with compatible flowmeter/regulator.',
+    'Pulse oximeter and other monitoring equipment required by the patient’s plan and clinical condition.',
+    'Approved skin/pressure protection supplies and oxygen-in-use/fire-safety signage where required.',
+    'Hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Review the valid oxygen prescription or authorized protocol. Confirm patient identity, indication, target saturation range, device type, prescribed flow, monitoring frequency and escalation criteria. If the mask type or flow is unclear, clarify before routine setup; activate the emergency pathway if the patient is critically unwell.',
+    'Explain the mask and oxygen therapy, confirm consent and ask about claustrophobia, nausea, facial discomfort, skin sensitivity or difficulty tolerating a mask. Check the patient’s respiratory condition and saturation against the prescribed target without delaying urgent escalation.',
+    'Perform hand hygiene and apply task-appropriate PPE. Confirm the prescribed device is a standard simple face mask, not a Venturi, non-rebreather/reservoir, aerosol or other mask. Inspect the mask, tubing, elastic strap and connectors for damage, obstruction or contamination.',
+    'Read the exact manufacturer instructions and identify the minimum operating flow for that specific simple mask. Confirm the prescribed flow meets or exceeds the manufacturer minimum. If the order is below the device minimum or conflicts with the IFU, do not run the mask at an unsafe setting; seek an authorized alternative device/order and escalate as appropriate.',
+    'Connect the mask tubing to the approved oxygen source and flowmeter. Set the prescribed flow only when it meets the device IFU and authorized local protocol. Confirm oxygen is flowing and that tubing is not kinked, trapped or disconnected. Do not infer a universal simple-mask flow setting.',
+    'Position the mask over the patient’s nose and mouth with the vents unobstructed. Secure the strap comfortably and adjust for a stable fit without excessive pressure on the bridge of the nose, cheeks or ears. Do not cover the mask’s exhalation ports or modify the mask.',
+    'Check patient comfort, mask fit, oxygen source function and prescribed flow. Observe for air leaks, displacement, pressure areas, anxiety or inability to tolerate the interface. Provide reassurance and seek an authorized alternative if the patient cannot use the mask safely.',
+    'Recheck oxygen saturation, work of breathing, respiratory rate, mental status, comfort and response at the interval specified by the care plan and local policy. Compare saturation with the prescribed target; do not create a universal target or observation interval.',
+    'If saturation remains outside the prescribed target, the patient deteriorates, or the mask/source fails, escalate promptly through the local oxygen/respiratory pathway. Change the flow or interface only if authorized by the prescription or standing protocol; do not substitute a Venturi or reservoir mask without an appropriate order/protocol.',
+    'Check skin and pressure points around the nose, cheeks and ears during ongoing care. Apply approved pressure protection and maintain mask position without blocking vents. If the mask must be removed for eating, drinking or communication, follow the patient-specific oxygen plan and maintain appropriate monitoring/support.',
+    'Reinforce oxygen fire safety: no smoking, vaping, open flames or ignition sources near the patient or equipment; keep oils, grease and petroleum-based products away from oxygen equipment and follow approved cylinder storage/handling policy.',
+    'Document the prescription/target, exact mask type, manufacturer minimum-flow check, prescribed flow, oxygen source, saturation and patient response, monitoring, fit/skin findings, education, escalation and the person authorizing any change.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers a standard simple adult oxygen face mask only. It does not cover Venturi masks, non-rebreather/reservoir masks, aerosol masks, NIV, high-flow nasal oxygen or ventilator oxygen.',
+    'The prescribed flow must meet the exact mask manufacturer’s minimum operating flow. Do not use one generic minimum or reduce flow below the IFU requirement; clarify conflicting orders and use an authorized alternative.',
+    'Do not independently initiate, titrate, discontinue or select oxygen targets unless authorized by the current prescription, standing order and professional scope.',
+    'Target saturation ranges differ by clinical condition and risk of hypercapnic respiratory failure. Use the patient-specific prescribed target and local pathway; do not hard-code a universal target.',
+    'Do not cover or obstruct the mask’s exhalation ports. Do not modify the mask or use it as a substitute for a Venturi, reservoir or other specified device.',
+    'If the patient is unable to tolerate the mask, has severe distress, persistent hypoxaemia or deteriorates, escalate and obtain an authorized alternative device/support pathway rather than repeatedly adjusting the mask outside scope.',
+    'Check pressure areas at the bridge of the nose, cheeks and ears. Use approved skin protection and avoid excessive strap tension.',
+    'Oxygen supports combustion. Enforce no-smoking/no-flame precautions and keep oils, grease and ignition sources away from oxygen equipment. Secure cylinders and use approved regulators.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, local oxygen policy, exact mask IFU, fire-safety requirements, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'aarc-adult-oxygen-acute-care-2022',
+      title: 'AARC Clinical Practice Guideline: Management of Adult Patients With Oxygen in the Acute Care Setting',
+      organization: 'American Association for Respiratory Care',
+      url: 'https://www.aarc.org/wp-content/uploads/2022/10/cpg-clinical-mangement-adult-o2-acute-settings.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2022-01',
+      notes: 'Evidence-based adult acute-care oxygen guideline covering targets, monitoring, high-flow escalation and humidification. Its suggested target ranges are not copied as universal instructions; patient-specific prescription and local policy control.'
+    },
+    {
+      id: 'bts-oxygen-guideline-adults-2017',
+      title: 'British Thoracic Society Guideline for oxygen use in adults in healthcare and emergency settings',
+      organization: 'British Thoracic Society / BMJ Open Respiratory Research',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2017',
+      notes: 'UK adult oxygen guidance covering device selection, controlled oxygen, monitoring and safety. Older guidance; reconcile with current jurisdictional policy and newer evidence.'
+    },
+    {
+      id: 'south-africa-respiratory-devices-appendix-vi-2026',
+      title: 'Appendix VI — Devices for Respiratory Conditions, review version 1.2',
+      organization: 'South African National Department of Health',
+      url: 'https://www.health.gov.za/wp-content/uploads/2026/10/Appendix-VI-Devices-for-Respiratory-Conditions-2025-9-Review-Version-1.2-29-September-2026.pdf',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-09-29',
+      notes: 'South African national device guidance for respiratory equipment, including oxygen delivery devices. Jurisdiction-specific; device IFU and local prescription remain controlling.'
+    },
+    {
+      id: 'doctor-aliya-simple-mask-oxygen-b045',
+      title: 'Oxygen Therapy — Simple Face Mask Setup',
+      organization: 'DOCTOR ALIYA',
+      url: 'https://www.youtube.com/watch?v=fQBuETHDGBU',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-11',
+      notes: 'Independent adult simple-mask demonstration candidate. Review this segment separately, verify manufacturer minimum flow and all settings against local policy and exact device IFU; no reuse rights assumed.'
+    }
+  ],
+  videoCandidateId: 'doctor-aliya-simple-mask-oxygen-b045',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult respiratory nurse/respiratory therapist and prescribing clinician review.',
+      'Confirm the exact simple-mask manufacturer minimum-flow and prescribed-flow requirements for each device/facility.',
+      'Confirm target saturation, monitoring and escalation controls for each enabled jurisdiction/facility.',
+      'Watch the full simple-mask segment and verify every setting against the selected local policy and exact device IFU; verify captions and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
