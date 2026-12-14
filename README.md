@@ -27,7 +27,9 @@ UI foundation preview. Verified video publishers, reviewed procedure content, qu
 
 
 
-- Current content drafting milestone: B-046 adult prescribed nebulized-treatment procedure is being prepared as a non-publishable draft with device-/medicine-specific safeguards and an existing external video candidate awaiting full review. It is not part of the learner-publishable procedure collection.
+- Current content drafting milestone: B-046 adult prescribed nebulized-treatment and B-047 adult incentive-spirometry coaching are non-publishable drafts. Both remain outside the learner-publishable procedure collection pending qualified clinical review; associated practical-video candidates are not approved.
+
+- Current content drafting milestone: B-047 adult incentive-spirometry coaching has been added as a non-publishable draft. It explicitly avoids routine prophylactic claims and generic target/frequency instructions; clinical review and video screening remain outstanding.
 
 ## Governed content architecture
 - Procedure and quiz records are validated by the content schema in src/content/schema.js.

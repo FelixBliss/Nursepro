@@ -444,3 +444,27 @@ sourceRegistry.push(
 export const governedProcedures = [];
 export const governedQuestions = [];
 export const governedVideos = [];
+
+ 
+sourceRegistry.push(
+  {
+    id: 'statpearls-incentive-spirometry-2026',
+    title: 'Incentive Spirometer and Inspiratory Muscle Training',
+    organization: 'StatPearls Publishing / NCBI Bookshelf',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK572114/',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026-09-08',
+    verificationStatus: 'verified_reference',
+    notes: 'Current clinical overview of device types, technique, patient-specific goals, selected indications and cautions. Numerical targets and schedules are not adopted as universal instructions.'
+  },
+  {
+    id: 'aarc-nonpharmacologic-airway-clearance-guideline-2013',
+    title: 'AARC Clinical Practice Guideline: Effectiveness of Nonpharmacologic Airway Clearance Therapies in Hospitalized Patients',
+    organization: 'American Association for Respiratory Care',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24222709/',
+    accessedAt: '2026-12-14',
+    publicationDate: '2013',
+    verificationStatus: 'verified_reference',
+    notes: 'Guideline advises against routine prophylactic postoperative incentive spirometry and recommends early mobility/ambulation. Older guidance; reconcile with current specialty and local recommendations.'
+  }
+);

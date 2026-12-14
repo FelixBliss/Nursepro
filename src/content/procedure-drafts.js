@@ -112,3 +112,114 @@ export const procedureDrafts = [
     }
   }
 ];
+
+ 
+// B-047: adult incentive-spirometry coaching. Draft only; not learner-publishable.
+procedureDrafts.push({
+  id: 'B-047',
+  title: 'Teaching and assisting an adult to use an incentive spirometer',
+  level: 'Basic',
+  category: 'Respiratory and basic diagnostics',
+  summary: 'Adult-focused practical guide to coaching prescribed or clinically selected incentive-spirometry use as one component of an individualized pulmonary-care plan; locked pending clinical review.',
+  population: 'Adults who have been selected for incentive-spirometry coaching in an acute-care or postoperative setting',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To coach a patient to perform slow, sustained maximal inspirations using a visual-feedback device, supporting lung expansion and participation in an individualized respiratory-care plan.',
+  indications: 'Use when incentive spirometry has been selected by the responsible clinician or multidisciplinary team for an individual adult as part of a broader pulmonary-care or rehabilitation plan. It may be considered in selected postoperative patients or people with reduced mobility or impaired inspiratory effort. It must not be presented as a routine stand-alone intervention for every postoperative patient or as a substitute for mobilization, appropriate analgesia, directed coughing, positioning, physiotherapy or other indicated care.',
+  equipment: [
+    'A clean, intact incentive spirometer of the type selected for the patient (volume-oriented or flow-oriented), with its manufacturer instructions.',
+    'The manufacturer-approved mouthpiece and tubing, if supplied as separate components.',
+    'A chair or adjustable bed that allows the patient to sit upright or in the most appropriate supported position.',
+    'A pillow or folded towel for gentle incision splinting when appropriate and included in the care plan.',
+    'Monitoring equipment appropriate to the patient’s clinical condition and the prescribed respiratory-care plan.',
+    'Hand-hygiene supplies and any PPE required by standard or transmission-based precautions.'
+  ],
+  steps: [
+    'Confirm that incentive spirometry is part of the patient’s current individualized care plan and clarify the device type, prescribed/individualized target, frequency, supervision level and any related breathing, coughing or mobility activities. Do not create a universal target or schedule.',
+    'Identify the patient using the required identifiers, explain the purpose and demonstrate the device. Confirm that the patient can understand and physically use the mouthpiece; arrange an appropriate communication aid, interpreter or supervised alternative teaching approach when needed.',
+    'Check the patient’s current comfort and ability to participate. Address pain relief, nausea, fatigue, positioning or other barriers through the care plan before coaching. Seek clinical review before proceeding when there is active or suspected pneumothorax, unexplained haemoptysis, severe uncontrolled pain, significant cognitive/neuromuscular limitation or another condition identified in the device guidance or local protocol.',
+    'Perform hand hygiene and inspect the spirometer, mouthpiece and tubing for cleanliness, damage, correct assembly and single-patient allocation or approved reprocessing status. Follow the manufacturer’s instructions for the exact device.',
+    'Position the patient upright or as upright as clinically tolerated, with the head and trunk supported and shoulders relaxed. If appropriate, help the patient support a surgical incision with a pillow during coughing; do not apply pressure that compromises the wound or causes pain.',
+    'Hold the spirometer upright and explain the visual indicator and individualized target. For a volume-oriented device, show how the piston/marker responds to inhaled volume; for a flow-oriented device, explain the flow indicator and the need to follow the device-specific coaching method. Do not treat markings or targets as interchangeable between device types.',
+    'Ask the patient to exhale normally away from the mouthpiece, seal their lips firmly around the mouthpiece, then breathe in slowly and steadily through the device. Coach them to maintain the indicator within the device’s intended range and work toward their individualized target without a sudden forceful gasp. Follow the device instructions and prescribed technique.',
+    'At the end of the comfortable maximal inspiration, ask the patient to hold the breath briefly if able and as directed by the device or care plan, then remove the mouthpiece and exhale gently. Allow normal relaxed breathing between efforts; pause if the patient becomes dizzy, breathless, distressed or fatigued.',
+    'Repeat only for the number of efforts and at the frequency specified in the individualized plan, allowing rest between efforts. Encourage effective coughing or huffing after the exercise only when included in the care plan and clinically appropriate; reinforce deep breathing, repositioning and early mobilization as separately prescribed.',
+    'Observe the patient’s technique, tolerance, respiratory effort and relevant observations during coaching. Stop and seek clinical review for new or worsening breathlessness, chest pain, desaturation, haemoptysis, marked dizziness, distress or other deterioration. Do not encourage the patient to chase a higher number at the expense of safe technique.',
+    'Reinforce the patient’s own demonstrated technique and ask for a return demonstration. Correct errors using the device instructions, agree how the patient will request help, and hand over the individualized target and plan to the care team.',
+    'Clean, disinfect, dry and store reusable components exactly as the manufacturer and local infection-prevention policy require. Do not share mouthpieces or reprocess components labelled single-use.',
+    'Document the indication/care-plan reference, device type, individualized target and prescribed schedule, teaching and return-demonstration outcome, patient participation, tolerance, relevant response/observations, barriers, escalation and any deviation from the plan.'
+  ],
+  safetyPrecautions: [
+    'This draft covers adult coaching with a conventional incentive spirometer. It does not cover paediatric use, inspiratory muscle-training threshold devices, positive-expiratory-pressure devices, airway-clearance devices, ventilator exercises or a substitute respiratory-therapy assessment.',
+    'Do not initiate routine prophylactic incentive spirometry for every postoperative patient. Evidence and recommendations are mixed; use only when selected for the individual patient and integrate it with the wider pulmonary-care plan.',
+    'Do not use incentive spirometry as the sole strategy to prevent or treat pulmonary complications. Follow the patient’s prescribed plan for analgesia, positioning, directed coughing, mobilization and physiotherapy.',
+    'Targets, repetitions, frequency, breath-hold instructions and progression must be individualized and reconciled with the exact device instructions and local policy. Do not copy numerical targets or schedules from another institution or generic online video.',
+    'Use caution and obtain appropriate clinical review where pneumothorax, unexplained haemoptysis, bullous emphysema, severe pain, altered cognition, neuromuscular weakness or inability to cooperate may affect safety or effectiveness.',
+    'Stop the exercise if the patient develops chest pain, worsening dyspnoea, dizziness, desaturation, distress or other deterioration; provide appropriate immediate support and escalate through the local pathway.',
+    'A low or unchanged device reading is not a diagnosis and must not delay escalation of clinical deterioration. Do not interpret the device as a diagnostic spirometry test.',
+    'This is an educational draft, not authorization to practise independently. Current local scope, competency, clinical plan, manufacturer instructions and qualified review take precedence.'
+  ],
+  sources: [
+    {
+      id: 'statpearls-incentive-spirometry-2026',
+      title: 'Incentive Spirometer and Inspiratory Muscle Training',
+      organization: 'StatPearls Publishing / NCBI Bookshelf',
+      url: 'https://www.ncbi.nlm.nih.gov/books/NBK572114/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2026-09-08',
+      notes: 'Current clinical overview of device types, technique, patient-specific goals, selected indications, cautions and multimodal postoperative care. It describes a common technique and schedules; Nursepro intentionally does not universalize its numerical target, repetitions or frequency.'
+    },
+    {
+      id: 'aarc-nonpharmacologic-airway-clearance-guideline-2013',
+      title: 'AARC Clinical Practice Guideline: Effectiveness of Nonpharmacologic Airway Clearance Therapies in Hospitalized Patients',
+      organization: 'American Association for Respiratory Care',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/24222709/',
+      accessedAt: '2026-12-14',
+      publicationDate: '2013',
+      notes: 'Guideline states incentive spirometry is not recommended for routine prophylactic use in postoperative patients and recommends early mobility/ambulation. Older guidance; reconcile with current local and specialty guidance and the patient-specific plan. Included to prevent overstating routine benefit.'
+    },
+    {
+      id: 'openstax-respiratory-system-incentive-spirometry-2023',
+      title: '18.1 Respiratory System — Incentive Spirometer Patient Education',
+      organization: 'OpenStax / Rice University',
+      url: 'https://openstax.org/books/clinical-nursing-skills/pages/18-1-respiratory-system',
+      accessedAt: '2026-12-14',
+      publicationDate: '2023',
+      notes: 'Nursing education reference for nurse demonstration, patient return demonstration, individualized goals and adaptation of teaching. Educational content; confirm all details against current device instructions and local practice.'
+    },
+    {
+      id: 'registerednurserern-incentive-spirometry-video-2016',
+      title: 'Incentive Spirometry (Spirometer) Demonstration Instruction | Incentive Spirometer Procedure',
+      organization: 'RegisteredNurseRN',
+      url: 'https://www.youtube.com/watch?v=pZxq6oroGhk',
+      accessedAt: '2026-12-14',
+      publicationDate: '2016-10-18',
+      notes: 'Existing practical video candidate. Full footage, device type, coaching method, target-setting, patient response, captions and rights require editorial/clinical review; external link only.'
+    },
+    {
+      id: 'archer-review-incentive-spirometry-video-2025',
+      title: 'Nursing Clinical Skill: Incentive Spirometer',
+      organization: 'Archer Review',
+      url: 'https://www.youtube.com/watch?v=VhgSgXAdGzk',
+      accessedAt: '2026-12-14',
+      publicationDate: '2025-02-07',
+      notes: 'Existing nursing-skills video candidate focused on postoperative or bed-rest use. Full footage, exact device, patient-specific targets, monitoring, captions and rights require review; external link only.'
+    }
+  ],
+  videoCandidateId: 'registerednurserern-incentive-spirometry-b047',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult respiratory or perioperative nursing/respiratory-therapy clinical review.',
+      'Reconcile the mixed evidence and the 2013 AARC recommendation against routine prophylactic use with current specialty/local guidance.',
+      'Confirm device-type-specific coaching and patient-specific target-setting instructions.',
+      'Watch both candidate videos in full; verify clinical applicability, captions and any reuse/embedding rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
