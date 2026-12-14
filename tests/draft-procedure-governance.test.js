@@ -550,7 +550,7 @@ test('B-042 and B-043 remain locked and require local adult inpatient falls path
     assert.equal(draft.review.status, 'draft');
     assert.equal(draft.availability.status, 'unavailable');
     assert.equal(draft.availability.facilityRequired, true);
-    assert.deepEqual(draft.videoCandidateIds, id === 'B-042' ? ['cec-post-fall-management-adult-b042'] : []);
+    assert.deepEqual(draft.videoCandidateIds, id === 'B-042' ? ['cec-post-fall-management-adult-b042'] : ['ahrq-fall-tips-care-planning-b043']);
     assert.ok(draft.unresolvedConflicts.some(item => item.blocksPublication));
     assert.ok(!Object.hasOwn(draft, 'steps'));
     for (const claim of draft.evidenceClaims) {
@@ -566,7 +566,7 @@ test('B-042 and B-043 incorporate current international inpatient falls guidance
     'B-042': ['nice-ng249-falls-2025', 'wa-health-post-fall-multidisciplinary-guidelines-2023', 'cec-post-fall-adult-assessment-2025', 'rcp-post-fall-medical-examination-2025'],
     'B-043': ['australia-hospital-falls-guidelines-2025', 'ontario-health-falls-adults-quality-standard-2026', 'nice-ng249-falls-2025']
   };
-  const expectedVideos = { 'B-042': ['cec-post-fall-management-adult-b042'], 'B-043': [] };
+  const expectedVideos = { 'B-042': ['cec-post-fall-management-adult-b042'], 'B-043': ['ahrq-fall-tips-care-planning-b043'] };
   for (const [id, requiredSources] of Object.entries(expected)) {
     const draft = getDraftProcedure(id);
     const mappedSources = new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds));
