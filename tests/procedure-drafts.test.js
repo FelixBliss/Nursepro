@@ -822,3 +822,92 @@ test('B-060 maps to the restricted official AHA provider video candidate pending
   assert.match(candidate.url, /^https:\/\//);
   assert.equal(candidate.embedUrl, undefined);
 });
+
+ 
+test('B-044 exists as an adult-focused prescribed nasal-cannula oxygen draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-044');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 5);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-044 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-044');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-044'), false);
+});
+
+test('B-044 requires a prescription/authorized titration plan and excludes high-flow nasal oxygen', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-044');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /do not infer a flow/);
+  assert.match(text, /do not hard-code a universal target/);
+  assert.match(text, /high-flow nasal oxygen/);
+  assert.match(text, /oxygen supports combustion/);
+  assert.match(text, /humidification/);
+});
+
+test('B-044 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-044');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-044 maps to its existing external nasal-cannula candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-044');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-044');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});
+
+test('B-045 exists as an adult-focused prescribed simple-mask oxygen draft', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-045');
+  assert.ok(item);
+  assert.equal(item.level, 'Basic');
+  assert.match(item.population, /Adults aged 18 years and over/);
+  assert.ok(item.purpose);
+  assert.ok(item.indications);
+  assert.ok(item.equipment.length >= 5);
+  assert.ok(item.steps.length >= 10);
+  assert.ok(item.safetyPrecautions.length >= 8);
+});
+
+test('B-045 remains locked and outside learner-publishable procedures', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-045');
+  assert.equal(item.reviewStatus, 'draft');
+  assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+  assert.equal(item.review.status, 'draft');
+  assert.equal(governedProcedures.some(procedure => procedure.id === 'B-045'), false);
+});
+
+test('B-045 checks the exact manufacturer minimum flow and excludes other mask types', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-045');
+  const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /manufacturer minimum/);
+  assert.match(text, /do not infer a universal simple-mask flow setting/);
+  assert.match(text, /do not cover or obstruct the mask’s exhalation ports/);
+  assert.match(text, /venturi masks/);
+  assert.match(text, /non-rebreather/);
+});
+
+test('B-045 draft satisfies the shared procedure content schema without approval', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-045');
+  assert.deepEqual(validateProcedure(item), []);
+});
+
+test('B-045 maps to its existing external simple-mask candidate pending review', () => {
+  const item = procedureDrafts.find(procedure => procedure.id === 'B-045');
+  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  assert.ok(candidate);
+  assert.equal(candidate.procedureId, 'B-045');
+  assert.match(candidate.url, /^https:\/\//);
+  assert.equal(candidate.embedUrl, undefined);
+});

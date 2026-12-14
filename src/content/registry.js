@@ -702,3 +702,37 @@ sourceRegistry.push(
     notes: 'Official instructor/course video resource. Restricted access; general learner playback and commercial reuse rights are not established.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'aarc-adult-oxygen-acute-care-2022',
+    title: 'AARC Clinical Practice Guideline: Management of Adult Patients With Oxygen in the Acute Care Setting',
+    organization: 'American Association for Respiratory Care',
+    url: 'https://www.aarc.org/wp-content/uploads/2022/10/cpg-clinical-mangement-adult-o2-acute-settings.pdf',
+    accessedAt: '2026-12-14',
+    publicationDate: '2022-01',
+    verificationStatus: 'verified_reference',
+    notes: 'Evidence-based adult acute-care oxygen guideline covering targets, monitoring, high-flow escalation and humidification. Patient-specific prescription and local policy control.'
+  },
+  {
+    id: 'doctor-aliya-oxygen-therapy-b044-b045',
+    title: 'Oxygen Therapy — Nasal Cannula and Simple Mask Setup',
+    organization: 'DOCTOR ALIYA',
+    url: 'https://www.youtube.com/watch?v=fQBuETHDGBU',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026-11',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Independent adult device demonstration candidate covering nasal cannula and simple-mask segments. Each segment requires separate clinical review; no reuse rights assumed.'
+  },
+  {
+    id: 'doctor-aliya-simple-mask-oxygen-b045',
+    title: 'Oxygen Therapy — Simple Face Mask Setup',
+    organization: 'DOCTOR ALIYA',
+    url: 'https://www.youtube.com/watch?v=fQBuETHDGBU',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026-11',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Independent adult simple-mask demonstration candidate. Review exact manufacturer minimum flow, device and local policy; no reuse rights assumed.'
+  }
+);
