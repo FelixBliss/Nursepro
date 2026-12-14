@@ -578,3 +578,15 @@ sourceRegistry.push({
   verificationStatus: 'candidate_video_metadata_verified',
   notes: 'Practical demonstration candidate with device preparation, measurement and recording. Full clinical applicability, device match, captions and rights require review; local action plan controls interpretation.'
 });
+
+ 
+sourceRegistry.push({
+  id: 'registerednurserern-medication-administration-b051',
+  title: 'Medication Administration — Oral Medication Skills Demonstration',
+  organization: 'RegisteredNurseRN',
+  url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+  accessedAt: '2026-12-14',
+  publicationDate: '2026',
+  verificationStatus: 'candidate_video_metadata_verified',
+  notes: 'Compilation includes oral liquid and general medication-safety segments. Exact adult oral segment, product examples, captions/accessibility and rights require review; not a substitute for local policy.'
+});
