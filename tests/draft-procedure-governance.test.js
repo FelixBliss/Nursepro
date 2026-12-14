@@ -981,3 +981,36 @@ test('B-040 non-wheeled walking-frame draft is practical, device-specific and re
   assert.equal(video.status, 'editorial_review_required');
   assert.equal(governedProcedures.some(item => item.id === 'B-040'), false);
 });
+
+
+test('B-041 prescribed crutch-use draft is practical, weight-bearing-specific and remains locked', () => {
+  const draft = getDraftProcedure('B-041');
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(draft);
+  assert.equal(draft.review.status, 'draft');
+  assert.equal(draft.availability.status, 'unavailable');
+  assert.equal(draft.availability.facilityRequired, true);
+  assert.ok(!Object.hasOwn(draft, 'steps'));
+  assert.ok(Array.isArray(draft.workingDraft.steps) && draft.workingDraft.steps.length >= 15);
+  assert.deepEqual(draft.proposedSections, ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video']);
+  assert.match(draft.workingDraft.steps.join(' '), /weight-bearing status/i);
+  assert.match(draft.workingDraft.steps.join(' '), /do not allow the patient to pull on crutches to rise/i);
+  assert.match(draft.workingDraft.steps.join(' '), /axillary pads as weight-bearing surfaces/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /never support body weight through the axillae/i);
+  assert.match(draft.workingDraft.safetyPrecautions.join(' '), /stair sequence/i);
+  assert.ok(draft.unresolvedConflicts.length >= 3);
+  assert.ok(draft.unresolvedConflicts.every(item => item.blocksPublication));
+  for (const claim of draft.evidenceClaims) {
+    assert.ok(claim.sourceIds.length > 0);
+    for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-041 missing source: ${id}`);
+  }
+  assert.deepEqual(draft.videoCandidateIds, ['openrn-crutches-gait-b041', 'nhs-crutches-video-b041']);
+  for (const id of draft.videoCandidateIds) {
+    const video = candidates.get(id);
+    assert.ok(video);
+    assert.equal(video.procedureId, 'B-041');
+    assert.equal(video.status, 'editorial_review_required');
+  }
+  assert.equal(governedProcedures.some(item => item.id === 'B-041'), false);
+});
