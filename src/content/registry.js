@@ -637,3 +637,25 @@ sourceRegistry.push(
     notes: 'Existing adult IM injection video candidate. Full site/needle/volume/aspiration technique, patient applicability, captions and rights require clinical review.'
   }
 );
+
+ 
+sourceRegistry.push(
+  {
+    id: 'cec-adult-venepuncture-b057',
+    title: 'Adult Venepuncture — Competency Learning and Video Demonstration',
+    organization: 'Northern Ireland Clinical Education Centre',
+    url: 'https://ceceducation.hscni.net/Course/Details/3615',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Adult professional course includes a video demonstration and subsequent supervised practice. Confirm current access, exact competency content, local laboratory requirements and reuse/accessibility terms.'
+  },
+  {
+    id: 'openrn-piv-removal-b059',
+    title: 'Peripheral IV Removal — Clinical Nursing Skills Reference',
+    organization: 'Open RN / NCBI Bookshelf',
+    url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK594499/',
+    accessedAt: '2026-12-14',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Open RN reference includes a peripheral IV removal checklist and a linked instructor demonstration. Verify exact video, local ANTT/removal policy and rights before learner use.'
+  }
+);
