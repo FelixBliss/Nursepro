@@ -3012,6 +3012,24 @@ procedureDrafts.push({
     'Do not independently diagnose the cause of reduced consciousness or change sedation/analgesic medication under this procedure.',
     'This is an educational draft, not authorization to practise independently. Current facility neurological observation chart, professional scope and qualified clinical approval take precedence.'
   ],
+  sources: [
+    {
+      id: 'glasgow-coma-scale-assessment-aid',
+      title: 'Glasgow Coma Scale: Do it this way — Assessment Aid',
+      organization: 'Institute of Neurological Sciences, NHS Greater Glasgow and Clyde / Glasgow Coma Scale',
+      url: 'https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf',
+      accessedAt: '2026-12-10',
+      notes: 'Official structured GCS aid covering confounders, observation, stimulation, eye/verbal/motor components and non-testable responses. Use only where the facility adopts GCS.'
+    },
+    {
+      id: 'ncbi-glasgow-coma-scale',
+      title: 'Glasgow Coma Scale',
+      organization: 'NCBI Bookshelf / StatPearls',
+      url: 'https://ncbi.nlm.nih.gov/books/NBK513298/',
+      accessedAt: '2026-12-10',
+      notes: 'Supporting reference for component-based GCS assessment and recording; a total score should not conceal an untestable component. Not a local escalation protocol.'
+    }
+  ],
   videoCandidateId: 'glasgow-coma-scale-assessment-b014',
   videoStatus: 'candidate_only_if_facility_adopts_gcs_other_tools_require_separate_demo',
   review: {
