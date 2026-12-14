@@ -26,7 +26,7 @@ Unreviewed procedure steps and quiz answers are not published. Clinical content 
 UI foundation preview. Verified video publishers, reviewed procedure content, question banks, quiz scoring/progress, AI retrieval backend and Android packaging are not yet integrated.
 
 
-## Governed content architecture
+\n- Current content drafting milestone: B-046 adult prescribed nebulized-treatment procedure is being prepared as a non-publishable draft with device-/medicine-specific safeguards and an existing external video candidate awaiting full review. It is not part of the learner-publishable procedure collection.\n\n## Governed content architecture
 - Procedure and quiz records are validated by the content schema in src/content/schema.js.
 - The source registry in src/content/registry.js separates research leads from publishable content.
 - User-supplied references are marked pending or not approved; they are not evidence of clinical approval.
