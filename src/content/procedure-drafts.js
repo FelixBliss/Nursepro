@@ -3227,3 +3227,275 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-019: focused adult peripheral oedema assessment; no diagnosis or universal grading scale.
+procedureDrafts.push({
+  id: 'B-019',
+  title: 'Adult peripheral oedema assessment and documentation',
+  level: 'Basic',
+  category: 'Adult physiological observations',
+  summary: 'Adult-focused bedside assessment of peripheral swelling, distribution, associated symptoms and locally adopted grading/measurement methods; locked pending clinical review.',
+  population: 'Adults aged 18 years and over with suspected or observed peripheral swelling',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To assess and document the location, distribution and observable characteristics of adult peripheral oedema and identify changes or associated symptoms requiring clinical review.',
+  indications: 'Use when peripheral swelling is reported, observed during routine care or included in the patient’s assessment plan. The procedure supports nursing observation and communication only; it does not diagnose the cause, assign an unapproved grade or determine treatment.',
+  equipment: [
+    'The facility-approved adult assessment chart and any locally adopted oedema grading/measurement method.',
+    'A tape measure only when the local assessment pathway specifies a defined anatomical landmark and measurement method.',
+    'A watch or observation chart for recording associated symptoms and changes over time.',
+    'Hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Identify the patient using the required identifiers. Explain the assessment and obtain consent. Ask when the swelling began, whether it is new or recurrent, whether one or both limbs are affected, how it has changed and whether the patient has pain, tightness, heaviness or functional difficulty.',
+    'Ask about associated symptoms and relevant history within your role, including breathlessness, chest discomfort, recent immobility, injury, surgery, known vascular/cardiac/renal conditions, medication changes and previous swelling. Do not attempt to diagnose the cause from the history alone.',
+    'Perform hand hygiene and apply PPE required by the patient’s precautions. Position and expose the area sufficiently while preserving dignity, warmth and privacy.',
+    'Inspect the affected area and compare with the opposite side where clinically appropriate. Note distribution, symmetry, extent, skin colour, temperature, integrity, redness, wounds, leakage, visible venous changes and any obvious deformity.',
+    'Palpate gently where appropriate and within scope to assess tissue warmth, tenderness and whether swelling leaves an indentation. Avoid forceful pressure over painful, injured, fragile or compromised skin.',
+    'Use a pitting or non-pitting classification only if the facility has adopted a specific method and grading scale. Apply the exact local method consistently and document the scale used; do not substitute a remembered grade or assume one universal scale.',
+    'Measure limb circumference only when the care plan or local pathway requires it. Use the approved anatomical landmark, position, tape tension and recording method, and record the exact site so that later measurements can be compared reliably.',
+    'Assess associated peripheral findings within your competence and the local chart, such as skin temperature/colour, capillary refill, peripheral pulses, sensation, movement and pain. Do not perform advanced vascular tests or interpret findings outside your scope.',
+    'Compare the findings with the patient’s baseline and previous documentation. Escalate new unilateral swelling with pain, warmth or redness, rapidly increasing swelling, severe tenderness, a cool/pale limb, new sensory or movement change, or swelling associated with chest pain or acute breathlessness through the urgent local pathway.',
+    'Document the site and side, onset/history, distribution, skin findings, tenderness, locally adopted pitting grade or measurement if used, associated symptoms, date/time, comparison with baseline, people notified and actions taken.',
+    'Explain any agreed monitoring or follow-up to the patient and communicate the findings to the responsible clinician. Reassess only at the interval specified by the authorized care plan and local policy.'
+  ],
+  safetyPrecautions: [
+    'Peripheral oedema is a clinical sign with multiple possible causes. Do not diagnose deep-vein thrombosis, heart failure, renal disease or another cause from swelling alone.',
+    'Do not use an unapproved pitting scale, numeric grade, circumference threshold or reassessment interval. Use the exact locally adopted method and record it.',
+    'New unilateral swelling with pain, warmth or redness may require urgent clinical assessment. Acute breathlessness or chest pain requires emergency escalation; do not delay for a detailed limb measurement.',
+    'Avoid forceful palpation or compression over painful, injured, fragile or compromised tissue. Do not massage the limb as part of this assessment.',
+    'Consider environmental temperature, skin integrity, patient positioning and other factors that may affect the findings. Compare sides and trends when appropriate.',
+    'This is an educational draft, not authorization to practise independently. Current local assessment chart, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'aafp-peripheral-edema-evaluation-2022',
+      title: 'Peripheral Edema: Evaluation and Management in Primary Care',
+      organization: 'American Family Physician',
+      url: 'https://www.aafp.org/afp/2022/1100/peripheral-edema',
+      accessedAt: '2026-12-11',
+      publicationDate: '2022-11',
+      notes: 'Clinical review emphasizes onset, laterality and location; acute unilateral oedema may require urgent diagnostic evaluation. Not a nursing procedure or local escalation policy.'
+    },
+    {
+      id: 'medbridge-lower-extremity-edema-assessment-video',
+      title: 'Lower Extremity Peripheral Edema Assessment',
+      organization: 'Medbridge',
+      url: 'https://www.medbridge.com/educate/courses/lower-extremity-peripheral-edema-assessment-amanda-fay',
+      accessedAt: '2026-12-11',
+      notes: 'Subscription course includes practical video demonstration and RN/PhD review. Commercial access/reuse rights are not established; confirm licence and local documentation scale.'
+    }
+  ],
+  videoCandidateId: 'geekymedics-peripheral-edema-b019',
+  additionalVideoCandidateIds: ['medbridge-peripheral-edema-b019'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator and medical/vascular reviewer approval of the assessment domains and urgent escalation boundaries.',
+      'Confirm whether each facility adopts a pitting scale, measurement landmarks or other formal documentation method.',
+      'Watch both video candidates in full; confirm adult relevance, grading terminology, accessibility and reuse rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-026',
+  title: 'Collection of an adult midstream urine specimen',
+  level: 'Basic',
+  category: 'Specimen collection and diagnostics',
+  summary: 'Adult-focused midstream urine specimen collection with test/laboratory verification, privacy, contamination prevention, bedside labelling and assay-specific transport; locked pending clinical review.',
+  population: 'Adults aged 18 years and over who can provide a midstream urine specimen, independently or with authorized assistance',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain a correctly identified, minimally contaminated midstream urine specimen for the exact laboratory test requested.',
+  indications: 'Use when a clinician or approved pathway requests a midstream urine specimen and the patient can provide one or receive authorized assistance. Confirm the exact assay and receiving laboratory instructions before collection. This procedure excludes catheter specimens, suprapubic aspiration, urine bag sampling, diagnostic interpretation and antimicrobial decisions.',
+  equipment: [
+    'The exact laboratory-approved sterile urine container or preservative container required for the requested test.',
+    'The valid laboratory request and current receiving-laboratory collection instructions.',
+    'Patient-identification labels and approved leak-proof specimen transport bag.',
+    'Patient-facing collection instructions appropriate to the patient’s anatomy, mobility, language and privacy needs.',
+    'Hand-hygiene supplies and gloves/PPE when staff assist with collection or contact body fluids.'
+  ],
+  steps: [
+    'Confirm the requested test and receiving laboratory. Check the exact container, any preservative, patient preparation, collection instructions, minimum fill requirement, storage and transport conditions. Do not use a generic urine container or collection leaflet if the laboratory specifies another system.',
+    'Identify the patient using the required identifiers and match the request. Explain the purpose and process, obtain consent and provide privacy. Ask whether the patient can collect independently or requires authorized assistance.',
+    'Provide the correct labelled or ready-to-label container and the anatomy-appropriate instructions supplied by the receiving laboratory. Use respectful, inclusive language and do not assume anatomy from gender identity or appearance.',
+    'Explain the clean-catch/midstream method using the exact laboratory instructions. Cleansing products and preparation wording differ between laboratories; do not add antiseptic or cleansing steps unless the receiving laboratory specifically directs them.',
+    'Perform hand hygiene. If assisting with collection or handling urine, apply gloves and any additional PPE required by the patient’s precautions. Keep the inside of the container and lid sterile; do not touch the inner surfaces.',
+    'Ask the patient to begin passing urine into the toilet or approved receptacle, then collect the midstream portion directly into the container without interrupting the flow if the local method specifies this. Avoid contact between the container and skin, clothing or toilet surfaces.',
+    'Close the container securely immediately after collection. Do not transfer urine between containers or add water/preservative unless the exact laboratory kit and instructions require it.',
+    'Label the specimen at the bedside immediately after collection using the required identifiers, specimen type, collection date/time and collector details. Verify the label against the patient and request before leaving.',
+    'Place the specimen in the approved leak-proof transport bag and keep paperwork separate as required. Send promptly under the receiving laboratory’s exact time, temperature and transport requirements; do not assume a universal interval or refrigeration rule.',
+    'If the patient cannot provide a specimen, the sample is contaminated, or assistance requires a different collection method, stop and contact the responsible clinician/laboratory for an authorized alternative. Do not catheterize or obtain a catheter specimen under this procedure.',
+    'Perform hand hygiene, dispose of used materials safely and document the test requested, collection method, date/time, patient tolerance, any difficulty/deviation, label verification and dispatch/transport details.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers adult midstream urine collection only. It does not cover catheter urine, suprapubic aspiration, urine drainage-bag sampling, infant/paediatric collection or diagnostic interpretation.',
+    'The requested assay and receiving laboratory determine container, preservative, preparation, volume, storage and transport. Do not publish universal collection quantities or transport intervals.',
+    'Cleansing products and clean-catch instructions vary. Follow the exact receiving-laboratory instructions; do not add antiseptic or other products by assumption.',
+    'Do not touch the inner container or lid, allow the container to contact skin/toilet surfaces, or transfer a specimen between containers unless the laboratory procedure explicitly requires it.',
+    'Label at the bedside and maintain specimen identity through packaging and dispatch. Unlabelled or contaminated specimens may be rejected or lead to diagnostic error.',
+    'Respect privacy, consent, mobility limitations, disability, language and the patient’s anatomy. Use authorized assistance or a separate approved collection pathway if independent collection is not possible.',
+    'This is an educational draft, not authorization to practise independently. Current laboratory SOP, national infection-prevention guidance, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-afro-ipc-guideline-urine-stool-collection-2023',
+      title: 'Infection Prevention and Control Guideline, Third Edition — specimen collection appendices',
+      organization: 'WHO Regional Office for Africa',
+      url: 'https://www.afro.who.int/sites/default/files/2024-03/IPC%20Guideline%203rd%20edition_final_31%20Oct%202023.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2023',
+      notes: 'WHO AFRO regional IPC reference includes urine and faecal specimen collection SOP appendices. Confirm national adoption and current receiving-laboratory requirements.'
+    },
+    {
+      id: 'idsa-asm-microbiology-laboratory-utilization-2024',
+      title: 'Guide to Utilization of the Microbiology Laboratory for Diagnosis of Infectious Diseases: 2024 Update',
+      organization: 'Infectious Diseases Society of America / American Society for Microbiology',
+      url: 'https://academic.oup.com/cid/advance-article/doi/10.1093/cid/ciae104/7619499',
+      accessedAt: '2026-12-11',
+      publicationDate: '2024',
+      notes: 'Laboratory-utilization guidance discusses urine collection methods, cleansing evidence, transport media and processing delay. Test-specific laboratory workflow remains controlling.'
+    },
+    {
+      id: 'uksha-uti-urine-sampling-quick-reference',
+      title: 'Diagnosis of urinary tract infections: quick reference tools for primary care',
+      organization: 'UK Health Security Agency',
+      url: 'https://www.gov.uk/government/publications/urinary-tract-infection-diagnosis/diagnosis-of-urinary-tract-infections-quick-reference-tools-for-primary-care',
+      accessedAt: '2026-12-11',
+      notes: 'UK guidance includes adult midstream urine sampling and distinguishes catheter and other collection methods. UK-specific; reconcile with the receiving laboratory SOP.'
+    },
+    {
+      id: 'atu-clinic-sop-specimen-collection-2024',
+      title: 'Standard Operating Procedures Manual — Clinic',
+      organization: 'Accra Technical University',
+      url: 'https://atu.edu.gh/wp-content/uploads/2024/08/SOP-Manual-ATU-Clinic-Policy.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2024 hosted manual',
+      notes: 'Ghanaian institutional clinic comparator for urine and stool specimen collection. Not national MOH/GHS policy; confirm current version and laboratory acceptance.'
+    }
+  ],
+  videoStatus: 'patient_instruction_only_nurse_assisted_practical_video_not_approved',
+  supplementaryVideoCandidateIds: ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator, microbiology/laboratory professional and infection-prevention review.',
+      'Confirm the exact urine assay, container, preservative, cleaning instructions, fill requirements, transport and rejection criteria for each enabled laboratory.',
+      'Confirm the nurse-assisted collection method for dependent, disabled or mobility-limited adults.',
+      'Review both patient-facing/laboratory-specific video candidates; do not map them as nurse competency demonstrations unless the complete role and technique are verified.',
+      'Produce an original nurse-assisted practical demonstration if the app intends to teach dependent collection.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-027',
+  title: 'Collection of an adult stool specimen for laboratory testing',
+  level: 'Basic',
+  category: 'Specimen collection and diagnostics',
+  summary: 'Adult-focused collection of a stool specimen using the correct assay-specific container, contamination prevention, bedside labelling and laboratory transport; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring a stool specimen for an authorized laboratory test',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To obtain a correctly identified stool specimen for the requested laboratory test while preventing contamination and maintaining the required specimen integrity.',
+  indications: 'Use when a clinician or approved pathway requests a stool specimen and the patient can provide one independently or with authorized assistance. Confirm the exact test and receiving-laboratory requirements before collection. This procedure excludes rectal examination, rectal swab, manual evacuation, interpretation and treatment.',
+  equipment: [
+    'The exact laboratory-approved stool container, collection kit or preservative system for the requested assay.',
+    'The valid laboratory request and current receiving-laboratory collection instructions.',
+    'A clean, dry collection receptacle/commode pan or approved stool collection device that prevents contact with toilet water.',
+    'Disposable gloves and additional PPE required by the patient’s precautions, including enteric/contact precautions when indicated.',
+    'Patient-identification labels, leak-proof specimen transport bag and approved waste containers.',
+    'Hand-hygiene supplies and cleaning/disinfection products for the collection area.'
+  ],
+  steps: [
+    'Confirm the requested assay and receiving laboratory. Check the exact container/kit, preservative, required specimen amount, number of samples, patient preparation, storage, transport and rejection criteria. Do not use one generic container or quantity for all stool tests.',
+    'Identify the patient using the required identifiers and match the request. Explain the collection method, obtain consent and provide privacy. Determine whether the patient can collect independently or requires authorized assistance.',
+    'Assess the infection-prevention requirements. If infectious diarrhoea or another enteric pathogen is suspected, follow the local contact/enteric precautions and waste/environmental cleaning pathway before providing the collection equipment.',
+    'Perform hand hygiene and apply gloves and any additional PPE required by the patient’s precautions. Provide a clean, dry receptacle or approved collection device and explain how to prevent the specimen from contacting toilet water, urine, cleaning agents or other contaminants.',
+    'Ask the patient to pass stool into the clean receptacle/device rather than directly into toilet water. If the patient uses a bedpan or commode, ensure it is clean, dry and prepared according to the facility procedure.',
+    'Using the approved scoop or transfer device, place the amount specified by the receiving laboratory into the correct container. Avoid touching the inside of the container or lid and do not overfill a container that contains preservative.',
+    'If the laboratory kit contains preservative or transport medium, follow the exact manufacturer/laboratory instructions for the required ratio and mixing. Do not add water, saline or another substance unless the kit instructions explicitly require it.',
+    'Close the container securely and check for external contamination or leakage. Label the specimen at the bedside immediately after collection with the required patient identifiers, specimen type, date/time and collector details.',
+    'Place the container in the approved leak-proof transport bag and keep the request form separate as required. Send promptly using the test-specific storage, temperature, packaging and transport conditions provided by the receiving laboratory.',
+    'Dispose of used collection materials and PPE in the correct waste stream. Clean and disinfect the receptacle/commode and surrounding area using the approved product and full label contact time. Perform hand hygiene.',
+    'If the sample is contaminated with urine or toilet water, the wrong container was used, the patient cannot provide the specimen or the collection kit is unsuitable, contact the laboratory/clinician for instructions. Do not relabel an unsuitable specimen as acceptable.',
+    'Document the requested test, collection method, date/time, patient tolerance, specimen container/kit, any difficulty or deviation, label verification, infection precautions and dispatch/transport details.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers adult stool specimen collection only. It does not cover rectal swabs, rectal examination, manual evacuation, bowel irrigation or treatment.',
+    'Container, preservative, amount, number of samples, temperature, storage and transport differ by assay and laboratory. Do not publish universal quantities, timings or preservation instructions.',
+    'Prevent contamination with urine, toilet water, cleaning chemicals, paper or other material unless the receiving laboratory specifically instructs a different collection method.',
+    'Use contact/enteric precautions and environmental cleaning appropriate to the suspected infection and local IPC policy.',
+    'Do not touch the inside of the container or lid and do not overfill preservative containers. Follow the kit IFU exactly.',
+    'Respect patient dignity, privacy, consent, mobility and communication needs. Use authorized assistance when the patient cannot collect independently.',
+    'This is an educational draft, not authorization to practise independently. Current receiving-laboratory SOP, kit IFU, national IPC guidance, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'who-afro-ipc-guideline-urine-stool-collection-2023',
+      title: 'Infection Prevention and Control Guideline, Third Edition — specimen collection appendices',
+      organization: 'WHO Regional Office for Africa',
+      url: 'https://www.afro.who.int/sites/default/files/2024-03/IPC%20Guideline%203rd%20edition_final_31%20Oct%202023.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2023',
+      notes: 'WHO AFRO regional IPC reference includes urine and faecal specimen collection SOP appendices. Confirm national adoption and receiving-laboratory requirements.'
+    },
+    {
+      id: 'who-stool-specimen-processing-sop-2026',
+      title: 'B14 — Processing of Stool Specimens, WHO SOP Toolkit for Bacteriology, Mycology and Antimicrobial Susceptibility Testing',
+      organization: 'World Health Organization',
+      url: 'https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/hq-amr/toolkit-of-standard-operating-procedures-for-bacteriology--mycology-and-antimicrobial-susceptibility-testing/final-sops/b14---processing-of-stool-specimens.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2026-11-17',
+      notes: 'WHO laboratory SOP version 1.0 includes test-specific stool collection, transport, storage and rejection criteria. It is a laboratory workflow, not a universal nursing collection schedule.'
+    },
+    {
+      id: 'cdc-dpdx-stool-specimen-collection',
+      title: 'Diagnostic Procedures — Stool Specimen Collection',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/dpdx/diagnosticProcedures/stool/specimencoll.html',
+      accessedAt: '2026-12-11',
+      notes: 'CDC laboratory reference for clean leak-proof containers, contamination prevention and preservation/processing based on test method. Confirm the current receiving-laboratory manual.'
+    },
+    {
+      id: 'atu-clinic-sop-specimen-collection-2024',
+      title: 'Standard Operating Procedures Manual — Clinic',
+      organization: 'Accra Technical University',
+      url: 'https://atu.edu.gh/wp-content/uploads/2024/08/SOP-Manual-ATU-Clinic-Policy.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2024 hosted manual',
+      notes: 'Ghanaian institutional clinic comparator for urine and stool specimen collection. Not national MOH/GHS policy; confirm current version and local laboratory acceptance.'
+    }
+  ],
+  videoCandidateId: 'osmosis-stool-specimen-b027',
+  additionalVideoCandidateIds: ['nhs-midlands-stool-sample-animation-b027'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator, microbiology/laboratory professional and infection-prevention review.',
+      'Confirm the exact assay-specific container, preservative, quantity, storage, transport and rejection criteria for each enabled laboratory.',
+      'Confirm enteric precautions, bedpan/commode cleaning and waste routes for each facility.',
+      'Watch both video candidates in full; confirm RN/assistant role, assay/container, accessibility and commercial reuse rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
