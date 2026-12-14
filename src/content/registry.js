@@ -567,3 +567,14 @@ sourceRegistry.push(
     notes: 'Patient-facing animated TB sputum collection resource. Not a hands-on professional nursing competency demonstration.'
   }
 );
+
+ 
+sourceRegistry.push({
+  id: 'euforea-peak-flow-b048',
+  title: 'How to Measure Your Peak Flow Correctly — Step-by-Step Guide',
+  organization: 'European Forum for Research and Education in Allergy and Airway Diseases (EUFOREA)',
+  url: 'https://www.euforea.org/news/how-to-measure-your-peak-flow-correctly-step-by-step-guide/',
+  accessedAt: '2026-12-14',
+  verificationStatus: 'candidate_video_metadata_verified',
+  notes: 'Practical demonstration candidate with device preparation, measurement and recording. Full clinical applicability, device match, captions and rights require review; local action plan controls interpretation.'
+});
