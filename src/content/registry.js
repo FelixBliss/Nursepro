@@ -590,3 +590,27 @@ sourceRegistry.push({
   verificationStatus: 'candidate_video_metadata_verified',
   notes: 'Compilation includes oral liquid and general medication-safety segments. Exact adult oral segment, product examples, captions/accessibility and rights require review; not a substitute for local policy.'
 });
+
+ 
+sourceRegistry.push(
+  {
+    id: 'registerednurserern-topical-medication-b052',
+    title: 'Medication Administration — Topical Ointment and Patch Examples',
+    organization: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Compilation includes topical ointment and transdermal patch examples. Only the topical segment may be relevant to B-052; patch management is a separate procedure. Full review and rights check required.'
+  },
+  {
+    id: 'registerednurserern-eye-drops-b053',
+    title: 'Eye Drop Administration — Nursing Skills Demonstration',
+    organization: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE',
+    accessedAt: '2026-12-14',
+    publicationDate: '2026',
+    verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Compilation includes an adult eye-drop demonstration segment. Full review for clinical accuracy, captions/accessibility and rights required.'
+  }
+);
