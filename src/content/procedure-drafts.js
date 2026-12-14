@@ -3499,3 +3499,548 @@ procedureDrafts.push({
     ]
   }
 });
+
+ 
+// B-020: record actual oral and enteral intake using the local chart categories.
+procedureDrafts.push({
+  id: 'B-020',
+  title: 'Measurement and recording of adult oral and enteral fluid intake',
+  level: 'Basic',
+  category: 'Fluid balance and urinary care',
+  summary: 'Adult-focused measurement and recording of actual oral and enteral fluid intake using the facility-approved chart, units and categories; locked pending clinical review.',
+  population: 'Adults aged 18 years and over who require prescribed or locally indicated fluid-intake monitoring',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To measure and record the adult patient’s actual oral and enteral fluid intake accurately within the correct local chart period and categories.',
+  indications: 'Use when a current care plan or facility pathway requires formal intake monitoring. Confirm the correct chart, monitoring period, units, categories and who is responsible for recording/review. Routine hydration support is not automatically the same as strict fluid-balance monitoring.',
+  equipment: [
+    'The current facility-approved adult fluid-balance chart or electronic record.',
+    'Clean, graduated cups/measures or the approved enteral-feed/flush recording system.',
+    'The patient-specific intake plan and current enteral feeding prescription where applicable.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'The approved documentation and escalation pathway.'
+  ],
+  steps: [
+    'Confirm the patient’s identity and the authorized fluid-monitoring plan. Check why monitoring is required, the exact chart/EHR, measurement period, units, intake categories, recording frequency and responsible reviewer under local policy.',
+    'Explain the monitoring to the patient and, where appropriate, the caregiver. Encourage participation and explain how to report fluids consumed, refused, spilled or taken outside the usual meal routine.',
+    'Review the chart categories and identify which oral fluids, enteral formula, water/flushes and other intake sources must be recorded for this patient. Do not add medication carrier fluids or parenteral intake to this procedure; those are recorded under the separate local parenteral-intake workflow.',
+    'Perform hand hygiene and apply PPE required by the task. Select a clean, graduated measuring cup or the approved enteral system and confirm the scale and units match the chart.',
+    'Measure the amount offered or prepared when required by the local chart, then determine the amount actually consumed. Record actual intake, not merely the amount offered. If the amount is estimated, refused, spilled or not observed, identify it honestly according to the chart rather than entering it as measured intake.',
+    'For enteral feeds and prescribed water/flushes, use the exact pump, feeding record and prescription workflow. Record only the amount actually delivered or administered and account for interruptions or residual volume according to the local policy.',
+    'Record each intake promptly in the correct category and time period using the chart’s required units. Do not convert household measures, ice chips, thickened fluids, semi-solid foods or formula volumes unless the approved local chart specifies the conversion.',
+    'Check for duplicate entries and ensure a single intake event is not counted in more than one category. Reconcile the chart with the patient, caregiver, feeding record or pump record when a discrepancy is identified.',
+    'At the end of the locally defined period, total intake only as the chart directs and ensure it covers the same time window used for output. Do not calculate or interpret a clinical fluid balance under this procedure; that is covered by B-023.',
+    'Communicate missing, uncertain or unexpected intake records and any patient concern through the local pathway. Document the source of information, estimated/unmeasured entries, refusals, interruptions and the person notified.',
+    'Perform hand hygiene, clean reusable measuring equipment according to local policy and return the patient’s supplies to the approved storage location.'
+  ],
+  safetyPrecautions: [
+    'The local chart defines which fluids and categories count as intake. Do not import US, UK or another facility’s chart categories, abbreviations or conversions.',
+    'Record actual consumed/delivered amounts, not amounts simply offered or prescribed. Clearly identify estimates, refusals, spills, interruptions and missing observations.',
+    'Do not invent a universal ice-chip conversion, standard cup volume, enteral flush volume, recording interval or daily fluid target.',
+    'Do not double-count medication carrier fluids, enteral flushes, oral fluids or parenteral intake. Use the patient’s chart and facility workflow.',
+    'Do not change a fluid restriction, enteral prescription or prescribed fluid target under this measurement procedure. Clarify discrepancies with the authorized clinician.',
+    'Respect patient dignity, swallowing plan, aspiration precautions, fluid restriction and enteral-device safety. Do not offer fluids that conflict with the current care plan.',
+    'This is an educational draft, not authorization to practise independently. Current facility chart, patient-specific plan, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openstax-clinical-nursing-skills-fluid-balance',
+      title: 'Nursing Assessment for Fluid and Electrolytes',
+      organization: 'OpenStax, Clinical Nursing Skills',
+      url: 'https://openstax.org/books/clinical-nursing-skills/pages/19-2-nursing-assessment-for-fluid-and-electrolytes',
+      accessedAt: '2026-12-10',
+      notes: 'Educational resource describing intake/output categories, accurate measurement, patient participation and charting. US educational source; facility chart governs.'
+    },
+    {
+      id: 'worcestershire-adult-fluid-balance-policy-2024',
+      title: 'Policy for Management of Fluid Balance in Adult Inpatients',
+      organization: 'Worcestershire Acute Hospitals NHS Trust',
+      url: 'https://apps.worcsacute.nhs.uk/KeyDocumentPortal/Home/DownloadFile/3226',
+      accessedAt: '2026-12-10',
+      publicationDate: '2024-10-16',
+      notes: 'Local adult inpatient policy comparator. Do not generalize its charting frequency or escalation thresholds to other trusts or countries.'
+    },
+    {
+      id: 'sigma-ghana-fluid-balance-documentation-2017',
+      title: 'Documentation of fluid balance of patients on intravenous therapy in a university hospital in Ghana',
+      organization: 'Sigma Theta Tau International Biennial Convention; University of Cape Coast-affiliated authors',
+      url: 'https://www.sigmarepository.org/convention/2017/presentations_2017/112/',
+      accessedAt: '2026-12-10',
+      publicationDate: '2017-09-19',
+      notes: 'Ghanaian quality-improvement context for accurate fluid-balance documentation; not national policy or a source for thresholds or monitoring intervals.'
+    }
+  ],
+  videoCandidateId: 'nursing-uk-fluid-balance-chart-b020',
+  additionalVideoCandidateIds: ['osmosis-intake-output-b020'],
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator and fluid-balance/renal clinician review.',
+      'Obtain and approve the exact adult fluid-balance chart/EHR, categories, units, time window and responsibility matrix for each jurisdiction/facility.',
+      'Confirm oral/enteral feed, flush, thickened-fluid and ice-chip rules from the local chart.',
+      'Review both videos for chart context, units, patient role, accessibility and rights; replace with an original local demonstration where the chart differs.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-021',
+  title: 'Measurement and recording of prescribed adult parenteral fluid intake',
+  level: 'Basic',
+  category: 'Fluid balance and urinary care',
+  summary: 'Adult-focused recording of actual delivered parenteral fluid volume from approved pump/infusion records, with medication and transfusion traceability boundaries; locked pending clinical review.',
+  population: 'Adults aged 18 years and over receiving prescribed intravenous or other locally charted parenteral fluids',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To record the actual parenteral fluid volume delivered to an adult patient in the correct local fluid-balance chart and time period without changing the prescribed infusion.',
+  indications: 'Use when a current prescription and facility workflow require parenteral fluid intake to be recorded on the adult fluid-balance chart. Confirm the exact infusion, route, pump/administration record, chart category and documentation responsibilities. This procedure is documentation only; it does not authorize IV fluid prescribing, preparation, administration or rate adjustment.',
+  equipment: [
+    'The current prescription and adult fluid-balance chart/EHR.',
+    'The approved infusion pump or administration record showing actual delivered volume.',
+    'The local medication/IV fluid administration record and pump event history where available.',
+    'The patient-specific fluid-balance plan and local instructions for flushes/carrier fluids.',
+    'Hand-hygiene supplies and task-appropriate PPE.'
+  ],
+  steps: [
+    'Confirm patient identity and the prescribed IV/parenteral fluid plan. Check the fluid type, route, prescribed rate/volume, start/end time, chart category and local documentation workflow.',
+    'Identify the approved source of actual delivered volume, such as the pump history, validated infusion record or locally authorized manual record. Do not use the prescribed volume alone as proof that the entire amount was delivered.',
+    'Review the infusion record for start/stop times, pauses, rate changes, line changes, occlusion alarms, residual volume, disconnections or other interruptions that affect the amount actually delivered.',
+    'Record the fluid type and actual delivered volume in the correct parenteral-intake category and time period using the units required by the chart. Do not enter the entire bag volume if some fluid remains or was not infused.',
+    'Record medication carrier fluids, diluents, line flushes or other volumes only when the local chart and medication policy specify that they count as intake. Avoid double-counting volumes already documented in another chart category.',
+    'Keep blood components within the separate transfusion traceability and observation workflow. Include them in fluid balance only if the local policy explicitly directs the method, and do not replace transfusion documentation with a fluid-balance entry.',
+    'If the pump record, prescription, administration record and actual infusion do not reconcile, do not estimate or silently correct the entry. Check with the responsible nurse and follow the local discrepancy/escalation process.',
+    'Ensure the recorded volume is assigned to the correct patient and charting period. If the pump/EHR uses automatic transfer, verify the entry is present and not duplicated.',
+    'Communicate interruptions, unexpected delivered volume, incomplete records or concerns about the infusion to the responsible clinician using the local pathway. Do not adjust the infusion rate or prescribe replacement fluid under this procedure.',
+    'Document the source used to establish actual volume, date/time, any interruption or discrepancy, person notified and actions taken. Complete the local authentication/sign-off process.'
+  ],
+  safetyPrecautions: [
+    'This procedure is for recording actual delivered intake only. It does not authorize prescribing, preparing, administering, stopping or adjusting IV fluids or medication infusions.',
+    'Use the actual pump/administration record and local policy; prescribed volume or bag size is not the same as actual delivered volume.',
+    'Carrier fluids, diluents, flushes and residual volumes are handled differently by local charts. Do not invent a universal inclusion or conversion rule.',
+    'Blood products have separate transfusion traceability, checks and documentation. Do not double-count or replace transfusion records with a fluid-balance entry.',
+    'Do not estimate missing pump data or alter an infusion to reconcile a chart. Escalate discrepancies and document the uncertainty.',
+    'Do not copy another country’s EHR fields, chart categories, units or time windows into the local workflow.',
+    'This is an educational draft, not authorization to practise independently. Current prescription, local infusion/medication policy, pump IFU, transfusion policy and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openstax-clinical-nursing-skills-fluid-balance',
+      title: 'Nursing Assessment for Fluid and Electrolytes',
+      organization: 'OpenStax, Clinical Nursing Skills',
+      url: 'https://openstax.org/books/clinical-nursing-skills/pages/19-2-nursing-assessment-for-fluid-and-electrolytes',
+      accessedAt: '2026-12-10',
+      notes: 'Educational resource for intake/output categories and accurate documentation. Does not define local pump/EHR or transfusion workflow.'
+    },
+    {
+      id: 'sigma-ghana-fluid-balance-documentation-2017',
+      title: 'Documentation of fluid balance of patients on intravenous therapy in a university hospital in Ghana',
+      organization: 'Sigma Theta Tau International Biennial Convention; University of Cape Coast-affiliated authors',
+      url: 'https://www.sigmarepository.org/convention/2017/presentations_2017/112/',
+      accessedAt: '2026-12-10',
+      publicationDate: '2017-09-19',
+      notes: 'Ghanaian quality-improvement context for fluid-balance documentation; not national policy or a source for thresholds or monitoring intervals.'
+    },
+    {
+      id: 'western-trust-adult-fluid-balance-policy-comparator',
+      title: 'Policy for Monitoring and Recording of Fluid Balance in Adult Patients',
+      organization: 'Western Health and Social Care Trust',
+      url: 'https://westerntrust.hscni.net/wp-content/uploads/wpfd/preview_files/Monitoring-and-Recording-of-Fluid-Balance-in-Adult-Patients%28ba530cdf0a884348613f2aaa3a5ba5e8%29.pdf',
+      accessedAt: '2026-12-10',
+      notes: 'UK adult hospital policy comparator; do not import its local categories, thresholds or recording frequency to other jurisdictions.'
+    }
+  ],
+  videoCandidateId: 'englishmeded-parenteral-intake-b021',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult nursing educator, infusion therapy nurse and fluid-balance clinician review.',
+      'Confirm pump/EHR fields, actual delivered volume source, residual volume and interruption rules for each facility.',
+      'Confirm carrier fluid, flush and transfusion accounting boundaries with pharmacy/transfusion services.',
+      'Review the EnglishMedEd segment for exact workflow, US context, accessibility and rights; produce a local EHR/pump demonstration where needed.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-022',
+  title: 'Measurement and documentation of adult urine output',
+  level: 'Basic',
+  category: 'Fluid balance and urinary care',
+  summary: 'Adult-focused measurement and documentation of urine output using the appropriate collection method and local chart, without universal thresholds or diagnosis; locked pending clinical review.',
+  population: 'Adults aged 18 years and over requiring urine-output monitoring',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To measure and document an adult patient’s urine output accurately, with the collection source, time and units required by the local monitoring plan.',
+  indications: 'Use when urine output is ordered or included in the patient’s observation/fluid-balance plan. Confirm the method, chart, measurement period and escalation pathway. This procedure does not diagnose acute kidney injury, prescribe fluid therapy or replace the separate urinary catheter drainage-bag emptying procedure.',
+  equipment: [
+    'The current adult fluid-balance/urine-output chart or electronic record.',
+    'A clean, graduated urinal, bedpan, collection receptacle or approved measuring device appropriate to the patient and setting.',
+    'Gloves and any additional PPE required by the patient’s precautions.',
+    'Hand-hygiene supplies and approved cleaning/disinfection materials.',
+    'The local patient-specific urine-output monitoring and escalation instructions.'
+  ],
+  steps: [
+    'Confirm patient identity and the authorized urine-output monitoring plan. Check the required collection method, units, charting period, observation frequency and responsible reviewer under local policy.',
+    'Explain the measurement to the patient and provide privacy. Encourage the patient or caregiver to report each void and explain how to use the approved collection device without spilling or contaminating the sample.',
+    'Select a clean, graduated collection receptacle suitable for the patient’s mobility and the local workflow. Check the scale and units before use. For an indwelling catheter drainage bag, follow the separate B-025 emptying/measurement procedure; do not disconnect the closed system.',
+    'Perform hand hygiene and apply gloves/PPE required by the task. Assist the patient with collection only within the care plan and professional scope.',
+    'Collect urine in the approved receptacle and transfer/measure only as directed by the local method. Read the volume at the correct scale/level and units. Do not estimate the amount from a container that is not graduated or use an unapproved household measure.',
+    'Record the measured volume promptly against the correct patient, time and output category. Include the collection source and relevant appearance only when the chart requires it. Do not enter an assumed zero when the patient has not voided or the output was not observed.',
+    'If urine is spilled, mixed with another fluid, contaminated or cannot be measured reliably, document the limitation honestly and follow the local repeat/communication process rather than inventing a volume.',
+    'Compare the result and trend with the patient’s prescribed monitoring plan and clinical presentation. Communicate unexpected change, inability to obtain a reliable measurement or associated symptoms through the local pathway; do not apply a threshold from another country or facility.',
+    'Dispose of urine and used materials according to local waste policy. Clean and disinfect reusable receptacles using the approved product and full label contact time, then store them in the designated clean area.',
+    'Perform hand hygiene and document the measurement, source, time, units, limitation, person notified and actions taken.'
+  ],
+  safetyPrecautions: [
+    'Do not use a universal urine-output threshold, hourly target, monitoring interval or acute kidney injury diagnosis rule. Use the patient-specific order and local pathway.',
+    'Do not disconnect an indwelling catheter from its closed drainage system to measure urine. Use B-025 and the approved catheter/device workflow.',
+    'Use a clean graduated receptacle and prevent contamination or spillage. Document estimates and unmeasured periods transparently.',
+    'Do not treat an unobserved void as zero output. Record missing/unreliable data and communicate it according to policy.',
+    'Consider the patient’s condition and associated symptoms; urine output alone does not establish the cause of deterioration.',
+    'This is an educational draft, not authorization to practise independently. Current local fluid-balance chart, patient-specific plan, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openstax-clinical-nursing-skills-fluid-balance',
+      title: 'Nursing Assessment for Fluid and Electrolytes',
+      organization: 'OpenStax, Clinical Nursing Skills',
+      url: 'https://openstax.org/books/clinical-nursing-skills/pages/19-2-nursing-assessment-for-fluid-and-electrolytes',
+      accessedAt: '2026-12-10',
+      notes: 'Educational resource on adult intake/output measurement and documentation. Local collection method and escalation policy control.'
+    },
+    {
+      id: 'geekymedics-urine-output-measurement-video-2023',
+      title: 'Urine Output Measurement',
+      organization: 'Geeky Medics',
+      url: 'https://ndl.iitkgp.ac.in/he_document/geeky_medics/geeky_medics/dlkhd_yy_ti',
+      accessedAt: '2026-12-11',
+      publicationDate: '2023-09-25',
+      notes: 'Practical demonstration of measuring/recording urine output. Educational/OSCE context; verify local chart, unit and escalation policy; reuse rights not assumed.'
+    },
+    {
+      id: 'worcestershire-adult-fluid-balance-policy-2024',
+      title: 'Policy for Management of Fluid Balance in Adult Inpatients',
+      organization: 'Worcestershire Acute Hospitals NHS Trust',
+      url: 'https://apps.worcsacute.nhs.uk/KeyDocumentPortal/Home/DownloadFile/3226',
+      accessedAt: '2026-12-10',
+      publicationDate: '2024-10-16',
+      notes: 'UK trust-specific comparator; do not import its urine-output triggers or charting frequency into other jurisdictions.'
+    }
+  ],
+  videoCandidateId: 'geekymedics-urine-output-measurement-b022',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator and renal/critical-care clinician review.',
+      'Confirm local collection devices, charting frequency, units, output categories and escalation thresholds.',
+      'Review the complete Geeky Medics video for adult applicability, device/measurement technique, accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-023',
+  title: 'Completion and reconciliation of an adult fluid-balance chart',
+  level: 'Basic',
+  category: 'Fluid balance and urinary care',
+  summary: 'Adult-focused completion and reconciliation of a locally approved fluid-balance chart, with accurate time windows, no double counting and explicit uncertainty; locked pending clinical review.',
+  population: 'Adults aged 18 years and over for whom formal fluid-balance charting is authorized',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To complete and reconcile the adult fluid-balance chart accurately over the locally defined period and communicate missing or concerning information without making independent fluid-management decisions.',
+  indications: 'Use when the patient has an authorized fluid-balance monitoring plan and a current facility chart/EHR. Confirm the correct chart version, categories, units, period, calculation method, review responsibility and escalation pathway before entering or calculating totals.',
+  equipment: [
+    'The current facility-approved adult fluid-balance chart/EHR and documentation policy.',
+    'The patient-specific monitoring plan and relevant oral/enteral/parenteral intake records.',
+    'The approved urine, stool, drain, emesis and other measurable output records where applicable.',
+    'A calculator or approved EHR calculation function if required by the chart.',
+    'Hand-hygiene supplies and access to the responsible reviewer/escalation pathway.'
+  ],
+  steps: [
+    'Confirm patient identity and the authorized monitoring plan. Verify the exact chart/EHR, start/end time of the period, units, intake/output categories and who must review or authenticate the chart.',
+    'Check that the chart belongs to the correct patient and date/period. Review all source records for actual oral, enteral and parenteral intake and measurable urine, gastrointestinal, stoma, drain or other output categories that the local chart requires.',
+    'Enter each measured event in the correct category and time window. Use the source record and actual delivered/collected amount; do not copy a prescribed amount as if it was administered or measured.',
+    'Reconcile the intake entries against the oral/enteral record and pump/administration record. Reconcile output entries against the measurement source. Check for missing periods, duplicate entries, incorrect units, transposed values and estimates presented as measured amounts.',
+    'Identify and document estimated, unmeasured, refused, spilled, interrupted or unavailable data according to the local chart. Do not invent a value or enter zero when the output was not observed.',
+    'Calculate total intake and total output only over the same defined time window and using the chart’s approved categories and method. The mathematical balance is total recorded intake minus total recorded output; use the local chart/EHR rounding and sign convention.',
+    'Check the calculation independently or use the approved EHR calculation function as required by local policy. Confirm that blood products, medication carrier fluids, enteral flushes, irrigation fluids or other special categories are handled once only and not double-counted.',
+    'Review the total alongside the patient’s observations, symptoms, prescribed plan and trends. A positive or negative balance figure alone does not diagnose fluid overload, dehydration, renal injury or determine treatment.',
+    'Communicate incomplete records, discrepancies, unexpected trends or concerns to the responsible clinician using the local pathway. Document who was notified, when, the information provided and the response as required.',
+    'Complete the local authentication/sign-off process, date/time and role details. Ensure the chart is available to the next responsible team and that any outstanding entries or uncertainty are clearly handed over.'
+  ],
+  safetyPrecautions: [
+    'There is no universal fluid-balance chart, recording interval, intake category, fluid target, 24-hour cut-off, urine-output threshold or escalation algorithm. Use the current facility chart and patient-specific plan.',
+    'Do not combine categories, conversions or thresholds from US educational texts, UK trust policies, Ghana institutional audits or other jurisdictions into one global chart.',
+    'Record actual measured/delivered amounts. Label estimates, omissions, refusals, interruptions and missing data transparently.',
+    'Do not double-count medication carrier fluids, flushes, blood products, irrigation or enteral intake. Follow the local chart and specialist traceability requirements.',
+    'A positive/negative balance is not a diagnosis and does not authorize fluid prescription, IV rate changes, diuretic administration or other treatment decisions.',
+    'Escalate concerning trends and discrepancies using the local policy; do not wait for a generic numeric threshold when the patient is deteriorating.',
+    'This is an educational draft, not authorization to practise independently. Current facility chart/EHR, professional scope, patient-specific plan and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'openstax-clinical-nursing-skills-fluid-balance',
+      title: 'Nursing Assessment for Fluid and Electrolytes',
+      organization: 'OpenStax, Clinical Nursing Skills',
+      url: 'https://openstax.org/books/clinical-nursing-skills/pages/19-2-nursing-assessment-for-fluid-and-electrolytes',
+      accessedAt: '2026-12-10',
+      notes: 'Educational resource describing intake/output categories and fluid-balance calculations. Local chart and policy control.'
+    },
+    {
+      id: 'sigma-ghana-fluid-balance-documentation-2017',
+      title: 'Documentation of fluid balance of patients on intravenous therapy in a university hospital in Ghana',
+      organization: 'Sigma Theta Tau International Biennial Convention; University of Cape Coast-affiliated authors',
+      url: 'https://www.sigmarepository.org/convention/2017/presentations_2017/112/',
+      accessedAt: '2026-12-10',
+      publicationDate: '2017-09-19',
+      notes: 'Ghanaian quality-improvement context; not national policy or a source for thresholds or monitoring intervals.'
+    },
+    {
+      id: 'worcestershire-adult-fluid-balance-policy-2024',
+      title: 'Policy for Management of Fluid Balance in Adult Inpatients',
+      organization: 'Worcestershire Acute Hospitals NHS Trust',
+      url: 'https://apps.worcsacute.nhs.uk/KeyDocumentPortal/Home/DownloadFile/3226',
+      accessedAt: '2026-12-10',
+      publicationDate: '2024-10-16',
+      notes: 'UK trust-specific comparator; do not import its local thresholds, recording frequency or inclusion criteria.'
+    },
+    {
+      id: 'leveluprn-intake-output-calculation-video-2023',
+      title: 'Calculating Intake and Output',
+      organization: 'Level Up RN',
+      url: 'https://leveluprn.com/blogs/dosage-calculation/20-calculating-intake-output',
+      accessedAt: '2026-12-11',
+      publicationDate: '2023-10-25; updated 2025-03-11',
+      notes: 'Worked examples for 24-hour fluid balance. Chart conventions and conversions must match local policy; reuse rights not assumed.'
+    }
+  ],
+  videoCandidateId: 'leveluprn-fluid-balance-calculation-b023',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Adult nursing educator, renal/fluid-balance clinician and health-information management review.',
+      'Obtain and approve the exact chart/EHR, categories, units, period, calculation and sign-off workflow for each facility.',
+      'Confirm how medication carrier fluids, blood products, irrigation, enteral flushes and estimates are handled locally.',
+      'Review the Level Up RN video for jurisdiction-specific examples, accessibility and rights; produce a local chart demonstration where required.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-024',
+  title: 'Routine care of an existing adult indwelling urinary catheter and drainage system',
+  level: 'Basic',
+  category: 'Fluid balance and urinary care',
+  summary: 'Adult-focused routine maintenance of an existing closed indwelling urinary catheter system, with local drainage-bag positioning, securement, hygiene and escalation boundaries; locked pending clinical review.',
+  population: 'Adults aged 18 years and over with an existing indwelling urinary catheter',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To maintain the integrity and safe function of an existing adult indwelling urinary catheter and drainage system and recognize concerns requiring clinical review.',
+  indications: 'Use for routine care of an already inserted indwelling urinary catheter under an authorized care plan and facility policy. This procedure excludes insertion, removal, replacement, irrigation, specimen collection, troubleshooting and independent diagnosis/treatment of catheter-associated infection.',
+  equipment: [
+    'The patient-specific catheter care plan and current facility catheter-maintenance policy.',
+    'The exact catheter, securement and drainage-bag manufacturer instructions.',
+    'Hand-hygiene supplies and task-appropriate PPE.',
+    'Approved hygiene supplies and clean materials for routine external care.',
+    'The approved observation/documentation chart and escalation pathway.'
+  ],
+  steps: [
+    'Confirm patient identity and review the indication and ongoing need for the indwelling catheter through the authorized local process. If the indication is no longer clear or the device is no longer required, notify the responsible clinician; do not independently remove it under this procedure.',
+    'Explain routine care and obtain consent. Ask about discomfort, pain, leakage, bladder spasms, reduced drainage, blood in the urine or other new symptoms.',
+    'Perform hand hygiene and apply gloves/PPE required by the patient’s precautions. Inspect the catheter, securement device, connectors, tubing and drainage bag for damage, leakage, contamination, tension, kinks or disconnection.',
+    'Maintain the closed drainage system. Avoid unnecessary disconnection of the catheter from the drainage tubing or bag. If the system becomes disconnected, contaminated or compromised, follow the local replacement/escalation procedure rather than reconnecting it informally.',
+    'Check that the catheter is secured without traction and that tubing is positioned to allow unobstructed urine flow. Remove dependent loops or kinks only when this can be done safely without pulling on the catheter.',
+    'Position and support the drainage bag according to the exact jurisdiction/facility policy and device IFU. The adopted wording may differ between national guidance; do not combine or substitute a generic below-waist/below-bladder instruction without the approved local profile. Keep the bag off the floor and prevent tubing from being compressed or trapped.',
+    'Provide routine external hygiene around the catheter and perineal area using the approved local product and method. Avoid unnecessary antiseptic application or manipulation of the catheter/meatus unless the local protocol specifically requires it.',
+    'Check the bag and tubing for visible urine flow, unexpected leakage, sediment or other changes that the local chart requires. Do not flush, irrigate, milk, strip or manipulate the catheter to restore flow under this routine-care procedure.',
+    'Assess the patient for pain, fever/systemic symptoms, haematuria, new leakage, absent/reduced drainage, trauma or other concerns. Escalate promptly through the local catheter/urinary pathway rather than attempting troubleshooting outside scope.',
+    'Document catheter indication review, device/site observations, closed-system integrity, securement, drainage-bag position under the local policy, hygiene performed, patient tolerance, symptoms, output if separately ordered, communication and actions taken.',
+    'Remove gloves safely, perform hand hygiene and ensure the patient is comfortable. Report any defect or device concern and arrange follow-up according to the authorized care plan.'
+  ],
+  safetyPrecautions: [
+    'This procedure covers routine care of an existing indwelling urinary catheter only. It does not cover insertion, removal, replacement, irrigation, manual washout, specimen collection or troubleshooting.',
+    'Maintain the closed drainage system and avoid unnecessary disconnection. Do not sample urine from the drainage bag; use the separate approved sampling-port procedure.',
+    'Drainage-bag positioning wording differs across national guidance and the Ghana policy reviewed. Use the exact locally approved instruction and device IFU; do not present one country’s wording as universal.',
+    'Do not change the catheter or drainage bag at a fixed interval unless a clinical indication, manufacturer instruction or applicable policy requires it.',
+    'Do not flush, irrigate, milk, strip or force the catheter/tubing to treat absent or reduced flow. Escalate possible obstruction or device complication.',
+    'Do not apply antiseptic meatal care or a universal hygiene frequency unless the local catheter-care policy specifically requires it.',
+    'Escalate pain, fever/systemic illness, haematuria, trauma, leakage, disconnection, compromised system or absent/reduced drainage promptly.',
+    'This is an educational draft, not authorization to practise independently. Current national/facility catheter policy, exact device IFU, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'cdc-cauti-summary-maintenance',
+      title: 'Prevention of Catheter-Associated Urinary Tract Infections: Summary of Recommendations',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html',
+      accessedAt: '2026-12-11',
+      notes: 'US public-health recommendations for closed drainage, unobstructed flow, bag positioning and clinically indicated changes. Does not establish Ghana facility workflow.'
+    },
+    {
+      id: 'eaun-indwelling-catheter-adults-guideline',
+      title: 'Indwelling catheterisation in adults — urethral and suprapubic: principles of management of nursing intervention',
+      organization: 'European Association of Urology Nurses',
+      url: 'https://nurses.uroweb.org/guidelines/indwelling-catheterisation-in-adults-urethral-and-suprapubic/chapter/principles-of-management-of-nursing-intervention',
+      accessedAt: '2026-12-11',
+      notes: 'European adult-specific professional guidance for catheter and drainage-system maintenance. Confirm country adoption, scope and device IFU.'
+    },
+    {
+      id: 'ghana-moh-ipc-catheter-policy-2015',
+      title: 'National Policy and Guidelines for Infection Prevention and Control in Health Care Settings',
+      organization: 'Ministry of Health, Ghana',
+      url: 'https://ghs.gov.gh/wp-content/uploads/2022/10/IPC-Policy-and-Guidelines-FINAL-15517-1.pdf',
+      accessedAt: '2026-12-11',
+      publicationDate: '2015',
+      notes: 'Ghana national IPC policy comparator; its drainage-bag position wording differs from CDC/NICE. Dated source; verify newer Ghana technical guidance and facility SOP before use.'
+    },
+    {
+      id: 'nice-qs61-urinary-catheter-quality-standard',
+      title: 'Quality statement 4: Urinary catheters',
+      organization: 'National Institute for Health and Care Excellence',
+      url: 'https://www.nice.org.uk/Guidance/QS61/chapter/quality-statement-4-urinary-catheters',
+      accessedAt: '2026-12-11',
+      notes: 'England quality standard summarizing closed drainage, bag position, emptying and hygiene. Not a complete nursing procedure.'
+    },
+    {
+      id: 'osmosis-urinary-catheter-care-video',
+      title: 'Urinary Catheters and Routine Indwelling Catheter Care',
+      organization: 'Osmosis',
+      url: 'https://www.osmosis.org/learn/Urinary_catheters_and_routine_indwelling_catheter_care%3A_Clinical_skills_notes',
+      accessedAt: '2026-12-11',
+      notes: 'Clinical skills resource includes routine catheter care and drainage-bag emptying. Full content must be checked against local hygiene, closed-system and bag-emptying policies; subscription and reuse rights apply.'
+    }
+  ],
+  videoCandidateId: 'osmosis-indwelling-catheter-care',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult urology/vascular-access/IPC nurse and clinical educator review.',
+      'Resolve the drainage-bag position wording for each jurisdiction, including the Ghana policy discrepancy, against current national/facility policy and device IFU.',
+      'Confirm routine hygiene, securement, closed-system breach, escalation and documentation workflow for each facility.',
+      'Watch the full Osmosis resource; reject the fixed emptying-frequency and floor-placement instructions if inconsistent with local policy; verify accessibility and rights.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
+
+procedureDrafts.push({
+  id: 'B-025',
+  title: 'Emptying and measuring an existing adult urinary drainage bag',
+  level: 'Basic',
+  category: 'Fluid balance and urinary care',
+  summary: 'Adult-focused emptying and measurement of urine from an existing closed drainage system using a patient-dedicated receptacle and local outlet-cleaning policy; locked pending clinical review.',
+  population: 'Adults aged 18 years and over with an indwelling urinary catheter and a drainage bag requiring emptying/measurement',
+  reviewStatus: 'draft',
+  publicationStatus: 'locked_pending_clinical_review',
+  contentVersion: '0.1.0-draft',
+  purpose: 'To empty and, when ordered, measure urine from an adult indwelling catheter drainage bag while maintaining the closed system and preventing contamination.',
+  indications: 'Use when the drainage bag requires emptying or urine output measurement under the patient-specific plan and facility policy. Confirm the local bag/receptacle system and measurement/documentation method. This procedure excludes catheter insertion/removal, sampling-port collection, bag replacement and troubleshooting.',
+  equipment: [
+    'The patient-specific catheter/drainage care plan and local bag-emptying procedure.',
+    'A clean patient-dedicated graduated receptacle or approved measuring device.',
+    'Gloves and any additional PPE required by the patient’s precautions.',
+    'Approved outlet cleaning materials only when required by the device IFU/local policy.',
+    'Hand-hygiene supplies, waste route and the approved urine-output chart/EHR.'
+  ],
+  steps: [
+    'Confirm patient identity and check whether emptying and measurement are required by the local care plan. Review the charting period, units, output documentation and any patient-specific infection-prevention instructions.',
+    'Explain the procedure and preserve privacy. Check that the drainage bag, outlet tap and tubing are intact and that there is no leakage, disconnection, visible damage or other reason to stop and escalate.',
+    'Perform hand hygiene and apply gloves/PPE required by the patient’s precautions. Obtain the clean patient-dedicated receptacle and place it below the drainage outlet without touching the outlet to the receptacle or allowing the receptacle to contact the patient.',
+    'Maintain the closed catheter-to-bag connection. Do not disconnect the catheter or drainage tubing to empty the bag. Position the outlet over the receptacle using the device instructions and local procedure.',
+    'Open the drainage tap/valve according to the manufacturer instructions and allow urine to drain into the receptacle without splashing. Keep the outlet from touching the receptacle, floor, hands or other surfaces.',
+    'Close the tap securely when drainage is complete. Check for leakage and confirm the outlet is returned to its correct closed position. Clean/disinfect the outlet only if and exactly as required by the device IFU and local policy; do not add an unapproved antiseptic step.',
+    'Measure the collected urine using the graduated scale at the correct level and units when measurement is required. Do not estimate from bag graduations that are not intended for accurate measurement or use an unapproved conversion.',
+    'Record the actual volume, date/time, source and units in the correct urine-output/fluid-balance chart. If output is not measured, spilled, contaminated or otherwise unreliable, document the limitation rather than entering an assumed value.',
+    'Dispose of urine and any single-use materials according to local waste policy. Clean and disinfect the patient-dedicated receptacle using the approved product and contact time, or discard it if single-use.',
+    'Inspect the drainage bag and tubing for continued unobstructed flow and correct securement/position under the local policy. Report reduced/absent drainage, leakage, blood, pain, fever or suspected system compromise through the local pathway.',
+    'Remove gloves safely, perform hand hygiene, restore patient comfort and document the procedure, measurement, receptacle cleaning/disposal, patient tolerance, any problem and communication.'
+  ],
+  safetyPrecautions: [
+    'Maintain the closed drainage system. Never disconnect the catheter from the drainage tubing simply to empty or measure urine.',
+    'Use a clean patient-dedicated receptacle and prevent the outlet from touching the receptacle or other surfaces. Follow the local policy for outlet cleaning/disinfection; do not invent a universal antiseptic method.',
+    'There is no universal bag fill percentage or emptying interval. Empty according to the patient-specific plan, device IFU and facility policy; do not wait for overfilling or apply a generic schedule.',
+    'Do not use bag graduations as an accurate measurement unless the exact device and local procedure authorize them. Use the approved graduated receptacle when required.',
+    'Do not collect a diagnostic urine specimen from the drainage bag. Use the separate aseptic sampling-port procedure and laboratory container.',
+    'Do not manipulate, flush, irrigate or force the catheter/tubing if drainage is absent or reduced. Escalate possible obstruction or device complication.',
+    'This is an educational draft, not authorization to practise independently. Current facility catheter policy, device IFU, professional scope and qualified clinical approval take precedence.'
+  ],
+  sources: [
+    {
+      id: 'cdc-cauti-summary-maintenance',
+      title: 'Prevention of Catheter-Associated Urinary Tract Infections: Summary of Recommendations',
+      organization: 'US Centers for Disease Control and Prevention',
+      url: 'https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html',
+      accessedAt: '2026-12-11',
+      notes: 'US guidance supports patient-dedicated receptacles, closed-system integrity and unobstructed drainage. Local outlet-cleaning method and emptying frequency remain facility-specific.'
+    },
+    {
+      id: 'eaun-indwelling-catheter-adults-guideline',
+      title: 'Indwelling catheterisation in adults — urethral and suprapubic: principles of management of nursing intervention',
+      organization: 'European Association of Urology Nurses',
+      url: 'https://nurses.uroweb.org/guidelines/indwelling-catheterisation-in-adults-urethral-and-suprapubic/chapter/principles-of-management-of-nursing-intervention',
+      accessedAt: '2026-12-11',
+      notes: 'European adult-specific professional guidance for drainage-system maintenance. Confirm local receptacle, outlet and documentation procedure.'
+    },
+    {
+      id: 'nice-qs61-urinary-catheter-quality-standard',
+      title: 'Quality statement 4: Urinary catheters',
+      organization: 'National Institute for Health and Care Excellence',
+      url: 'https://www.nice.org.uk/Guidance/QS61/chapter/quality-statement-4-urinary-catheters',
+      accessedAt: '2026-12-11',
+      notes: 'England quality standard includes clean patient-specific collection receptacles and emptying. Not a complete nursing procedure or global schedule.'
+    },
+    {
+      id: 'wis-tech-openrn-emptying-urinary-drainage-bag-video-2023',
+      title: 'Emptying a Urinary Catheter Drainage Bag',
+      organization: 'WisTech Open / Chippewa Valley Technical College — Open RN',
+      url: 'https://www.youtube.com/watch?v=V2Xq4GWcfow',
+      accessedAt: '2026-12-11',
+      publicationDate: '2023-01-14',
+      notes: 'Instructor demonstration; video description states CC BY 4.0. Verify original license/attribution and compare outlet, receptacle and documentation steps with local policy.'
+    }
+  ],
+  videoCandidateId: 'openrn-emptying-drainage-bag-b025',
+  review: {
+    status: 'draft',
+    reviewerRole: null,
+    approvedAt: null,
+    version: '0.1.0-draft',
+    nextReviewAt: null,
+    outstanding: [
+      'Qualified adult catheter-care nurse, IPC lead and fluid-balance clinician review.',
+      'Confirm exact bag/outlet design, patient-dedicated receptacle, outlet cleaning, measurement and waste workflow for each facility.',
+      'Confirm local emptying frequency, bag-position and closed-system requirements without importing another country’s policy.',
+      'Watch the full Open RN demonstration and verify the original CC BY 4.0 license/attribution, device match, accessibility and local policy compatibility.',
+      'Confirm the draft maps to the approved five-section learner format.'
+    ]
+  }
+});
