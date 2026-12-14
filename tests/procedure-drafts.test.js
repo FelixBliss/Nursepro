@@ -564,7 +564,7 @@ test('B-053 protects correct-eye administration and ophthalmic product handling'
   const item = procedureDrafts.find(procedure => procedure.id === 'B-053');
   const text = [...item.steps, ...item.safetyPrecautions].join(' ').toLowerCase();
   assert.match(text, /correct eye/);
-  assert.match(text, /do not touch the dropper/);
+  assert.match(text, /never touch the dropper/);
   assert.match(text, /do not instil an unprescribed product/);
   assert.match(text, /contact-lens/);
   assert.match(text, /punctal occlusion/);
