@@ -4043,4 +4043,1028 @@ procedureDrafts.push({
       'Confirm the draft maps to the approved five-section learner format.'
     ]
   }
-});
+})
+
+// B-001, B-015, B-016 and B-028–B-041: common adult ward procedures.
+// Draft-only records: all remain locked pending qualified clinical and jurisdictional review.
+procedureDrafts.push(
+{
+  "id": "B-001",
+  "title": "Clinical hand hygiene",
+  "level": "Basic",
+  "category": "Infection prevention and control",
+  "summary": "Use alcohol-based hand rub or soap and running water according to the clinical indication and local IPC policy. Soap and water are required when hands are visibly soiled and for specified organism/outbreak situations under local guidance.",
+  "population": "Adults aged 18 years and over receiving or providing care in a healthcare setting",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To reduce transient and resident microorganisms on hands and lower the risk of transmitting pathogens between patients, staff and the care environment.",
+  "indications": "Perform hand hygiene at the locally adopted WHO Five Moments or equivalent indications, including before patient contact, before an aseptic task, after body-fluid exposure risk, after patient contact and after contact with patient surroundings.",
+  "equipment": [
+    "Approved alcohol-based hand rub or access to a handwashing sink, liquid soap and disposable towels.",
+    "Hand-hygiene audit/teaching materials when competency is being assessed."
+  ],
+  "steps": [
+    "Identify the care activity and determine whether hand rub or soap-and-water handwashing is indicated by visible soil, exposure, organism-specific guidance and local policy.",
+    "Remove hand/wrist jewellery and ensure nails and skin comply with local IPC requirements; cover cuts with an appropriate waterproof dressing.",
+    "For hand rub, apply enough product to cover all hand surfaces and rub palms, backs of hands, between fingers, thumbs, fingertips and wrists until completely dry.",
+    "For soap and water, wet hands, apply liquid soap and systematically rub all surfaces, including thumbs, fingertips, nail folds and interdigital spaces, for the duration specified by the adopted standard.",
+    "Rinse thoroughly with running water while keeping hands positioned to avoid recontamination.",
+    "Dry completely with a single-use towel; use the towel to turn off a manual tap where required.",
+    "Apply hand-care product only if compatible with the hand-hygiene product and local policy.",
+    "Perform hand hygiene again if hands become contaminated during glove removal or another care activity."
+  ],
+  "safetyPrecautions": [
+    "Gloves do not replace hand hygiene; perform it at the indicated moments.",
+    "Do not apply alcohol hand rub to visibly dirty or contaminated hands; use soap and water.",
+    "Follow organism/outbreak-specific requirements and local product instructions; do not invent a universal duration where standards differ.",
+    "Allow alcohol hand rub to dry fully before gloves or patient contact.",
+    "Report dermatitis, damaged skin or product intolerance through occupational-health pathways."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-001",
+      "title": "WHO Guidelines on Hand Hygiene in Health Care",
+      "organization": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241597906",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-015",
+  "title": "Measurement and recording of adult body weight",
+  "level": "Basic",
+  "category": "Adult assessment and measurements",
+  "summary": "A calibrated, maintained scale suitable for the patient and setting; do not estimate weight when an actual measurement is required and a safe method is available.",
+  "population": "Adults aged 18 years and over who can be weighed using an approved scale",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To obtain a reproducible body-weight measurement for clinical monitoring, medication/dietary assessment or care planning when requested.",
+  "indications": "Use when weight is required by the care plan, clinical assessment, medication protocol or monitoring pathway. Select standing, chair or bed scales according to mobility and clinical condition.",
+  "equipment": [
+    "Approved calibrated standing scale, chair scale or bed scale appropriate to the patient.",
+    "Clean equipment supplies and documentation system."
+  ],
+  "steps": [
+    "Confirm the clinical reason for measurement and the required scale type; check the scale is within service/calibration status.",
+    "Explain the procedure, obtain consent and confirm the patient can safely stand or transfer; use the mobility plan and assistance level.",
+    "Check for scale zeroing, stable placement and a level surface; clean contact surfaces according to local policy.",
+    "Ask the patient to remove heavy outerwear, shoes and items that could materially affect the reading when safe and appropriate; maintain dignity and warmth.",
+    "For a standing scale, assist the patient onto the centre of the platform and ensure they are steady, not holding external supports unless the device procedure permits it.",
+    "For chair or bed scales, use the manufacturer's instructions, ensure accessories and attached equipment are accounted for consistently, and avoid unsafe transfers.",
+    "Wait for a stable reading; record the value with units, date/time, scale type and any relevant conditions or limitations.",
+    "Repeat only if the reading is unstable or inconsistent and it is safe to do so; investigate equipment or technique rather than selecting a preferred value.",
+    "Return the patient safely, clean the equipment and document refusal, inability to weigh or estimated values distinctly from measured values."
+  ],
+  "safetyPrecautions": [
+    "Do not use a standing scale for a patient who cannot safely stand or transfer.",
+    "Do not leave a patient unsupported on a scale; use the prescribed mobility assistance and falls precautions.",
+    "Use consistent equipment and conditions for trend comparison where feasible; do not compare unlike scale types without noting this.",
+    "Account for attached equipment according to scale instructions and local policy; do not disconnect essential devices merely to obtain a weight.",
+    "Medication dosing based on weight must follow the specific prescription and approved calculation policy; do not independently calculate or adjust doses."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-015",
+      "title": "Adult weight measurement: clinical equipment and documentation policy reference",
+      "organization": "Local health service / scale manufacturer",
+      "url": "https://www.cdc.gov/nutrition/data-statistics/know-your-limit-for-sodium.html",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-016",
+  "title": "Measurement and recording of adult height",
+  "level": "Basic",
+  "category": "Adult assessment and measurements",
+  "summary": "A calibrated wall-mounted stadiometer or approved alternative measuring device with manufacturer instructions.",
+  "population": "Adults aged 18 years and over who can safely stand for measurement or require an approved alternative",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To obtain an accurate height measurement for clinical assessment and calculations that require a documented height.",
+  "indications": "Use when height is clinically required and the patient can safely stand or an approved alternative method is available. Do not substitute recalled height without clearly documenting it as reported.",
+  "equipment": [
+    "Stadiometer or approved height-measuring device.",
+    "Documentation system and cleaning supplies."
+  ],
+  "steps": [
+    "Confirm the clinical need and whether standing measurement is safe; explain the procedure and obtain consent.",
+    "Check the stadiometer is secure, vertical, unobstructed and within calibration/service requirements.",
+    "Ask the patient to remove footwear and bulky headwear when safe; preserve privacy and cultural preferences.",
+    "Position the patient upright with feet flat, legs straight as tolerated and arms relaxed; align the head in the device's specified horizontal plane without forcing posture.",
+    "Lower the headpiece until it rests firmly on the crown of the head, compressing hair only as the device instructions specify.",
+    "Read at eye level and record the measurement with units and date; avoid rounding beyond the device's precision.",
+    "Repeat if positioning or reading was uncertain and it is safe; document limitations such as kyphosis, inability to stand or use of an alternative method.",
+    "If standing is unsafe or impossible, use a locally approved alternative such as a validated segmental method only when trained and authorized; identify the method in the record.",
+    "Assist the patient away safely, clean the equipment and document measured versus self-reported or estimated height distinctly."
+  ],
+  "safetyPrecautions": [
+    "Do not force a patient with pain, spinal precautions, severe postural deformity or instability into an upright position.",
+    "Do not estimate or infer height from appearance; label reported or estimated values clearly.",
+    "Use the same method for serial comparisons where possible and record the method used.",
+    "Do not use an unvalidated alternative measurement or apply adult equations outside their validated population.",
+    "Height-based clinical calculations must follow their own approved protocol; this procedure does not authorize independent prescribing."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-016",
+      "title": "Anthropometry Procedures Manual",
+      "organization": "US National Center for Health Statistics",
+      "url": "https://www.cdc.gov/nchs/data/nhanes/nhanes_09_10/body_measures.pdf",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-028",
+  "title": "Adult skin inspection and documentation",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Adequate lighting, privacy, gloves/PPE as indicated, approved skin assessment documentation and repositioning aids where needed.",
+  "population": "Adults aged 18 years and over receiving inpatient or community nursing care",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To identify and document changes in skin integrity, colour, temperature, moisture, texture and discomfort so that concerns can be acted on promptly.",
+  "indications": "Perform as part of admission/ongoing nursing assessment, personal care, repositioning, device checks or when the patient reports discomfort or a new skin concern.",
+  "equipment": [
+    "Good lighting and privacy screen/curtains.",
+    "Gloves and PPE according to exposure risk.",
+    "Approved skin assessment chart and camera only where consent and policy permit."
+  ],
+  "steps": [
+    "Explain the inspection, obtain consent and ask about pain, itch, tenderness or areas the patient is concerned about.",
+    "Review mobility, sensation, continence, nutrition, perfusion, medical devices and prior skin concerns that affect inspection priorities.",
+    "Provide privacy and adequate lighting; expose only the area being assessed and use a chaperone where required or requested.",
+    "Inspect visible skin systematically, including pressure-prone areas and beneath/around devices when safe and authorized.",
+    "Compare findings with the patient's baseline and consider natural skin-tone variation; assess colour changes using appropriate lighting and other signs rather than relying only on redness.",
+    "Observe skin integrity, moisture, temperature, texture, swelling, bruising, rash, wounds and device-related marks; avoid forceful rubbing or blanching tests unless part of an approved assessment.",
+    "Ask the patient about tenderness or altered sensation and assess gently within competence; do not probe wounds or manipulate devices.",
+    "Document exact site, laterality, appearance, size when appropriate, symptoms, device association and actions taken using approved terminology.",
+    "Escalate new non-blanching changes, skin breakdown, rapidly spreading changes, suspected infection, unexplained bruising or device injury through local pathways.",
+    "Reposition or protect the area only in accordance with the care plan and approved prevention/treatment pathway; hand over findings."
+  ],
+  "safetyPrecautions": [
+    "Do not rely on redness alone; changes may appear differently across skin tones.",
+    "Do not stage/classify a pressure injury unless trained and authorized using the adopted classification system.",
+    "Do not massage persistent discolouration or bony prominences.",
+    "Do not remove essential dressings, devices or supports solely to inspect without authorization and a safe plan.",
+    "Respect consent, privacy, trauma-informed practice and photography policy; escalate safeguarding concerns."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-028",
+      "title": "Pressure ulcers: prevention and management",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/cg179",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-029",
+  "title": "Adult pressure-injury risk assessment using an approved tool",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Locally approved risk-assessment tool, skin inspection documentation and access to individualized prevention resources.",
+  "population": "Adults aged 18 years and over in settings using a locally approved pressure-injury risk pathway",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To identify patient-specific factors associated with pressure injury and guide an individualized prevention plan.",
+  "indications": "Use at the times specified by the local pathway, including admission, changes in clinical condition or mobility, and transfer between care settings. A score supports but does not replace clinical judgment.",
+  "equipment": [
+    "Current locally approved risk-assessment tool and documentation record.",
+    "Access to pressure-redistributing surfaces, heel offloading and repositioning resources as prescribed."
+  ],
+  "steps": [
+    "Confirm which risk tool and version is approved for the setting and patient group; do not substitute another scale without authorization.",
+    "Explain the assessment, obtain consent and review relevant history and current clinical status.",
+    "Gather information on mobility/activity, ability to reposition, sensory perception, moisture/continence, nutrition, perfusion and other domains included in the approved tool.",
+    "Inspect skin as a separate but linked assessment; record actual findings rather than inferring them from the risk score.",
+    "Score each domain according to the tool's definitions and training; do not guess missing data or copy a previous score without reassessment.",
+    "Calculate and record the total or category exactly as the tool specifies, including date/time and assessor where required.",
+    "Apply clinical judgment to identify risks not captured by the tool, including medical devices, surgery, perfusion problems and patient preference.",
+    "Translate identified risks into an individualized prevention plan, such as support surface, heel protection, moisture management, nutrition referral or repositioning approach as appropriate.",
+    "Communicate the score, findings and prevention actions to the care team and patient; reassess according to the local pathway and changes in condition."
+  ],
+  "safetyPrecautions": [
+    "Do not use a risk score as a diagnosis or as the sole basis for care decisions.",
+    "Do not impose one universal scoring threshold, reassessment interval or repositioning schedule across jurisdictions.",
+    "Use the current approved tool version and staff training; tools are not interchangeable.",
+    "A low score does not override concerning skin findings or clinical judgment.",
+    "Escalate suspected pressure injury for assessment and management under the separate wound-care pathway."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-029",
+      "title": "Pressure ulcers: prevention and management",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/cg179",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-030",
+  "title": "Repositioning an adult patient according to an individualized care plan",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Approved handling aids and sufficient trained staff according to the patient-specific moving-and-handling plan.",
+  "population": "Adults aged 18 years and over who require assistance with repositioning",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To support comfort, function, skin protection and respiratory/circulatory needs through an individualized positioning plan.",
+  "indications": "Use when repositioning is prescribed or indicated by the patient's mobility, comfort, skin risk, respiratory needs or rehabilitation plan.",
+  "equipment": [
+    "Slide sheet or other approved repositioning aid selected by the handling plan.",
+    "Pillows/positioning supports and bed controls.",
+    "Gloves/PPE only when indicated."
+  ],
+  "steps": [
+    "Check the current mobility/handling plan, weight-bearing restrictions, spinal precautions, lines, drains, wounds and patient preferences.",
+    "Explain the planned movement, obtain consent and agree a communication method; invite active participation within ability.",
+    "Assess whether the patient can assist and determine the required number of trained staff and equipment; do not improvise a manual lift.",
+    "Prepare the bed and environment, apply brakes and adjust working height; protect lines and devices without disconnecting them.",
+    "Position the approved slide sheet or aid using the manufacturer's technique and local safe-handling procedure.",
+    "Coordinate the movement with the patient and team using a clear count or agreed cue; move smoothly without dragging or twisting the patient.",
+    "Place the patient in the prescribed position using supports to maintain alignment and relieve pressure as specified in the care plan.",
+    "Check comfort, breathing, pain, limb alignment, skin/device contact points and that call bell and belongings are accessible.",
+    "Remove or store handling aids as directed, lower the bed safely and ensure required safety measures are in place.",
+    "Document position, tolerance, skin/device observations, assistance/equipment used and any change or refusal; communicate concerns."
+  ],
+  "safetyPrecautions": [
+    "Do not use manual lifting as a default when approved aids are indicated.",
+    "Do not reposition against spinal, traction, fracture or other restrictions without the authorized plan.",
+    "Stop for new pain, breathlessness, dizziness, resistance, line tension or deterioration and reassess.",
+    "Use sufficient trained staff and the specified aid; staff should not exceed local manual-handling limits.",
+    "Do not impose a universal turning interval; follow the individualized plan and reassess skin and tolerance."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-030",
+      "title": "Pressure ulcers: prevention and management",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/cg179",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-031",
+  "title": "Adult bed bath and routine hygiene care",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Patient-selected bathing products and method, clean linen, towels, privacy measures and equipment appropriate to mobility and care plan.",
+  "population": "Adults aged 18 years and over who need assistance with bathing or routine hygiene",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To maintain cleanliness, comfort and dignity while supporting independence and allowing observation of skin and functional needs.",
+  "indications": "Use when illness, disability, fatigue, mobility limitation or patient preference means assistance with bathing is needed. The patient should do as much as safely possible.",
+  "equipment": [
+    "Basin or approved bathing system and warm water if used by local policy.",
+    "Patient-approved cleanser, washcloths, towels, clean clothing and linen.",
+    "Waterproof protection, waste/linen bags and gloves/PPE as indicated.",
+    "Mobility aids and pressure-relieving supports per care plan."
+  ],
+  "steps": [
+    "Explain the bath, obtain consent, ask about preferences, usual routine, cultural needs and areas the patient wishes to wash independently.",
+    "Review mobility, falls risk, pain, cognition, skin concerns, continence, lines/drains and required assistance; plan the safest bathing method.",
+    "Prepare a warm private environment, gather supplies and check water temperature using the approved method before patient contact.",
+    "Perform hand hygiene and use task-appropriate PPE; protect bed and maintain the patient's warmth and dignity with a bath blanket.",
+    "Clean from cleaner areas toward more soiled areas, using a clean cloth surface for each area and changing water/products when contaminated.",
+    "Wash face and body according to patient preference and local practice; avoid vigorous friction and dry skin folds carefully.",
+    "Provide perineal care using the separate approved procedure and anatomy-appropriate technique; do not combine with wound or catheter procedures.",
+    "Observe skin and pressure areas during care, noting new changes and reporting them; do not diagnose or stage lesions outside competence.",
+    "Assist with oral care, hair care, dressing and linen change only when included in the agreed care plan; protect devices and dressings.",
+    "Reposition safely, ensure comfort and call bell access, dispose of waste/linen, clean reusable equipment and document care, tolerance, independence and concerns."
+  ],
+  "safetyPrecautions": [
+    "Do not leave a patient at risk of falling unattended in a bath or unsupported at the bedside.",
+    "Check water temperature and avoid extremes, especially with impaired sensation or cognition.",
+    "Maintain privacy, warmth, consent and patient choice; stop if consent is withdrawn or distress occurs.",
+    "Protect lines, drains, wounds and medical devices; follow their separate care plans and do not disconnect them.",
+    "Do not use routine bathing as a substitute for prescribed wound, oral, perineal or device care."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-031",
+      "title": "Assisting with Hygiene and Health Promotion",
+      "organization": "OpenStax / Rice University",
+      "url": "https://openstax.org/books/clinical-nursing-skills/pages/7-3-assisting-with-hygiene-and-health-promotion",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-032",
+  "title": "Adult oral hygiene and mouth care",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Soft toothbrush, suitable toothpaste, denture supplies when relevant and suction-assisted equipment only where staff are trained and authorized.",
+  "population": "Adults aged 18 years and over who require assistance with oral hygiene",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To maintain oral cleanliness and comfort, remove plaque/debris and support healthy oral tissues and denture care.",
+  "indications": "Use for adults who need assistance due to illness, disability, reduced mobility, fatigue or inability to complete oral hygiene independently. High aspiration-risk and critical-care pathways require separate authorization.",
+  "equipment": [
+    "Soft-bristled toothbrush and appropriate toothpaste.",
+    "Hand hygiene supplies, gloves/PPE, towel and emesis basin.",
+    "Denture brush, approved cleanser and labelled container when needed.",
+    "Suction toothbrush/equipment only for an approved dependent-care pathway and trained staff.",
+    "Patient-appropriate oral and lip moisturiser when indicated."
+  ],
+  "steps": [
+    "Explain care, obtain consent and assess oral condition, dentition, dentures, ability to rinse/spit, swallowing risk and ability to participate.",
+    "Select the approved self-care, assisted-care or dependent-care pathway; obtain specialist guidance for dysphagia, reduced consciousness or critical-care airway devices.",
+    "Perform hand hygiene, apply task-appropriate PPE and position the patient upright when able; use the approved side-lying or airway-protective position for dependent care.",
+    "Protect clothing and bedding; prepare only the products and equipment approved for the patient's pathway.",
+    "Remove dentures gently when appropriate, clean separately with approved products and store in a labelled container if not reinserted.",
+    "Brush natural teeth and gumlines systematically with a soft toothbrush and suitable toothpaste; clean tongue gently and assist only as needed.",
+    "For patients unable to swallow or spit safely, use only the trained, approved suction-assisted method with small controlled amounts; do not pour fluids into the mouth.",
+    "Clean oral mucosa gently where indicated; use oral swabs for targeted cleansing or comfort, not as a replacement for toothbrushing when brushing is possible.",
+    "Allow rinsing and expectoration only when safe; remove residual product using the approved method for dependent patients.",
+    "Moisturize lips/oral tissues as indicated, make the patient comfortable, clean equipment and document findings, care provided, tolerance and escalation."
+  ],
+  "safetyPrecautions": [
+    "Never pour fluid or mouthwash into the mouth of a person unable to swallow and spit reliably.",
+    "Suction-assisted care requires equipment, competency and local authorization; do not perform deep suction as routine mouth care.",
+    "Do not force the mouth open, insert fingers blindly or use improvised mouth props.",
+    "Protect endotracheal/tracheostomy devices; ventilated-patient mouth care follows a separate critical-care bundle.",
+    "Escalate bleeding, ulceration, pain, suspected infection, loose teeth, choking, coughing or respiratory distress."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-032",
+      "title": "Oral Health in Healthcare Settings to Prevent Pneumonia Toolkit",
+      "organization": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/healthcare-associated-infections/hcp/prevention-healthcare/oral-health-pneumonia-toolkit.html",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-033",
+  "title": "Adult perineal hygiene care",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Approved gentle cleanser/wipes, clean cloths, privacy measures and patient-specific barrier product only when indicated.",
+  "population": "Adults aged 18 years and over requiring assistance with external perineal hygiene",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To maintain cleanliness and comfort of external genital, perineal and perianal skin and reduce moisture-associated irritation.",
+  "indications": "Use for routine hygiene or after urinary/faecal soiling when the patient cannot complete care independently. This is external hygiene only.",
+  "equipment": [
+    "Clean gloves and task-appropriate PPE; hand-hygiene supplies.",
+    "Disposable wipes or soft cloths and locally approved gentle cleanser.",
+    "Waterproof pad, towels, waste and linen receptacles.",
+    "Patient-specific barrier product only when indicated."
+  ],
+  "steps": [
+    "Explain the procedure, obtain consent, ask preferences and chaperone preference, and preserve privacy and dignity.",
+    "Prepare supplies and review skin concerns, pain, mobility, catheter presence and any wound-care plan; do not combine this with internal or wound procedures.",
+    "Perform hand hygiene, apply gloves/PPE and position the patient safely with only the area being cleaned exposed.",
+    "Remove gross soiling gently with a disposable wipe and discard it; use a fresh wipe or clean cloth surface for every stroke.",
+    "Clean external genital areas before the anal area, moving from less contaminated to more contaminated regions without wiping back and forth.",
+    "For vulval anatomy, separate external folds gently as needed and wipe from front toward the anus; do not insert anything into the vagina.",
+    "For penile anatomy, retract foreskin only if it moves easily, clean gently, dry and immediately return it to its normal position; never force retraction.",
+    "Clean surrounding folds and inner thighs using fresh wipe surfaces; change gloves/perform hand hygiene when required by contamination and local sequence.",
+    "Turn the patient safely if needed and cleanse buttocks/perianal area last using fresh materials; pat dry without friction.",
+    "Apply an approved barrier product only when indicated, restore comfort and privacy, dispose of supplies and document skin findings and care."
+  ],
+  "safetyPrecautions": [
+    "This is external hygiene only; no vaginal insertion, douching, internal cleansing or genital examination.",
+    "Never force foreskin retraction; return it immediately after cleaning to prevent paraphimosis.",
+    "Do not disconnect, flush or manipulate a urinary catheter during hygiene care.",
+    "Use fresh wipe surfaces and cleanse the anal area last; avoid vigorous friction and harsh/unprescribed antiseptics.",
+    "Stop for pain, distress or withdrawn consent; escalate skin breakdown, bleeding, discharge, swelling or safeguarding concerns."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-033",
+      "title": "Assisting with Hygiene and Health Promotion",
+      "organization": "OpenStax / Rice University",
+      "url": "https://openstax.org/books/clinical-nursing-skills/pages/7-3-assisting-with-hygiene-and-health-promotion",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-034",
+  "title": "Basic wound assessment and documentation",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Approved wound documentation framework, measuring tool where indicated, PPE and photography equipment only when authorized.",
+  "population": "Adults aged 18 years and over with an existing wound within the assessor's competence",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To observe and document the condition of an existing wound and surrounding skin so that changes are recognized and referred appropriately.",
+  "indications": "Use during an authorized wound review or dressing change for wounds within the local definition of basic assessment. Complex wounds require specialist pathways.",
+  "equipment": [
+    "Hand hygiene supplies and task-appropriate PPE.",
+    "Approved wound assessment chart and measuring device if required.",
+    "Dressing supplies to protect the wound after assessment, as prescribed.",
+    "Camera only where consent, privacy and policy permit."
+  ],
+  "steps": [
+    "Confirm the wound-care plan, assessor scope and whether the wound is suitable for basic assessment; seek specialist review if complex or deteriorating.",
+    "Explain the assessment, obtain consent and provide privacy; review relevant history, pain and patient-reported changes.",
+    "Perform hand hygiene and apply PPE; prepare a clean field and follow the approved aseptic approach if the dressing is removed under the care plan.",
+    "Observe the wound and surrounding skin without probing, debriding or disturbing adherent tissue; note site, laterality and wound type as documented.",
+    "Describe wound bed, edges, surrounding skin, exudate, odour after cleansing if local framework requires, and any visible structures using objective terms.",
+    "Measure length, width and depth only if trained, authorized and permitted by the local framework; use a consistent method and do not probe tunnels or undermining.",
+    "Assess pain and patient tolerance; compare with previous documented findings and note meaningful change.",
+    "Photograph only with informed consent, approved device, secure storage and local policy; never use a personal device.",
+    "Apply or replace the prescribed protective dressing if included in the care plan, and escalate unexpected findings to the responsible clinician/wound specialist.",
+    "Document objective findings, measurement method, dressing applied, pain/tolerance, escalation and follow-up plan."
+  ],
+  "safetyPrecautions": [
+    "Do not diagnose wound aetiology, stage pressure injury or classify complex wounds unless trained and authorized.",
+    "Do not probe, debride, take tissue samples or independently alter the treatment plan.",
+    "Escalate spreading erythema/discolouration, increasing pain, purulent drainage, systemic illness, exposed deep structures or rapid deterioration.",
+    "Follow local consent and information-governance rules for wound photography.",
+    "Use consistent terminology and measurement methods; do not infer healing from a single observation."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-034",
+      "title": "Leg ulcer infection: antimicrobial prescribing — assessment and management principles",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng152",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-035",
+  "title": "Simple wound dressing change",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Prescribed dressing product, approved aseptic technique supplies, PPE and manufacturer instructions.",
+  "population": "Adults aged 18 years and over with a wound assessed as suitable for a simple dressing change under an approved plan",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To remove or replace a prescribed simple wound dressing while protecting the wound, surrounding skin and patient comfort.",
+  "indications": "Use only when the current care plan specifies a simple dressing change and the wound remains within the local definition of simple; complex, infected or device-associated wounds need separate pathways.",
+  "equipment": [
+    "Prescribed dressing and compatible fixation materials.",
+    "Hand hygiene supplies, gloves/PPE and waste receptacle.",
+    "Clean/aseptic field and sterile supplies as required by the local ANTT/aseptic policy.",
+    "Approved cleansing solution only if specified in the plan."
+  ],
+  "steps": [
+    "Verify patient identity, wound-care plan, dressing product, timing and staff authorization; clarify any discrepancy before proceeding.",
+    "Explain the procedure, obtain consent, assess pain and provide privacy; arrange analgesia only as prescribed/authorized.",
+    "Perform hand hygiene, prepare the environment and equipment, and apply the local aseptic technique standard appropriate to the wound and procedure.",
+    "Remove the existing dressing gently; if adherent, follow the approved plan for safe removal rather than pulling tissue or improvising a solution.",
+    "Observe the removed dressing and wound for unexpected drainage, bleeding, odour or deterioration; escalate concerns before continuing.",
+    "Cleanse only with the solution and method specified in the care plan and product instructions; avoid unapproved antiseptics or routine irrigation.",
+    "Protect surrounding skin and apply the exact prescribed dressing in accordance with manufacturer instructions, maintaining the required contact and fixation.",
+    "Label/date the dressing if required by local policy and ensure it is secure without restricting circulation or movement.",
+    "Dispose of waste, remove PPE and perform hand hygiene; make the patient comfortable.",
+    "Document wound observations, products used, dressing condition, pain/tolerance, any deviation, escalation and next planned review."
+  ],
+  "safetyPrecautions": [
+    "Do not independently select or substitute dressings, cleansing solutions or change intervals.",
+    "Stop and seek review for unexpected bleeding, severe pain, spreading inflammation, purulent drainage, systemic symptoms or exposed structures.",
+    "Use the aseptic technique required by the local standard; do not assume one technique applies to every wound.",
+    "Do not perform debridement, packing of complex cavities, drain care, NPWT, burn care or complex diabetic-foot/pressure-injury treatment under this basic procedure.",
+    "Check allergies/sensitivities and manufacturer instructions; do not apply products outside their approved use."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-035",
+      "title": "Leg ulcer infection: antimicrobial prescribing — assessment and management principles",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng152",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-036",
+  "title": "Application of a basic protective bandage",
+  "level": "Basic",
+  "category": "Skin, wound and personal care",
+  "summary": "Approved non-compressive bandage and fixation materials; product instructions and baseline neurovascular assessment where indicated.",
+  "population": "Adults aged 18 years and over requiring a non-compressive protective bandage under an approved care plan",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To secure a simple dressing or provide light protection to an area without applying therapeutic compression or immobilization.",
+  "indications": "Use only when a non-compressive protective bandage is specified and the user is trained in the selected product and technique.",
+  "equipment": [
+    "Prescribed non-compressive bandage and fixation material.",
+    "Scissors if permitted by product instructions and local sharps safety policy.",
+    "PPE and hand-hygiene supplies."
+  ],
+  "steps": [
+    "Confirm the care plan specifies a protective, non-compressive bandage; clarify if compression, splinting or immobilization is intended because those are separate competencies.",
+    "Explain the procedure, obtain consent and assess comfort, skin condition and distal circulation/sensation as required by local policy.",
+    "Check the bandage product, size, integrity and manufacturer instructions; confirm allergies or skin sensitivities to adhesives/materials.",
+    "Position and support the limb comfortably without forcing joints or compromising existing precautions.",
+    "Apply the prescribed dressing first if required, then wrap the bandage smoothly with even overlap and no excessive tension, following the product technique.",
+    "Avoid wrinkles, constriction and unnecessary layers; leave required distal areas visible for reassessment where appropriate.",
+    "Secure the end using the approved fixation method without pins or clips that could injure the patient unless specifically approved.",
+    "Reassess comfort, skin, movement, sensation and circulation according to the care plan and local requirements.",
+    "Teach the patient how to report increasing pain, numbness, tingling, swelling, colour/temperature change or bandage slippage.",
+    "Document product, site, indication, baseline and post-application findings, tolerance and any escalation."
+  ],
+  "safetyPrecautions": [
+    "This is not compression bandaging, splinting, fracture immobilization or vascular support therapy.",
+    "Do not apply over an unassessed injury or where constriction may compromise circulation.",
+    "Stop and loosen/remove only according to local protocol if new pain, numbness, tingling, swelling or distal perfusion change occurs; seek urgent review when indicated.",
+    "Follow product instructions and local policy; do not use pins or improvised fasteners.",
+    "Do not cover a dressing or wound in a way that prevents required observation."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-036",
+      "title": "Pressure ulcers: prevention and management",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/cg179",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-037",
+  "title": "Repositioning and moving an adult patient in bed using approved aids",
+  "level": "Basic",
+  "category": "Mobility and safety",
+  "summary": "Approved slide sheet/handling aid, trained staff and patient-specific mobility/handling plan.",
+  "population": "Adults aged 18 years and over who require assistance to move or reposition in bed",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To move a patient safely in bed while reducing shear, friction and musculoskeletal injury to patients and staff.",
+  "indications": "Use according to an individualized moving-and-handling plan for boosting, turning or lateral movement in bed. Complex spinal, traction or unstable trauma cases require specialist plans.",
+  "equipment": [
+    "Approved slide sheet or repositioning aid selected by the handling plan.",
+    "Bed controls, pillows and positioning supports.",
+    "Sufficient trained staff and PPE as indicated."
+  ],
+  "steps": [
+    "Review the mobility/handling plan, weight-bearing status, spinal/traction restrictions, pain, cognition, lines, drains and wounds.",
+    "Explain the movement, obtain consent and encourage the patient's active participation within ability.",
+    "Determine staff numbers and equipment from the plan; do not manually lift or drag as a workaround.",
+    "Prepare the bed, apply brakes, adjust height and clear the surrounding area; ensure lines have sufficient slack without disconnecting them.",
+    "Place the approved aid using the manufacturer's and local safe-handling technique, using coordinated staff roles.",
+    "Move the patient with a coordinated cue, keeping alignment and avoiding twisting, dragging or pulling on limbs/devices.",
+    "Remove or reposition the aid as specified; place the patient in the planned alignment with pressure-relieving supports.",
+    "Reassess comfort, pain, breathing, skin, device sites and limb alignment; ensure call bell and essential items are reachable.",
+    "Return bed to safe height and ensure required safety measures; clean/store reusable aids as directed.",
+    "Document movement, aid/staff used, tolerance, skin/device observations and any change to the handling plan."
+  ],
+  "safetyPrecautions": [
+    "Never use an unapproved manual lift or exceed local staff handling limits.",
+    "Do not move patients with spinal precautions, traction, unstable trauma or complex devices outside their specific plan.",
+    "Stop for new pain, distress, breathlessness, resistance, line tension or clinical deterioration.",
+    "Use manufacturer instructions and local training for each aid; slide sheets are not interchangeable.",
+    "Do not leave the patient in a position that compromises breathing, circulation, skin or access to call bell."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-037",
+      "title": "Manual handling at work: guidance",
+      "organization": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/msd/manual-handling/",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-038",
+  "title": "Assisted transfer of an adult patient between bed and chair",
+  "level": "Basic",
+  "category": "Mobility and safety",
+  "summary": "Appropriate chair, footwear, transfer belt or standing aid only if specified, and trained staff according to plan.",
+  "population": "Adults aged 18 years and over authorized for an assisted bed-to-chair transfer",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To support safe movement between bed and chair using the patient's assessed mobility and approved transfer equipment.",
+  "indications": "Use only when the current mobility plan authorizes a standing or pivot transfer and identifies the required assistance and equipment.",
+  "equipment": [
+    "Stable chair with brakes/armrests as appropriate.",
+    "Non-slip footwear and walking aid if prescribed.",
+    "Transfer belt or standing aid only when included in the plan.",
+    "Call bell and environment clearance."
+  ],
+  "steps": [
+    "Verify the current transfer/mobility plan, weight-bearing status, cognition, symptoms, lines and required staff/equipment.",
+    "Explain the transfer, obtain consent and confirm the patient can follow instructions and participate as planned.",
+    "Check for dizziness, pain, breathlessness or acute change; defer and seek review if transfer safety is uncertain.",
+    "Position chair close to bed on the approved side, apply brakes and clear obstacles; ensure footwear and prescribed aids are ready.",
+    "Adjust bed height and assist the patient to sit at the edge using the approved method; pause and assess tolerance before standing.",
+    "Apply the transfer aid or belt only as trained and authorized; never pull the patient by arms, neck or clothing.",
+    "Cue the patient to stand and pivot/step according to the individualized plan with staff guarding and supporting as trained.",
+    "Guide the patient to feel the chair behind the legs and lower with controlled support; do not allow an uncontrolled drop.",
+    "Position comfortably, ensure posture and required supports, reconnect no devices unless authorized, and place call bell within reach.",
+    "Document assistance level, equipment, tolerance, symptoms, transfer outcome and any change/escalation."
+  ],
+  "safetyPrecautions": [
+    "Do not attempt a standing transfer if the patient is not authorized/able to bear weight as required by the plan.",
+    "Use a hoist or specialist transfer method when specified; this procedure does not teach hoist operation.",
+    "Stop for dizziness, collapse, chest pain, breathlessness, new weakness or loss of balance and follow escalation policy.",
+    "Never use a transfer belt or standing aid without training and authorization.",
+    "Do not infer mobility ability from prior transfers; reassess current condition and follow the latest plan."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-038",
+      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng249",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-039",
+  "title": "Assisted ambulation of an adult patient",
+  "level": "Basic",
+  "category": "Mobility and safety",
+  "summary": "Prescribed walking aid, suitable footwear, required staff and monitoring equipment specified by the mobility plan.",
+  "population": "Adults aged 18 years and over authorized to mobilize with assistance",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To support safe walking and functional mobility while observing tolerance and using the patient's prescribed assistance and mobility aid.",
+  "indications": "Use when an individualized mobility plan authorizes assisted ambulation. First mobilization after high-risk surgery, acute stroke or unstable illness requires its specific pathway.",
+  "equipment": [
+    "Prescribed walking aid and supportive non-slip footwear.",
+    "Gait belt only if authorized and staff are trained.",
+    "Monitoring equipment only when indicated by the plan.",
+    "Clear route and chair for rest."
+  ],
+  "steps": [
+    "Confirm the current mobility plan, assistance level, weight-bearing status, route, distance/goal and any precautions.",
+    "Explain the walk, obtain consent and assess current symptoms, alertness, pain, balance and ability to participate.",
+    "Check footwear, clothing, lines/drains and prescribed aid; clear obstacles and plan a rest point.",
+    "Assist the patient to sit and stand using the approved transfer technique; pause to assess tolerance before walking.",
+    "Walk beside/behind the patient in the trained guarding position appropriate to the aid and mobility plan; do not pull or push the patient.",
+    "Observe gait, balance, effort, colour, symptoms and device/line safety throughout; allow the patient to set a safe pace.",
+    "Stop at once for chest pain, severe breathlessness, dizziness, new weakness, near-fall, distress or other deterioration and follow escalation policy.",
+    "Assist the patient to a safe seated/resting position and obtain observations or clinical review as indicated by local protocol.",
+    "Return using the planned route only if safe; ensure the patient is positioned comfortably with call bell accessible.",
+    "Document distance or activity achieved, aid and assistance, tolerance, symptoms, observations if required and any deviation/escalation."
+  ],
+  "safetyPrecautions": [
+    "Do not mobilize a patient whose current condition or restrictions make walking unsafe.",
+    "Do not use universal distance, oxygen saturation or vital-sign stop thresholds; follow the patient's prescribed pathway and local escalation criteria.",
+    "Protect oxygen tubing, drains and lines; do not disconnect essential therapy to facilitate walking.",
+    "Use the correct aid and staff assistance; never improvise a gait belt or lifting technique.",
+    "Stop and escalate promptly after a fall, near-fall or acute deterioration."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-039",
+      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng249",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-040",
+  "title": "Safe use of a prescribed walking frame",
+  "level": "Basic",
+  "category": "Mobility and safety",
+  "summary": "Correct prescribed walking frame, suitable footwear and clear walking environment.",
+  "population": "Adults aged 18 years and over prescribed or assessed for a walking frame",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To support safe standing and walking with a correctly fitted and maintained frame using the gait pattern taught by an authorized clinician.",
+  "indications": "Use after assessment and instruction by an appropriately trained clinician; frame type and gait sequence depend on the patient's strength, balance and weight-bearing status.",
+  "equipment": [
+    "Prescribed walking frame with appropriate tips/wheels and accessories.",
+    "Non-slip footwear and clear route.",
+    "Chair for rest and call bell as appropriate."
+  ],
+  "steps": [
+    "Confirm the mobility plan specifies the frame type, fit, assistance level and gait pattern; do not independently change the device.",
+    "Inspect frame for damage, loose parts, worn ferrules, faulty wheels/brakes and correct accessories; remove from use if unsafe.",
+    "Explain and demonstrate the authorized technique; ensure the patient can understand and follow instructions.",
+    "Check frame height and handgrip position only within trained scope; refer poor fit to the responsible therapist/clinician.",
+    "Ensure the patient wears suitable footwear and the route is clear, dry and well lit.",
+    "Assist the patient to stand using the approved transfer method; do not pull on the frame to stand unless the device instructions explicitly allow it.",
+    "Position and advance the frame according to the patient's taught gait pattern, keeping all feet/wheels stable before stepping as instructed.",
+    "Guard the patient at the level specified in the plan; observe balance, fatigue, pain and frame control.",
+    "Stop if the frame slips, becomes unstable or the patient develops dizziness, pain or loss of balance; assist to a safe seat.",
+    "Document frame condition, fit concerns, teaching/return demonstration, assistance, tolerance and referral."
+  ],
+  "safetyPrecautions": [
+    "Do not use a frame that is damaged, unstable or incorrectly assembled.",
+    "Do not teach a generic gait sequence; follow the patient's prescribed pattern and weight-bearing restrictions.",
+    "Do not use the frame to pull the patient up from a chair unless manufacturer instructions and local training specifically permit it.",
+    "Do not allow the patient to carry items in a way that compromises grip or balance; use approved accessories.",
+    "Refer changes in strength, balance, pain or frame fit for reassessment."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-040",
+      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng249",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+},
+{
+  "id": "B-041",
+  "title": "Safe use of prescribed crutches or a walking stick",
+  "level": "Basic",
+  "category": "Mobility and safety",
+  "summary": "Correctly sized prescribed crutches or walking stick, suitable footwear and safe environment.",
+  "population": "Adults aged 18 years and over prescribed crutches or a walking stick",
+  "reviewStatus": "draft",
+  "publicationStatus": "locked_pending_clinical_review",
+  "contentVersion": "0.1.0-draft",
+  "purpose": "To support safe mobility using a correctly fitted prescribed walking aid and the gait pattern taught for the patient's weight-bearing status.",
+  "indications": "Use only after assessment and instruction by an appropriately trained clinician. Device selection and gait sequence depend on diagnosis, balance, strength and prescribed weight-bearing status.",
+  "equipment": [
+    "Prescribed crutches or walking stick with intact tips and grips.",
+    "Non-slip footwear and clear walking route.",
+    "Chair/rest point and assistance as specified in the mobility plan."
+  ],
+  "steps": [
+    "Confirm device type, side of use, gait pattern, weight-bearing status and assistance level from the current mobility plan.",
+    "Inspect the aid for cracks, loose fittings, worn rubber tips, damaged grips and secure adjustment; remove unsafe equipment from use.",
+    "Explain and demonstrate the patient's prescribed sequence; do not infer the sequence from the device alone.",
+    "Check fit only within training and manufacturer guidance; refer adjustment needs to the responsible therapist/clinician.",
+    "Ensure suitable footwear and a clear, dry, well-lit route; remove trip hazards.",
+    "Assist the patient to stand using the approved method and ensure balance before stepping.",
+    "Coach the exact prescribed gait pattern and sequence for the patient's weight-bearing status, guarding at the authorized level.",
+    "Observe grip, posture, aid placement, balance, pain and fatigue; allow rest and do not rush the patient.",
+    "Stop for instability, dizziness, new pain, inability to maintain prescribed weight-bearing or device failure; assist to a safe position.",
+    "Document teaching, return demonstration, device condition, assistance, tolerance and any referral or escalation."
+  ],
+  "safetyPrecautions": [
+    "Never assume partial, touch or non-weight-bearing status; verify the explicit order/plan.",
+    "Do not teach stair negotiation unless separately assessed and included in the authorized training.",
+    "Do not use damaged crutches/sticks or worn tips on slippery surfaces.",
+    "Do not alter device height or gait pattern outside scope; refer to physiotherapy/occupational therapy.",
+    "Escalate new pain, weakness, falls, loss of balance or inability to follow the prescribed sequence."
+  ],
+  "sources": [
+    {
+      "id": "evidence-b-041",
+      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
+      "organization": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng249",
+      "accessedAt": "2026-12-15",
+      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerRole": null,
+    "approvedAt": null,
+    "version": "0.1.0-draft",
+    "nextReviewAt": null,
+    "outstanding": [
+      "Qualified adult nursing/subject-matter clinical review and jurisdiction-specific adaptation.",
+      "Confirm local scope, equipment, documentation, stop/escalation criteria and facility policy.",
+      "Identify and fully review an exact practical demonstration; verify captions, accessibility and reuse/embedding rights before approval.",
+      "Confirm the learner-facing page uses the five agreed sections and does not expose this draft before approval."
+    ]
+  }
+}
+);
