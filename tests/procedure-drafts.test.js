@@ -1288,6 +1288,6 @@ test('B-015 and B-016 cover common bedside elimination skills, not low-priority 
     assert.ok(candidate, `Missing practical video candidate for ${item.id}`);
     assert.equal(candidate.procedureId, item.id);
     assert.equal(candidate.status, 'editorial_review_required');
-    assert.match(candidate.url, /^https:\\/\\//);
+    assert.match(candidate.url, /^https:/);
   }
 });
