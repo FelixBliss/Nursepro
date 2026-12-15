@@ -1213,3 +1213,44 @@ test('B-025 empties the bag without disconnecting and avoids universal fill/inte
   assert.match(text, /no universal bag fill percentage or emptying interval/);
   assert.match(text, /do not collect a diagnostic urine specimen from the drainage bag/);
 });
+
+const commonWardProcedureIds = [
+  'B-001','B-015','B-016','B-028','B-029','B-030','B-031','B-032','B-033',
+  'B-034','B-035','B-036','B-037','B-038','B-039','B-040','B-041'
+];
+
+test('common adult ward procedures B-001, B-015–B-016 and B-028–B-041 are populated as structured drafts', () => {
+  for (const id of commonWardProcedureIds) {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.ok(item, id + ' must exist');
+    assert.equal(item.level, 'Basic');
+    assert.match(item.population, /Adults aged 18 years and over/);
+    assert.ok(item.purpose);
+    assert.ok(item.indications);
+    assert.ok(item.equipment.length >= 2);
+    assert.ok(item.steps.length >= 8);
+    assert.ok(item.safetyPrecautions.length >= 4);
+    assert.ok(item.sources.length >= 1);
+    assert.deepEqual(validateProcedure(item), []);
+  }
+});
+
+test('common adult ward procedure drafts remain locked and excluded from learner-publishable content', () => {
+  for (const id of commonWardProcedureIds) {
+    const item = procedureDrafts.find(procedure => procedure.id === id);
+    assert.equal(item.reviewStatus, 'draft');
+    assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+    assert.equal(item.review.status, 'draft');
+    assert.equal(item.review.reviewerRole, null);
+    assert.equal(item.review.approvedAt, null);
+    assert.equal(governedProcedures.some(procedure => procedure.id === id), false);
+  }
+});
+
+test('the Basic catalogue has all 60 distinct procedure IDs represented in draft content', () => {
+  const basicIds = new Set(procedureDrafts.filter(procedure => procedure.level === 'Basic').map(procedure => procedure.id));
+  assert.equal(basicIds.size, 60);
+  for (let number = 1; number <= 60; number++) {
+    assert.ok(basicIds.has('B-' + String(number).padStart(3, '0')), 'Missing Basic procedure B-' + String(number).padStart(3, '0'));
+  }
+});
