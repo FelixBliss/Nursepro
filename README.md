@@ -57,3 +57,11 @@ Nursing content must be sourced, attributed, jurisdiction-aware and clinically r
 - Manual browser/device visual QA, Android WebView testing, offline testing, accessibility audit and release packaging remain to be completed.
 
 - Infection-prevention drafts B-002 to B-007, B-008 to B-014, B-017/B-018 and B-019/B-026/B-027 and B-020/B-021/B-022/B-023/B-024/B-025 are being prepared as non-publishable content. B-001 hand hygiene remains blocked because the Ghana-specific duration/classification conflict is unresolved; no universal timing or blended method is being published.
+
+## Procedure catalogue progress — 15 December 2026
+
+- Basic track: all 60 procedure IDs (B-001–B-060) are represented as structured editorial drafts. They remain locked and are not learner-publishable.
+- Advanced track: A-001–A-040 has structured draft coverage. A-014–A-040 remain learning-plan/evidence-map drafts without unapproved procedural steps; specialist authorization, jurisdiction/facility policy and competency review are release blockers.
+- B-015 and B-016 now cover bedside bedpan and urinal assistance rather than body-weight and height measurement, following the scope decision to prioritize real ward practicals.
+- Practical video links remain candidates until the exact footage, adult applicability, captions, clinical accuracy and reuse rights are reviewed. A public URL or licence statement alone does not approve a video.
+- No procedure, quiz or video is released to learners until its clinical governance requirements are satisfied.
