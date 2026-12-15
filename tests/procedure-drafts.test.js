@@ -1280,4 +1280,14 @@ test('B-015 and B-016 cover common bedside elimination skills, not low-priority 
   assert.match(content, /hand hygiene/);
   assert.match(content, /sluice/);
   assert.match(content, /do not.*sterile specimen|not.*sterile specimen/);
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.equal(bedpan.videoCandidateId, 'wgtc-bedpan-b015');
+  assert.equal(urinal.videoCandidateId, 'openrn-urinal-b016');
+  for (const [item, candidateId] of [[bedpan, 'wgtc-bedpan-b015'], [urinal, 'openrn-urinal-b016']]) {
+    const candidate = candidates.get(candidateId);
+    assert.ok(candidate, `Missing practical video candidate for ${item.id}`);
+    assert.equal(candidate.procedureId, item.id);
+    assert.equal(candidate.status, 'editorial_review_required');
+    assert.match(candidate.url, /^https:\\/\\//);
+  }
 });
