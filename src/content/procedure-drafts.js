@@ -4159,6 +4159,7 @@ procedureDrafts.push(
       "notes": "Clinical skills reference for bedpan selection, positioning, hygiene and removal. Use as an evidence lead only; adult applicability, handling technique, equipment cleaning and local policy require qualified review."
     }
   ],
+  "videoCandidateId": "wgtc-bedpan-b015",
   "review": {
     "status": "draft",
     "reviewerRole": null,
@@ -4227,6 +4228,7 @@ procedureDrafts.push(
       "notes": "Skills checklist describes assisting with urinal use, positioning, privacy, output observation and hygiene. Nursing-assistant educational source; adult RN practice, measurement, infection prevention and local policy require qualified review."
     }
   ],
+  "videoCandidateId": "openrn-urinal-b016",
   "review": {
     "status": "draft",
     "reviewerRole": null,
