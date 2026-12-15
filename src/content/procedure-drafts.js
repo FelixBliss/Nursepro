@@ -4141,12 +4141,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-015",
-      "title": "Adult weight measurement: clinical equipment and documentation policy reference",
-      "organization": "Local health service / scale manufacturer",
-      "url": "https://www.cdc.gov/nutrition/data-statistics/know-your-limit-for-sodium.html",
+      "id": "nsw-health-adult-inpatient-weight-measurement-2024",
+      "title": "Safety Information 001/24: Adult inpatient weight measurement and documentation",
+      "organization": "NSW Health",
+      "url": "https://www.health.nsw.gov.au/sabs/Documents/2024-si-001.PDF",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Official adult inpatient weight-measurement and documentation guidance, including equipment suitable for different mobility levels and point-of-care recording. Apply the current local policy for timing, scale type, infection prevention and weighing patients who cannot stand."
     }
   ],
   "review": {
@@ -4622,12 +4622,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-034",
-      "title": "Leg ulcer infection: antimicrobial prescribing — assessment and management principles",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/ng152",
+      "id": "rch-wound-assessment-management-guideline",
+      "title": "Nursing guideline: Wound assessment and management",
+      "organization": "The Royal Children's Hospital Melbourne",
+      "url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/wound_assessment_and_management/",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Hospital clinical guideline covering wound assessment, preparation, aseptic technique selection, dressing change workflow, PPE and equipment disposal. Although the guideline is from a paediatric hospital, use only general procedural principles after adult-clinician review; it is not a substitute for adult wound-specific policy."
     }
   ],
   "review": {
@@ -4683,12 +4683,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-035",
-      "title": "Leg ulcer infection: antimicrobial prescribing — assessment and management principles",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/ng152",
+      "id": "rch-wound-assessment-management-guideline",
+      "title": "Nursing guideline: Wound assessment and management",
+      "organization": "The Royal Children's Hospital Melbourne",
+      "url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/wound_assessment_and_management/",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Hospital clinical guideline covering wound assessment, preparation, aseptic technique selection, dressing change workflow, PPE and equipment disposal. Although the guideline is from a paediatric hospital, use only general procedural principles after adult-clinician review; it is not a substitute for adult wound-specific policy."
     }
   ],
   "review": {
@@ -4743,12 +4743,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-036",
-      "title": "Pressure ulcers: prevention and management",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/cg179",
+      "id": "rch-wound-assessment-management-guideline",
+      "title": "Nursing guideline: Wound assessment and management",
+      "organization": "The Royal Children's Hospital Melbourne",
+      "url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/wound_assessment_and_management/",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Hospital clinical guideline covering wound assessment, preparation, aseptic technique selection, dressing change workflow, PPE and equipment disposal. Although the guideline is from a paediatric hospital, use only general procedural principles after adult-clinician review; it is not a substitute for adult wound-specific policy."
     }
   ],
   "review": {
@@ -4864,12 +4864,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-038",
-      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/ng249",
+      "id": "openstax-clinical-nursing-skills-transferring-patients",
+      "title": "9.3 Transferring Patients — Clinical Nursing Skills",
+      "organization": "OpenStax / Rice University",
+      "url": "https://openstax.org/books/clinical-nursing-skills/pages/9-3-transferring-patients",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Nursing education reference for patient transfer preparation, assessment of ability to bear weight, equipment selection, communication and safe transfer/ambulation principles. Adapt techniques to the patient-specific handling plan, local policy and staff competency."
     }
   ],
   "review": {
@@ -4925,12 +4925,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-039",
-      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/ng249",
+      "id": "openstax-clinical-nursing-skills-transferring-patients",
+      "title": "9.3 Transferring Patients — Clinical Nursing Skills",
+      "organization": "OpenStax / Rice University",
+      "url": "https://openstax.org/books/clinical-nursing-skills/pages/9-3-transferring-patients",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Nursing education reference for patient transfer preparation, assessment of ability to bear weight, equipment selection, communication and safe transfer/ambulation principles. Adapt techniques to the patient-specific handling plan, local policy and staff competency."
     }
   ],
   "review": {
@@ -4985,12 +4985,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-040",
-      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/ng249",
+      "id": "south-tees-how-to-use-walking-frame",
+      "title": "How to use a walking frame or wheeled walking frame",
+      "organization": "South Tees Hospitals NHS Foundation Trust",
+      "url": "https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Physiotherapy patient guidance for walking-frame setup, gait sequence, sit-to-stand/sitting, safety checks and environmental hazards. The nurse must use the exact frame and weight-bearing plan prescribed and confirm physiotherapist instruction."
     }
   ],
   "review": {
@@ -5045,12 +5045,12 @@ procedureDrafts.push(
   ],
   "sources": [
     {
-      "id": "evidence-b-041",
-      "title": "Falls: assessment and prevention in older people and people 50 and over at higher risk",
-      "organization": "NICE",
-      "url": "https://www.nice.org.uk/guidance/ng249",
+      "id": "gloucestershire-hospitals-how-to-use-crutches",
+      "title": "How to use crutches",
+      "organization": "Gloucestershire Hospitals NHS Foundation Trust",
+      "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/how-use-crutches/",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Hospital physiotherapy patient guidance for crutch adjustment, standing, sitting and gait sequences. Confirm the prescribed weight-bearing status and device fit with the treating physiotherapist; do not generalize one gait pattern to all injuries or patients."
     }
   ],
   "review": {
