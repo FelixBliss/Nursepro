@@ -605,14 +605,60 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-023',title:'Adult tracheostomy tube change in an authorized role',
-    outcomes:['Distinguish first tube change from subsequent changes and identify tract-maturity risk.', 'Verify explicit authorization, specialist plan, experienced assistance and rescue equipment.', 'Demonstrate only the locally approved model-specific change in specialist-led simulation.', 'Recognize false passage, loss of airway, bleeding and failed reinsertion.'],
-    claims:['Tracheostomy tube change is a high-risk, specialist-governed competency; first change and mature-tract changes are not interchangeable.','Tube-change technique and rescue pathway depend on tube model, tract maturity and specialist plan.'],
-    conflict:{topic:'First change, tract maturity, exact tube model and rescue plan',sourceIds:['ntsp-adult-tracheostomy-tube-change','nsw-adult-tracheostomy-clinical-guide-2021-review-2026'],resolution:'Require specialist-led adult simulation and explicit authorization. No generic video confers competency or authority.'},
-    sections:['Authorization and tract-maturity assessment','Exact device and rescue preparation','Specialist-led simulation','Failed-change response and escalation'],
-    videos:['ntsp-adult-tracheostomy-tube-change-a023','ntsp-tracheostomy-tube-change-a023'],reviewer:'Tracheostomy/airway specialist'
-  }),
-  makeDraft({
-    id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
+    workingDraft:{
+      purpose:'To support a planned adult tracheostomy tube change only when it is explicitly prescribed, covered by the patient-specific airway plan and performed by clinicians with current competency and authorization. Tube change is a high-risk airway intervention. The first change, an immature or uncertain tract, complex anatomy and any failed or emergency change require specialist-led management; this draft is not a generic bedside instruction or authority to change a tube.',
+      indications:[
+        'A planned tube change documented in the current adult tracheostomy care plan, with the reason, timing, tube model and responsible airway team identified.',
+        'A tube change required for a device-specific clinical reason, after review and explicit direction by the responsible tracheostomy/airway team.',
+        'A supervised competency demonstration in a simulation setting using the exact tube model and local emergency algorithm.'
+      ],
+      equipment:[
+        'Current written patient-specific airway plan, tube-change order/authorization, documented tract maturity and first-change status, and local emergency algorithm.',
+        'Credentialed airway/tracheostomy clinician responsible for the change and an appropriately experienced assistant; additional airway/anaesthetic support as required by risk.',
+        'Exact replacement tube model and size specified in the plan, plus the prescribed alternative/spare tube and any model-specific obturator, inner cannula, flange or connector.',
+        'Patient-matched emergency airway equipment, oxygen delivery, suction and compatible ventilation equipment immediately available and checked before starting.',
+        'Monitoring appropriate to the patient and setting, including continuous oxygen saturation and other monitoring specified by the responsible team.',
+        'PPE, hand-hygiene supplies and sterile/aseptic field materials according to local infection-prevention policy and the procedure plan.',
+        'Manufacturer-approved lubricant and other insertion accessories only if specified for the exact tube model and local technique.',
+        'Tube securement device/ties and compatible dressing or stoma-care supplies as specified by the plan.',
+        'Communication equipment and means to summon the emergency airway team without leaving the patient unattended.'
+      ],
+      steps:[
+        'Verify patient identity, the documented indication and explicit authorization for the change. Confirm that the planned operator is credentialed for this exact type of change and that an experienced assistant is present. If authorization, competence or required support is absent, do not proceed; escalate to the responsible airway team.',
+        'Review the patient-specific plan with the team: exact tube make/model/size/length, cuff and inner-cannula configuration, tract maturity, date and details of previous changes, upper-airway patency, ventilation dependence, difficult-airway features, stoma concerns and the agreed rescue plan.',
+        'Treat the first tube change, an immature or uncertain tract, a recent complicated insertion, altered anatomy, known difficult airway or previous failed change as specialist-led. Do not undertake these as a routine nursing change or extrapolate from a mature-tract protocol.',
+        'Brief the team using closed-loop communication. Assign the operator, assistant, monitoring, oxygenation/ventilation, equipment and emergency-response roles. Agree explicit stop criteria and how help will be summoned.',
+        'Explain the planned intervention to the patient where possible, obtain consent according to policy, provide appropriate analgesia/sedation only when prescribed and managed by authorized clinicians, and prepare for communication needs.',
+        'Position the patient and prepare the stoma and surrounding area according to the patient-specific plan, exact device instructions and local policy. Maintain appropriate infection-prevention technique and avoid disturbing the existing tube before the team is ready.',
+        'Check and lay out the exact replacement tube and all model-specific components. Confirm size, length, cuff configuration, inner cannula, connector and compatibility with prescribed oxygen/ventilation equipment. Check integrity, packaging, expiry and manufacturer instructions.',
+        'Check and test suction, oxygen delivery, ventilation equipment, monitoring and all patient-matched emergency equipment. Confirm that the rescue tube(s), appropriate airway adjuncts and emergency algorithm are immediately accessible, not stored elsewhere.',
+        'Perform a final team pause: reconfirm patient, indication, authorization, tract maturity, tube model, operator competency, assistant, monitoring, rescue equipment and escalation plan. Do not begin if any critical check is incomplete or the patient is unstable without a specialist-led emergency decision.',
+        'In a supervised simulation, demonstrate the local approved model-specific tube-change sequence only under direct observation by the credentialed airway educator. At the bedside, the actual change must be performed by the authorized operator according to the current patient-specific plan, exact manufacturer instructions and local protocol; this draft intentionally does not prescribe a universal insertion manoeuvre.',
+        'The assistant maintains the agreed role, observes the patient and reports any resistance, loss of airflow, desaturation, bleeding, distress or change in consciousness immediately. The operator must stop and activate the agreed rescue pathway rather than force the tube or continue through resistance.',
+        'After the authorized change, the responsible airway clinician confirms tube position and patency using the approved clinical confirmation method for the setting and patient. Restore prescribed oxygenation/ventilation and monitoring; do not rely on appearance, chest movement or auscultation alone when the local protocol requires objective confirmation.',
+        'Secure the tube using the exact device instructions and approved method. Check the flange/reference position, holder/ties, skin and stoma; confirm any cuff or inner-cannula components are configured exactly as prescribed. Do not independently alter cuff pressure or ventilator settings.',
+        'Reassess respiratory effort, oxygen saturation, ventilation, comfort, tube security, stoma and any bleeding. Continue observation at the frequency specified by the responsible airway team and escalate any uncertainty or deterioration immediately.',
+        'Document the indication and authorization, operator and assistant, old and new tube details, tract/first-change status, confirmation method and findings, securement, cuff/inner-cannula configuration, observations, complications, escalation and revised care plan. Update the bedside tracheostomy identification and emergency information.'
+      ],
+      safetyPrecautions:[
+        'This is a high-risk adult airway intervention. It does not authorize an uncredentialed clinician to change a tracheostomy tube. Training content is not a substitute for supervised competency sign-off and explicit local authorization.',
+        'First tube change and subsequent changes are not interchangeable. First change, immature/uncertain tract, difficult anatomy or failed previous change require specialist-led planning and performance.',
+        'Never proceed without the current patient-specific plan, correct replacement tube and components, experienced assistance, functioning oxygen/suction/ventilation equipment and patient-matched emergency rescue equipment at the bedside.',
+        'Do not use a generic tube size, insertion depth, timing interval or technique. Tube model, length, cuff, fenestration, obturator and inner-cannula design differ; verify exact manufacturer IFU and the responsible airway team’s plan.',
+        'Do not force a tube against resistance, make repeated blind attempts, probe the tract or blindly reinsert a tube into a potentially false passage. Stop and activate the local emergency airway pathway.',
+        'Loss of airway, inability to ventilate, falling oxygen saturation, cyanosis, significant bleeding, suspected false passage or altered consciousness is an emergency. Call the airway/emergency team immediately and follow the local adult tracheostomy emergency algorithm.',
+        'Do not remove the existing tube until the authorized team, equipment and rescue plan are ready. The sequence and whether the old tube can be retained during preparation are determined by the specialist plan and clinical urgency.',
+        'Do not assume oral/nasal ventilation is possible. Upper-airway patency, laryngectomy status, obstruction and altered anatomy must be known and incorporated into the rescue plan.',
+        'Cuff management, tube confirmation, ventilator reconnection and post-change observation must follow the exact device instructions and patient-specific plan. Do not infer successful placement from visual appearance alone.',
+        'Any video must be checked against the exact tube model, adult population, local policy and current guidance. A video is a learning aid only and does not confer competence or permission to perform a tube change.',
+        'This draft remains locked until specialist clinical review, local policy and device IFU reconciliation, video editorial/rights review, simulation validation and competency governance are complete.'
+      ],
+      evidenceSourceIds:['ntsp-adult-tracheostomy-tube-change','nsw-adult-tracheostomy-clinical-guide-2021-review-2026'],
+      videoCandidateIds:['ntsp-adult-tracheostomy-tube-change-a023','ntsp-tracheostomy-tube-change-a023'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
+id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
     outcomes:['Confirm the prescribed NIV mode, interface, targets and escalation plan.', 'Check the exact device, circuit, filter and interface compatibility.', 'Demonstrate supervised setup, fitting, leak/comfort assessment and alarm awareness.', 'Recognize intolerance, aspiration risk, deterioration and device failure.'],
     claims:['NIV setup and monitoring depend on prescription, patient selection, device model and interface.','Nurses must not independently prescribe or alter NIV settings unless explicitly authorized.'],
     conflict:{topic:'NIV prescription, interface, device settings and escalation',sourceIds:['bts-adult-oxygen-guideline','tsanz-acute-oxygen-adults-position-statement'],resolution:'The existing video candidate is device-specific; review the full video against current local respiratory policy and exact IFU. No universal settings or targets.'},
