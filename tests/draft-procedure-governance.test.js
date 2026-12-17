@@ -1143,3 +1143,33 @@ test('B-045 prescribed adult simple-mask oxygen draft is practical, device-speci
   assert.match(video.note, /simple-mask segment separately from the nasal-cannula segment/i);
   assert.equal(governedProcedures.some(item => item.id === 'B-045'), false);
 });
+
+
+test('A-014 and A-015 have structured adult airway working drafts but remain locked for specialist review', () => {
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  for (const id of ['A-014', 'A-015']) {
+    const draft = getAdvancedDraftProcedure(id);
+    const working = draft.workingDraft;
+    assert.ok(working, `${id} needs a working draft`);
+    assert.ok(working.purpose);
+    assert.ok(working.indications.length >= 1);
+    assert.ok(working.equipment.length >= 5);
+    assert.ok(working.steps.length >= 10);
+    assert.ok(working.safetyPrecautions.length >= 6);
+    assert.equal(working.reviewStatus, 'draft');
+    assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+    for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `${id} missing evidence source ${sourceId}`);
+    for (const videoId of working.videoCandidateIds) {
+      assert.ok(candidates.has(videoId), `${id} missing practical video candidate ${videoId}`);
+      assert.equal(candidates.get(videoId).procedureId, id);
+      assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+    }
+    assert.equal(governedProcedures.some(item => item.id === id), false);
+  }
+  const opa = getAdvancedDraftProcedure('A-014').workingDraft;
+  const npa = getAdvancedDraftProcedure('A-015').workingDraft;
+  assert.match(opa.safetyPrecautions.join(' ').toLowerCase(), /gag reflex/);
+  assert.match(npa.safetyPrecautions.join(' ').toLowerCase(), /basilar skull fracture/);
+  assert.match(npa.steps.join(' ').toLowerCase(), /floor of the nostril/);
+});

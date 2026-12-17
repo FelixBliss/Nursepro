@@ -837,3 +837,25 @@ sourceRegistry.push(
     notes: 'Skills checklist describes assisting with urinal use, positioning, privacy, output observation and hygiene. Nursing-assistant educational source; adult RN practice, measurement, infection prevention and local policy require qualified review.'
   }
 );
+
+
+sourceRegistry.push(
+  {
+    id: 'merck-professional-opa-insertion',
+    title: 'How To Insert an Oropharyngeal Airway',
+    organization: 'Merck Manual Professional Edition',
+    url: 'https://www.merckmanuals.com/professional/critical-care-medicine/how-to-do-basic-airway-procedures/how-to-insert-an-oropharyngeal-airway',
+    accessedAt: '2026-12-17',
+    verificationStatus: 'verified_reference',
+    notes: 'Professional clinical reference for adult OPA indications, contraindications, sizing, technique and complications. Apply current local airway algorithm, practitioner authorization and exact device instructions.'
+  },
+  {
+    id: 'ncbi-statpearls-npa',
+    title: 'Nasopharyngeal Airway',
+    organization: 'NCBI Bookshelf / StatPearls',
+    url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK513220/',
+    accessedAt: '2026-12-17',
+    verificationStatus: 'verified_reference',
+    notes: 'Clinical reference for adult NPA indications, contraindications, equipment, sizing considerations and complications. Reconcile trauma cautions and device-specific technique with the adopted local adult airway guideline.'
+  }
+);

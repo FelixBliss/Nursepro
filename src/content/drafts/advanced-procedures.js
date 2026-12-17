@@ -29,7 +29,7 @@ const releaseRequirements = [
 ];
 
 const makeDraft = ({
-  id, title, outcomes, claims, conflict, sections, videos = [], reviewer
+  id, title, outcomes, claims, conflict, sections, videos = [], reviewer, workingDraft = null
 }) => ({
   id,
   title,
@@ -53,6 +53,7 @@ const makeDraft = ({
     blocksPublication: true
   }],
   proposedSections: sections,
+  workingDraft,
   videoCandidateIds: videos,
   requiredReviewer: reviewer,
   releaseRequirements: [...releaseRequirements]
@@ -61,6 +62,49 @@ const makeDraft = ({
 export const advancedDraftProcedures = [
   makeDraft({
     id: 'A-014', title: 'Adult oropharyngeal airway insertion',
+    workingDraft: {
+      purpose: 'To provide a temporary oropharyngeal airway conduit that helps prevent the tongue and soft tissues from obstructing the upper airway in an appropriately selected unconscious adult, particularly during assisted ventilation. It is an adjunct and does not protect against aspiration or replace definitive airway management.',
+      indications: [
+        'An unconscious or deeply obtunded adult requires an airway adjunct and has no elicitable gag reflex, with upper-airway obstruction from loss of pharyngeal tone or a need to facilitate bag-mask ventilation.',
+        'Use only within the practitioner’s current airway-adjunct authorization, the adopted adult airway algorithm and the exact device instructions.'
+      ],
+      equipment: [
+        'Adult oropharyngeal airways in a range of sizes, with the exact model and manufacturer instructions available.',
+        'Appropriate gloves and other PPE required by the exposure and infection-prevention risk.',
+        'Suction unit with a suitable oral suction catheter immediately available.',
+        'Bag-valve-mask with compatible adult mask and oxygen connection, plus the locally approved oxygen supply.',
+        'Pulse oximeter and other monitoring required by the airway/emergency protocol.',
+        'Alternative airway adjuncts and emergency airway equipment available under the local airway plan.'
+      ],
+      steps: [
+        'Activate the appropriate emergency response and call for airway-skilled assistance when indicated. Maintain continuous attention to airway, breathing and circulation; do not delay basic airway opening, oxygenation or ventilation while preparing an adjunct.',
+        'Confirm that the patient is an adult and that OPA placement is within your current role authorization and the adopted airway algorithm. Explain the action if the patient can hear or respond, while recognizing that an OPA is generally reserved for an unconscious or deeply obtunded patient without a gag reflex.',
+        'Assess consciousness and airway reflexes. Do not insert an OPA in a conscious or semi-conscious patient with an intact or uncertain gag reflex, or when insertion provokes gagging, coughing or retching. Select another locally authorized airway strategy and escalate.',
+        'Inspect the mouth for obstruction, loose teeth, dentures, blood, vomit, oral injury or restricted mouth opening. Remove only readily visible material when trained and permitted; suction secretions or vomit as indicated. Do not blindly sweep the mouth.',
+        'Position the head and neck using the locally approved airway-opening manoeuvre. If cervical-spine injury is suspected, maintain spinal precautions and use the approved jaw-thrust approach rather than an unapproved head-tilt manoeuvre.',
+        'Select the exact OPA model and size using its manufacturer instructions and the locally taught anatomical landmark method. Common external estimates use the corner of the mouth to the angle of the mandible; do not assume that one sizing method applies to every device or patient.',
+        'Open the mouth using the approved technique and inspect the oral cavity. If the mouth cannot be opened safely, do not force the device; use the alternative airway plan and obtain skilled assistance.',
+        'Insert the OPA using the technique taught for that specific device and approved by the local airway protocol. A trained clinician may use a tongue-depressor technique to guide the airway in its anatomical orientation; any rotation technique must be specifically taught and must avoid levering against the palate. Never force the airway against resistance.',
+        'Advance only until the flange rests at the lips/teeth as intended by the device. Do not push the flange into the mouth or use the OPA to lever the jaw. Stop and remove it if gagging, retching, vomiting, bleeding, new trauma or unexpected resistance occurs.',
+        'Reassess airway patency immediately. Look for improved airflow and chest movement and assess ventilation effectiveness using the monitoring and clinical measures required by the emergency protocol. An OPA does not by itself guarantee a patent airway or effective ventilation.',
+        'If ventilation remains ineffective, reassess positioning, airway obstruction, device size and placement, mask seal and equipment. Suction when indicated and escalate promptly to the next step in the adopted difficult-airway/resuscitation pathway; do not repeatedly force or blindly reposition the adjunct.',
+        'Secure or support the device only as specified by the manufacturer and local protocol. Continue close observation for displacement, obstruction, oral trauma, bleeding, vomiting or deterioration; remove or replace it only within the authorized airway plan.',
+        'When the adjunct is no longer required, remove it using the approved technique, reassess airway and breathing, and continue the indicated airway support. Document indication, device/type/size, response, complications, escalation and practitioner role according to local policy.'
+      ],
+      safetyPrecautions: [
+        'An intact or uncertain gag reflex is a contraindication: insertion can trigger gagging, vomiting, laryngospasm and aspiration.',
+        'Do not use an OPA as a substitute for airway positioning, suction, oxygenation, ventilation or escalation. It is not a definitive airway and does not prevent aspiration.',
+        'Incorrect sizing or placement can worsen obstruction or cause oral, dental, palatal or pharyngeal injury.',
+        'Do not force insertion or use the device to lever the jaw. Stop for resistance, bleeding, trauma or gagging and reassess.',
+        'Use spinal precautions and the locally approved manoeuvre when cervical-spine injury is suspected.',
+        'Keep suction, bag-valve-mask equipment and skilled airway assistance immediately available.',
+        'This is an adult simulation-first draft. It does not authorize independent clinical practice, paediatric use, foreign-body removal or advanced airway procedures.'
+      ],
+      evidenceSourceIds: ['merck-professional-opa-insertion', 'aha-adult-als-guideline-2025', 'erc-adult-als-guideline-2025-airway'],
+      videoCandidateIds: ['geeky-medics-opa-adult-a014'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
     outcomes: ['Identify the adult OPA indication, contraindications and limits as an airway adjunct.', 'Demonstrate device identification, approved sizing and placement on an adult manikin under supervision.', 'Reassess airway patency and recognize trauma, gagging, vomiting, displacement or ineffective ventilation.', 'Escalate according to the adopted adult airway algorithm and role authorization.'],
     claims: ['OPA selection and use are dependent on adult airway assessment, role authorization and the adopted airway algorithm.', 'Device sizing, placement and complication response require exact-device training and supervised competency.'],
     conflict: {topic:'Adult airway adjunct indication, contraindications and device-specific sizing',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025-airway'],resolution:'Confirm current adult airway guidance, local credentialing and the exact OPA IFU. Do not publish a universal size or treat an OPA as a definitive airway.'},
@@ -69,6 +113,51 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id: 'A-015', title: 'Adult nasopharyngeal airway insertion',
+    workingDraft: {
+      purpose: 'To provide a temporary nasopharyngeal airway conduit that can help relieve upper-airway obstruction in a selected adult who cannot tolerate an oropharyngeal airway or has limited mouth opening, while preserving close monitoring and readiness to escalate.',
+      indications: [
+        'An adult requires an airway adjunct and an OPA is not tolerated or cannot be placed, including selected patients with trismus or oral/jaw injury, when NPA use is permitted by the adopted airway protocol.',
+        'Use only after screening for facial, skull-base and nasal contraindications and only within the practitioner’s current authorization and exact device instructions.'
+      ],
+      equipment: [
+        'Adult nasopharyngeal airways in a range of internal diameters and lengths, with exact device instructions available.',
+        'Water-soluble, device-compatible lubricant; do not use petroleum-based products unless the manufacturer explicitly permits them.',
+        'Appropriate gloves and other PPE required by the exposure and infection-prevention risk.',
+        'Suction unit with suitable oral/nasal suction equipment immediately available.',
+        'Bag-valve-mask with compatible adult mask and oxygen connection, plus locally approved oxygen supply.',
+        'Pulse oximeter and other monitoring required by the airway/emergency protocol.',
+        'Alternative airway adjuncts and emergency airway equipment available under the local airway plan.'
+      ],
+      steps: [
+        'Activate the appropriate emergency response and obtain airway-skilled assistance when indicated. Maintain airway positioning, oxygenation and ventilation support as required; do not delay essential resuscitation while preparing the adjunct.',
+        'Confirm adult status, indication, role authorization and the adopted airway protocol. Explain the procedure if the patient can respond and obtain cooperation where possible.',
+        'Screen carefully for suspected basilar skull fracture, significant mid-face or facial trauma, disruption of the nasal/nasopharyngeal anatomy, active severe nasal bleeding or obstruction. Do not insert when a contraindication is present; follow the local trauma/airway pathway and select an alternative adjunct.',
+        'Identify relative risk factors such as recent nasal surgery, nasal deformity, polyps, coagulopathy, anticoagulant therapy or recurrent epistaxis. Seek senior airway review and follow the local protocol before proceeding; do not treat these risks as universally safe or unsafe without clinical context.',
+        'Inspect both nares for patency, injury, bleeding, obstruction and anatomical asymmetry. Select the nostril and device only after this assessment; do not assume the same nostril or size is suitable for every patient.',
+        'Select the device diameter and length using the exact manufacturer instructions and the locally approved adult sizing method. External estimates such as nostril-to-tragus/earlobe distance are only guides and must not override device-specific instructions or anatomy.',
+        'Prepare suction, oxygenation/ventilation equipment and monitoring before insertion. Perform hand hygiene, apply appropriate PPE and lubricate the external shaft with a compatible water-soluble lubricant while keeping the lumen clear.',
+        'Position the patient according to the airway and trauma plan. Align the airway with the nasal passage and advance gently along the floor of the nostril, directed posteriorly rather than upwards, following the natural passage and device curvature.',
+        'Do not force the device. Stop immediately for resistance, significant pain, bleeding or evidence of false passage. Withdraw and reassess; any attempt using the other nostril or a different size must follow the local protocol and clinical reassessment.',
+        'Advance only to the depth and endpoint specified for the selected device, leaving the flange correctly positioned externally. Do not advance beyond the device’s intended depth or use an improvised measurement.',
+        'Reassess airway patency, airflow, respiratory effort, oxygenation and ventilation response using the measures required by the emergency protocol. An NPA may not relieve obstruction caused by other pathology and does not replace definitive airway management.',
+        'If obstruction, bleeding, trauma, worsening respiratory status or ineffective ventilation occurs, stop and follow the local airway escalation pathway. Provide suction or alternative airway support only within training and authorization; do not blindly pass suction catheters through the NPA unless the device instructions and local competency explicitly permit it.',
+        'Continue close monitoring for displacement, blockage, bleeding, pressure injury and deterioration. Remove or replace the adjunct only according to the adopted airway plan and practitioner authorization.',
+        'Document indication, contraindication screening, nostril, device/type/size, insertion tolerance, airway response, complications and escalation according to local policy.'
+      ],
+      safetyPrecautions: [
+        'Do not insert an NPA in suspected basilar skull fracture or significant mid-face trauma when prohibited by the adopted adult trauma/airway guideline; use the alternative airway pathway.',
+        'Nasal bleeding is a recognized complication and may be more consequential with anticoagulation or coagulopathy. Stop for significant bleeding and escalate.',
+        'Recent nasal surgery, polyps, deformity, obstruction and other nasal pathology require clinical review under local policy.',
+        'Never force the device or direct it upwards. Advance gently along the floor of the nasal passage and stop for resistance, pain or bleeding.',
+        'Use only compatible lubricant and keep the lumen clear. Do not use petroleum-based products unless explicitly permitted by the manufacturer.',
+        'Do not assume a single size, nostril, insertion depth or suction practice applies across all devices and patients.',
+        'This is an adult simulation-first draft. It does not authorize independent clinical practice, nasotracheal intubation, paediatric use or advanced airway procedures.'
+      ],
+      evidenceSourceIds: ['ncbi-statpearls-npa', 'aha-adult-als-guideline-2025', 'erc-adult-als-guideline-2025-airway'],
+      videoCandidateIds: ['geeky-medics-npa-adult-a015'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
     outcomes:['Distinguish NPA from OPA and identify the adult use pathway.', 'Recognize facial, nasal and skull-base injury risks using the adopted policy.', 'Demonstrate supervised device-specific preparation and insertion on an adult task trainer.', 'Recognize bleeding, trauma, obstruction, displacement and ineffective airway support.'],
     claims:['NPA use and contraindication screening must follow current adult airway guidance and the exact device IFU.','Adult NPA practice must not be inferred from paediatric-only guidance or generalized across devices.'],
     conflict:{topic:'Trauma-related contraindications, sizing and device-specific technique',sourceIds:['rch-nasopharyngeal-airway','das-difficult-intubation-adults-2025'],resolution:'RCH is paediatric and may only inform age-separated comparison. Obtain adult airway authority and local policy before approval.'},
