@@ -1380,3 +1380,33 @@ test('A-022 adult tracheostomy suctioning draft is indication-led, tube-specific
   assert.match(all, /adult tracheostomy emergency algorithm/);
   assert.equal(governedProcedures.some(item => item.id === 'A-022'), false);
 });
+
+test('A-023 adult tracheostomy tube change draft is specialist-governed and remains locked', () => {
+  const draft = getAdvancedDraftProcedure('A-023');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 3);
+  assert.ok(working.equipment.length >= 8);
+  assert.ok(working.steps.length >= 14);
+  assert.ok(working.safetyPrecautions.length >= 10);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), 'A-023 missing source ' + sourceId);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), 'A-023 missing video ' + videoId);
+    assert.equal(candidates.get(videoId).procedureId, 'A-023');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const all = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(all, /first tube change/);
+  assert.match(all, /explicit authorization/);
+  assert.match(all, /patient-matched emergency rescue equipment/);
+  assert.match(all, /do not force a tube/);
+  assert.match(all, /blindly reinsert/);
+  assert.match(all, /false passage/);
+  assert.match(all, /specialist-led/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-023'), false);
+});
