@@ -1231,3 +1231,33 @@ test('A-017 adult supraglottic airway working draft is complete, model-specific 
   assert.match(all, /difficult-airway/);
   assert.equal(governedProcedures.some(item => item.id === 'A-017'), false);
 });
+
+
+test('A-018 adult endotracheal intubation assistance draft defines assistant scope and remains locked', () => {
+  const draft = getAdvancedDraftProcedure('A-018');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 3);
+  assert.ok(working.equipment.length >= 10);
+  assert.ok(working.steps.length >= 16);
+  assert.ok(working.safetyPrecautions.length >= 8);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `A-018 missing source ${sourceId}`);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), `A-018 missing video ${videoId}`);
+    assert.equal(candidates.get(videoId).procedureId, 'A-018');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const all = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(all, /does not authorize/);
+  assert.match(all, /closed-loop/);
+  assert.match(all, /waveform capnography/);
+  assert.match(all, /oesophageal placement/);
+  assert.match(all, /medication/);
+  assert.match(all, /failed-airway/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-018'), false);
+});
