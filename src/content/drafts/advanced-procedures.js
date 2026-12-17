@@ -288,11 +288,69 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-018',title:'Assistance with adult endotracheal intubation',
+    workingDraft:{
+      purpose:'To support a credentialed airway clinician during planned or emergency adult endotracheal intubation by preparing equipment, coordinating the team, assisting within an assigned role, monitoring the patient and responding promptly to complications. This procedure describes the assisting clinician’s responsibilities only; it does not teach or authorize independent laryngoscopy, tube passage or intubation.',
+      indications:[
+        'A credentialed airway clinician has determined that adult endotracheal intubation is indicated under the local emergency, anaesthesia or critical-care pathway and has requested nursing or team assistance.',
+        'Preparation for a planned procedure or emergency airway intervention where a trained assistant is assigned a defined role by the airway team leader.',
+        'Use only within the assistant’s current competency, professional scope, facility policy and explicit role allocation. Intubation itself remains the responsibility of an appropriately credentialed operator.'
+      ],
+      equipment:[
+        'Adult airway trolley and locally approved difficult-airway checklist, with primary and rescue airway equipment checked by the assigned team member.',
+        'Oxygen source, compatible delivery devices and preoxygenation equipment as directed by the airway clinician.',
+        'Working suction with appropriate suction catheters and backup suction where required by local policy.',
+        'Bag-valve-mask with compatible adult masks, oxygen reservoir and airway adjuncts for rescue ventilation.',
+        'Laryngoscope/video-laryngoscope selected by the operator, checked for function, compatible blades and charged/powered display as applicable.',
+        'Endotracheal tubes in sizes selected by the operator, with compatible stylet or bougie only as directed, cuff syringe and tube-securing device.',
+        'Waveform capnography with compatible adapter, plus pulse oximetry, ECG and blood-pressure monitoring.',
+        'Ventilator or breathing circuit, filter, connectors and humidification equipment as prescribed and checked for compatibility.',
+        'PPE appropriate to the procedure and infection-prevention risk, including eye/face protection where indicated.',
+        'Emergency drugs and vascular access supplies only as prescribed and prepared under local medication safety policy; verify labels, concentrations, patient and orders with the authorized clinician.',
+        'Documentation tools, time source and communication method for recording attempts, confirmation and handover.'
+      ],
+      steps:[
+        'Confirm that the airway team leader has requested assistance and identify the operator, assistant, medication role, monitoring role and team leader. Use a brief, closed-loop briefing so each person knows their assigned task and who is responsible for each intervention.',
+        'Confirm patient identity and indication when circumstances permit. Check allergies, relevant airway/aspiration risks, fasting status when applicable, current observations, oxygenation, haemodynamic status, relevant history and documented escalation preferences. In an immediate life-threatening emergency, do not delay lifesaving care for nonessential checks; communicate known risks promptly.',
+        'Confirm that the procedure is within the facility pathway and that the operator is credentialed for the planned technique. Clarify the planned primary approach, backup plan, failed-airway triggers and who will call for additional help. Do not independently select or change the airway strategy.',
+        'Apply hand hygiene and required PPE. Prepare the patient environment, bed positioning, lighting, suction, oxygen, monitoring and emergency access. Use the positioning and cervical-spine precautions directed by the operator and local trauma pathway.',
+        'Attach and verify ECG, pulse oximetry and blood-pressure monitoring. Ensure alarms are audible and appropriate. Prepare waveform capnography and confirm that the sampling line/adapter is compatible and ready before tube placement.',
+        'Prepare oxygenation and preoxygenation equipment as directed by the airway clinician. Assist with the prescribed method and monitor response; report falling oxygen saturation, poor tolerance, agitation, hypotension or other deterioration immediately.',
+        'Check suction function and place the suction unit within immediate reach. Prepare the requested catheter and backup equipment. Suction only within training and the assigned role; do not perform unrequested invasive airway manoeuvres.',
+        'Check the laryngoscope/video-laryngoscope, blade, screen, light source and battery according to the manufacturer instructions and local checklist. Report faults and obtain a working alternative before the attempt begins.',
+        'Present the requested tube, stylet/bougie, cuff syringe and securing device. Check packaging integrity, expiry, size and compatibility. Do not pre-shape, modify, lubricate or insert equipment unless the operator requests it and the task is within your competency and policy.',
+        'If assigned medication responsibilities, follow the local medication administration policy and explicit prescription/order. Independently verify patient, drug, dose, concentration, route, timing, allergies and documentation requirements; use closed-loop read-back. Never select or administer induction or neuromuscular-blocking medication from assumption or verbal ambiguity.',
+        'During laryngoscopy and tube placement, perform only the role assigned by the operator, such as monitoring, passing equipment, managing suction or documenting events. Do not manipulate the laryngoscope, apply external laryngeal pressure, advance a tube or bougie, or perform any airway manoeuvre unless specifically directed, trained and authorized.',
+        'Observe and announce changes in oxygen saturation, heart rate, blood pressure, rhythm, ventilation, patient movement or equipment function. Use concise closed-loop communication. If deterioration occurs, state it clearly and activate the agreed escalation response rather than continuing routine tasks silently.',
+        'After the operator places the tube, connect the prepared waveform capnography and ventilation circuit as directed. The authorized operator must confirm tracheal placement using sustained waveform capnography in accordance with current airway guidance and local policy. Chest movement, auscultation, misting or oxygen saturation alone must not be used to exclude oesophageal placement.',
+        'If sustained waveform capnography is absent or placement is uncertain, immediately announce that confirmation is not established and support the operator’s failed-airway response. Do not reassure the team based on chest rise or auscultation alone. Assist with rescue oxygenation/ventilation and escalation only within your assigned competency.',
+        'Once placement is confirmed, assist with tube securement using the approved device and the operator’s direction. Record the documented tube depth/reference point and device type as stated by the operator. Do not independently advance, withdraw or reposition the tube.',
+        'Assist with transition to the prescribed ventilator or breathing circuit. Check connections, filter, alarms and circuit security; observe for disconnection, leak, obstruction or deterioration. Report any change in waveform, ventilation, oxygenation or haemodynamics immediately.',
+        'Support post-intubation care under the authorized plan: ongoing monitoring, prescribed sedation/analgesia, pressure-area and oral care planning, tube security checks, ventilator safety and handover. Medication and ventilator settings must be prescribed or directed by an authorized clinician and governed by local protocols.',
+        'Document the assistant role, operator, indication, equipment checks, monitoring, preoxygenation support, medication tasks performed, number of attempts as reported by the operator, tube type/size and documented depth, waveform capnography confirmation, complications, escalation and handover. Do not record an unverified placement as confirmed.',
+        'At completion, account for equipment and sharps, dispose of single-use items safely, clean reusable equipment according to infection-prevention policy and participate in a structured team debrief, including equipment or system issues requiring follow-up.'
+      ],
+      safetyPrecautions:[
+        'This is an assisting-role procedure, not an independent intubation guide. It does not authorize nurses or other assistants to perform laryngoscopy, pass a tube or bougie, or independently manage an airway outside their scope and credentialing.',
+        'A credentialed operator and an explicit primary and rescue airway plan must be in place. Escalate early if the operator, equipment, monitoring or rescue resources are unavailable.',
+        'Waveform capnography with a sustained trace is required to confirm tracheal placement in accordance with current guidance and local policy. Chest rise, auscultation, tube misting or oxygen saturation alone cannot reliably rule out oesophageal placement.',
+        'If waveform confirmation is absent or uncertain, treat placement as unconfirmed and immediately support the operator’s rescue pathway. Do not delay escalation or provide false reassurance.',
+        'Maintain continuous oxygenation, ventilation and haemodynamic monitoring. Report deterioration immediately and ensure alarms are audible.',
+        'Medication preparation and administration require a valid order, independent checks and local medication policy. Never infer a drug, dose, concentration or timing from a previous case.',
+        'Use only equipment and accessories compatible with the exact device and manufacturer instructions. Check function, expiry, packaging and power before use.',
+        'Use cervical-spine precautions and patient positioning directed by the authorized airway clinician and applicable trauma pathway.',
+        'Do not independently change tube size, device choice, ventilator settings, tube depth, cuff management or airway strategy.',
+        'Document only observed or operator-confirmed facts. Record attempts and complications accurately and maintain a clear handover.'
+      ],
+      evidenceSourceIds:['das-difficult-intubation-adults-2025','erc-adult-als-guideline-2025-airway'],
+      videoCandidateIds:['qrs-nurse-assisting-endotracheal-intubation-a018'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
     outcomes:['Describe the airway team roles, briefing and closed-loop communication.', 'Prepare the locally approved equipment under the assigned role.', 'Demonstrate safe assistance, monitoring, documentation and escalation in team simulation.', 'Recognize suspected unrecognized oesophageal placement, deterioration and failed airway pathway triggers.'],
-    claims:['Intubation assistance is a team role and does not confer independent laryngoscopy or intubation authority.','Equipment, rescue plans and team roles must follow the local difficult-airway pathway.'],
-    conflict:{topic:'Role boundaries, airway trolley configuration and difficult-airway escalation',sourceIds:['das-difficult-intubation-adults-2025','erc-adult-als-guideline-2025-airway'],resolution:'No approved standalone video currently meets the practical requirement. Commission an adult team simulation reviewed by airway and nursing specialists.'},
-    sections:['Team roles and briefing','Equipment readiness','Role-specific simulation','Communication, documentation and debrief'],
-    reviewer:'Airway lead and critical-care nursing educator'
+    claims:['Intubation assistance is a team role and does not confer independent laryngoscopy or intubation authority.','Waveform capnography is required for confirmation; auscultation or chest rise alone cannot exclude oesophageal placement.'],
+    conflict:{topic:'Role boundaries, capnography confirmation, medication safety and difficult-airway escalation',sourceIds:['das-difficult-intubation-adults-2025','erc-adult-als-guideline-2025-airway'],resolution:'Require specialist airway and nursing review, local scope/credentialing alignment and facility-specific role/medication policy. Video remains an editorial candidate only; no generic demonstration may authorize independent intubation.'},
+    sections:['Purpose and indications','Equipment','Step-by-step procedure','Safety precautions','Practical video'],
+    videos:['qrs-nurse-assisting-endotracheal-intubation-a018'],reviewer:'Airway lead and critical-care nursing educator'
   }),
   makeDraft({
     id:'A-019',title:'Adult endotracheal tube care and monitoring',
