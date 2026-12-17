@@ -362,10 +362,65 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-020',title:'Adult endotracheal suctioning',
+    workingDraft:{
+      purpose:'To remove retained secretions from an adult endotracheal tube when clinically indicated, maintain airway patency and support effective ventilation. Suctioning is an invasive intervention that can cause hypoxaemia, mucosal trauma, dysrhythmia and haemodynamic disturbance; it must be performed only by trained, authorized clinicians using the exact open or closed system instructions and local policy.',
+      indications:[
+        'Visible secretions in the ETT or airway, audible coarse breath sounds consistent with retained secretions, or a sawtooth pattern on the ventilator flow waveform.',
+        'Clinical evidence suggesting secretion-related airway obstruction or increased airway resistance, after prompt assessment of other causes such as tube kinking, biting, bronchospasm, circuit obstruction or displacement.',
+        'Suction only when indicated by the patient’s condition; do not perform routine scheduled suctioning without a clinical indication.'
+      ],
+      equipment:[
+        'Patient-specific airway/ventilation plan, current ETT size and type, and locally approved adult suctioning protocol.',
+        'Appropriate PPE and hand-hygiene supplies; eye/face protection as indicated.',
+        'Working suction regulator, collection canister, connecting tubing and compatible suction catheter/system.',
+        'For closed suction: in-line closed suction catheter of compatible size and connector, with protective sleeve and flush/cleaning port only as supplied by the manufacturer.',
+        'For open suction: sterile single-use suction catheter, sterile gloves and sterile field/aseptic supplies required by local policy.',
+        'Oxygen delivery/ventilator preoxygenation function and monitoring equipment, including pulse oximetry, ECG and blood pressure as clinically indicated.',
+        'Waveform capnography and ventilator monitoring where available/required to observe ventilation changes.',
+        'Sterile water or approved flush solution only for the catheter/device cleaning port when specified by the manufacturer; do not routinely instil saline into the ETT.',
+        'Bag-valve-mask and emergency airway support immediately available under the patient’s airway plan.'
+      ],
+      steps:[
+        'Review the patient’s airway plan, ETT size, current ventilation and oxygenation, baseline observations, relevant haemodynamic or neurological risks and the local open/closed suction procedure. Confirm that suctioning is within your current competency and authorization.',
+        'Assess whether suction is clinically indicated. Look for visible secretions, relevant breath sounds, ventilator waveform changes, increased airway resistance or ineffective secretion clearance. Assess the patient first and consider alternative causes of deterioration; do not suction solely because a routine time has arrived.',
+        'Explain the procedure where possible, provide privacy, perform hand hygiene and apply the required PPE. Ensure the patient is appropriately positioned and that the ETT and ventilator circuit are supported to prevent accidental displacement.',
+        'Check suction function, regulator, tubing, collection canister and catheter/system integrity. Set the vacuum to the lowest effective level within the adult limits in the current local protocol and device instructions. AARC 2022 guidance advises adult suction pressure below −200 mm Hg; this is an upper limit, not a target to routinely use.',
+        'Check the catheter size against the ETT internal diameter and the current guideline. AARC 2022 recommends an adult catheter that occludes less than 50% of the ETT lumen. Do not guess based only on external catheter colour or use a size chart from a different device family.',
+        'Record baseline oxygen saturation, heart rate, rhythm, blood pressure and ventilator observations as indicated. Identify instability or high-risk features and seek senior/respiratory/airway support before proceeding when the risk exceeds your competency or the patient-specific plan.',
+        'Preoxygenate the adult patient using the ventilator or oxygen-delivery method specified by the local protocol and individualized to the patient. Do not disconnect the ventilator or manually hyperventilate routinely just to preoxygenate; follow the authorized pathway.',
+        'Choose the open or closed method according to the patient, ventilation circuit, infection-control needs, available equipment and local policy. Both systems can be used safely and effectively in adults when correctly performed; do not assume one method is universally superior.',
+        'For a closed system, keep the catheter within its protective sleeve, connect it to the compatible in-line assembly and confirm the ventilator circuit remains connected. Check the manufacturer instructions for catheter advancement markings, suction control, locking mechanism and flush-port use.',
+        'For an open system, prepare and maintain the sterile field and sterile catheter technique required by local policy. Disconnect the ventilator only as specified by the local procedure and minimize disconnection time; ensure an appropriate oxygenation plan is maintained.',
+        'Advance the catheter gently only to the prescribed shallow depth or the device’s specified limit, without applying suction during insertion. Do not force against resistance. Routine shallow suctioning is preferred; deep suctioning should be reserved for when shallow suction is ineffective and must follow local authorization and the exact system instructions.',
+        'Apply suction only while withdrawing the catheter, using the control and rotation method specified by the manufacturer. Keep each suction application brief and no longer than 15 seconds. Use the lowest effective pressure; do not repeatedly pass the catheter without reassessing the patient.',
+        'For a closed system, withdraw the catheter fully into its protective sleeve and use the supplied cleaning/flush port exactly as directed by the manufacturer. Do not inject flush solution into the patient’s airway. For open suction, discard the catheter after the procedure and restore the ventilator connection promptly according to local policy.',
+        'Observe oxygen saturation, heart rate/rhythm, blood pressure, ventilator waveforms, airway pressures, patient response and secretion characteristics throughout. Stop suction immediately for significant desaturation, bradycardia/tachyarrhythmia, haemodynamic instability, marked distress or other adverse response; restore oxygenation/ventilation and escalate.',
+        'Allow recovery and reoxygenation between passes. Reassess whether further suction is actually required. Do not continue repeated passes simply to obtain a clear sound or a predetermined number of passes.',
+        'If secretions remain despite shallow suction, catheter passage is difficult, airway resistance remains high or ventilation does not improve, stop and escalate to the respiratory therapist/airway clinician. Check for tube obstruction, kinking, biting, displacement, bronchospasm or need for another intervention; do not force the catheter or improvise deep suction.',
+        'After suctioning, restore the prescribed ventilator settings and circuit configuration, confirm connections and alarms, and reassess oxygenation, ventilation, breath sounds, haemodynamics and patient comfort. Confirm that the ETT remains at its documented reference depth and securement is intact.',
+        'Dispose of open-system single-use items safely, clean/disinfect equipment according to policy, perform hand hygiene and document the indication, system used, catheter size, relevant pressure setting, number/duration of passes, secretion characteristics, patient response, adverse events and escalation.'
+      ],
+      safetyPrecautions:[
+        'Suction only when clinically indicated. Unnecessary suctioning exposes the patient to hypoxaemia, dysrhythmia, haemodynamic changes and airway trauma.',
+        'AARC 2022 adult guidance recommends catheter occlusion of less than 50% of the ETT lumen, adult suction pressure below −200 mm Hg, and each suction event no longer than 15 seconds. Use the lowest effective pressure and shorter duration where possible; reconcile with current local policy and device IFU.',
+        'Preoxygenate adults before suctioning using the patient-specific authorized method. Do not assume every patient requires the same oxygen concentration or use routine manual hyperventilation.',
+        'Use sterile technique for open suctioning according to current guideline and local infection-prevention policy. Maintain the closed system intact when using an in-line catheter.',
+        'Routine shallow suctioning is preferred. Deep suctioning is not routine and should be considered only when shallow suction is ineffective, with attention to trauma and physiological effects.',
+        'Avoid routine normal-saline instillation into the ETT. Use flush solution only in the device’s designated cleaning port and exactly as the manufacturer directs.',
+        'Never force the catheter against resistance or continue during significant desaturation, dysrhythmia, haemodynamic instability or distress. Stop, restore oxygenation/ventilation and escalate.',
+        'Do not disconnect the ventilator unnecessarily. For open suction, minimize disconnection and follow the local oxygenation and reconnection procedure.',
+        'Use only a catheter and in-line assembly compatible with the exact ETT and ventilator circuit. Do not transfer numerical settings or connection methods between different products without checking the IFU.',
+        'This procedure is for trained and authorized clinicians. It does not replace the separate tracheostomy suction procedure or authorize bronchoscopy, tube manipulation or independent ventilator changes.'
+      ],
+      evidenceSourceIds:['aarc-artificial-airway-suction-guideline-2022','aarc-patient-ventilator-assessment-2024'],
+      videoCandidateIds:['nursing-laboratory-center-closed-ett-suction-a020'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
     outcomes:['Identify indications for suction and distinguish ETT from tracheostomy suction.', 'Identify the open or closed catheter system and compatible equipment.', 'Demonstrate supervised suction preparation, monitoring and reassessment in simulation.', 'Recognize hypoxaemia, dysrhythmia, trauma, bleeding and ineffective secretion clearance.'],
-    claims:['Artificial-airway suctioning should be indication-led and performed using current evidence and the exact system instructions.','Catheter selection, suction limits and pre-/post-procedure actions require local and device-specific approval.'],
-    conflict:{topic:'Open/closed suction system and numerical device parameters',sourceIds:['aarc-artificial-airway-suction-guideline-2022'],resolution:'Use the current AARC guideline and exact local device IFU; do not publish numeric pressure, catheter size or timing without approved population/device-specific evidence.'},
-    sections:['Indication and patient assessment','Open versus closed system','Supervised technique','Monitoring, reassessment and stop/escalation criteria'],
+    claims:['Artificial-airway suctioning should be indication-led; both open and closed systems are acceptable for adults when correctly used.','Adult catheter size, vacuum pressure and suction duration must follow current evidence, local policy and exact device instructions.'],
+    conflict:{topic:'Open/closed system, numerical device parameters, preoxygenation and deep suction authorization',sourceIds:['aarc-artificial-airway-suction-guideline-2022','aarc-patient-ventilator-assessment-2024'],resolution:'Review current AARC guidance against the exact local device IFU and facility policy. Confirm adult-only catheter/pressure/duration values and role authorization before learner release; keep tracheostomy suction separate.'},
+    sections:['Purpose and indications','Equipment','Step-by-step procedure','Safety precautions','Practical video'],
     videos:['nursing-laboratory-center-closed-ett-suction-a020'],reviewer:'Critical-care specialist nurse or respiratory therapist'
   }),
   makeDraft({
