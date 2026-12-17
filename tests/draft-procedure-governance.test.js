@@ -1173,3 +1173,32 @@ test('A-014 and A-015 have structured adult airway working drafts but remain loc
   assert.match(npa.safetyPrecautions.join(' ').toLowerCase(), /basilar skull fracture/);
   assert.match(npa.steps.join(' ').toLowerCase(), /floor of the nostril/);
 });
+
+
+test('A-016 adult BVM working draft is evidence-linked, clinically safeguarded and remains locked', () => {
+  const draft = getAdvancedDraftProcedure('A-016');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 2);
+  assert.ok(working.equipment.length >= 6);
+  assert.ok(working.steps.length >= 14);
+  assert.ok(working.safetyPrecautions.length >= 8);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `A-016 missing source ${sourceId}`);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), `A-016 missing video ${videoId}`);
+    assert.equal(candidates.get(videoId).procedureId, 'A-016');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const text = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(text, /two-person/);
+  assert.match(text, /visible chest rise/);
+  assert.match(text, /gastric inflation/);
+  assert.match(text, /cervical-spine/);
+  assert.match(text, /cardiac arrest/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-016'), false);
+});
