@@ -880,3 +880,14 @@ sourceRegistry.push(
     notes: 'Professional procedural video filmed with the Einstein Center for Clinical Competence. Full clinical and rights review required before learner use.'
   }
 );
+
+
+sourceRegistry.push({
+  id:'intersurgical-igel-adult-ifu-2016',
+  title:'Using the i-gel supraglottic airway — adult preparation and insertion instructions',
+  organization:'Intersurgical',
+  url:'https://www.intersurgical.com/content/files/61748/-77387751',
+  accessedAt:'2026-12-17',
+  verificationStatus:'verified_reference',
+  notes:'Manufacturer adult-size poster and model-specific preparation/insertion reference. It explicitly warns that the poster is not a comprehensive guide and users must consult the current instructions for use supplied with the product. Do not generalize i-gel technique to cuffed SGA models.'
+});

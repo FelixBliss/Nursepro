@@ -225,11 +225,66 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-017',title:'Adult supraglottic airway insertion',
+    workingDraft: {
+      purpose:'To establish a temporary supraglottic airway in an appropriately selected adult when an authorized airway clinician determines that the device is indicated. An SGA may support oxygenation and ventilation during resuscitation, anaesthesia or a rescue-airway pathway; it does not provide the same protection from aspiration as a correctly placed cuffed tracheal tube.',
+      indications:[
+        'Adult airway support during a locally approved resuscitation, anaesthesia or emergency airway pathway when an SGA is appropriate for the patient and clinical goal.',
+        'Rescue airway after ineffective or unsuccessful basic airway manoeuvres or other airway intervention, when the adopted difficult-airway algorithm specifies an SGA.',
+        'Insertion only by a clinician with current, device-specific training, competency and authorization; nursing assistance or familiarity with one model does not confer independent insertion authority.'
+      ],
+      equipment:[
+        'Exact adult SGA model selected for the clinical goal, with manufacturer IFU and current model-specific size chart.',
+        'Compatible bag-valve-mask or breathing circuit, oxygen supply and connectors; verify compatibility before use.',
+        'Appropriate PPE and infection-prevention equipment.',
+        'Working suction with suitable oral suction catheters.',
+        'Waveform capnography and compatible sampling adapter; pulse oximetry and ECG/haemodynamic monitoring as indicated.',
+        'Water-soluble lubricant approved by the device manufacturer; do not use oil-based products.',
+        'Manufacturer-compatible securing device or tape and an appropriate bite block only when the model requires it.',
+        'For cuffed devices: syringe and cuff-pressure manometer where specified by the IFU; for devices with a gastric channel, compatible gastric drainage equipment when indicated.',
+        'Rescue airway equipment, including BVM and the locally designated difficult-airway plan, immediately available.'
+      ],
+      steps:[
+        'Activate the appropriate emergency or anaesthesia response, summon the credentialed airway clinician and clarify the team leader, operator, assistant and monitoring roles. Do not delay basic airway opening, oxygenation, CPR or defibrillation when indicated.',
+        'Confirm the adult patient, indication, intended airway strategy and that SGA use is permitted by the current local algorithm, practitioner credential and facility policy. Identify aspiration risk, airway obstruction, mouth opening, anatomy, trauma, cervical-spine precautions and any device-specific contraindication or warning.',
+        'Explain the intervention and obtain consent when the patient is conscious and circumstances permit. An SGA is generally not tolerated in an awake patient with intact airway reflexes unless an authorized anaesthesia plan provides appropriate conditions; follow the exact device IFU and clinical pathway.',
+        'Prepare a primary plan and explicit failure/rescue plan before insertion. Confirm that BVM ventilation, suction, oxygen, waveform capnography and advanced airway support are available. Assign a team member to monitor oxygenation, ventilation and haemodynamics continuously.',
+        'Perform hand hygiene and apply required PPE. Position the patient to optimize airway access and patency when clinically safe. Use the locally approved trauma/cervical-spine approach if injury is suspected; do not force neck movement.',
+        'Select the exact device model and adult size using that manufacturer’s current IFU, patient factors and size chart. Do not transfer size numbers or weight ranges between brands or device families.',
+        'Inspect packaging, expiry, device integrity, airway lumen, connectors and any cuff or gastric channel. For an inflatable-cuff model, check and prepare the cuff exactly as the IFU directs. For a non-inflatable model such as i-gel, do not attempt cuff inflation.',
+        'Prepare and lubricate only the surfaces specified by the exact IFU using a thin layer of compatible water-soluble lubricant. Keep lubricant away from openings or channels where it could obstruct the device or be displaced into the airway.',
+        'Suction visible secretions or vomit when indicated and within the team member’s competency. Do not perform blind finger sweeps. Maintain oxygenation/preoxygenation as directed by the airway clinician and applicable pathway.',
+        'The credentialed operator inserts the SGA using the exact model-specific technique. For i-gel, the manufacturer describes directing the leading tip along the hard palate and advancing gently until definitive resistance; other SGA models have different insertion and cuff-management steps. Never combine techniques or force the device against resistance.',
+        'If insertion meets unexpected resistance, stop and follow the device IFU and difficult-airway algorithm. Do not force, repeatedly advance or make blind adjustments. The airway clinician should decide whether repositioning, a different size/model, another ventilation method or escalation is safest.',
+        'Connect the compatible ventilation device and begin ventilation according to the patient’s condition and the applicable adult resuscitation or anaesthesia protocol. Avoid excessive pressure or volume and monitor for leak, gastric inflation and regurgitation.',
+        'Confirm effective ventilation using a sustained waveform capnography trace when available and required by the pathway, together with chest movement, bilateral air entry, oxygenation, ventilation parameters and clinical response. Chest rise or auscultation alone is not sufficient confirmation. If confirmation is absent or ventilation is ineffective, treat placement as unconfirmed and immediately ventilate by the safest alternative while escalating.',
+        'Once effective ventilation and position are confirmed, secure the device with the exact approved holder or method. Avoid excessive traction or pressure. Manage a cuff only according to the device IFU and monitor cuff pressure when specified; never inflate a non-inflatable cuff.',
+        'Reassess waveform capnography, chest movement, air entry, oxygenation, ventilation, haemodynamics, device depth/securement and leak continuously and after every patient movement, transfer, repositioning or change in circuit. Reconfirm immediately if deterioration or displacement is suspected.',
+        'Use a gastric drainage channel only if the exact device includes one and the operator is trained and authorized to use it. Follow the IFU and local pathway; do not assume every SGA has a gastric channel or that it eliminates aspiration risk.',
+        'If ventilation remains inadequate, capnography is absent, obstruction or major leak persists, regurgitation occurs, or the patient deteriorates, call for immediate advanced airway support and follow the difficult-airway rescue pathway. Do not persist with repeated insertion attempts at the expense of oxygenation.',
+        'Document indication, device make/model and size, operator and assistant roles, number of attempts, confirmation method and waveform findings, ventilation response, securement, complications, escalation and handover. Record ongoing monitoring and any device-specific care plan.'
+      ],
+      safetyPrecautions:[
+        'This is an advanced airway intervention. Learner content is for supervised simulation and governance review; it does not authorize independent insertion. Follow jurisdictional scope, credentialing and facility policy.',
+        'SGA devices are not interchangeable. Use the exact current manufacturer IFU for preparation, size selection, insertion, cuff management, securement and permitted duration/use.',
+        'Do not assume an SGA protects against aspiration. Assess regurgitation/aspiration risk and choose the airway strategy under the authorized clinician and local algorithm.',
+        'Do not insert into an awake patient with intact airway reflexes outside an appropriately authorized anaesthesia plan. Apply device-specific contraindications and warnings rather than a generic checklist.',
+        'Do not force insertion or repeatedly manipulate against resistance; stop and escalate according to the difficult-airway plan.',
+        'A sustained waveform capnography trace is the preferred confirmation of effective airway placement when available and required. Chest rise, auscultation or oxygen saturation alone cannot reliably exclude malposition.',
+        'Do not inflate a non-inflatable device. For cuffed devices, use only the IFU-specified inflation method and pressure limits; avoid overinflation and mucosal injury.',
+        'Maintain continuous oxygenation, ventilation and haemodynamic monitoring. Reassess after movement, transfer, circuit change or any deterioration.',
+        'Have suction, BVM and an explicit rescue airway plan immediately available. If SGA ventilation fails, prioritize oxygenation and timely escalation rather than repeated attempts.',
+        'Use only compatible filters, connectors, circuits, lubricants and securing devices. Do not improvise combinations or obstruct the airway/gastric channels.'
+      ],
+      evidenceSourceIds:['intersurgical-igel-adult-ifu-2016','aha-adult-als-guideline-2025','das-difficult-intubation-adults-2025'],
+      videoCandidateIds:['intersurgical-igel-training-a017','litfl-supraglottic-airway-demonstration-a017'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
     outcomes:['Identify the exact SGA model and authorized adult-use pathway.', 'Explain device-specific sizing, preparation and confirmation requirements.', 'Demonstrate supervised insertion and reassessment on an adult manikin.', 'Recognize malposition, leak, obstruction, regurgitation risk and inadequate ventilation.'],
-    claims:['SGA insertion technique, size selection and confirmation are model-specific and require the manufacturer IFU.','SGA use is restricted to appropriately authorized and assessed practitioners.'],
-    conflict:{topic:'SGA model differences, credentialing and confirmation',sourceIds:['das-difficult-intubation-adults-2025','aha-adult-als-guideline-2025'],resolution:'Name the exact SGA family and current IFU; never combine instructions from different devices or imply that training on one model authorizes all models.'},
-    sections:['Role authorization and airway plan','Exact device and pre-use checks','Supervised manikin competency','Confirmation, securement and failure response'],
-    videos:['intersurgical-igel-training-a017'],reviewer:'Credentialed airway specialist'
+    claims:['SGA insertion technique, size selection, cuff management and confirmation are model-specific and require the current manufacturer IFU.','SGA use is restricted to appropriately authorized and assessed practitioners; an SGA does not eliminate aspiration risk.'],
+    conflict:{topic:'SGA model differences, aspiration risk, credentialing and confirmation',sourceIds:['intersurgical-igel-adult-ifu-2016','aha-adult-als-guideline-2025','das-difficult-intubation-adults-2025'],resolution:'Use the exact model IFU and locally adopted airway algorithm. Keep i-gel and cuffed LMA techniques separate; require specialist airway and nursing review before any learner release.'},
+    sections:['Purpose and indications','Equipment','Step-by-step procedure','Safety precautions','Practical video'],
+    videos:['intersurgical-igel-training-a017','litfl-supraglottic-airway-demonstration-a017'],reviewer:'Credentialed airway specialist and nursing clinical-governance reviewer'
   }),
   makeDraft({
     id:'A-018',title:'Assistance with adult endotracheal intubation',

@@ -1431,3 +1431,17 @@ videoResourceCandidates.push(
     note: 'Professional procedural video filmed with the Einstein Center for Clinical Competence. Strong adult BVM practical lead. Full footage, current guideline alignment, equipment configuration, ventilation context, two-person technique, contraindications, captions and reuse rights require review. External link only; do not embed or reproduce without permission.'
   }
 );
+
+
+videoResourceCandidates.push(
+  {
+    id:'litfl-supraglottic-airway-demonstration-a017',
+    title:'Airway — Laryngeal Mask / Supraglottic Airway',
+    publisher:'Life in the Fast Lane (LITFL)',
+    url:'https://litfl.com/airway-laryngeal-mask/',
+    procedureId:'A-017', track:'Advanced',
+    population:'Adult emergency airway skills; covers i-gel and Supreme LMA insertion techniques',
+    status:'editorial_review_required',
+    note:'Practical emergency airway demonstration and written procedure covering i-gel and Supreme LMA. Review each device segment separately against the current manufacturer IFU and local airway algorithm; confirm captions, clinical currency and rights before learner use. External link only.'
+  }
+);

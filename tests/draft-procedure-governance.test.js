@@ -1202,3 +1202,32 @@ test('A-016 adult BVM working draft is evidence-linked, clinically safeguarded a
   assert.match(text, /cardiac arrest/);
   assert.equal(governedProcedures.some(item => item.id === 'A-016'), false);
 });
+
+
+test('A-017 adult supraglottic airway working draft is complete, model-specific and remains locked', () => {
+  const draft = getAdvancedDraftProcedure('A-017');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 3);
+  assert.ok(working.equipment.length >= 8);
+  assert.ok(working.steps.length >= 16);
+  assert.ok(working.safetyPrecautions.length >= 8);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `A-017 missing source ${sourceId}`);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), `A-017 missing video ${videoId}`);
+    assert.equal(candidates.get(videoId).procedureId, 'A-017');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const all = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(all, /manufacturer/);
+  assert.match(all, /waveform capnography/);
+  assert.match(all, /non-inflatable/);
+  assert.match(all, /aspiration/);
+  assert.match(all, /difficult-airway/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-017'), false);
+});
