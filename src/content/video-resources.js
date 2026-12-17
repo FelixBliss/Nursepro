@@ -1408,7 +1408,8 @@ videoResourceCandidates.push(
   }
 );
 
-
+ 
+videoResourceCandidates.push(
   {
     id: 'west-london-nhs-bvm-demonstration-a016',
     title: 'Airway Management and Bag-Valve-Mask (BVM) Ventilation',
@@ -1428,4 +1429,5 @@ videoResourceCandidates.push(
     population: 'Adult clinical skills demonstration; verify exact technique and context in full footage',
     status: 'editorial_review_required',
     note: 'Professional procedural video filmed with the Einstein Center for Clinical Competence. Strong adult BVM practical lead. Full footage, current guideline alignment, equipment configuration, ventilation context, two-person technique, contraindications, captions and reuse rights require review. External link only; do not embed or reproduce without permission.'
-  },
+  }
+);
