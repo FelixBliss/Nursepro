@@ -1289,3 +1289,33 @@ test('A-019 adult ETT care draft includes practical care and prevents unauthoriz
   assert.match(all, /do not advance or withdraw/);
   assert.equal(governedProcedures.some(item => item.id === 'A-019'), false);
 });
+
+test('A-020 adult ETT suctioning draft is evidence-linked, indication-led and remains locked', () => {
+  const draft = getAdvancedDraftProcedure('A-020');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 3);
+  assert.ok(working.equipment.length >= 8);
+  assert.ok(working.steps.length >= 16);
+  assert.ok(working.safetyPrecautions.length >= 8);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `A-020 missing source ${sourceId}`);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), `A-020 missing video ${videoId}`);
+    assert.equal(candidates.get(videoId).procedureId, 'A-020');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const all = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(all, /less than 50%/);
+  assert.match(all, /−200 mm hg/);
+  assert.match(all, /15 seconds/);
+  assert.match(all, /preoxygenate/);
+  assert.match(all, /shallow suction/);
+  assert.match(all, /normal-saline instillation/);
+  assert.match(all, /sterile technique/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-020'), false);
+});
