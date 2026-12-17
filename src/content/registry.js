@@ -816,3 +816,24 @@ sourceRegistry.push(
     notes: 'Subscription course includes practical video demonstration and RN/PhD review. Commercial access/reuse rights are not established; confirm licence and local documentation scale.'
   }
 );
+
+sourceRegistry.push(
+  {
+    id: 'evidence-b-015-bedpan',
+    title: 'Nursing Bedpan Management',
+    organization: 'NCBI Bookshelf / StatPearls',
+    url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK499978/',
+    accessedAt: '2026-12-15',
+    verificationStatus: 'verified_reference',
+    notes: 'Clinical skills reference for bedpan selection, positioning, hygiene and removal. Use as an evidence lead only; adult applicability, handling technique, equipment cleaning and local policy require qualified review.'
+  },
+  {
+    id: 'evidence-b-016-urinal',
+    title: 'Chapter 5: Provide for Personal Care Needs of Clients — Skills Checklist: Assisting with a Urinal',
+    organization: 'NCBI Bookshelf / Nursing Assistant',
+    url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK599385/',
+    accessedAt: '2026-12-15',
+    verificationStatus: 'verified_reference',
+    notes: 'Skills checklist describes assisting with urinal use, positioning, privacy, output observation and hygiene. Nursing-assistant educational source; adult RN practice, measurement, infection prevention and local policy require qualified review.'
+  }
+);

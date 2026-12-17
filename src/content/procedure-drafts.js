@@ -4107,48 +4107,59 @@ procedureDrafts.push(
 },
 {
   "id": "B-015",
-  "title": "Measurement and recording of adult body weight",
+  "title": "Assisting an adult patient to use a bedpan",
   "level": "Basic",
-  "category": "Adult assessment and measurements",
-  "summary": "A calibrated, maintained scale suitable for the patient and setting; do not estimate weight when an actual measurement is required and a safe method is available.",
-  "population": "Adults aged 18 years and over who can be weighed using an approved scale",
+  "category": "Elimination and personal care",
+  "summary": "Practical assistance with bedpan use for an adult who cannot safely access a toilet or commode; preserve dignity, comfort, skin integrity and infection prevention.",
+  "population": "Adults aged 18 years and over who require assistance with elimination while in bed",
   "reviewStatus": "draft",
   "publicationStatus": "locked_pending_clinical_review",
   "contentVersion": "0.1.0-draft",
-  "purpose": "To obtain a reproducible body-weight measurement for clinical monitoring, medication/dietary assessment or care planning when requested.",
-  "indications": "Use when weight is required by the care plan, clinical assessment, medication protocol or monitoring pathway. Select standing, chair or bed scales according to mobility and clinical condition.",
+  "purpose": "To enable an adult patient with limited mobility to pass urine or stool safely while in bed, while supporting independence and preventing spills, pressure injury and contamination.",
+  "indications": "Use when the patient needs to eliminate and cannot safely or promptly use a toilet or commode. Select a standard or fracture bedpan according to mobility, positioning restrictions, comfort and the device design.",
   "equipment": [
-    "Approved calibrated standing scale, chair scale or bed scale appropriate to the patient.",
-    "Clean equipment supplies and documentation system."
+    "Appropriate bedpan with cover if available (standard or fracture type).",
+    "Disposable gloves and additional PPE based on anticipated exposure.",
+    "Waterproof/absorbent bed protection when indicated.",
+    "Toilet tissue, wipes or washcloth, cleansing supplies and hand-hygiene facilities.",
+    "Dedicated receptacle/sluice access and approved cleaning/disinfection supplies.",
+    "Graduated measuring container only when output measurement is prescribed or required."
   ],
   "steps": [
-    "Confirm the clinical reason for measurement and the required scale type; check the scale is within service/calibration status.",
-    "Explain the procedure, obtain consent and confirm the patient can safely stand or transfer; use the mobility plan and assistance level.",
-    "Check for scale zeroing, stable placement and a level surface; clean contact surfaces according to local policy.",
-    "Ask the patient to remove heavy outerwear, shoes and items that could materially affect the reading when safe and appropriate; maintain dignity and warmth.",
-    "For a standing scale, assist the patient onto the centre of the platform and ensure they are steady, not holding external supports unless the device procedure permits it.",
-    "For chair or bed scales, use the manufacturer's instructions, ensure accessories and attached equipment are accounted for consistently, and avoid unsafe transfers.",
-    "Wait for a stable reading; record the value with units, date/time, scale type and any relevant conditions or limitations.",
-    "Repeat only if the reading is unstable or inconsistent and it is safe to do so; investigate equipment or technique rather than selecting a preferred value.",
-    "Return the patient safely, clean the equipment and document refusal, inability to weigh or estimated values distinctly from measured values."
+    "Confirm the patient’s preferred method, mobility/positioning restrictions, ability to assist, and whether urine or stool must be measured or a specimen collected; explain the procedure and obtain consent.",
+    "Gather equipment, perform hand hygiene, provide privacy and position the bed at a safe working height while maintaining the patient’s comfort and prescribed precautions.",
+    "Place an absorbent waterproof pad beneath the hips if indicated; expose only the area needed and keep the patient covered.",
+    "Put on gloves immediately before handling the bedpan. Ask the patient to bend the knees and lift the hips if able; support only as trained and permitted.",
+    "If the patient cannot lift the hips, use the approved side-rolling technique with adequate assistance and spinal/orthopaedic precautions; position the bedpan without dragging it across the skin.",
+    "Check that the bedpan is correctly positioned, stable and comfortable. Raise the head of the bed only as tolerated and permitted by the patient’s clinical restrictions.",
+    "Place toilet tissue, hand wipes and the call bell within reach. Explain how to signal when finished; remain nearby or observe at the frequency required by the care plan rather than leaving an unsafe patient unattended.",
+    "When the patient signals, perform hand hygiene as needed, put on clean gloves and lower the head of the bed if required for safe removal.",
+    "Ask the patient to lift the hips if able, or assist with the approved side-roll technique. Remove the bedpan carefully without spilling or shearing the skin.",
+    "Provide or assist with perineal hygiene as needed, using the correct direction and clean materials; offer hand hygiene and restore clothing, linen, comfort and privacy.",
+    "Observe the output and skin condition. Measure and record output only when required; collect a specimen only into the correct labelled container using the separate specimen procedure.",
+    "Empty contents into the designated sluice/toilet using the approved method, clean/disinfect reusable equipment according to facility policy, remove gloves and perform hand hygiene.",
+    "Return the bed to the prescribed safe position, place the call bell within reach and document assistance, output if required, tolerance and any concerns."
   ],
   "safetyPrecautions": [
-    "Do not use a standing scale for a patient who cannot safely stand or transfer.",
-    "Do not leave a patient unsupported on a scale; use the prescribed mobility assistance and falls precautions.",
-    "Use consistent equipment and conditions for trend comparison where feasible; do not compare unlike scale types without noting this.",
-    "Account for attached equipment according to scale instructions and local policy; do not disconnect essential devices merely to obtain a weight.",
-    "Medication dosing based on weight must follow the specific prescription and approved calculation policy; do not independently calculate or adjust doses."
+    "Do not use a bedpan if a safer toilet/commode option is appropriate and available; promote patient independence.",
+    "Never pull the patient across the bedpan or drag it over fragile skin; use adequate staff and approved handling aids.",
+    "Follow spinal, pelvic, hip, fracture and post-operative movement restrictions; seek assistance if positioning is uncertain.",
+    "Do not leave a patient unattended on a bedpan when cognition, mobility, falls risk, distress or clinical condition makes this unsafe; avoid prolonged pressure.",
+    "Use gloves and additional PPE according to exposure risk; change gloves and perform hand hygiene between contaminated and clean tasks.",
+    "Do not pour or rinse contents in a clinical handwashing sink; follow designated sluice and equipment decontamination policy.",
+    "Escalate pain, bleeding, new skin injury, inability to pass urine/stool, unexpected output or acute deterioration according to local policy."
   ],
   "sources": [
     {
-      "id": "nsw-health-adult-inpatient-weight-measurement-2024",
-      "title": "Safety Information 001/24: Adult inpatient weight measurement and documentation",
-      "organization": "NSW Health",
-      "url": "https://www.health.nsw.gov.au/sabs/Documents/2024-si-001.PDF",
+      "id": "evidence-b-015-bedpan",
+      "title": "Nursing Bedpan Management",
+      "organization": "NCBI Bookshelf / StatPearls",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK499978/",
       "accessedAt": "2026-12-15",
-      "notes": "Official adult inpatient weight-measurement and documentation guidance, including equipment suitable for different mobility levels and point-of-care recording. Apply the current local policy for timing, scale type, infection prevention and weighing patients who cannot stand."
+      "notes": "Clinical skills reference for bedpan selection, positioning, hygiene and removal. Use as an evidence lead only; adult applicability, handling technique, equipment cleaning and local policy require qualified review."
     }
   ],
+  "videoCandidateId": "wgtc-bedpan-b015",
   "review": {
     "status": "draft",
     "reviewerRole": null,
@@ -4165,48 +4176,59 @@ procedureDrafts.push(
 },
 {
   "id": "B-016",
-  "title": "Measurement and recording of adult height",
+  "title": "Assisting an adult patient to use a urinal",
   "level": "Basic",
-  "category": "Adult assessment and measurements",
-  "summary": "A calibrated wall-mounted stadiometer or approved alternative measuring device with manufacturer instructions.",
-  "population": "Adults aged 18 years and over who can safely stand for measurement or require an approved alternative",
+  "category": "Elimination and personal care",
+  "summary": "Practical assistance with a urinal for an adult who can void while remaining in bed or at the bedside; support independence, privacy and accurate output measurement when required.",
+  "population": "Adults aged 18 years and over who require assistance with elimination while in bed",
   "reviewStatus": "draft",
   "publicationStatus": "locked_pending_clinical_review",
   "contentVersion": "0.1.0-draft",
-  "purpose": "To obtain an accurate height measurement for clinical assessment and calculations that require a documented height.",
-  "indications": "Use when height is clinically required and the patient can safely stand or an approved alternative method is available. Do not substitute recalled height without clearly documenting it as reported.",
+  "purpose": "To provide a convenient, safe means for an adult patient to pass urine when walking to a toilet is not appropriate or is temporarily unavailable.",
+  "indications": "Use when the patient needs to void and a urinal is suitable for their anatomy, mobility, positioning and clinical condition. Offer assistance promptly and encourage independent use when safe.",
   "equipment": [
-    "Stadiometer or approved height-measuring device.",
-    "Documentation system and cleaning supplies."
+    "Appropriate clean urinal suited to the patient and their anatomy.",
+    "Disposable gloves and additional PPE based on anticipated exposure.",
+    "Absorbent pad or waterproof protection when indicated.",
+    "Toilet tissue, wipes or washcloth and hand-hygiene facilities.",
+    "Graduated measuring container or calibrated urinal only when output measurement is required.",
+    "Approved cleaning/disinfection supplies and designated storage area."
   ],
   "steps": [
-    "Confirm the clinical need and whether standing measurement is safe; explain the procedure and obtain consent.",
-    "Check the stadiometer is secure, vertical, unobstructed and within calibration/service requirements.",
-    "Ask the patient to remove footwear and bulky headwear when safe; preserve privacy and cultural preferences.",
-    "Position the patient upright with feet flat, legs straight as tolerated and arms relaxed; align the head in the device's specified horizontal plane without forcing posture.",
-    "Lower the headpiece until it rests firmly on the crown of the head, compressing hair only as the device instructions specify.",
-    "Read at eye level and record the measurement with units and date; avoid rounding beyond the device's precision.",
-    "Repeat if positioning or reading was uncertain and it is safe; document limitations such as kyphosis, inability to stand or use of an alternative method.",
-    "If standing is unsafe or impossible, use a locally approved alternative such as a validated segmental method only when trained and authorized; identify the method in the record.",
-    "Assist the patient away safely, clean the equipment and document measured versus self-reported or estimated height distinctly."
+    "Confirm the patient’s preferred urinal, ability to position and hold it, mobility restrictions, and whether urine measurement or specimen collection is required; explain and obtain consent.",
+    "Gather equipment, perform hand hygiene, provide privacy and position the patient comfortably according to their mobility and clinical restrictions.",
+    "Place an absorbent pad beneath the area if leakage is possible. Put on gloves immediately before handling the urinal.",
+    "Assist the patient to a suitable position, such as supported sitting, standing or side-lying, according to ability and the care plan.",
+    "Position the urinal securely and explain how the patient can hold or signal for assistance. Avoid forcing a position or causing pressure against skin.",
+    "Provide privacy while ensuring the patient can call for help. Do not leave an unstable or confused patient unsupported.",
+    "When voiding is complete, assist the patient to remove the urinal without spilling; provide tissue and hygiene assistance as needed.",
+    "Inspect urine appearance only as relevant to the care plan and measure the amount when prescribed or required by the monitoring pathway.",
+    "If a specimen is required, transfer it using the designated specimen process into the correct labelled container; do not treat urine in the urinal as a sterile specimen.",
+    "Empty the urinal into the designated toilet/sluice using the approved method, then clean and disinfect or dispose of it according to manufacturer instructions and facility policy.",
+    "Remove gloves and perform hand hygiene. Restore clothing, bedding, comfort and privacy; ensure the call bell is accessible.",
+    "Document assistance, measured output and relevant observations, tolerance, and any difficulty or concern requiring handover."
   ],
   "safetyPrecautions": [
-    "Do not force a patient with pain, spinal precautions, severe postural deformity or instability into an upright position.",
-    "Do not estimate or infer height from appearance; label reported or estimated values clearly.",
-    "Use the same method for serial comparisons where possible and record the method used.",
-    "Do not use an unvalidated alternative measurement or apply adult equations outside their validated population.",
-    "Height-based clinical calculations must follow their own approved protocol; this procedure does not authorize independent prescribing."
+    "Use a urinal appropriate to the patient’s anatomy and ability; do not assume one design suits every patient.",
+    "Do not force standing or unsupported sitting in a patient with falls risk, weakness, dizziness or movement restrictions.",
+    "Maintain privacy and dignity while ensuring an unsafe patient is not left unattended.",
+    "Prevent spills and contamination of wounds, dressings, vascular access devices, linen and the surrounding environment.",
+    "Use gloves and additional PPE according to exposure risk; perform hand hygiene after glove removal and between patients.",
+    "Do not record an estimated amount as measured output; document inability to measure or any spillage clearly.",
+    "Do not collect a diagnostic specimen from a used urinal unless the laboratory and local specimen policy explicitly permit the method; use a clean appropriate collection container.",
+    "Escalate inability to void, pain, visible blood, unexpected urine characteristics or other concerning changes according to local policy."
   ],
   "sources": [
     {
-      "id": "evidence-b-016",
-      "title": "Anthropometry Procedures Manual",
-      "organization": "US National Center for Health Statistics",
-      "url": "https://www.cdc.gov/nchs/data/nhanes/nhanes_09_10/body_measures.pdf",
+      "id": "evidence-b-016-urinal",
+      "title": "Chapter 5: Provide for Personal Care Needs of Clients — Skills Checklist: Assisting with a Urinal",
+      "organization": "NCBI Bookshelf / Nursing Assistant",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK599385/",
       "accessedAt": "2026-12-15",
-      "notes": "Evidence lead for qualified review; verify current edition, population applicability and jurisdictional requirements before approval."
+      "notes": "Skills checklist describes assisting with urinal use, positioning, privacy, output observation and hygiene. Nursing-assistant educational source; adult RN practice, measurement, infection prevention and local policy require qualified review."
     }
   ],
+  "videoCandidateId": "openrn-urinal-b016",
   "review": {
     "status": "draft",
     "reviewerRole": null,

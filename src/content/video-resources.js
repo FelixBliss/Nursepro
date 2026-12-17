@@ -1382,3 +1382,28 @@ export const videoResourceCandidates = [
     note: 'Published 2012. The University of Michigan OER page describes a practical blood culture procedure video created by the University of Cape Town Clinical Skills Laboratory, emphasizing sterile gloving, aseptic technique and procedural steps to reduce compromised samples. Valuable African educational context, but dated and not a current nursing protocol. Review complete footage, device/bottle system, patient population, asepsis, contamination prevention, sample volume and local laboratory rules. Page-level CC BY 4.0 statement does not establish that the externally linked third-party video itself is licensed for reuse; link-only pending explicit rights verification.'
   },
 ];
+
+videoResourceCandidates.push(
+  {
+    id: 'wgtc-bedpan-b015',
+    title: 'CNA Skill: Assist with Use of Bedpan',
+    publisher: 'West Georgia Technical College Certified Nurse Aide',
+    url: 'https://www.youtube.com/watch?v=e5Db0TJf5bQ',
+    procedureId: 'B-015',
+    track: 'Basic',
+    population: 'Nursing-assistant practical demonstration of adult bedpan assistance',
+    status: 'editorial_review_required',
+    note: 'Public listing identifies a stepwise bedpan skills demonstration. Full footage, current adult ward/RN applicability, patient-handling safety, infection-prevention alignment, captions and reuse/embedding rights must be reviewed before any learner-facing use. No reuse permission is inferred.'
+  },
+  {
+    id: 'openrn-urinal-b016',
+    title: 'Assisting With a Urinal',
+    publisher: 'Chippewa Valley Technical College / Open RN',
+    url: 'https://www.youtube.com/watch?v=bLtm0TLEAFk',
+    procedureId: 'B-016',
+    track: 'Basic',
+    population: 'Adult bedside urinal assistance; nursing-assistant educational demonstration',
+    status: 'editorial_review_required',
+    note: 'Open RN instructor demonstration published 2023-01-14; publisher description states CC BY 4.0 and provides attribution. Review the full video for adult ward/RN applicability, anatomy/device inclusivity, output measurement, captions and local policy before use; retain attribution and verify all third-party elements.'
+  }
+);

@@ -1254,3 +1254,40 @@ test('the Basic catalogue has all 60 distinct procedure IDs represented in draft
     assert.ok(basicIds.has('B-' + String(number).padStart(3, '0')), 'Missing Basic procedure B-' + String(number).padStart(3, '0'));
   }
 });
+
+
+test('B-015 and B-016 cover common bedside elimination skills, not low-priority body measurements', () => {
+  const bedpan = procedureDrafts.find(procedure => procedure.id === 'B-015');
+  const urinal = procedureDrafts.find(procedure => procedure.id === 'B-016');
+  assert.equal(bedpan.title, 'Assisting an adult patient to use a bedpan');
+  assert.equal(urinal.title, 'Assisting an adult patient to use a urinal');
+  for (const item of [bedpan, urinal]) {
+    assert.equal(item.level, 'Basic');
+    assert.match(item.population, /Adults aged 18 years and over/);
+    assert.ok(item.purpose);
+    assert.ok(item.indications);
+    assert.ok(item.equipment.length >= 5);
+    assert.ok(item.steps.length >= 10);
+    assert.ok(item.safetyPrecautions.length >= 6);
+    assert.ok(item.sources.length >= 1);
+    assert.deepEqual(validateProcedure(item), []);
+    assert.equal(item.reviewStatus, 'draft');
+    assert.equal(item.publicationStatus, 'locked_pending_clinical_review');
+    assert.equal(governedProcedures.some(procedure => procedure.id === item.id), false);
+  }
+  const content = [bedpan, urinal].map(item => [...item.steps, ...item.safetyPrecautions].join(' ')).join(' ').toLowerCase();
+  assert.match(content, /privacy/);
+  assert.match(content, /hand hygiene/);
+  assert.match(content, /sluice/);
+  assert.match(content, /do not.*sterile specimen|not.*sterile specimen/);
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.equal(bedpan.videoCandidateId, 'wgtc-bedpan-b015');
+  assert.equal(urinal.videoCandidateId, 'openrn-urinal-b016');
+  for (const [item, candidateId] of [[bedpan, 'wgtc-bedpan-b015'], [urinal, 'openrn-urinal-b016']]) {
+    const candidate = candidates.get(candidateId);
+    assert.ok(candidate, `Missing practical video candidate for ${item.id}`);
+    assert.equal(candidate.procedureId, item.id);
+    assert.equal(candidate.status, 'editorial_review_required');
+    assert.match(candidate.url, /^https:/);
+  }
+});
