@@ -478,6 +478,60 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-021',title:'Adult tracheostomy care and assessment',
+    workingDraft:{
+      purpose:'To maintain the patency, security and cleanliness of an established adult tracheostomy; support ventilation, humidification, communication and comfort; and identify complications early. This routine-care procedure does not authorize tracheostomy insertion, tube change, decannulation, cuff adjustment outside an authorized plan or emergency tube manipulation.',
+      indications:[
+        'Routine nursing care and monitoring for an adult with an established tracheostomy in an acute-care setting.',
+        'Stoma, surrounding skin, tube security, inner-cannula, humidification and secretion-management care according to the individualized tracheostomy plan.',
+        'Reassessment after routine care, a change in secretions, a change in respiratory status or a concern about tube patency or position.'
+      ],
+      equipment:[
+        'Current patient-specific tracheostomy plan, bedside emergency algorithm and visible tracheostomy identification/bedhead sign.',
+        'Patient-matched emergency tracheostomy equipment and spare tube(s) specified by the local emergency plan; verify availability and expiry/condition.',
+        'Hand-hygiene supplies and PPE appropriate to standard and transmission-based precautions.',
+        'Clean preparation surface, approved stoma-cleaning solution, sterile or clean gauze/applicators as required by local policy, and a compatible dressing if indicated.',
+        'Correct replacement inner cannula or manufacturer-approved cleaning equipment for the exact tube model; a clean spare inner cannula where applicable.',
+        'Compatible tracheostomy tube holder/ties and the manufacturer-specified fitting instructions.',
+        'Suction equipment and compatible catheter/system only when clinically indicated and separately authorized under the suction procedure.',
+        'Prescribed humidification and oxygen-delivery equipment compatible with the tracheostomy.',
+        'Cuff-pressure manometer only when cuff monitoring is prescribed and the clinician is trained and authorized.',
+        'Monitoring equipment appropriate to the patient, including pulse oximetry when clinically indicated.'
+      ],
+      steps:[
+        'Confirm the patient using required identifiers, explain the care and obtain cooperation. Review the current tracheostomy plan, indication and insertion date if available, tube type/size/model, cuff status, inner-cannula design, upper-airway patency information, prescribed oxygen/humidification, communication and swallowing plan, and individualized emergency instructions.',
+        'Before starting, check that the bedside tracheostomy sign and emergency algorithm are present and legible. Confirm that the patient-matched emergency equipment and required spare tube(s) are immediately available. If essential emergency equipment or the plan is missing, escalate and obtain it before non-urgent care.',
+        'Perform hand hygiene and apply PPE according to infection-prevention policy. Prepare equipment on a clean surface, maintain clean/aseptic technique appropriate to the task and avoid contaminating components that enter the airway.',
+        'Assess the patient first: respiratory rate and effort, oxygen saturation and prescribed oxygen support, chest movement, breath sounds as indicated, level of consciousness, comfort, cough effectiveness and secretion amount/colour/consistency. Compare with baseline and the prescribed observation plan.',
+        'Inspect the tube and neck: confirm the flange position and documented external reference, check the holder/ties for security and skin pressure, inspect the stoma and surrounding skin for redness, swelling, bleeding, discharge, odour, granulation, moisture or breakdown, and inspect the dressing for contamination or displacement.',
+        'Check that prescribed humidification is connected, functioning and appropriate for the patient and device. Review secretion thickness and volume; escalate dry or tenacious secretions, recurrent plugging or a change in respiratory status for review of the humidification and airway-clearance plan.',
+        'If the tube has an inner cannula, identify whether it is reusable or single-use and follow the exact manufacturer instructions. Remove, inspect, clean and dry a reusable cannula only by the approved method; replace a single-use cannula with the correct compatible sterile/clean replacement as specified. Never interchange cannulas between models or leave the airway without a patent inner cannula when the device design requires one.',
+        'If inner-cannula removal or replacement is difficult, resistance is encountered, the patient deteriorates or ventilation is dependent on a circuit that would be disrupted, stop and obtain experienced airway support. Do not force, improvise, or disconnect a ventilator circuit outside the approved plan.',
+        'Clean the stoma and surrounding skin using the approved solution and technique. Gently remove visible secretions without probing the stoma or applying pressure to the tube. Dry the skin thoroughly and apply only a compatible dressing if required; keep the site clean and dry and change a wet or soiled dressing.',
+        'Assess the tube holder/ties. Replace them only when indicated and within the clinician’s competency, using the exact device instructions and local policy. Use an assistant to stabilize the tube throughout a holder change when required by the plan or policy. Do not release the existing securement until the replacement is safely positioned; do not tighten enough to cause pressure injury or compromise circulation.',
+        'If cuff-pressure monitoring is prescribed, check it with a suitable calibrated manometer and use only the patient-specific target set by the responsible airway team and local policy. Document the measured value and escalate an out-of-range result or persistent leak. Do not estimate pressure by palpation, inflate to an assumed universal value or manipulate the cuff without authorization.',
+        'Provide oral care and secretion management according to the patient’s plan. Do not offer oral fluids or food unless swallowing/oral intake has been cleared by the responsible team. Use communication aids and prescribed speaking-valve arrangements only when the cuff and upper-airway requirements have been assessed and authorized.',
+        'Reconnect or verify prescribed oxygen, humidification and ventilator connections after care. Check the circuit for secure connections and ensure that the prescribed support has been restored without unauthorized changes to ventilator settings or oxygen targets.',
+        'Reassess respiratory effort, oxygenation, comfort, tube security, patency and stoma condition. Compare with baseline and respond to any deterioration immediately. Confirm the patient can access the call system or communication aid where appropriate.',
+        'Dispose of single-use items and clean reusable equipment according to the exact manufacturer instructions and facility infection-prevention policy. Return emergency equipment to its designated bedside location and replace any item used during care.',
+        'Document the tube type/size and external reference as recorded, respiratory observations, stoma and skin findings, inner-cannula care and type, securement/dressing care, humidification/oxygen support, cuff measurement if authorized, patient tolerance, complications, escalation and any care deferred with its reason.'
+      ],
+      safetyPrecautions:[
+        'This is an adult routine-care draft for an established tracheostomy. It excludes insertion, first or subsequent tube change, decannulation, tracheostomy suction technique, ventilator setup, speaking-valve initiation and emergency tube removal; each requires its own authorized procedure and competency.',
+        'Tube designs, inner cannulas, cuffs, fenestrations, subglottic ports, ties and cleaning methods differ. Verify the exact model and current manufacturer instructions before every device-specific action; never generalize a method from another tube.',
+        'A fresh or immature tract, recent tube change, difficult airway, altered neck anatomy, laryngectomy, upper-airway obstruction or known stenosis requires the specialist plan and escalation pathway. Do not assume the upper airway is patent or that oral/nasal ventilation is possible.',
+        'Never leave a patient with a tracheostomy without the patient-specific emergency plan and required emergency equipment immediately available. Staff must know how to summon the airway/emergency team and access the local tracheostomy emergency algorithm.',
+        'Do not force an inner cannula, suction catheter or other device against resistance. Inability to pass a catheter, unexpected resistance, reduced airflow or suspected mucus plug may indicate obstruction or displacement and requires urgent assessment and escalation.',
+        'Do not remove, advance, withdraw, rotate or reinsert the tracheostomy tube as part of routine care. Do not change a tube holder in a way that leaves the tube unsupported; use the approved assistance method.',
+        'Cuff pressure targets and monitoring frequency are patient- and policy-specific. Do not use a generic numeric target, inflate a cuff to treat aspiration, or manipulate a cuff without a prescription/plan, suitable equipment and authorization.',
+        'Do not disconnect a ventilator circuit or interrupt prescribed oxygen unnecessarily. Any required disconnection or change must follow the patient-specific plan, exact device instructions and local authorization.',
+        'Stop routine care and activate the local emergency response for respiratory distress, falling oxygen saturation, cyanosis, reduced/absent airflow, suspected displacement, significant bleeding, rapidly increasing work of breathing or altered consciousness. Do not delay escalation while completing routine care.',
+        'All actions are limited to the clinician’s training, credentialing and local scope of practice. This draft is not a substitute for specialist review, local policy, device IFU or supervised competency assessment.'
+      ],
+      evidenceSourceIds:['aarc-adult-tracheostomy-guideline-2021','ntsp-adult-tracheostomy-resources'],
+      videoCandidateIds:['ntsp-adult-inner-cannula-video-a021','leveluprn-tracheostomy-care-a021'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
     outcomes:['Identify tube type, inner cannula, cuff, fixation and individualized emergency plan.', 'Assess airway patency, secretions, stoma, skin and respiratory status.', 'Demonstrate routine care for the exact tube design on a task trainer.', 'Recognize obstruction, displacement, bleeding, infection and respiratory deterioration.'],
     claims:['Adult tracheostomy care must be matched to the exact tube design and specialist plan.','Routine care and emergency tube management are separate competencies.'],
     conflict:{topic:'Tube design, tract maturity, cuff and inner-cannula care',sourceIds:['aarc-adult-tracheostomy-guideline-2021','ntsp-adult-tracheostomy-resources'],resolution:'Use adult specialist resources and exact device IFU; do not transplant paediatric guidance or generalize actions across tube designs.'},
