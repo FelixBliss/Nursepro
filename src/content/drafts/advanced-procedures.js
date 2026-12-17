@@ -540,6 +540,63 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-022',title:'Adult tracheostomy suctioning',
+    workingDraft:{
+      purpose:'To remove retained secretions from an established adult tracheostomy when clinically indicated, maintain airway patency and support effective ventilation. Tracheostomy suction is invasive and carries risks including hypoxaemia, mucosal trauma, bleeding, dysrhythmia and haemodynamic disturbance. This procedure is distinct from endotracheal-tube suction and must match the exact tracheostomy tube, suction system, patient plan and local authorization.',
+      indications:[
+        'Visible or audible secretions in the tracheostomy that the patient cannot clear effectively with cough or other less invasive measures.',
+        'Clinical signs consistent with retained secretions, such as coarse breath sounds, increased work of breathing or reduced air entry, interpreted with baseline and overall condition.',
+        'A sawtooth pattern on the ventilator flow waveform or other ventilator evidence consistent with secretion retention when applicable.',
+        'Suspected secretion-related tube obstruction requiring prompt assessment and escalation; suction only when the catheter can be passed safely and the emergency pathway is followed.'
+      ],
+      equipment:[
+        'Current patient-specific tracheostomy plan, tube identification and bedside emergency algorithm; verify tube type, size, length, cuff status and inner-cannula configuration.',
+        'Appropriate PPE and hand-hygiene supplies according to standard and transmission-based precautions.',
+        'Functional suction source with regulator, collection canister, tubing and compatible connector; verify the system before connecting to the patient.',
+        'Correct sterile suction catheter sized for the tracheostomy tube and inner-cannula configuration; confirm the catheter occupies less than 50% of the airway lumen where the adult AARC recommendation applies.',
+        'Sterile gloves and sterile single-use catheter for open suction, or a compatible closed/in-line suction catheter system for the exact tube and ventilator circuit.',
+        'Oxygen delivery and prescribed humidification equipment, with a means to provide the patient’s prescribed preoxygenation support.',
+        'Pulse oximeter and other monitoring appropriate to the patient’s condition; ECG monitoring when clinically indicated by risk and local policy.',
+        'Approved cleaning supplies for external catheter flushing only when specified by the closed-system manufacturer; do not routinely instil saline into the airway.',
+        'Waste receptacle and cleaning/disinfection supplies for reusable equipment according to manufacturer instructions and local infection-prevention policy.'
+      ],
+      steps:[
+        'Confirm patient identity, explain the intervention where possible and review the current tracheostomy plan, tube type/model/size, inner-cannula status, prescribed oxygen, baseline observations, suction limits and escalation instructions. Confirm suctioning is within your training, authorization and local scope.',
+        'Assess the patient and confirm a clinical indication rather than suctioning on a fixed schedule. Check respiratory effort, oxygen saturation, colour, consciousness, cough effectiveness, secretion amount/character and breath sounds as appropriate. Consider positioning, coached cough and other less invasive measures when safe and effective.',
+        'Identify the exact tube and airway lumen through which the catheter will pass. Check whether an inner cannula is present and whether it must remain in place during suction. Never assume a catheter suitable for an ETT or another tracheostomy model is compatible.',
+        'Explain the expected sensations, provide privacy and position the patient to support breathing and access, usually with the head elevated when clinically appropriate and not contraindicated. Ensure emergency equipment and a means to summon help are immediately available.',
+        'Perform hand hygiene and apply appropriate PPE. Prepare and test the suction unit, tubing, regulator, collection canister and catheter/system. Set suction pressure according to current adult guidance, local policy and device instructions, using the lowest effective pressure; the AARC adult upper limit is below −200 mm Hg and is not a target setting.',
+        'Select the smallest effective catheter compatible with the tube. For adults, the AARC guideline recommends a catheter that occludes less than 50% of the tracheostomy tube lumen. Verify the exact tube internal diameter and catheter outer diameter rather than relying on colour coding or memory.',
+        'Choose open or closed suction according to clinical needs, ventilation arrangement, infection-prevention policy and compatible equipment. Both systems may be used in adults when correctly applied; do not disconnect a ventilator circuit unnecessarily.',
+        'For open suction, prepare a sterile field and use sterile technique with a sterile single-use catheter. For closed suction, check that the in-line catheter and adapter are the exact compatible type, the sleeve is intact and the system is assembled according to its manufacturer instructions.',
+        'Preoxygenate the patient using the prescribed oxygen/ventilator method and local protocol before suctioning. Monitor oxygen saturation and clinical response. Do not independently change ventilator settings or oxygen targets unless specifically authorized.',
+        'If clinically safe, remove an inner cannula only when the patient-specific plan and exact tube instructions require it before suction. Maintain airway patency and have the correct replacement immediately available. Do not remove an inner cannula if doing so would compromise ventilation or contradict device instructions.',
+        'Advance the catheter gently without applying suction, using the measured/documented insertion depth or device-specific depth limit. Routine shallow suction is preferred. Do not force the catheter, probe beyond the planned depth or use resistance as a reason to push further.',
+        'Apply suction only while withdrawing the catheter, using a gentle rotating movement if recommended for that system. Keep each suction event as brief as possible and never exceed 15 seconds. Avoid repeated passes; allow recovery and reassess between attempts.',
+        'For a closed system, maintain the circuit connection and operate the valve and catheter exactly as the manufacturer directs. Flush the catheter within the closed sleeve only by the approved method and only when required; do not instil saline through the catheter into the trachea.',
+        'Observe continuously for oxygen desaturation, distress, coughing, bleeding, dysrhythmia, haemodynamic change or reduced air entry. Stop immediately if the patient deteriorates, significant bleeding occurs, the catheter meets resistance or suction is ineffective. Restore prescribed oxygenation/ventilation and escalate.',
+        'After the pass, reassess respiratory effort, oxygen saturation, breath sounds as indicated, secretion clearance, tube patency and patient comfort. Allow recovery to baseline before considering another pass. Repeated or ineffective suction requires senior/airway-team review rather than escalating force or depth.',
+        'If the inner cannula was removed, replace it with the exact compatible component as directed by device instructions and patient plan; verify it is correctly seated and airway patency is restored. Reconfirm oxygen, humidification and ventilator connections without altering prescribed settings.',
+        'Dispose of single-use equipment safely. Clean and store reusable components and the suction unit according to manufacturer instructions and infection-prevention policy. Document indication, tube/system used, catheter size, insertion depth if recorded, suction events, secretion characteristics, patient response, observations, complications and escalation.'
+      ],
+      safetyPrecautions:[
+        'Suction only for a clinical indication, not routinely by the clock. Consider cough, humidification, positioning and other less invasive measures when appropriate.',
+        'This is an adult tracheostomy procedure. Do not substitute ETT technique, ETT insertion-depth assumptions or ETT-only video for tracheostomy-specific training. Tube design, length, inner cannula and connector differ.',
+        'Use a catheter that occludes less than 50% of the adult tracheostomy tube lumen where the AARC adult recommendation applies. Check actual dimensions and device instructions; an oversized catheter can cause severe airway obstruction and hypoxaemia.',
+        'Use the lowest effective suction pressure and follow current local policy/device instructions. The AARC adult upper limit is below −200 mm Hg; this is a ceiling, not a routine target. Do not transfer adult limits to paediatric patients.',
+        'Preoxygenate according to the prescribed plan and monitor the patient. Each suction event must not exceed 15 seconds; use shorter durations when possible and allow recovery between passes.',
+        'Routine shallow suction is preferred. Deep suction is reserved for when shallow suction is ineffective and only when specifically permitted by local policy, the patient plan and clinician competency.',
+        'Maintain sterile technique for open suction. Closed suction must be compatible with the exact tracheostomy and circuit and handled according to its IFU. Do not disconnect ventilator circuits unnecessarily.',
+        'Do not routinely instil normal saline into the tracheostomy to loosen secretions. Do not force the catheter, suction against resistance or continue when oxygenation, rhythm or haemodynamics deteriorate.',
+        'If a catheter cannot pass, suspect obstruction, inner-cannula blockage, tube displacement or an incorrect tube/catheter combination. Stop, call for urgent experienced airway support and follow the local adult tracheostomy emergency algorithm; do not force, remove or replace the tube unless specifically authorized under the emergency pathway.',
+        'Significant bleeding, sudden respiratory distress, falling oxygen saturation, cyanosis, reduced/absent airflow, suspected displacement, inability to ventilate or altered consciousness requires immediate emergency escalation. Do not delay escalation for repeated suction attempts.',
+        'Do not change cuff pressure, ventilator settings, oxygen targets, tube position or tracheostomy configuration as part of this procedure unless separately prescribed and explicitly authorized.',
+        'This draft does not authorize independent practice. Specialist review, local policy reconciliation, exact device IFU review, supervised simulation and competency sign-off are required before learner release.'
+      ],
+      evidenceSourceIds:['aarc-artificial-airway-suction-guideline-2022','aarc-adult-tracheostomy-guideline-2021','ntsp-adult-tracheostomy-resources'],
+      videoCandidateIds:['ntsp-adult-tracheostomy-suction-video-a022','leveluprn-tracheostomy-suction-a022'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
     outcomes:['Assess indication for suction and identify the exact tracheostomy system.', 'Demonstrate supervised suction setup and technique on an adult tracheostomy manikin.', 'Monitor response and reassess airway patency and respiratory status.', 'Recognize inability to pass catheter, obstruction, bleeding, desaturation and displacement.'],
     claims:['Tracheostomy suction is distinct from ETT suction and must follow adult specialist and device-specific guidance.','Inability to pass a catheter or acute deterioration requires the local emergency pathway.'],
     conflict:{topic:'Tracheostomy design, suction system and emergency response',sourceIds:['aarc-artificial-airway-suction-guideline-2022','aarc-adult-tracheostomy-guideline-2021'],resolution:'Match demonstration to the exact tube and system; ETT footage cannot substitute for tracheostomy suction competency.'},
