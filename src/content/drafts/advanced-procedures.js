@@ -166,6 +166,57 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-016',title:'Adult bag-valve-mask ventilation',
+    workingDraft: {
+      purpose: 'To provide temporary positive-pressure ventilation to an adult with apnoea or inadequate spontaneous ventilation using a self-inflating bag, one-way valve and appropriately sized face mask. BVM is a bridge while the cause is treated and further airway support is arranged; it does not replace airway assessment, suction, oxygenation, monitoring or escalation.',
+      indications: [
+        'Adult apnoea, agonal breathing or inadequate respiratory effort with ineffective ventilation/oxygenation, including during resuscitation when bag-mask ventilation is part of the current adult life-support algorithm.',
+        'Assisted ventilation as directed by an authorized clinician for acute respiratory failure or peri-procedural care, using the patient-specific plan and exact equipment instructions.',
+        'Use only within current resuscitation/airway competency, role authorization and the adopted local emergency or critical-care protocol.'
+      ],
+      equipment: [
+        'Adult self-inflating resuscitation bag with functioning one-way patient valve and compatible adult face masks in suitable sizes.',
+        'Oxygen source with compatible tubing and reservoir when supplemental oxygen is indicated; verify the actual device setup and supply.',
+        'Appropriate PPE based on infection risk and current transmission-based precautions; use an in-line high-efficiency filter when indicated and compatible with the device and local protocol.',
+        'Working suction unit and suitable suction catheter immediately available.',
+        'Pulse oximeter and ECG/haemodynamic monitoring as indicated; waveform capnography when required by the resuscitation or airway pathway and equipment availability.',
+        'OPA/NPA and other airway adjuncts only when indicated, screened for contraindications and used by an authorized practitioner.',
+        'Emergency airway equipment and skilled airway support immediately available.'
+      ],
+      steps: [
+        'Recognize inadequate or absent breathing, activate the emergency/resuscitation response and call for airway-skilled assistance. Assess responsiveness, airway and breathing, and begin the current adult resuscitation pathway when cardiac arrest is suspected; do not delay indicated CPR or defibrillation while assembling the BVM.',
+        'Assign team roles and confirm the ventilation plan. Distinguish cardiac-arrest ventilation from ventilation of a patient with a pulse: compression-to-ventilation coordination and ventilation rate must follow the current algorithm and local protocol. Do not apply one fixed rate to every clinical situation.',
+        'Apply the required PPE and infection-control precautions. If a high-consequence respiratory pathogen is suspected or confirmed, follow current local transmission precautions, room/team controls and compatible in-line filter guidance. Avoid improvised filters or equipment combinations.',
+        'Inspect the bag, valve, mask, oxygen tubing and reservoir for damage, correct assembly and compatibility. Test the self-inflating bag and one-way valve according to the manufacturer instructions. Connect oxygen and reservoir as prescribed by the local protocol; do not assume that oxygen connection alone proves adequate delivery.',
+        'Select an adult mask that covers the nose and mouth without extending over the eyes or below the chin. Check for facial hair, facial injury, oedema, dentures, secretions, anatomical difficulty or other factors likely to impair a seal. Do not force a mask onto injured anatomy.',
+        'Position the patient to optimize airway patency when safe and appropriate. Use head-tilt/chin-lift unless cervical-spine injury is suspected; use the locally approved jaw-thrust/spinal-protection approach in suspected trauma. Positioning must not delay urgent ventilation.',
+        'Open and inspect the mouth. Suction visible secretions or vomit when indicated and within training; do not perform blind finger sweeps. Consider an OPA or NPA only after screening for the relevant contraindications and within role authorization.',
+        'Whenever staffing and circumstances permit, use a two-person technique: one trained rescuer uses both hands to maintain mask seal and jaw lift while the second squeezes the bag. The two-handed jaw-lift approach is generally more effective than a one-handed seal. Use a one-person method only when necessary and within competency.',
+        'Place the mask over the nose and mouth using the manufacturer-recommended orientation. Maintain a seal while lifting the mandible to open the airway; use the bony mandible for lift and avoid compressing soft tissues beneath the chin or neck. Do not press the mask down in a way that closes the airway.',
+        'Deliver each breath in accordance with the applicable adult resuscitation or ventilation protocol, using only enough bag compression to produce visible chest rise. During adult cardiac arrest, follow the current algorithm; 2025 RCUK/ERC guidance describes each inspiratory breath over approximately one second with visible chest rise. Do not use this arrest-specific timing as a universal rate for patients with a pulse.',
+        'Observe chest rise and fall, mask leak, patient response and available oxygenation/ventilation indicators. Visible chest rise is a practical sign of delivered ventilation but does not alone confirm adequate gas exchange or correct airway placement.',
+        'If the chest does not rise or ventilation is ineffective, troubleshoot promptly: reposition the airway, improve the mask seal, use a two-person technique, check bag/valve/oxygen connections, suction when indicated and consider an appropriate adjunct after contraindication screening. Escalate to the next step in the local airway algorithm; do not repeatedly squeeze harder or faster.',
+        'Avoid excessive ventilation. Rapid or large breaths can cause gastric inflation, regurgitation, aspiration and haemodynamic harm; inadequate breaths can also be harmful. Use the lowest effective ventilation that achieves the target specified by the applicable protocol and clinical response.',
+        'If there is persistent failure to ventilate, significant facial trauma preventing a seal, suspected complete upper-airway obstruction, worsening hypoxaemia or deterioration, summon advanced airway support immediately and follow the local difficult-airway/resuscitation pathway. BVM must not delay definitive airway management when indicated.',
+        'Continue reassessment throughout ventilation: airway patency, chest movement, oxygen saturation, respiratory effort, haemodynamics and capnography when indicated. Reassess after any change in position, adjunct, mask, operator or equipment.',
+        'When spontaneous ventilation or an alternative airway/ventilation method is established, transition only under the authorized clinical plan. Document indication, device and mask, oxygen/filter configuration as relevant, team technique, response, monitoring, complications, escalation and practitioner roles.'
+      ],
+      safetyPrecautions: [
+        'This is an adult simulation-first draft, not authorization to independently ventilate a patient. Follow current local resuscitation/airway algorithms, scope of practice and supervised competency requirements.',
+        'Ventilation rate and compression coordination differ between cardiac arrest, a patient with a pulse and patients with advanced airways. Never apply a single rate or ratio to all patients.',
+        'Use a two-person, two-handed mask-seal technique when feasible and trained; ineffective seal and airway obstruction are common causes of failed ventilation.',
+        'Deliver only enough volume to achieve visible chest rise. Avoid rapid or excessive bag compression because of gastric inflation, regurgitation, aspiration and haemodynamic effects.',
+        'Suspected cervical-spine injury requires the approved spinal-protection airway manoeuvre. Do not use an unapproved head-tilt/chin-lift.',
+        'Facial trauma, oedema, anatomical obstruction or complete upper-airway obstruction may prevent effective mask ventilation; escalate early rather than persisting with ineffective attempts.',
+        'Suction, airway adjuncts, filters and oxygen accessories must be compatible with the exact equipment and local policy. Do not improvise connections or use an adjunct without contraindication screening.',
+        'Use transmission-based PPE and compatible filtration when indicated by current infection-control guidance. BVM can generate aerosols; follow local risk controls and team guidance.',
+        'Monitor continuously for ineffective ventilation, gastric inflation, regurgitation, aspiration, barotrauma risk, hypoxia and deterioration. Stop and escalate when harm or failure is suspected.'
+      ],
+      evidenceSourceIds: ['resuscitation-council-uk-adult-als-2025', 'aha-adult-bls-healthcare-2025', 'msd-professional-bvm-video'],
+      videoCandidateIds: ['west-london-nhs-bvm-demonstration-a016', 'msd-professional-bvm-video-a016'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
+
     outcomes:['Identify compatible adult bag, mask, reservoir, oxygen source and adjuncts.', 'Demonstrate the locally taught one-person and/or two-person manikin technique.', 'Assess mask seal, airway patency, visible ventilation and patient response in simulation.', 'Recognize ineffective ventilation, leak, obstruction, gastric inflation risk and equipment failure.'],
     claims:['Adult BVM ventilation requires team- and device-specific training with continuous reassessment.','Ventilation parameters and oxygen configuration must follow current resuscitation guidance and local equipment policy.'],
     conflict:{topic:'Adult BVM technique, team configuration and device setup',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025-airway'],resolution:'Reconcile current resuscitation council guidance, local algorithm and stocked equipment; do not publish a universal ventilation rate or oxygen flow.'},

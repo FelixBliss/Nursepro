@@ -1407,3 +1407,27 @@ videoResourceCandidates.push(
     note: 'Open RN instructor demonstration published 2023-01-14; publisher description states CC BY 4.0 and provides attribution. Review the full video for adult ward/RN applicability, anatomy/device inclusivity, output measurement, captions and local policy before use; retain attribution and verify all third-party elements.'
   }
 );
+
+ 
+videoResourceCandidates.push(
+  {
+    id: 'west-london-nhs-bvm-demonstration-a016',
+    title: 'Airway Management and Bag-Valve-Mask (BVM) Ventilation',
+    publisher: 'West London NHS Trust',
+    url: 'https://www.youtube.com/watch?v=de65nl3xMKQ',
+    procedureId: 'A-016', track: 'Advanced',
+    population: 'Healthcare staff; adult airway and BVM demonstration; exact patient/manikin context requires full review',
+    status: 'editorial_review_required',
+    note: 'Published 2026-08-04. Public description identifies a practical healthcare-staff training video covering airway opening, jaw thrust, suction and BVM seal/ventilation; chapter list identifies BVM technique at 02:23. Strong practical candidate from an NHS provider. Full footage, adult applicability, one- versus two-person method, ventilation context (pulse versus cardiac arrest), device setup, oxygen/filter configuration, rate/volume, complications, captions and reuse rights require clinical review. External link only.'
+  },
+  {
+    id: 'msd-professional-bvm-video-a016',
+    title: 'How To Do Bag-Valve-Mask Ventilation',
+    publisher: 'MSD Manual Professional Edition / Einstein Center for Clinical Competence',
+    url: 'https://www.msdmanuals.com/professional/multimedia/video/how-to-do-bag-valve-mask-ventilation',
+    procedureId: 'A-016', track: 'Advanced',
+    population: 'Adult clinical skills demonstration; verify exact technique and context in full footage',
+    status: 'editorial_review_required',
+    note: 'Professional procedural video filmed with the Einstein Center for Clinical Competence. Strong adult BVM practical lead. Full footage, current guideline alignment, equipment configuration, ventilation context, two-person technique, contraindications, captions and reuse rights require review. External link only; do not embed or reproduce without permission.'
+  }
+);

@@ -859,3 +859,24 @@ sourceRegistry.push(
     notes: 'Clinical reference for adult NPA indications, contraindications, equipment, sizing considerations and complications. Reconcile trauma cautions and device-specific technique with the adopted local adult airway guideline.'
   }
 );
+
+
+sourceRegistry.push(
+  {
+    id: 'resuscitation-council-uk-adult-als-2025',
+    title: 'Adult Advanced Life Support Guidelines 2025',
+    organization: 'Resuscitation Council UK / European Resuscitation Council',
+    url: 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines',
+    accessedAt: '2026-12-17', publicationDate: '2025-10-27',
+    verificationStatus: 'verified_reference',
+    notes: 'Current adult ALS guidance emphasizes effective oxygenation/ventilation, optimized mask seal and airway patency, two-person BVM when needed, approximately one-second breaths to visible chest rise during CPR, and algorithm-specific coordination. Do not generalize cardiac-arrest timing to all patients with a pulse.'
+  },
+  {
+    id: 'msd-professional-bvm-video',
+    title: 'How To Do Bag-Valve-Mask Ventilation',
+    organization: 'MSD Manual Professional Edition / Einstein Center for Clinical Competence',
+    url: 'https://www.msdmanuals.com/professional/multimedia/video/how-to-do-bag-valve-mask-ventilation',
+    accessedAt: '2026-12-17', verificationStatus: 'candidate_video_metadata_verified',
+    notes: 'Professional procedural video filmed with the Einstein Center for Clinical Competence. Full clinical and rights review required before learner use.'
+  }
+);
