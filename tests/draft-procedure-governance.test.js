@@ -1261,3 +1261,31 @@ test('A-018 adult endotracheal intubation assistance draft defines assistant sco
   assert.match(all, /failed-airway/);
   assert.equal(governedProcedures.some(item => item.id === 'A-018'), false);
 });
+
+test('A-019 adult ETT care draft includes practical care and prevents unauthorized tube manipulation', () => {
+  const draft = getAdvancedDraftProcedure('A-019');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 3);
+  assert.ok(working.equipment.length >= 8);
+  assert.ok(working.steps.length >= 14);
+  assert.ok(working.safetyPrecautions.length >= 8);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `A-019 missing source ${sourceId}`);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), `A-019 missing video ${videoId}`);
+    assert.equal(candidates.get(videoId).procedureId, 'A-019');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const all = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(all, /documented reference depth/);
+  assert.match(all, /accidental extubation/);
+  assert.match(all, /cuff pressure/);
+  assert.match(all, /oral care/);
+  assert.match(all, /do not advance or withdraw/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-019'), false);
+});
