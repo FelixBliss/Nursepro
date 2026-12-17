@@ -296,11 +296,64 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-019',title:'Adult endotracheal tube care and monitoring',
+    workingDraft:{
+      purpose:'To maintain the safety and function of an established adult endotracheal tube (ETT), reduce avoidable airway-related complications and recognize deterioration early. Care includes verification of the documented tube reference point, securement and circuit checks, oral and skin care, monitoring and escalation. It does not authorize independent tube movement, repositioning, cuff manipulation or ventilator changes.',
+      indications:[
+        'Ongoing nursing care for an adult with an established oral or nasal ETT in an emergency, operating theatre, recovery, intensive-care or other appropriately equipped clinical setting.',
+        'Routine and event-triggered checks after transfer, repositioning, procedures, circuit disconnection, change in ventilation or any concern about tube position or function.',
+        'Only staff trained and authorized for the relevant airway-care tasks may perform them; apply the patient-specific airway plan, facility policy and exact device instructions.'
+      ],
+      equipment:[
+        'Patient-specific airway/ventilation plan and most recent documented tube type, route, size and reference depth at the teeth or lips.',
+        'Appropriate PPE and hand-hygiene supplies.',
+        'ECG, pulse oximetry, blood-pressure monitoring and waveform capnography where available/required by the local airway pathway.',
+        'Working suction and compatible oral/airway suction equipment; use a separate oral suction device when required by infection-control policy.',
+        'Oral-care kit, soft toothbrush or approved oral swabs, water/solution and oral moisturizer according to local oral-care protocol.',
+        'Approved ETT holder or fixation system, replacement securement supplies and skin-protection products compatible with the device.',
+        'Cuff-pressure manometer only when cuff-pressure measurement is within the practitioner’s authorization and local protocol.',
+        'Ventilator circuit, compatible filter, humidification system and connectors as prescribed; emergency manual ventilation equipment immediately accessible.',
+        'Documentation chart or electronic record and escalation/airway emergency contact pathway.'
+      ],
+      steps:[
+        'Review the patient-specific airway and ventilation plan, documented tube type/route/size and reference depth, securement method, cuff-management plan, target observations and escalation instructions. Clarify any discrepancy with the responsible airway clinician before routine manipulation or care.',
+        'Perform hand hygiene and apply PPE. Explain care where the patient can understand, preserve privacy and use an appropriate number of trained staff for turns or procedures where accidental displacement is possible.',
+        'Assess respiratory status and monitor trends: oxygen saturation, respiratory rate/effort where assessable, ventilator alarms and delivered parameters, haemodynamics, waveform capnography where used, patient comfort/synchrony and level of sedation as prescribed. Escalate deterioration promptly.',
+        'Inspect the ETT and fixation at the documented reference point. Compare the visible depth marking with the most recent verified documentation and assess for migration, loose fixation, bite damage, kinking, obstruction, secretion accumulation or visible damage. Do not advance or withdraw the tube to correct a discrepancy.',
+        'Check that the tube holder or tape is secure without excessive pressure and that the circuit is supported and not pulling on the tube. Check lips, cheeks, oral mucosa and skin beneath or adjacent to the fixation device for pressure injury, moisture damage, bleeding or swelling.',
+        'Verify that circuit connections, filter and humidification components are secure, correctly assembled and compatible. Check for condensation, kinks, disconnection, leak and ventilator alarm activation. Do not silence or disable alarms without identifying and addressing the cause under local policy.',
+        'Confirm the cuff-management plan and whether cuff pressure monitoring is assigned to your role. If authorized, measure using the approved manometer and technique at the interval specified by local policy and the device/airway plan; compare with the locally prescribed target and report out-of-range readings. Do not inflate/deflate based on guesswork or use a universal target without local direction.',
+        'Provide oral care according to the facility’s current adult ventilated-patient protocol. Inspect oral tissues, clean teeth and mucosa with approved products, remove pooled secretions using the authorized method and apply oral moisturizer as appropriate. Avoid excessive fluid pooling and protect the airway from aspiration.',
+        'Reposition the ETT at the lip or mouth only when a specific repositioning plan exists and the task is explicitly within your competency and facility policy. Use trained assistance and continuous observation; if no approved plan exists, request the airway clinician rather than moving the tube.',
+        'Change or adjust the fixation device only under the local protocol, with adequate trained staff, continuous airway observation and a clear rescue plan. Maintain the tube at the documented depth throughout; stop and call for help if securement cannot be maintained.',
+        'Assess for pressure injury and rotate pressure points or alter fixation only as permitted by the exact holder instructions and local policy. Document skin and mucosal findings and escalate persistent redness, ulceration, bleeding, swelling or device-related injury.',
+        'Suction the ETT only when clinically indicated and by staff trained in the applicable open or closed suction method. Follow the separate adult artificial-airway suction procedure, exact catheter/system instructions and local protocol; do not suction on a fixed schedule without indication.',
+        'Monitor for signs of tube obstruction or displacement, including increased airway pressures, reduced delivered/exhaled volume, abnormal capnography, desaturation, asymmetric chest movement, audible leak, inability to pass a suction catheter when clinically indicated or sudden respiratory distress. Treat as urgent and call the airway/critical-care team.',
+        'If accidental extubation, partial displacement or loss of ventilation is suspected, activate the emergency response immediately. Call for airway-skilled help, provide oxygenation/ventilation support only within current competency and local emergency protocol, and do not blindly reinsert or advance the tube.',
+        'After transfers, bed turns, imaging, procedures or circuit changes, recheck tube reference point, fixation, circuit connections, waveform/ventilation indicators and patient response. Reassess immediately after any event that could cause displacement.',
+        'Document assessment findings, reference depth as observed, securement and skin condition, oral care, cuff checks performed within authorization, circuit observations, suction or other care provided, patient response, escalation and handover. Clearly identify any task deferred or discrepancy requiring review.'
+      ],
+      safetyPrecautions:[
+        'An ETT is a critical airway device. Never independently advance, withdraw, rotate, replace or reinsert it unless specifically authorized under a defined local protocol and competency; routine nursing care does not imply such authority.',
+        'Use the documented reference depth and patient-specific airway plan. A change in marking, capnography, ventilation or clinical condition requires immediate escalation, not an informal adjustment.',
+        'Accidental extubation or suspected displacement is an airway emergency. Activate help immediately and support oxygenation/ventilation only within competency and local emergency policy.',
+        'Waveform capnography should be used for ongoing confirmation/monitoring where required by the airway pathway; assess the full clinical picture and escalate a changed or absent trace.',
+        'Cuff pressure targets, measurement frequency and who may manipulate the cuff are facility- and device-specific. Do not apply an assumed universal target or inflate/deflate without authorization.',
+        'Use only the approved ETT holder, tape, skin barrier and oral-care products compatible with the device and local infection-prevention policy.',
+        'Avoid circuit traction, unsupported tubing, excessive oral-care fluid and actions that may dislodge the tube. Use trained assistance during turns and secure the circuit before movement.',
+        'ETT suction is indication-led and governed by a separate procedure; unnecessary suction can cause hypoxaemia, trauma and other complications.',
+        'Never silence or ignore ventilator alarms. Identify the cause, assess the patient first and escalate promptly when ventilation or oxygenation is compromised.',
+        'Document only verified findings and actions. Report skin injury, bleeding, pressure damage, cuff leak, obstruction, suspected infection or device malfunction.'
+      ],
+      evidenceSourceIds:['aarc-patient-ventilator-assessment-2024','aarc-artificial-airway-suction-guideline-2022'],
+      videoCandidateIds:['icu-nurse-ett-care-demonstration-a019'],
+      reviewStatus:'draft',
+      publicationStatus:'locked_pending_specialist_review'
+    },
     outcomes:['Identify ETT type, fixation, documented reference depth and patient-specific airway plan.', 'Assess tube security, oral tissues, circuit connections and patient response.', 'Demonstrate locally approved oral care and fixation checks on an adult task trainer.', 'Recognize displacement, obstruction, cuff leak, pressure injury and accidental extubation.'],
     claims:['ETT nursing care requires device- and facility-specific assessment, fixation and oral-care protocols.','Tube repositioning, cuff targets and ventilator adjustments are not universal nursing actions.'],
-    conflict:{topic:'ETT fixation systems, cuff management and ventilator-linked care',sourceIds:['aarc-patient-ventilator-assessment-2024','aarc-artificial-airway-suction-guideline-2022'],resolution:'No sufficiently reviewed standalone video is approved. Commission a device-labelled adult simulation and keep cuff manipulation and tube movement under explicit local authorization.'},
-    sections:['Tube/device identification','Patient-airway-circuit assessment','Oral care and fixation competency','Complication recognition and escalation'],
-    reviewer:'Critical-care specialist nurse and airway clinician'
+    conflict:{topic:'ETT fixation systems, cuff management and ventilator-linked care',sourceIds:['aarc-patient-ventilator-assessment-2024','aarc-artificial-airway-suction-guideline-2022'],resolution:'Keep cuff manipulation, tube movement, suction technique and ventilator changes under explicit local authorization. Specialist critical-care nursing and airway review required; video candidate needs full editorial review.'},
+    sections:['Purpose and indications','Equipment','Step-by-step procedure','Safety precautions','Practical video'],
+    videos:['icu-nurse-ett-care-demonstration-a019'],reviewer:'Critical-care specialist nurse and airway clinician'
   }),
   makeDraft({
     id:'A-020',title:'Adult endotracheal suctioning',
