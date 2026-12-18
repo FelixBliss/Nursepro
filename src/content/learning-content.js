@@ -1,22 +1,12 @@
 import { procedures as catalogue } from '../data.js';
+import { advancedCoreProcedures } from './advanced-core-procedures.js';
 import { draftProcedures as basicProcedures } from './drafts/basic-procedures.js';
 import { advancedDraftProcedures } from './drafts/advanced-procedures.js';
 import { draftQuestionBank, quizBankCoverage } from './drafts/quiz-question-bank.js';
 import { sourceRegistry } from './registry.js';
 import { videoResourceCandidates } from './video-resources.js';
 
-const advancedCatalogue = catalogue
-  .filter(item => item.level === 'Advanced' && /^A-00[1-9]$|^A-01[0-3]$/.test(item.id))
-  .map(item => ({
-    id: item.id,
-    title: item.title,
-    track: 'Advanced',
-    population: 'Adults aged 18 years and over',
-    learningOutcomes: [],
-    evidenceClaims: [],
-    workingDraft: null,
-    videoCandidateIds: []
-  }));
+const advancedCatalogue = advancedCoreProcedures;
 
 const allProcedureRecords = [
   ...basicProcedures.filter(item => item.id.startsWith('B-')),
