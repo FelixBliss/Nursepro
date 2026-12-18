@@ -218,10 +218,10 @@ function makeQuestion(procedure, claim, index, trackIndex) {
     procedureSection: 'Purpose / indications and safety precautions',
     evidenceClaimIds: [claim.id],
     review: {
-      status: 'draft',
-      reviewerRole: null,
+      status: 'owner_review',
+      reviewerRole: 'Content owner',
       approvedAt: null,
-      version: '0.2-owner-review',
+      version: '0.3-owner-review',
       nextReviewAt: null,
       outstanding: [
         'Check that the cited source directly supports the keyed answer and all distractors.',
