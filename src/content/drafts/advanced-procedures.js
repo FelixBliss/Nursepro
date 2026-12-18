@@ -675,6 +675,52 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
+    workingDraft: {
+          "purpose": "Provide safe nursing setup support and ongoing monitoring for an adult receiving prescribed non-invasive ventilation (NIV), recognizing intolerance, treatment failure and complications early. NIV is delivered only under an authorized prescription and a defined escalation plan.",
+          "indications": [
+                "An adult has a documented clinical decision and prescription for NIV with the indication, mode, interface, target parameters and review/escalation plan recorded.",
+                "A trained nurse is assigned to prepare the prescribed device, support interface fitting, monitor response and report concerns within the local respiratory or critical-care pathway."
+          ],
+          "equipment": [
+                "Current NIV prescription, patient-specific respiratory plan and escalation criteria.",
+                "Exact NIV device, compatible circuit, filters, humidification components and manufacturer instructions for use.",
+                "Prescribed interface in the appropriate model and size, headgear and approved skin-protection materials.",
+                "Monitoring required by the patient's condition and local NIV policy, including oxygenation and clinical observations.",
+                "Oxygen supply and connection only as prescribed and compatible with the exact device.",
+                "Suction, emergency call system and locally required alternative respiratory-support equipment immediately accessible."
+          ],
+          "steps": [
+                "Confirm patient identity, indication, responsible clinician, prescription, device model, interface, prescribed settings/targets and review/escalation plan. Clarify any missing or conflicting order before setup.",
+                "Explain the treatment, assess ability to cooperate and communicate, and identify factors that may affect mask tolerance, secretion clearance, vomiting/aspiration risk, facial injury or ability to remove the interface. Escalate concerns before starting.",
+                "Check the exact device, circuit, filter, humidifier and interface for compatibility, integrity, cleanliness and correct assembly using the manufacturer instructions. Do not interchange components unless compatibility is confirmed.",
+                "Perform hand hygiene and apply task-appropriate PPE. Position the patient as prescribed and appropriate to their condition, ensuring access to the call system and a way to communicate distress.",
+                "Connect the circuit and prescribed oxygen source using the exact device instructions. A practitioner authorized to set up the device verifies the prescribed mode and parameters against the written order; do not independently select or alter settings.",
+                "Fit the prescribed interface with the patient involved where possible. Check alignment, comfort, skin contact and avoid excessive strap tension. Confirm that the patient can signal distress and that the interface can be removed promptly if required.",
+                "Start therapy only when the responsible clinician's plan and local authorization permit. Observe the patient closely during initiation for synchrony, comfort, respiratory effort, mental status, oxygenation and signs of deterioration.",
+                "Reassess the patient and interface at the frequency required by the clinical plan and local policy. Check for leak, pressure injury, eye irritation, dryness, gastric distension, secretion retention, aspiration concern and device alarms.",
+                "Respond to alarms by assessing the patient first, then checking the interface, circuit, power, oxygen supply and device display within training. Do not silence or disable alarms without identifying and addressing the cause.",
+                "Report lack of improvement, worsening work of breathing, altered consciousness, inability to protect the airway, haemodynamic instability, persistent intolerance or other deterioration immediately through the escalation pathway. Prepare for the prescribed alternative support plan without delaying emergency help.",
+                "Document the prescription verified, device/interface used, observations, tolerance, skin checks, alarms, interventions, response, escalation and communication according to local policy."
+          ],
+          "safetyPrecautions": [
+                "NIV is not suitable for every patient. Airway protection, consciousness, vomiting/aspiration risk, secretion burden, facial injury, haemodynamic status and the underlying cause require clinician-led assessment.",
+                "Do not independently prescribe NIV, choose a mode, change pressure/oxygen settings or alter alarm limits unless specifically authorized and trained under local governance.",
+                "A patient who deteriorates or cannot tolerate the interface requires prompt clinical reassessment; do not persist with NIV simply to complete setup.",
+                "Do not leave a newly initiated or unstable patient unobserved. Monitoring intensity and location must match the prescribed plan and local policy.",
+                "Avoid excessive mask strap tension; inspect skin and protect pressure areas without compromising the seal or device function.",
+                "Use only compatible circuits, filters, humidifiers and interfaces. Follow the exact manufacturer's instructions and infection-prevention requirements.",
+                "Do not allow the mask or circuit to obstruct emergency access, and ensure a rapid removal and escalation plan is understood by the team."
+          ],
+          "evidenceSourceIds": [
+                "bts-adult-oxygen-guideline",
+                "tsanz-acute-oxygen-adults-position-statement"
+          ],
+          "videoCandidateIds": [
+                "west-yorkshire-niv-cpap-setup-a024"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     outcomes:['Confirm the prescribed NIV mode, interface, targets and escalation plan.', 'Check the exact device, circuit, filter and interface compatibility.', 'Demonstrate supervised setup, fitting, leak/comfort assessment and alarm awareness.', 'Recognize intolerance, aspiration risk, deterioration and device failure.'],
     claims:['NIV setup and monitoring depend on prescription, patient selection, device model and interface.','Nurses must not independently prescribe or alter NIV settings unless explicitly authorized.'],
     conflict:{topic:'NIV prescription, interface, device settings and escalation',sourceIds:['bts-adult-oxygen-guideline','tsanz-acute-oxygen-adults-position-statement'],resolution:'The existing video candidate is device-specific; review the full video against current local respiratory policy and exact IFU. No universal settings or targets.'},
@@ -683,6 +729,55 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-025',title:'Adult invasive mechanical ventilation monitoring and nursing care',
+    workingDraft: {
+          "purpose": "Provide a structured nursing approach to monitoring an adult receiving invasive mechanical ventilation, maintaining airway and circuit safety, recognizing alarms and deterioration, and escalating promptly. This guide does not prescribe ventilator settings or authorize independent ventilator management.",
+          "indications": [
+                "An adult is receiving invasive mechanical ventilation through an established endotracheal or tracheostomy airway under a documented critical-care plan.",
+                "A nurse is assigned to provide patient, airway, circuit, equipment and alarm surveillance within current critical-care competency and local policy."
+          ],
+          "equipment": [
+                "Current ventilation prescription and patient-specific critical-care plan.",
+                "Exact ventilator model, compatible circuit, humidification system, filters and manufacturer instructions.",
+                "Established artificial airway securement system and airway emergency equipment specified by local policy.",
+                "Monitoring prescribed for the patient, including oxygenation, ventilation and haemodynamic monitoring as applicable.",
+                "Suction equipment and airway clearance supplies authorized for the patient's airway.",
+                "Bag-valve-mask and emergency oxygen source available according to the unit's emergency airway plan.",
+                "Documentation chart and alarm/escalation pathway."
+          ],
+          "steps": [
+                "Receive a structured handover covering airway type and size, insertion/position documentation, securement, prescribed ventilator mode and settings, target range, recent changes, sedation/analgesia plan, secretion burden and escalation instructions.",
+                "Identify the exact ventilator model and confirm that the displayed prescription matches the current authorized order. Do not independently change mode, tidal volume, pressures, rate, oxygen concentration, alarm limits or other settings.",
+                "Assess the patient before interpreting the ventilator display: consciousness/sedation, chest movement, respiratory effort, synchrony, skin colour, oxygenation, haemodynamic status and signs of distress.",
+                "Inspect the artificial airway and securement for position markings, fixation integrity, oral/nasal or stoma condition, cuff-management plan and signs of displacement or pressure injury. Do not manipulate cuff pressure or airway position outside authorization.",
+                "Trace the circuit from patient to ventilator. Check connections, tubing support, condensate management, humidification, filters and visible obstruction or damage using the exact device instructions.",
+                "Check that alarms are enabled and audible and that the alarm limits are consistent with the authorized plan. Never silence, disable or widen alarms merely to reduce nuisance alerts.",
+                "When an alarm occurs, assess the patient immediately. Call for help if the cause is not rapidly clear or the patient is deteriorating. Check airway patency, chest movement, oxygenation, circuit connections, kinks, obstruction, disconnection and power/gas supply within training.",
+                "If ventilation appears ineffective or the patient is acutely compromised, activate the emergency response and follow the unit's ventilator-failure and airway-rescue protocol. Use an alternative ventilation method only if trained, authorized and directed by the emergency plan.",
+                "Provide oral care, positioning, pressure-area care, secretion management and ventilator-associated infection prevention measures according to the patient's plan and local bundle. Coordinate sedation, spontaneous-breathing and weaning assessments with the responsible team; do not independently initiate or alter them.",
+                "Reassess after any intervention, alarm, repositioning, airway-care activity or clinical change. Report trends and concerns early, including increasing oxygen/ventilation support, poor synchrony, secretion changes or haemodynamic instability.",
+                "Document patient assessment, airway and circuit checks, displayed settings as required, alarms, interventions, response, communication and escalation."
+          ],
+          "safetyPrecautions": [
+                "Ventilator settings and alarm limits are prescription- and patient-specific. Do not use remembered values or generic settings.",
+                "Treat the patient, not the monitor: a reassuring display does not exclude airway displacement, obstruction or clinical deterioration.",
+                "Never leave an unstable ventilated patient without the observation and staffing required by the critical-care plan.",
+                "Do not disconnect the circuit or change components unless clinically indicated, trained and authorized; maintain infection prevention and circuit integrity.",
+                "If accidental extubation, disconnection, obstruction or ventilator failure is suspected, summon airway-skilled help and activate the emergency pathway immediately.",
+                "Use the exact ventilator manufacturer's instructions; interfaces, alarm logic and controls differ between models.",
+                "This guide does not teach ventilator prescription, independent setting changes, intubation, extubation or advanced airway rescue."
+          ],
+          "evidenceSourceIds": [
+                "aarc-patient-ventilator-assessment-2024",
+                "ucdavis-adult-critical-care-ventilation-skills-checklist-2025",
+                "baccn-safe-management-invasive-ventilation-quicklook"
+          ],
+          "videoCandidateIds": [
+                "bmj-ventilator-care-bundle-video-a025",
+                "ana-ventilator-alarms-assessment-troubleshooting-a025"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     outcomes:['Identify ventilator model, prescribed mode/settings, airway device and patient plan.', 'Perform a systematic patient-airway-circuit-ventilator assessment.', 'Respond to alarms with immediate patient assessment and authorized escalation.', 'Recognize disconnection, obstruction, accidental extubation and ventilator failure.'],
     claims:['Patient-ventilator assessment and alarm response require current specialist guidance and exact ventilator familiarity.','Ventilator prescription and independent setting changes are outside this learning object general nursing scope.'],
     conflict:{topic:'Ventilator model, prescribed settings, alarm limits and nursing authority',sourceIds:['aarc-patient-ventilator-assessment-2024','ucdavis-adult-critical-care-ventilation-skills-checklist-2025','baccn-safe-management-invasive-ventilation-quicklook'],resolution:'No sufficiently reviewed standalone practical nursing-care video is approved. Commission an exact-device simulation; all settings and limits remain prescriber/facility controlled.'},
@@ -692,6 +787,51 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-026',title:'Adult advanced life support',
+    workingDraft: {
+          "purpose": "Support an authorized nurse's role in an adult advanced life support (ALS) response, including team preparation, role-specific actions, closed-loop communication, monitoring, documentation and post-event care. ALS algorithms must be selected and followed as a single current jurisdictional standard.",
+          "indications": [
+                "An adult has suspected cardiac arrest or a peri-arrest emergency and the local emergency response/ALS team has been activated.",
+                "The nurse has a defined role in the current adult resuscitation algorithm and is trained for the assigned actions."
+          ],
+          "equipment": [
+                "Current locally adopted adult ALS algorithm and emergency response checklist.",
+                "Resuscitation trolley with sealed/check-listed equipment and locally approved airway, monitoring and defibrillation devices.",
+                "Appropriate PPE, monitoring electrodes, oxygenation/ventilation equipment and suction.",
+                "Emergency medication resources managed under the current medication policy and authorized prescriber direction.",
+                "Clock/timer or event-recording system and approved resuscitation documentation."
+          ],
+          "steps": [
+                "Recognize suspected cardiac arrest or peri-arrest deterioration and activate the local emergency response immediately. Call for the resuscitation team and bring the designated emergency equipment.",
+                "Confirm that the adult algorithm and local response pathway being used are the current versions adopted by the facility. Do not combine steps, drug sequences or shock recommendations from different councils.",
+                "Take the assigned team role under the team leader. Clarify responsibilities, communicate clearly and use closed-loop confirmation for delegated actions.",
+                "Support high-quality basic life support actions within current competency while the designated team members manage advanced interventions. Do not delay immediate resuscitation while gathering non-essential equipment.",
+                "Prepare monitoring, defibrillation and airway equipment as assigned. Check device readiness and accessories using the exact manufacturer instructions and local resuscitation trolley checklist.",
+                "Provide observations, rhythm information or other findings to the team leader without independently making treatment decisions outside your role. Ensure rhythm analysis and treatment decisions occur within the selected algorithm and authorized team structure.",
+                "Assist with interventions only when trained, competent and authorized. Medication preparation/administration, advanced airway procedures and manual defibrillation require the relevant authorization and exact local protocol.",
+                "Maintain patient and team safety during movement, electrical therapy, airway interventions and medication handling. Keep the area clear and follow the team leader's safety commands.",
+                "Record event times, observations, interventions, medication/device details as required, response and handover information using the approved resuscitation record. Do not delay patient care to complete documentation.",
+                "After return of spontaneous circulation or termination of the event, support the post-resuscitation pathway, transfer/handover, equipment reset and team debrief as assigned."
+          ],
+          "safetyPrecautions": [
+                "Use one current, locally adopted adult ALS algorithm; do not merge AHA, ERC, RCUK or other algorithms.",
+                "ALS actions require role-specific current competency. A learning guide does not confer resuscitation-team authorization.",
+                "Do not delay emergency activation, chest compressions or other immediate actions within your training while seeking this guide.",
+                "Medication choices, doses, routes, timing, energy selection and airway decisions must remain tied to the selected current algorithm and authorized prescriber/team leader.",
+                "Maintain electrical, sharps, medication and manual-handling safety during the event.",
+                "Paediatric, neonatal, pregnancy-specific and other special-circumstance algorithms are outside this adult guide unless separately taught and authorized.",
+                "After the event, ensure appropriate post-resuscitation care, documentation, equipment checks and debrief."
+          ],
+          "evidenceSourceIds": [
+                "aha-adult-als-guideline-2025",
+                "erc-adult-als-guideline-2025",
+                "rcuk-adult-als-guideline-2025"
+          ],
+          "videoCandidateIds": [
+                "rcuk-casdemo-adult-als-a026"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     videos:['rcuk-casdemo-adult-als-a026'],
     outcomes:['Identify the selected current resuscitation-council algorithm and adult population boundary.', 'Demonstrate role-specific team actions in multidisciplinary manikin simulation.', 'Use closed-loop communication, role allocation and event documentation.', 'Participate in post-event handover, equipment readiness and debrief.'],
     claims:['Adult ALS actions must follow one explicitly selected current council algorithm and local team governance.','ALS competence requires current instructor-led simulation and role-specific assessment.'],
@@ -701,6 +841,49 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-027',title:'Adult manual defibrillation',
+    workingDraft: {
+          "purpose": "Describe the authorized nursing role in preparing for and assisting with adult manual defibrillation during a resuscitation response, maintaining team safety and supporting documentation. Rhythm interpretation, shock decisions and energy selection remain governed by the adopted algorithm and authorized team role.",
+          "indications": [
+                "An adult resuscitation team leader has determined that manual defibrillation is indicated under the current locally adopted adult algorithm.",
+                "The nurse is specifically trained and authorized for the assigned defibrillator-related task, or is assisting an authorized operator."
+          ],
+          "equipment": [
+                "Exact manual defibrillator model with current manufacturer instructions and compatible pads or paddles.",
+                "Compatible ECG/defibrillation electrodes, cables and accessories specified for the device.",
+                "Appropriate PPE and patient monitoring equipment.",
+                "Resuscitation trolley, oxygenation/ventilation equipment and emergency response resources.",
+                "Approved documentation record and device event log access where available."
+          ],
+          "steps": [
+                "Confirm activation of the adult resuscitation response and clarify the nurse's assigned role with the team leader.",
+                "Identify the exact defibrillator model and confirm that the current adult algorithm and local device policy are being followed. Do not transfer controls or settings from another model.",
+                "Check device condition, power, battery, cables, pads/paddles and accessory compatibility using the manufacturer's pre-use instructions.",
+                "Prepare the patient and equipment as directed by the authorized operator. Apply monitoring/therapy electrodes only as trained, ensuring appropriate contact and avoiding placement over medication patches or implanted device sites unless the device/policy provides a specific method.",
+                "Maintain the resuscitation workflow and communicate readiness to the operator. Do not independently interpret the rhythm or select treatment unless that is within the nurse's authorized role.",
+                "Before any shock, follow the operator's command and perform the locally taught safety sweep: confirm all team members are clear, no one is touching the patient or bed, and oxygen/flammable hazards are managed according to device instructions.",
+                "The authorized operator selects and delivers therapy using the exact device and current algorithm. The assisting nurse confirms the team-clear command and does not press controls unless specifically assigned and authorized.",
+                "After therapy, resume the assigned resuscitation role promptly and support reassessment, monitoring and documentation. Observe for device alerts, pad problems or equipment malfunction and report them immediately.",
+                "After the event, preserve device event data as required, report equipment faults, replace used consumables and complete the local equipment-readiness checklist."
+          ],
+          "safetyPrecautions": [
+                "Manual defibrillation is a high-risk electrical intervention. Do not operate the device or select energy unless specifically trained and authorized.",
+                "Energy selection, waveform, pad/paddle use and control sequence are device- and algorithm-specific; no universal settings are provided here.",
+                "Never deliver therapy while anyone is in contact with the patient, bed or connected equipment unless the exact device and approved protocol explicitly permit the configuration.",
+                "Manage oxygen flow, wet surfaces, conductive materials and flammable hazards according to the exact device instructions and local policy.",
+                "Do not use damaged cables, pads, paddles or a device with unresolved faults; obtain replacement equipment and escalate.",
+                "Do not confuse unsynchronized defibrillation with synchronized cardioversion or transcutaneous pacing.",
+                "This guide does not replace manufacturer training, resuscitation simulation or authorization."
+          ],
+          "evidenceSourceIds": [
+                "aha-adult-als-guideline-2025",
+                "erc-adult-als-guideline-2025"
+          ],
+          "videoCandidateIds": [
+                "practical-anesthesia-zoll-r-series-defibrillation-a027"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     outcomes:['Distinguish manual defibrillation from AED, synchronized cardioversion and pacing.', 'Identify exact defibrillator model, accessories and pre-use checks.', 'Demonstrate authorized device operation and team-clearance communication in simulation.', 'Recognize equipment faults and return to the locally governed resuscitation workflow.'],
     claims:['Manual defibrillation controls and safety checks are device- and algorithm-specific.','Energy selection and rhythm-treatment decisions require current guideline and role authorization.'],
     conflict:{topic:'Defibrillator model, algorithm version and energy selection',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'Use exact-model manufacturer training and the selected council algorithm; do not publish universal energy settings.'},
@@ -709,6 +892,51 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-028',title:'Adult synchronized cardioversion assistance and monitoring',
+    workingDraft: {
+          "purpose": "Support the nursing preparation, monitoring and post-procedure care for an adult undergoing synchronized cardioversion under an authorized clinician's direction. The guide distinguishes synchronized cardioversion from unsynchronized defibrillation and does not authorize independent treatment decisions.",
+          "indications": [
+                "A responsible clinician has documented the indication and plan for synchronized cardioversion in an adult.",
+                "The nurse is assigned to prepare monitoring/equipment, support the team, observe the patient and document care within current competency."
+          ],
+          "equipment": [
+                "Current clinician's order/plan and applicable adult resuscitation or cardioversion pathway.",
+                "Exact monitor/defibrillator model, compatible ECG cable, pads and manufacturer instructions.",
+                "Continuous monitoring appropriate to the clinical condition and local protocol.",
+                "Airway, oxygenation, suction and emergency response equipment required by the sedation/procedure plan.",
+                "Vascular access and prescribed medication resources managed under local medication policy.",
+                "Documentation chart and recovery/transfer handover tools."
+          ],
+          "steps": [
+                "Confirm patient identity, indication, responsible clinician, consent/emergency authorization pathway, prescribed plan and intended team roles.",
+                "Check that the patient is in the appropriate monitored clinical area with staff and equipment capable of managing deterioration and complications.",
+                "Identify the exact monitor/defibrillator model. Check pads, cables, power and accessories using the manufacturer's instructions.",
+                "Apply ECG and other monitoring as prescribed. Verify signal quality and ensure the patient is connected to the monitoring required by the local procedure plan.",
+                "Prepare the patient and support the clinician's pre-procedure checks. Sedation, analgesia, fasting considerations and medication decisions must follow the authorized medical and medication plan.",
+                "The authorized operator verifies synchronized mode and device-specific markers/control state before therapy. The nurse should not independently select energy, activate therapy or alter settings unless specifically trained and authorized.",
+                "Maintain the prescribed monitoring and assist with team communication. Ensure the team follows the local clear-patient procedure before therapy and that oxygen/airway safety measures are in place.",
+                "Observe the patient continuously during the procedure for rhythm change, perfusion, consciousness, respiratory compromise, pain or other deterioration. Call for immediate assistance if instability occurs.",
+                "After the procedure, continue monitoring and observation according to the recovery plan. Report recurrence of arrhythmia, hypotension, chest discomfort, neurological change, skin injury or other complication promptly.",
+                "Document the clinician's plan, monitoring, device/pad details as required, patient response, complications, medications administered under authorization and handover."
+          ],
+          "safetyPrecautions": [
+                "Synchronized cardioversion is not interchangeable with unsynchronized defibrillation or transcutaneous pacing.",
+                "Only an authorized operator should select therapy, confirm synchronization and deliver the shock.",
+                "Sedation and analgesia require a separate authorized plan, appropriate monitoring and staff able to manage airway/respiratory complications.",
+                "Check synchronization markers and device state according to the exact model; do not assume controls are identical across manufacturers.",
+                "Do not delay emergency treatment for administrative steps in an unstable patient; follow the emergency authorization pathway and local law.",
+                "Maintain electrical safety, patient monitoring and immediate access to airway/resuscitation support.",
+                "No universal energy settings, sedation doses or post-procedure observation intervals are specified."
+          ],
+          "evidenceSourceIds": [
+                "aha-adult-als-guideline-2025",
+                "erc-adult-als-guideline-2025"
+          ],
+          "videoCandidateIds": [
+                "stryker-lifepak15-synchronized-cardioversion-a028"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     outcomes:['Distinguish synchronized cardioversion from unsynchronized defibrillation and pacing.', 'Prepare monitoring and exact device under direction from the responsible clinician.', 'Verify synchronization mode only as authorized and device-specific.', 'Monitor response and recognize synchronization failure, deterioration and complications.'],
     claims:['Synchronized cardioversion requires exact-device mode verification and current clinical authorization.','Sedation, energy selection and treatment decisions must follow local medical and medication governance.'],
     conflict:{topic:'Synchronization controls, sedation and treatment authority',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'Use the exact monitor/defibrillator IFU and selected council algorithm; do not extrapolate controls or settings between devices.'},
@@ -717,6 +945,51 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-029',title:'Adult transcutaneous pacing assistance and monitoring',
+    workingDraft: {
+          "purpose": "Describe nursing assistance and monitoring for adult transcutaneous pacing when directed by an authorized clinician, emphasizing device-specific preparation, electrical and clinical capture reassessment, patient comfort and escalation.",
+          "indications": [
+                "A responsible clinician has prescribed or directed transcutaneous pacing under the current adult emergency/cardiac pathway.",
+                "The nurse is assigned to prepare the exact device, apply compatible pads, monitor response or document care within current competency and authorization."
+          ],
+          "equipment": [
+                "Current clinician-directed pacing plan and locally adopted adult emergency algorithm.",
+                "Exact monitor/defibrillator model with pacing capability, compatible pads/cables and manufacturer instructions.",
+                "ECG and haemodynamic monitoring required by the patient's condition and local policy.",
+                "Airway, oxygenation, suction and emergency equipment appropriate to the patient's acuity.",
+                "Prescribed analgesia/sedation resources managed under medication policy and authorized clinician direction.",
+                "Documentation and transfer/handover resources."
+          ],
+          "steps": [
+                "Activate the appropriate emergency response and confirm the responsible clinician, indication, plan and assigned team roles.",
+                "Identify the exact pacing-capable monitor/defibrillator and verify device condition, compatible pads, cables, power and accessories using the manufacturer instructions.",
+                "Prepare the patient, explain the procedure if possible, apply monitoring and place therapy pads using the exact device instructions and local protocol.",
+                "The authorized clinician selects pacing mode and prescribed parameters. Do not independently choose or change rate, output, sensitivity or other device settings.",
+                "Support the clinician with device setup and team communication. Ensure the team understands who is operating the device and who is assessing the patient.",
+                "Observe the ECG display for pacing activity and report concerns. The authorized clinician confirms electrical capture and evaluates whether mechanical capture and adequate perfusion are present using the prescribed clinical assessment.",
+                "Monitor consciousness, pulse/perfusion, blood pressure, oxygenation, respiratory status, pain/discomfort and skin condition. Electrical capture alone does not establish effective circulation.",
+                "Administer analgesia or sedation only when prescribed and within medication authorization, with monitoring and airway support appropriate to the plan.",
+                "Escalate failure to capture, loss of capture, worsening perfusion, altered consciousness, respiratory compromise, severe discomfort or device malfunction immediately.",
+                "Continue monitoring and documentation until the responsible clinician transitions the patient to the next treatment plan or level of care."
+          ],
+          "safetyPrecautions": [
+                "Transcutaneous pacing is a bridge/support intervention requiring urgent clinician oversight and a definitive treatment plan.",
+                "Only authorized personnel may select or change pacing parameters or operate therapy controls.",
+                "Electrical capture does not prove mechanical capture or adequate perfusion; reassess the patient, not only the monitor.",
+                "Device controls, pad placement, capture indicators and alarm behavior vary by manufacturer and model.",
+                "Analgesia/sedation may compromise ventilation or consciousness and requires an authorized plan and appropriate monitoring.",
+                "Escalate promptly if capture is not achieved, lost or not accompanied by adequate perfusion.",
+                "No universal pacing rate, output, analgesia dose or observation interval is specified."
+          ],
+          "evidenceSourceIds": [
+                "aha-adult-als-guideline-2025",
+                "erc-adult-als-guideline-2025"
+          ],
+          "videoCandidateIds": [
+                "stryker-lifepak15-pacing-a029"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     outcomes:['Distinguish transcutaneous pacing from defibrillation and cardioversion.', 'Identify the prescribed plan, exact device and monitoring requirements.', 'Demonstrate authorized model-specific setup in simulation.', 'Assess and communicate capture indicators, perfusion, discomfort and complications.'],
     claims:['Transcutaneous pacing setup and controls are monitor/defibrillator-specific.','Electrical capture indicators require clinical reassessment and do not alone establish adequate perfusion.'],
     conflict:{topic:'Device-specific pacing controls, prescribed parameters and analgesia/sedation',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'No universal pacing values. Require current local protocol, exact model training and authorized clinician direction.'},
@@ -725,6 +998,51 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-030',title:'Adult continuous ECG and cardiac rhythm monitoring',
+    workingDraft: {
+          "purpose": "Provide a systematic nursing approach to adult continuous ECG and cardiac rhythm monitoring, including correct equipment preparation, signal-quality checks, alarm response, patient assessment and escalation. Continuous monitoring is not a substitute for diagnostic ECG acquisition or clinician interpretation.",
+          "indications": [
+                "An adult has a documented indication for continuous ECG monitoring and an authorized monitoring plan.",
+                "The nurse is responsible for applying/maintaining the prescribed monitoring system, assessing alarms and escalating findings within local policy."
+          ],
+          "equipment": [
+                "Current monitoring order/plan and local telemetry or bedside-monitoring policy.",
+                "Exact bedside monitor/telemetry system, compatible lead wires, electrode type and manufacturer instructions.",
+                "Skin-preparation supplies and electrodes appropriate to the patient and device.",
+                "Monitoring chart/electronic record and locally approved alarm escalation pathway.",
+                "Alternative ECG acquisition equipment when a diagnostic 12-lead ECG is separately ordered."
+          ],
+          "steps": [
+                "Verify patient identity, monitoring indication, prescribed lead configuration, alarm plan and responsible clinician/team.",
+                "Identify the exact monitor and compatible lead set/electrodes. Check cables, connectors, battery/network status and device condition according to the manufacturer instructions.",
+                "Explain the monitoring process and prepare the skin according to local policy and electrode instructions. Avoid compromised skin where possible and report irritation or injury.",
+                "Apply electrodes in the configuration specified by the order, device instructions and local policy. Do not substitute a different lead placement or monitoring mode without authorization.",
+                "Connect leads, confirm signal quality and check that displayed rhythm and heart rate are plausible for the patient. Correct obvious lead-off or artifact problems and reassess the patient if the display is unexpected.",
+                "Set or verify alarm limits only according to the authorized order and local alarm policy. Do not widen, disable or silence alarms to suppress repeated alerts without assessing the cause and escalating unresolved alarms.",
+                "When an alarm occurs, assess the patient first for symptoms, consciousness, perfusion and clinical stability. Then check electrode contact, lead placement, cable integrity, motion artifact and monitor function.",
+                "If the patient is unstable or symptomatic, activate the appropriate emergency response and obtain immediate clinician review. Do not delay care while troubleshooting artifact.",
+                "Report new or sustained rhythm changes, symptomatic bradycardia/tachycardia, pauses, lead failure or repeated technical alarms using the local escalation pathway. Obtain a diagnostic 12-lead ECG when ordered or indicated by the responsible clinician.",
+                "Reassess skin and electrode adhesion as required by the device and local policy. Replace electrodes and clean reusable components according to infection-prevention and manufacturer instructions.",
+                "Document indication, lead configuration, monitoring checks, alarms, patient assessment, actions, escalation and handover."
+          ],
+          "safetyPrecautions": [
+                "Continuous ECG monitoring does not independently diagnose all arrhythmias and does not replace a 12-lead ECG when indicated.",
+                "Assess the patient before reacting to a displayed rhythm; artifact and lead failure can mimic clinical events.",
+                "Do not independently change monitoring indication, lead configuration or alarm limits outside local authorization.",
+                "Ensure alarms remain active, audible and appropriately configured; escalate persistent technical or clinical alarms.",
+                "Protect skin and use compatible electrodes/cables. Follow the exact monitor instructions and infection-prevention policy.",
+                "Report symptomatic or unstable patients immediately; do not rely solely on remote telemetry or a monitor display.",
+                "Do not use one universal alarm threshold or lead placement for every patient, monitor or clinical indication."
+          ],
+          "evidenceSourceIds": [
+                "aha-ecg-monitoring-hospital-2017",
+                "acc-aha-ecg-competence-statement"
+          ],
+          "videoCandidateIds": [
+                "stryker-lifepak15-ecg-monitoring-a030"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     outcomes:['Identify monitor, lead set, electrode type and approved configuration.', 'Demonstrate skin preparation, electrode placement and signal-quality checks.', 'Recognize artifact and lead-off conditions and assess the patient when alarms occur.', 'Apply local alarm and escalation governance without unauthorized limit changes.'],
     claims:['Continuous ECG monitoring standards depend on indication, lead configuration and clinical context.','Monitor alarms require patient assessment and governed escalation; they are not a substitute for diagnostic ECG interpretation.'],
     conflict:{topic:'Monitoring indication, lead configuration and alarm governance',sourceIds:['aha-ecg-monitoring-hospital-2017','acc-aha-ecg-competence-statement'],resolution:'Use the exact monitor and local alarm policy; separate continuous monitoring from 12-lead acquisition and diagnostic interpretation.'},
