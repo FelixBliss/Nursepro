@@ -657,7 +657,21 @@ export const advancedDraftProcedures = [
       videoCandidateIds:['ntsp-adult-tracheostomy-tube-change-a023','ntsp-tracheostomy-tube-change-a023'],
       reviewStatus:'draft',
       publicationStatus:'locked_pending_specialist_review'
-    }
+    },
+    outcomes:[
+      'Confirm explicit authorization, operator competency, tract maturity and the patient-specific airway plan.',
+      'Prepare the exact replacement tube, compatible components, monitoring, oxygen, suction and patient-matched rescue equipment.',
+      'Participate in a supervised team pause and airway rescue briefing using the local adult tracheostomy emergency algorithm.',
+      'Recognize failed placement, false passage, loss of airway and other complications requiring immediate specialist escalation.'
+    ],
+    claims:[
+      'Adult tracheostomy tube change is a high-risk intervention that depends on tract maturity, tube design, patient anatomy and explicitly authorized competency.',
+      'First or immature-tract changes and complex or failed changes require specialist-led management with a patient-specific rescue plan.'
+    ],
+    conflict:{topic:'Tract maturity, first-change status, tube model and rescue sequence',sourceIds:['ntsp-adult-tracheostomy-tube-change','nsw-adult-tracheostomy-clinical-guide-2021-review-2026'],resolution:'Do not create a universal tube-change sequence. Require exact device IFU, patient-specific airway plan, local emergency algorithm and specialist governance.'},
+    sections:['Authorization and patient-specific airway plan','Equipment and team readiness','Specialist-led tube-change simulation','Confirmation, monitoring and emergency escalation'],
+    videos:['ntsp-adult-tracheostomy-tube-change-a023','ntsp-tracheostomy-tube-change-a023'],
+    reviewer:'Tracheostomy/airway specialist'
   }),
   makeDraft({
     id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
