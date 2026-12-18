@@ -1919,6 +1919,705 @@ export const draftProcedures = [
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
 
+,
+  {
+    "id": "B-061",
+    "title": "Adult surgical drain care and management",
+    "track": "Basic",
+    "population": "Adults aged 18 years and over",
+    "contentStatus": "draft",
+    "review": {
+      "status": "draft",
+      "reviewerRole": null,
+      "reviewerOrganization": null,
+      "approvedAt": null,
+      "nextReviewAt": null,
+      "version": "0.1-draft"
+    },
+    "availability": {
+      "status": "unavailable",
+      "jurisdictions": [],
+      "subregions": [],
+      "facilityRequired": true,
+      "facilityIds": []
+    },
+    "learningOutcomes": [
+      "Explain the purpose and indications for adult surgical drain care and management.",
+      "Gather equipment specified by the approved patient-specific plan and exact product/device instructions.",
+      "Demonstrate the locally approved nursing care sequence in supervised simulation.",
+      "Recognize complications, stop criteria and escalation requirements."
+    ],
+    "workingDraft": {
+      "purpose": "Provide routine nursing care and surveillance for an established surgical drain and its collection device under a current surgical plan, preserving patency and securement while identifying complications early.",
+      "indications": [
+        "An adult has an established surgical drain (for example, a closed-suction reservoir or passive drain) with a documented care plan.",
+        "Drain output, reservoir status, dressing or insertion site requires scheduled review or authorized routine care."
+      ],
+      "equipment": [
+        "Current surgical/drain plan and exact drain/reservoir manufacturer instructions.",
+        "Hand hygiene supplies and PPE appropriate to anticipated exposure.",
+        "Clean/aseptic dressing supplies and prescribed cleansing solution where site care is ordered.",
+        "Graduated measuring container or calibrated reservoir markings, and approved output chart.",
+        "Waste receptacle, replacement compatible reservoir only if ordered/authorized, and documentation tools."
+      ],
+      "steps": [
+        "Verify patient, drain type/site, indication, prescribed suction or gravity status, expected output characteristics and who is authorized to manipulate or remove it.",
+        "Explain care, obtain consent, provide privacy and assess pain before handling the drain.",
+        "Perform hand hygiene and apply task-appropriate PPE; position the patient to expose the site without pulling the tubing.",
+        "Inspect insertion site, dressing, fixation, tubing, connectors and reservoir for leakage, dislodgement, kinks, dependent loops, damage or signs of infection.",
+        "Trace tubing from patient to reservoir and confirm the system remains configured exactly as prescribed. Do not clamp, strip, milk, flush or disconnect unless a specific order, IFU and local protocol authorize it.",
+        "Measure and record output using the device markings or an approved graduated container; note amount, colour, consistency, odour and trend. Do not estimate when measurement is possible.",
+        "Empty a closed-suction reservoir only when required by its design/capacity and care plan; use the device-specific method to restore suction, if applicable, without contaminating the port.",
+        "Perform insertion-site dressing care only as prescribed, maintaining the approved aseptic technique and avoiding traction on the drain.",
+        "Reassess patient comfort, site, drain security, function and output after care; promptly escalate unexpected changes.",
+        "Document drain type/site, output, appearance, care performed, suction status, patient response and escalation."
+      ],
+      "safetyPrecautions": [
+        "Do not remove, advance, reinsert, flush, clamp, strip or milk a drain without explicit authorization and exact device/local instructions.",
+        "Sudden bright-red or rapidly increasing output, absent output with deterioration, dislodgement, severe pain, fever or haemodynamic change requires prompt escalation.",
+        "Never reconnect a contaminated or disconnected system by improvisation; follow the device-specific replacement and escalation pathway.",
+        "Keep drain secured and avoid dependent loops or traction; do not place the reservoir above the prescribed level.",
+        "This draft excludes surgical drain insertion and removal and remains locked pending specialist review, IFU/policy reconciliation, competency validation and video review."
+      ],
+      "evidenceSourceIds": [
+        "rch-surgical-drains-noncardiac",
+        "rch-wound-assessment-management"
+      ],
+      "videoCandidateIds": [
+        "b061-surgical-drain-care-video"
+      ],
+      "reviewStatus": "draft",
+      "publicationStatus": "locked_pending_specialist_review"
+    },
+    "evidenceClaims": [
+      {
+        "id": "B061-C01",
+        "claim": "Adult surgical drain care and management requires patient-specific planning, scope authorization, local policy and exact product/device instructions; the draft is not a standalone authorization to practise.",
+        "sourceIds": [
+          "rch-surgical-drains-noncardiac",
+          "rch-wound-assessment-management"
+        ],
+        "status": "evidence_mapped_local_review_required"
+      }
+    ],
+    "unresolvedConflicts": [
+      {
+        "id": "B061-CONFLICT-01",
+        "topic": "Scope, indications, patient-specific parameters, device instructions and local governance",
+        "sources": [
+          "rch-surgical-drains-noncardiac",
+          "rch-wound-assessment-management"
+        ],
+        "resolution": "Resolve against current jurisdictional guidance, facility policy, specialist review and exact manufacturer IFU before release.",
+        "blocksPublication": true
+      }
+    ],
+    "proposedSections": [
+      "Purpose and indications",
+      "Equipment",
+      "Step-by-step procedure",
+      "Safety precautions",
+      "Practical video"
+    ],
+    "videoCandidateIds": [
+      "b061-surgical-drain-care-video"
+    ],
+    "releaseRequirements": [
+      "Jurisdictional scope and facility authorization verified",
+      "Current local policy and exact product/device IFU reconciled",
+      "Qualified specialist reviewer and approval authority recorded",
+      "Supervised simulation and direct-observation competency approved",
+      "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
+      "Publication lock retained until all release requirements are met"
+    ]
+  },
+  {
+    "id": "B-062",
+    "title": "Adult suture and surgical staple removal",
+    "track": "Basic",
+    "population": "Adults aged 18 years and over",
+    "contentStatus": "draft",
+    "review": {
+      "status": "draft",
+      "reviewerRole": null,
+      "reviewerOrganization": null,
+      "approvedAt": null,
+      "nextReviewAt": null,
+      "version": "0.1-draft"
+    },
+    "availability": {
+      "status": "unavailable",
+      "jurisdictions": [],
+      "subregions": [],
+      "facilityRequired": true,
+      "facilityIds": []
+    },
+    "learningOutcomes": [
+      "Explain the purpose and indications for adult suture and surgical staple removal.",
+      "Gather equipment specified by the approved patient-specific plan and exact product/device instructions.",
+      "Demonstrate the locally approved nursing care sequence in supervised simulation.",
+      "Recognize complications, stop criteria and escalation requirements."
+    ],
+    "workingDraft": {
+      "purpose": "Remove selected external skin sutures or staples only when wound healing has been reviewed and a current authorized removal plan specifies timing and extent.",
+      "indications": [
+        "A responsible clinician has documented that the incision is suitable for removal and specified which sutures/staples and when.",
+        "The practitioner has current competency and authorization for the closure type and removal device."
+      ],
+      "equipment": [
+        "Removal order/care plan and wound-closure type information.",
+        "Hand hygiene supplies and PPE.",
+        "Clean or sterile dressing pack and forceps as specified by local aseptic policy.",
+        "Correct sterile suture scissors or staple remover; sharps container.",
+        "Approved skin antiseptic/cleansing product, gauze and closure strips/dressing if prescribed.",
+        "Wound documentation chart and escalation access."
+      ],
+      "steps": [
+        "Verify identity, order, closure type, planned removal extent and wound-healing review; clarify any discrepancy before starting.",
+        "Explain the procedure, obtain consent, assess pain and provide prescribed analgesia if needed.",
+        "Inspect incision for approximation, healing, drainage, infection, swelling, tenderness, tissue fragility and dehiscence risk before removing anything.",
+        "Stop and obtain surgical review if edges are separated, healing is poor, infection or significant drainage is suspected, or removal plan is unclear.",
+        "Prepare equipment, perform hand hygiene and use the aseptic technique required by local policy.",
+        "Remove only the number/type specified in the order, using the correct instrument and technique taught for that closure material; avoid pulling contaminated external material through tissue.",
+        "After each removal, reassess wound-edge approximation and tissue response before proceeding. Follow the staged/every-other removal plan if prescribed.",
+        "Apply closure strips or dressing only when prescribed or included in the authorized plan; do not create tension or force wound edges together.",
+        "Dispose of removed sutures/staples as sharps or clinical waste according to policy; count/account for removed items when required.",
+        "Document wound appearance, number/type removed, remaining closure material, dressing/strips applied, tolerance and any escalation."
+      ],
+      "safetyPrecautions": [
+        "Do not remove buried, subcuticular, retention or specialty sutures unless specifically trained and authorized for that closure type.",
+        "Never proceed against wound separation, poor healing, infection concern or unclear surgical instructions.",
+        "Do not infer a universal removal day; timing depends on site, closure, healing and surgeon plan.",
+        "Use correct instruments and sharps precautions; do not cut or pull blindly.",
+        "Escalate wound dehiscence, bleeding, purulent drainage, spreading inflammation, fever or disproportionate pain.",
+        "Draft remains locked pending surgical/wound specialist review, local policy and competency approval."
+      ],
+      "evidenceSourceIds": [
+        "nice-surgical-site-infection-ng125",
+        "rch-wound-assessment-management",
+        "wounds-canada-bpr-2025"
+      ],
+      "videoCandidateIds": [
+        "b062-suture-staple-removal-video"
+      ],
+      "reviewStatus": "draft",
+      "publicationStatus": "locked_pending_specialist_review"
+    },
+    "evidenceClaims": [
+      {
+        "id": "B062-C01",
+        "claim": "Adult suture and surgical staple removal requires patient-specific planning, scope authorization, local policy and exact product/device instructions; the draft is not a standalone authorization to practise.",
+        "sourceIds": [
+          "nice-surgical-site-infection-ng125",
+          "rch-wound-assessment-management",
+          "wounds-canada-bpr-2025"
+        ],
+        "status": "evidence_mapped_local_review_required"
+      }
+    ],
+    "unresolvedConflicts": [
+      {
+        "id": "B062-CONFLICT-01",
+        "topic": "Scope, indications, patient-specific parameters, device instructions and local governance",
+        "sources": [
+          "nice-surgical-site-infection-ng125",
+          "rch-wound-assessment-management",
+          "wounds-canada-bpr-2025"
+        ],
+        "resolution": "Resolve against current jurisdictional guidance, facility policy, specialist review and exact manufacturer IFU before release.",
+        "blocksPublication": true
+      }
+    ],
+    "proposedSections": [
+      "Purpose and indications",
+      "Equipment",
+      "Step-by-step procedure",
+      "Safety precautions",
+      "Practical video"
+    ],
+    "videoCandidateIds": [
+      "b062-suture-staple-removal-video"
+    ],
+    "releaseRequirements": [
+      "Jurisdictional scope and facility authorization verified",
+      "Current local policy and exact product/device IFU reconciled",
+      "Qualified specialist reviewer and approval authority recorded",
+      "Supervised simulation and direct-observation competency approved",
+      "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
+      "Publication lock retained until all release requirements are met"
+    ]
+  },
+  {
+    "id": "B-063",
+    "title": "Surgical skin preparation for a procedure",
+    "track": "Basic",
+    "population": "Adults aged 18 years and over",
+    "contentStatus": "draft",
+    "review": {
+      "status": "draft",
+      "reviewerRole": null,
+      "reviewerOrganization": null,
+      "approvedAt": null,
+      "nextReviewAt": null,
+      "version": "0.1-draft"
+    },
+    "availability": {
+      "status": "unavailable",
+      "jurisdictions": [],
+      "subregions": [],
+      "facilityRequired": true,
+      "facilityIds": []
+    },
+    "learningOutcomes": [
+      "Explain the purpose and indications for surgical skin preparation for a procedure.",
+      "Gather equipment specified by the approved patient-specific plan and exact product/device instructions.",
+      "Demonstrate the locally approved nursing care sequence in supervised simulation.",
+      "Recognize complications, stop criteria and escalation requirements."
+    ],
+    "workingDraft": {
+      "purpose": "Prepare intact skin at the planned procedure site using the antiseptic product and technique selected by the procedural team and local surgical-site infection prevention policy.",
+      "indications": [
+        "A planned invasive procedure requires pre-procedure skin antisepsis under the approved protocol.",
+        "The assigned practitioner is trained and authorized to prepare the site using the exact antiseptic product."
+      ],
+      "equipment": [
+        "Procedure-specific site-preparation order and approved antiseptic protocol.",
+        "Exact antiseptic product, applicator and manufacturer instructions, including contact and drying requirements.",
+        "PPE, hand hygiene supplies and clean gloves; sterile gloves if required by procedure phase/policy.",
+        "Absorbent towels, protection for linens and equipment to prevent pooling.",
+        "Hair-clipper only if hair removal is specifically indicated and authorized; no razor.",
+        "Documentation and allergy/skin-reaction escalation pathway."
+      ],
+      "steps": [
+        "Confirm patient, procedure, site and laterality with the procedural team; verify the approved preparation method and product.",
+        "Check allergy history, prior antiseptic reactions, skin condition, mucosal proximity, age-related restrictions and product contraindications.",
+        "Explain the preparation, obtain consent as applicable, preserve dignity and position the patient safely.",
+        "Inspect skin and identify wounds, burns, irritation, adhesive sensitivity or areas requiring an alternative product or specialist decision.",
+        "Perform hand hygiene and apply PPE; protect linens, pooling-prone areas, eyes, ears, mucosa and ignition sources as required by product IFU.",
+        "Prepare the site using the exact product applicator and locally approved application field and technique; do not improvise dilution or combine products.",
+        "Observe the required contact and drying process exactly as specified by the product IFU and local policy; prevent pooling under the patient or tourniquet/electrodes.",
+        "Do not wipe off the antiseptic unless the product instructions or clinical plan specifically require it; allow complete drying before draping or electrosurgery.",
+        "Dispose of applicators and contaminated materials safely; remove PPE and perform hand hygiene.",
+        "Document product, site, skin condition, any reaction and completion/handover to the procedural team."
+      ],
+      "safetyPrecautions": [
+        "Antiseptic choice, concentration, applicator, field, contact time and drying time are product- and patient-specific; do not publish universal values.",
+        "Alcohol-based preparations are flammable until fully dry; prevent pooling and follow electrosurgery/fire-safety precautions.",
+        "Protect eyes, ears, mucosa, open wounds and neonate/infant skin according to exact product IFU; this draft is adult focused.",
+        "Do not shave with a razor. Hair removal, if required, follows local policy and approved clipping method.",
+        "Stop for suspected allergy, chemical injury or unexpected skin reaction and escalate.",
+        "Draft remains locked pending perioperative/IPC specialist review and exact product IFU approval."
+      ],
+      "evidenceSourceIds": [
+        "cdc-core-infection-prevention-practices",
+        "nice-surgical-site-infection-ng125",
+        "nice-cg139-healthcare-infections"
+      ],
+      "videoCandidateIds": [
+        "b063-surgical-skin-preparation-video"
+      ],
+      "reviewStatus": "draft",
+      "publicationStatus": "locked_pending_specialist_review"
+    },
+    "evidenceClaims": [
+      {
+        "id": "B063-C01",
+        "claim": "Surgical skin preparation for a procedure requires patient-specific planning, scope authorization, local policy and exact product/device instructions; the draft is not a standalone authorization to practise.",
+        "sourceIds": [
+          "cdc-core-infection-prevention-practices",
+          "nice-surgical-site-infection-ng125",
+          "nice-cg139-healthcare-infections"
+        ],
+        "status": "evidence_mapped_local_review_required"
+      }
+    ],
+    "unresolvedConflicts": [
+      {
+        "id": "B063-CONFLICT-01",
+        "topic": "Scope, indications, patient-specific parameters, device instructions and local governance",
+        "sources": [
+          "cdc-core-infection-prevention-practices",
+          "nice-surgical-site-infection-ng125",
+          "nice-cg139-healthcare-infections"
+        ],
+        "resolution": "Resolve against current jurisdictional guidance, facility policy, specialist review and exact manufacturer IFU before release.",
+        "blocksPublication": true
+      }
+    ],
+    "proposedSections": [
+      "Purpose and indications",
+      "Equipment",
+      "Step-by-step procedure",
+      "Safety precautions",
+      "Practical video"
+    ],
+    "videoCandidateIds": [
+      "b063-surgical-skin-preparation-video"
+    ],
+    "releaseRequirements": [
+      "Jurisdictional scope and facility authorization verified",
+      "Current local policy and exact product/device IFU reconciled",
+      "Qualified specialist reviewer and approval authority recorded",
+      "Supervised simulation and direct-observation competency approved",
+      "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
+      "Publication lock retained until all release requirements are met"
+    ]
+  },
+  {
+    "id": "B-064",
+    "title": "Adult pressure-area care and pressure-injury prevention",
+    "track": "Basic",
+    "population": "Adults aged 18 years and over",
+    "contentStatus": "draft",
+    "review": {
+      "status": "draft",
+      "reviewerRole": null,
+      "reviewerOrganization": null,
+      "approvedAt": null,
+      "nextReviewAt": null,
+      "version": "0.1-draft"
+    },
+    "availability": {
+      "status": "unavailable",
+      "jurisdictions": [],
+      "subregions": [],
+      "facilityRequired": true,
+      "facilityIds": []
+    },
+    "learningOutcomes": [
+      "Explain the purpose and indications for adult pressure-area care and pressure-injury prevention.",
+      "Gather equipment specified by the approved patient-specific plan and exact product/device instructions.",
+      "Demonstrate the locally approved nursing care sequence in supervised simulation.",
+      "Recognize complications, stop criteria and escalation requirements."
+    ],
+    "workingDraft": {
+      "purpose": "Reduce avoidable pressure and shear, protect skin and support individualized prevention and early escalation for adults at risk of pressure injury.",
+      "indications": [
+        "An adult has reduced mobility, sensation, perfusion, moisture control or other documented pressure-injury risk.",
+        "A patient requires routine skin protection, repositioning support, pressure-redistributing equipment or care of an existing pressure area under a plan."
+      ],
+      "equipment": [
+        "Individualized pressure-injury prevention and repositioning plan.",
+        "Suitable pressure-redistributing mattress, cushion and positioning aids selected for the patient.",
+        "Skin-cleansing and barrier products approved for the patient and local policy.",
+        "PPE and hand hygiene supplies.",
+        "Approved skin assessment/documentation tool and escalation pathway.",
+        "Slide sheets or transfer aids to reduce friction and shear."
+      ],
+      "steps": [
+        "Review the individualized risk and prevention plan, mobility restrictions, comfort goals, device-related risks and any existing pressure injury.",
+        "Explain care, obtain consent and involve the patient in position choice and self-repositioning where possible.",
+        "Perform hand hygiene and use PPE appropriate to contact; ensure privacy, safe moving equipment and adequate assistance.",
+        "Inspect skin and pressure-prone areas during care, including beneath/around medical devices; consider colour, temperature, moisture, firmness, pain and tissue change across all skin tones.",
+        "Cleanse soiled/moist skin gently, dry without friction and apply approved barrier protection when indicated by the plan.",
+        "Reposition using approved handling aids and technique, offloading vulnerable areas while respecting fractures, lines, drains, respiratory status and patient tolerance.",
+        "Check that heels and other vulnerable areas are appropriately offloaded and that positioning devices do not create new pressure points.",
+        "Ensure prescribed mattress/cushion is functioning, correctly set up and suitable for the patient; report equipment failure or poor fit.",
+        "Encourage mobility, nutrition/hydration support and patient participation according to the multidisciplinary plan.",
+        "Document skin findings, positions/offloading, equipment, tolerance, education and escalation; update handover and individualized plan as required."
+      ],
+      "safetyPrecautions": [
+        "Do not apply a universal turning interval or position; frequency and method must be individualized and reviewed against current guidance and patient tolerance.",
+        "Do not massage or vigorously rub persistent erythema or vulnerable tissue.",
+        "Do not use donut/ring devices or unapproved padding that concentrates pressure.",
+        "Inspect under devices and securements; device-related pressure injury requires prompt review.",
+        "Escalate non-blanching discolouration, blistering, tissue loss, increasing pain, temperature/texture change or suspected deep tissue injury; do not independently stage outside competence.",
+        "Draft remains locked pending tissue-viability specialist review, local policy and competency validation."
+      ],
+      "evidenceSourceIds": [
+        "rch-pressure-injury",
+        "nice-pressure-ulcers-cg179",
+        "rnao-pressure-injury-management-4e-2024",
+        "international-pressure-injury-guideline-4e-2026"
+      ],
+      "videoCandidateIds": [
+        "b064-pressure-area-care-video"
+      ],
+      "reviewStatus": "draft",
+      "publicationStatus": "locked_pending_specialist_review"
+    },
+    "evidenceClaims": [
+      {
+        "id": "B064-C01",
+        "claim": "Adult pressure-area care and pressure-injury prevention requires patient-specific planning, scope authorization, local policy and exact product/device instructions; the draft is not a standalone authorization to practise.",
+        "sourceIds": [
+          "rch-pressure-injury",
+          "nice-pressure-ulcers-cg179",
+          "rnao-pressure-injury-management-4e-2024",
+          "international-pressure-injury-guideline-4e-2026"
+        ],
+        "status": "evidence_mapped_local_review_required"
+      }
+    ],
+    "unresolvedConflicts": [
+      {
+        "id": "B064-CONFLICT-01",
+        "topic": "Scope, indications, patient-specific parameters, device instructions and local governance",
+        "sources": [
+          "rch-pressure-injury",
+          "nice-pressure-ulcers-cg179",
+          "rnao-pressure-injury-management-4e-2024",
+          "international-pressure-injury-guideline-4e-2026"
+        ],
+        "resolution": "Resolve against current jurisdictional guidance, facility policy, specialist review and exact manufacturer IFU before release.",
+        "blocksPublication": true
+      }
+    ],
+    "proposedSections": [
+      "Purpose and indications",
+      "Equipment",
+      "Step-by-step procedure",
+      "Safety precautions",
+      "Practical video"
+    ],
+    "videoCandidateIds": [
+      "b064-pressure-area-care-video"
+    ],
+    "releaseRequirements": [
+      "Jurisdictional scope and facility authorization verified",
+      "Current local policy and exact product/device IFU reconciled",
+      "Qualified specialist reviewer and approval authority recorded",
+      "Supervised simulation and direct-observation competency approved",
+      "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
+      "Publication lock retained until all release requirements are met"
+    ]
+  },
+  {
+    "id": "B-065",
+    "title": "Adult intravenous fluid administration and monitoring",
+    "track": "Basic",
+    "population": "Adults aged 18 years and over",
+    "contentStatus": "draft",
+    "review": {
+      "status": "draft",
+      "reviewerRole": null,
+      "reviewerOrganization": null,
+      "approvedAt": null,
+      "nextReviewAt": null,
+      "version": "0.1-draft"
+    },
+    "availability": {
+      "status": "unavailable",
+      "jurisdictions": [],
+      "subregions": [],
+      "facilityRequired": true,
+      "facilityIds": []
+    },
+    "learningOutcomes": [
+      "Explain the purpose and indications for adult intravenous fluid administration and monitoring.",
+      "Gather equipment specified by the approved patient-specific plan and exact product/device instructions.",
+      "Demonstrate the locally approved nursing care sequence in supervised simulation.",
+      "Recognize complications, stop criteria and escalation requirements."
+    ],
+    "workingDraft": {
+      "purpose": "Administer a prescribed IV fluid using the approved access device and infusion method, and monitor patient response, fluid balance and device complications.",
+      "indications": [
+        "A valid prescription specifies fluid type, additives if any, route, rate/volume or titration instructions and review plan.",
+        "The patient has an appropriate vascular access device and the practitioner is authorized and competent for the selected infusion device."
+      ],
+      "equipment": [
+        "Current prescription and patient-specific fluid/monitoring plan.",
+        "Correct IV fluid container and compatible administration set/extension/connectors.",
+        "Infusion pump or gravity equipment approved for the prescription and exact device IFU.",
+        "PPE, hand hygiene supplies and aseptic connection supplies.",
+        "Approved IV site assessment and fluid balance/observation charts.",
+        "Emergency escalation equipment and extravasation/infiltration pathway where indicated."
+      ],
+      "steps": [
+        "Verify patient identity, prescription, fluid, additives, route, rate, volume, compatibility, indication, allergies and planned review; resolve discrepancies before administration.",
+        "Assess patient status and relevant fluid balance, prescribed monitoring, vascular access type/site and existing infusion before connecting.",
+        "Check fluid container integrity, clarity, expiry, label and any pharmacy-prepared additives against the prescription and local medication/IV policy.",
+        "Select compatible administration set and pump; inspect packaging, connectors and device status, and follow exact manufacturer priming and setup instructions.",
+        "Perform hand hygiene, use aseptic non-touch technique and task-appropriate PPE; maintain key-part and key-site protection during connection.",
+        "Trace the line from fluid container to patient and confirm the correct access route; never connect an IV set to an enteral or other non-IV route.",
+        "Prime the set and program the infusion device strictly to the verified prescription; an independent check is required where local high-risk policy specifies it.",
+        "Connect to the authorized access device using local aseptic technique, confirm securement and initiate infusion as prescribed.",
+        "Reassess the patient and IV site for pain, swelling, leakage, erythema, resistance, coolness, warmth, pump alarms and clinical response at the prescribed frequency.",
+        "Monitor input/output, cumulative fluid balance, observations and relevant laboratory results as directed; report overload, inadequate response or deterioration promptly.",
+        "At completion or changeover, follow the prescription and device IFU for disconnection, container/set replacement and line care; document fluid, amount, rate, start/finish, access site, monitoring and response."
+      ],
+      "safetyPrecautions": [
+        "Never independently prescribe or alter fluid type, rate, volume, additives or bolus; clarify incomplete or unsafe orders.",
+        "Use only compatible, approved devices and sets; verify pump programming and follow required independent checks.",
+        "Assess for infiltration, extravasation, phlebitis, infection, occlusion and fluid overload; stop/act/escalate according to the relevant local pathway.",
+        "Do not flush or manipulate a line when extravasation or a vesicant-specific complication is suspected; follow the agent-specific protocol.",
+        "Do not use a universal monitoring interval; patient acuity, fluid type, access and policy determine monitoring.",
+        "Draft remains locked pending infusion specialist/pharmacy review, device IFU and local fluid policy reconciliation."
+      ],
+      "evidenceSourceIds": [
+        "ins-infusion-therapy-standards-2024",
+        "fda-infusion-pump-risk-reduction-clinicians",
+        "openrn-iv-therapy-management-2023",
+        "worcestershire-adult-fluid-balance-policy-2024"
+      ],
+      "videoCandidateIds": [
+        "b065-iv-fluid-monitoring-video"
+      ],
+      "reviewStatus": "draft",
+      "publicationStatus": "locked_pending_specialist_review"
+    },
+    "evidenceClaims": [
+      {
+        "id": "B065-C01",
+        "claim": "Adult intravenous fluid administration and monitoring requires patient-specific planning, scope authorization, local policy and exact product/device instructions; the draft is not a standalone authorization to practise.",
+        "sourceIds": [
+          "ins-infusion-therapy-standards-2024",
+          "fda-infusion-pump-risk-reduction-clinicians",
+          "openrn-iv-therapy-management-2023",
+          "worcestershire-adult-fluid-balance-policy-2024"
+        ],
+        "status": "evidence_mapped_local_review_required"
+      }
+    ],
+    "unresolvedConflicts": [
+      {
+        "id": "B065-CONFLICT-01",
+        "topic": "Scope, indications, patient-specific parameters, device instructions and local governance",
+        "sources": [
+          "ins-infusion-therapy-standards-2024",
+          "fda-infusion-pump-risk-reduction-clinicians",
+          "openrn-iv-therapy-management-2023",
+          "worcestershire-adult-fluid-balance-policy-2024"
+        ],
+        "resolution": "Resolve against current jurisdictional guidance, facility policy, specialist review and exact manufacturer IFU before release.",
+        "blocksPublication": true
+      }
+    ],
+    "proposedSections": [
+      "Purpose and indications",
+      "Equipment",
+      "Step-by-step procedure",
+      "Safety precautions",
+      "Practical video"
+    ],
+    "videoCandidateIds": [
+      "b065-iv-fluid-monitoring-video"
+    ],
+    "releaseRequirements": [
+      "Jurisdictional scope and facility authorization verified",
+      "Current local policy and exact product/device IFU reconciled",
+      "Qualified specialist reviewer and approval authority recorded",
+      "Supervised simulation and direct-observation competency approved",
+      "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
+      "Publication lock retained until all release requirements are met"
+    ]
+  },
+  {
+    "id": "B-066",
+    "title": "Adult nursing care of casts, splints and traction",
+    "track": "Basic",
+    "population": "Adults aged 18 years and over",
+    "contentStatus": "draft",
+    "review": {
+      "status": "draft",
+      "reviewerRole": null,
+      "reviewerOrganization": null,
+      "approvedAt": null,
+      "nextReviewAt": null,
+      "version": "0.1-draft"
+    },
+    "availability": {
+      "status": "unavailable",
+      "jurisdictions": [],
+      "subregions": [],
+      "facilityRequired": true,
+      "facilityIds": []
+    },
+    "learningOutcomes": [
+      "Explain the purpose and indications for adult nursing care of casts, splints and traction.",
+      "Gather equipment specified by the approved patient-specific plan and exact product/device instructions.",
+      "Demonstrate the locally approved nursing care sequence in supervised simulation.",
+      "Recognize complications, stop criteria and escalation requirements."
+    ],
+    "workingDraft": {
+      "purpose": "Provide safe nursing surveillance, positioning and patient education for an adult with an applied cast, splint or prescribed traction device; does not teach application or adjustment.",
+      "indications": [
+        "An adult has a cast, splint or traction device applied by an authorized practitioner and a documented orthopaedic plan.",
+        "Routine neurovascular, skin, pain, alignment, device and mobility monitoring is required."
+      ],
+      "equipment": [
+        "Current orthopaedic plan, restrictions and exact device instructions.",
+        "Neurovascular observation chart and pain assessment tool.",
+        "PPE and hand hygiene supplies.",
+        "Positioning aids and prescribed mobility/transfer equipment.",
+        "Cast protection and skin-care supplies specified by local policy.",
+        "Escalation access and documentation tools."
+      ],
+      "steps": [
+        "Verify patient, limb/site, injury/procedure, device type, weight-bearing and movement restrictions, traction prescription and escalation plan.",
+        "Explain care and assess pain, sensation, movement, colour, temperature, swelling and capillary refill using the approved neurovascular assessment pathway.",
+        "Inspect cast/splint edges, fit, integrity, pressure areas, skin visibility, odour, wetness and any damage; inspect traction frame, ropes, pulleys, pins and prescribed weights where applicable.",
+        "Maintain limb alignment and prescribed elevation/positioning; support a wet cast only using the approved method for its material and manufacturer guidance.",
+        "For traction, confirm weights hang freely, ropes remain in pulleys, knots/attachments are intact and the patient remains aligned; do not remove weights or alter traction unless explicitly ordered.",
+        "Protect cast/splint from moisture and contamination according to product instructions; do not insert objects or powders beneath it.",
+        "Support prescribed exercises and mobility only within the weight-bearing and movement plan; use appropriate transfer aids and assistance.",
+        "Reassess pain and neurovascular status at the prescribed frequency and after repositioning or movement; compare trends and escalate deterioration.",
+        "Teach the patient to report increasing pain, numbness, tingling, swelling, colour/temperature change, tightness, wetness, odour, drainage or device damage.",
+        "Document observations, device condition, traction checks, mobility assistance, patient education and escalation."
+      ],
+      "safetyPrecautions": [
+        "Do not apply, remove, split, bivalve, reshape or adjust casts, splints, pins, traction or weights unless separately authorized and competent.",
+        "Pain out of proportion, pain on passive stretch, progressive swelling, sensory/motor change, pallor/coolness or impaired perfusion may indicate neurovascular compromise/compartment syndrome and requires urgent escalation.",
+        "Never allow traction weights to rest on the floor or bed, or alter prescribed weight/alignment.",
+        "Do not use objects to scratch beneath a cast or insert padding without an approved plan.",
+        "Do not assume one neurovascular observation interval applies to all injuries; follow the orthopaedic plan and local policy.",
+        "Draft remains locked pending orthopaedic specialist review and competency validation."
+      ],
+      "evidenceSourceIds": [
+        "mater-dei-clinical-nursing-guide",
+        "openstax-clinical-nursing-skills-transferring-patients",
+        "osha-safe-patient-handling-healthcare"
+      ],
+      "videoCandidateIds": [
+        "b066-cast-traction-care-video"
+      ],
+      "reviewStatus": "draft",
+      "publicationStatus": "locked_pending_specialist_review"
+    },
+    "evidenceClaims": [
+      {
+        "id": "B066-C01",
+        "claim": "Adult nursing care of casts, splints and traction requires patient-specific planning, scope authorization, local policy and exact product/device instructions; the draft is not a standalone authorization to practise.",
+        "sourceIds": [
+          "mater-dei-clinical-nursing-guide",
+          "openstax-clinical-nursing-skills-transferring-patients",
+          "osha-safe-patient-handling-healthcare"
+        ],
+        "status": "evidence_mapped_local_review_required"
+      }
+    ],
+    "unresolvedConflicts": [
+      {
+        "id": "B066-CONFLICT-01",
+        "topic": "Scope, indications, patient-specific parameters, device instructions and local governance",
+        "sources": [
+          "mater-dei-clinical-nursing-guide",
+          "openstax-clinical-nursing-skills-transferring-patients",
+          "osha-safe-patient-handling-healthcare"
+        ],
+        "resolution": "Resolve against current jurisdictional guidance, facility policy, specialist review and exact manufacturer IFU before release.",
+        "blocksPublication": true
+      }
+    ],
+    "proposedSections": [
+      "Purpose and indications",
+      "Equipment",
+      "Step-by-step procedure",
+      "Safety precautions",
+      "Practical video"
+    ],
+    "videoCandidateIds": [
+      "b066-cast-traction-care-video"
+    ],
+    "releaseRequirements": [
+      "Jurisdictional scope and facility authorization verified",
+      "Current local policy and exact product/device IFU reconciled",
+      "Qualified specialist reviewer and approval authority recorded",
+      "Supervised simulation and direct-observation competency approved",
+      "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
+      "Publication lock retained until all release requirements are met"
+    ]
+  }
 ];
 
 export function getDraftProcedure(id) {
