@@ -12,9 +12,9 @@ test('the app content adapter exposes the complete 66 Basic and 44 Advanced cata
   assert.equal(learningContentCoverage.basicProcedureCount, 66);
   assert.equal(learningContentCoverage.advancedProcedureCount, 44);
   assert.equal(learningContentCoverage.basicGuidesWithFullContent, 66);
-  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 31);
-  assert.equal(learningContentCoverage.proceduresWithFullGuide, 97);
-  assert.deepEqual(learningContentCoverage.proceduresAwaitingStepContent, Array.from({length:13}, (_, index) => 'A-' + String(index + 1).padStart(3, '0')));
+  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 44);
+  assert.equal(learningContentCoverage.proceduresWithFullGuide, 110);
+  assert.deepEqual(learningContentCoverage.proceduresAwaitingStepContent, []);
   assert.equal(new Set(learningProcedures.map(item => item.id)).size, 110);
 });
 
@@ -33,7 +33,8 @@ test('all 200 questions are connected to an existing procedure and distributed b
   }
 });
 
-test('every procedure guide exposed as complete has the required five content sections', () => {
+test('all 110 procedure topics now have complete five-part structured guides', () => {
+  assert.ok(learningProcedures.every(item => item.contentReady));
   for (const procedure of learningProcedures.filter(item => item.contentReady)) {
     assert.ok(procedure.content.purpose);
     assert.ok(procedure.content.indications.length);
