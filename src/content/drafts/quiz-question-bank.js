@@ -15,6 +15,16 @@ const OPENRN_ADVANCED = {
   attribution: 'Adapted from Open Resources for Nursing (Open RN), Nursing Advanced Skills (2023), CC BY 4.0.'
 };
 
+const OPENRN_BASIC = {
+  id: 'openrn-nursing-skills-2e-2023',
+  title: 'Nursing Skills, 2nd edition',
+  organization: 'Open Resources for Nursing (Open RN), Chippewa Valley Technical College',
+  url: 'https://www.ncbi.nlm.nih.gov/books/NBK596735/',
+  accessedAt: '2026-12-18',
+  license: 'Creative Commons Attribution 4.0 International',
+  attribution: 'Adapted from Open Resources for Nursing (Open RN), Nursing Skills, 2nd edition (2023), CC BY 4.0.'
+};
+
 const sourceFor = id => sourceRegistry.find(source => source.id === id);
 const toSource = source => source && ({
   id: source.id,
@@ -83,13 +93,13 @@ const variants = [
   }
 ];
 
-function makeQuestion(procedure, claim, index, trackIndex, sourceFallback = false) {
+function makeQuestion(procedure, claim, index, trackIndex) {
   const variant = variants[index % variants.length];
   const mappedSources = (claim.sourceIds || []).map(sourceFor).filter(Boolean).map(toSource);
-  const sources = mappedSources.length ? mappedSources : [OPENRN_ADVANCED];
+  const fallbackSource = procedure.track === 'Basic' ? OPENRN_BASIC : OPENRN_ADVANCED;\n  const sources = mappedSources.length ? mappedSources : [fallbackSource];
   const sourceLabel = mappedSources.length
     ? 'Adapted from the procedure-specific online evidence sources listed below; not reproduced verbatim.'
-    : 'Adapted as a draft safety-learning item from the Open RN advanced nursing skills reference; exact topic-level source mapping remains a review requirement.';
+    : 'Adapted as a draft safety-learning item from the corresponding Open RN nursing skills reference; exact topic-level source mapping remains a review requirement.';
   const distractors = variant.wrong.map((text, i) => ({
     id: ['b', 'c', 'd'][i],
     text,
