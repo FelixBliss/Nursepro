@@ -3,6 +3,50 @@ export const draftProcedures = [
   {
     id: 'B-001',
     title: 'Clinical hand hygiene',
+    workingDraft: {
+          "purpose": "Reduce transmission of microorganisms by cleaning hands at the moments required by the current infection-prevention policy and by using the correct method for the task and exposure.",
+          "indications": [
+                "Before touching a patient and before a clean or aseptic task.",
+                "After body-fluid exposure risk, after touching a patient and after touching the patient's immediate environment.",
+                "Whenever hands are visibly soiled and when local policy or organism-specific precautions require soap and water."
+          ],
+          "equipment": [
+                "Alcohol-based handrub approved by the facility and suitable for the care setting.",
+                "Access to a handwashing sink, liquid soap and disposable towels when soap-and-water washing is indicated.",
+                "Hand-care products approved for clinical use where needed.",
+                "PPE appropriate to the task; gloves do not replace hand hygiene."
+          ],
+          "steps": [
+                "Identify the indication for hand hygiene and choose alcohol-based handrub or soap and water according to visible soil, organism-specific precautions and current local policy.",
+                "Remove hand and wrist items that are not permitted by the local hand-hygiene policy. Check hands for cuts or dermatitis and report skin problems that affect safe practice.",
+                "For alcohol-based handrub, apply the product to dry hands in the amount specified by the product instructions. Cover palms, backs of hands, between fingers, thumbs, fingertips and around nails, rubbing until dry.",
+                "For soap-and-water washing, wet hands, apply liquid soap and systematically rub all hand surfaces, including palms, backs, interdigital spaces, thumbs, fingertips and wrists as required by local policy.",
+                "Rinse thoroughly under running water without touching the sink basin. Dry with a clean disposable towel and use the towel to turn off manual taps where required.",
+                "Allow hands to dry fully before donning gloves or undertaking a task where wet hands could compromise asepsis or glove integrity.",
+                "Perform hand hygiene again at the next indicated moment, including after glove removal. Dispose of towels and maintain the handwashing area according to facility policy."
+          ],
+          "safetyPrecautions": [
+                "Gloves do not replace hand hygiene; perform hand hygiene before donning and after removing gloves as indicated.",
+                "Use soap and water when hands are visibly soiled and when required by the organism-specific or local infection-prevention policy.",
+                "Do not apply alcohol handrub to wet hands or use it as a substitute when the policy requires washing.",
+                "Use only approved products and follow the exact product instructions; do not combine products unless approved.",
+                "Avoid touching the sink basin or contaminated surfaces after washing. Recontamination requires repeating hand hygiene.",
+                "Do not specify one universal duration for every product and method; follow the current local policy and manufacturer instructions.",
+                "Report dermatitis, skin breakdown or product intolerance and use the approved occupational-health pathway."
+          ],
+          "evidenceSourceIds": [
+                "who-standard-precautions-2022",
+                "who-hand-hygiene-healthcare-2009",
+                "ghana-moh-ipc-policy-2015"
+          ],
+          "videoCandidateIds": [
+                "who-handwashing-demonstration-b001",
+                "cdc-hand-hygiene-foundations-b001",
+                "who-five-moments-hand-hygiene-b001"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -92,6 +136,51 @@ export const draftProcedures = [
   {
     id: 'B-002',
     title: 'Donning task-appropriate personal protective equipment',
+    workingDraft: {
+          "purpose": "Prepare and don task-appropriate personal protective equipment (PPE) to reduce exposure to infectious material, chemicals or other workplace hazards according to the task and required precautions.",
+          "indications": [
+                "Before entering a care area or undertaking a task where anticipated exposure requires PPE.",
+                "When transmission-based precautions or a procedure-specific risk assessment specifies a particular PPE ensemble.",
+                "When respiratory protection or other specialist PPE is required under the current local policy."
+          ],
+          "equipment": [
+                "Current local PPE matrix or task-specific risk assessment.",
+                "PPE specified for the task, which may include gloves, gown/apron, medical mask or respirator, eye protection and head/foot protection.",
+                "Fit-tested respirator of the required model where respiratory protection is indicated.",
+                "Hand hygiene supplies and a clean area for preparation.",
+                "Mirror or trained observer where required to check fit and correct donning."
+          ],
+          "steps": [
+                "Identify the task, anticipated exposure, transmission precautions and exact PPE ensemble required by the current local policy. Do not assume one ensemble suits every task.",
+                "Check that each item is the correct type, size, intact, in date where applicable and compatible with other PPE. Confirm respirator fit-testing requirements where relevant.",
+                "Remove or secure personal items as required by local policy and perform hand hygiene before handling clean PPE.",
+                "Don the required gown or apron using the sequence specified by the local PPE matrix. Ensure coverage and secure fastenings without compromising movement.",
+                "Apply the required mask or respirator according to its manufacturer instructions. For a respirator, perform the required user seal check; a seal check does not replace formal fit testing.",
+                "Apply eye or face protection without contaminating the inner surface and ensure it is compatible with the mask/respirator.",
+                "Don gloves last where the local sequence requires it, ensuring cuffs overlap the gown sleeves when indicated and that gloves are the correct size.",
+                "Ask a trained observer to check the ensemble where required. Confirm that vision, movement, communication and access to emergency equipment remain adequate before patient contact."
+          ],
+          "safetyPrecautions": [
+                "PPE selection and donning sequence vary by task, organism, product and jurisdiction; follow the current local matrix rather than a universal sequence.",
+                "A respirator must be the correct model and size and meet fit-testing requirements; a user seal check alone is not fit testing.",
+                "Do not use torn, wet, damaged, expired or incompatible PPE.",
+                "Avoid touching the face or adjusting contaminated PPE during care; follow the approved doffing pathway if adjustment is necessary.",
+                "Gloves are task-specific and do not replace hand hygiene.",
+                "If PPE is unavailable, damaged or cannot be fitted correctly, stop and escalate before entering the exposure area unless an emergency response protocol directs otherwise."
+          ],
+          "evidenceSourceIds": [
+                "who-standard-precautions-2022",
+                "cdc-core-infection-prevention-practices",
+                "phac-routine-practices-additional-precautions",
+                "nhs-england-nipcm-chapter-1"
+          ],
+          "videoCandidateIds": [
+                "paho-ppe-donning-covid-b002",
+                "dvids-ppe-donning-doffing-simulation-b002-b003"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -118,6 +207,52 @@ export const draftProcedures = [
   {
     id: 'B-003',
     title: 'Doffing personal protective equipment safely',
+    workingDraft: {
+          "purpose": "Remove PPE in a controlled manner that minimizes self-contamination, environmental contamination and exposure to infectious material.",
+          "indications": [
+                "After completing care in an area where PPE has been worn.",
+                "When leaving a designated isolation or contaminated care zone according to local workflow.",
+                "When PPE becomes damaged, heavily contaminated or requires replacement under the exposure response policy."
+          ],
+          "equipment": [
+                "Current local doffing sequence and designated clean/contaminated zones.",
+                "Appropriate waste and linen receptacles, including regulated waste where required.",
+                "Hand hygiene supplies and any approved disinfectant for reusable eye protection.",
+                "Trained observer or doffing assistant where required by the risk level or local policy."
+          ],
+          "steps": [
+                "Before removing PPE, identify the designated doffing location and the current sequence for the exact ensemble and precaution category.",
+                "Avoid touching the face, clothing or clean surfaces with contaminated gloves. If a trained observer is required, confirm their role and instructions.",
+                "Remove the most contaminated outer item first according to the local sequence, using the designated technique and avoiding contact with skin or clothing.",
+                "Remove gloves using the approved glove-removal method. Perform hand hygiene at the points specified by the local sequence before handling clean PPE surfaces.",
+                "Remove gown or apron by the approved method, turning contaminated surfaces inward and disposing of or segregating it through the correct waste/linen pathway.",
+                "Remove eye protection by handling only the designated arms, strap or rear attachment. Place reusable items in the approved reprocessing container.",
+                "Remove mask or respirator only at the designated stage and location. Handle straps or ties rather than the front surface; keep respiratory protection in place until outside the contaminated area if local policy requires.",
+                "Perform hand hygiene immediately after removal and between steps wherever the local sequence specifies. Complete any additional hand/face washing required by the exposure policy.",
+                "If contamination of skin, clothing or mucous membranes is suspected, stop the routine sequence and activate the occupational exposure pathway.",
+                "Clean and store reusable PPE according to its manufacturer instructions and facility reprocessing policy. Report damaged equipment and document exposure incidents."
+          ],
+          "safetyPrecautions": [
+                "Doffing sequence depends on the exact PPE ensemble and isolation protocol; use the current local sequence and observer support where required.",
+                "Treat the front of masks, eye protection, gowns and gloves as potentially contaminated; avoid touching these surfaces.",
+                "Do not remove a respirator inside a contaminated area when local policy requires it to remain on until the safe zone.",
+                "Perform hand hygiene at the specified points and immediately after the full sequence.",
+                "Do not reuse single-use PPE or place reusable PPE into ordinary waste unless the local policy directs it.",
+                "If PPE tears or contamination occurs, stop and follow the exposure response pathway rather than improvising."
+          ],
+          "evidenceSourceIds": [
+                "who-standard-precautions-2022",
+                "cdc-core-infection-prevention-practices",
+                "nhs-england-nipcm-chapter-1",
+                "phac-routine-practices-additional-precautions"
+          ],
+          "videoCandidateIds": [
+                "paho-ppe-doffing-covid-b003",
+                "dvids-ppe-donning-doffing-simulation-b002-b003"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -146,6 +281,51 @@ export const draftProcedures = [
   {
     id: 'B-004',
     title: 'Safe sharps handling and disposal',
+    workingDraft: {
+          "purpose": "Prevent sharps injuries and bloodborne pathogen exposure through safe device selection, handling, immediate disposal and prompt exposure reporting.",
+          "indications": [
+                "Whenever a needle, lancet, scalpel or other sharp instrument is prepared, used, transported or discarded.",
+                "When handling sharps containers or responding to an unsafe or damaged sharps device.",
+                "After any needlestick, cut or splash exposure requiring immediate occupational-health response."
+          ],
+          "equipment": [
+                "Safety-engineered sharps devices appropriate to the procedure.",
+                "Approved puncture-resistant, leak-resistant sharps container positioned close to the point of use.",
+                "PPE appropriate to the procedure and anticipated exposure.",
+                "Approved sharps injury/exposure reporting pathway and first-aid supplies."
+          ],
+          "steps": [
+                "Before the procedure, select a safety-engineered device where available and check the sharps container is approved, accessible, stable and not beyond its fill line.",
+                "Prepare a clear work area and plan where the sharp will be placed immediately after use. Avoid passing exposed sharps hand-to-hand where a neutral zone is feasible.",
+                "Use the sharp only for its intended purpose and maintain awareness of the device tip and other team members throughout the task.",
+                "Activate the device's safety feature immediately after use, using the manufacturer's method and without directing the sharp toward another person.",
+                "Dispose of the sharp immediately at the point of use into the approved sharps container. Do not carry an exposed sharp across the room or leave it on a bed, trolley or work surface.",
+                "Never recap, bend, break, detach or manually manipulate a used needle unless a specific approved device or exceptional local protocol explicitly requires a safe method.",
+                "Keep sharps containers upright, secured and within reach. Close and replace the container at the manufacturer's fill line or local replacement trigger; do not force items into an overfilled container.",
+                "If a sharp is found loose or protruding, do not reach into the container or attempt to retrieve it. Restrict access and notify the responsible waste/infection-prevention team.",
+                "After a sharps injury, stop the task, provide immediate first aid according to the exposure policy, report promptly and attend the designated occupational-health assessment without delay.",
+                "Document device failure, near misses and exposures through the facility reporting system and participate in review of preventable causes."
+          ],
+          "safetyPrecautions": [
+                "Never place hands or fingers inside a sharps container or attempt to retrieve a discarded sharp.",
+                "Do not recap, bend, break or manually detach used needles as a routine practice.",
+                "Use safety-engineered devices and the correct container; never overfill or force sharps into a container.",
+                "Do not leave sharps unattended or pass an exposed sharp without an agreed safe handover method.",
+                "After exposure, follow the immediate first-aid and occupational-health pathway; do not wait for symptoms or the end of the shift.",
+                "Report faulty safety mechanisms and near misses so equipment and workflow risks can be addressed."
+          ],
+          "evidenceSourceIds": [
+                "who-standard-precautions-2022",
+                "osha-bloodborne-pathogens-1910-1030",
+                "cdc-sharps-safety-healthcare-professionals",
+                "ghana-moh-ipc-policy-2015"
+          ],
+          "videoCandidateIds": [
+                "hssc-needle-stick-injury-prevention-disposal-b004"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -172,6 +352,53 @@ export const draftProcedures = [
   {
     id: 'B-005',
     title: 'Healthcare equipment cleaning and disinfection between patients',
+    workingDraft: {
+          "purpose": "Reduce cross-transmission by cleaning and disinfecting shared patient-care equipment between patients and whenever visibly contaminated, using the correct product and reprocessing pathway.",
+          "indications": [
+                "After use of shared non-critical patient-care equipment and before it is used for another patient.",
+                "When equipment is visibly soiled or contaminated during patient care.",
+                "When the device instructions or local infection-prevention policy specifies cleaning/disinfection or specialist reprocessing."
+          ],
+          "equipment": [
+                "Exact equipment manufacturer's cleaning and disinfection instructions.",
+                "Facility-approved detergent/disinfectant compatible with the device and organism risk.",
+                "Appropriate PPE and hand hygiene supplies.",
+                "Clean cloths/wipes and approved waste receptacle.",
+                "Labelled clean/dirty equipment storage areas or transport containers."
+          ],
+          "steps": [
+                "Identify the equipment, its patient-contact category, contamination risk and the responsible cleaning/reprocessing role.",
+                "Check the exact device instructions for compatible cleaning agents, disassembly, immersion restrictions, required contact time and drying method.",
+                "Perform hand hygiene and apply PPE appropriate to the chemical and biological exposure risk.",
+                "Remove visible soil using the approved cleaning method before disinfection when required; organic material can reduce disinfectant effectiveness.",
+                "Apply the approved product to all required surfaces, including handles, controls and high-touch areas, while avoiding electrical openings and materials that the manufacturer excludes.",
+                "Keep the surface visibly wet for the full product-specified contact time. Do not shorten the time or assume all products share the same contact time.",
+                "Rinse, dry or reassemble only as required by the device and product instructions. Ensure the equipment is safe and fully dry before use where required.",
+                "Inspect for damage, residue, missing parts or malfunction. Remove defective equipment from service and report it.",
+                "Store the cleaned item in the designated clean area and prevent contact with contaminated equipment during transport or storage.",
+                "Document cleaning or reprocessing when required by the equipment, facility policy or audit process."
+          ],
+          "safetyPrecautions": [
+                "Cleaning, low/intermediate/high-level disinfection and sterilization are not interchangeable; follow the equipment's intended reprocessing category.",
+                "Never mix cleaning chemicals or use an unapproved product; follow the safety data sheet and manufacturer instructions.",
+                "Contact time, dilution and compatibility are product-specific; do not use universal numeric values.",
+                "Do not immerse electrical equipment or damage-sensitive devices unless the IFU explicitly permits it.",
+                "Equipment requiring high-level disinfection or sterilization must go through the designated specialist reprocessing service.",
+                "Use PPE for chemical exposure and ensure adequate ventilation where required.",
+                "If cleaning cannot be completed safely or the device is damaged, remove it from use and obtain a replacement."
+          ],
+          "evidenceSourceIds": [
+                "cdc-environmental-cleaning-procedures-healthcare",
+                "cdc-core-infection-prevention-practices",
+                "nhs-england-nipcm-chapter-1",
+                "who-environmental-cleaning-training-2023"
+          ],
+          "videoCandidateIds": [
+                "nurse-jenny-stethoscope-cleaning-b005"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -198,6 +425,53 @@ export const draftProcedures = [
   {
     id: 'B-006',
     title: 'Blood and body-fluid spill management',
+    workingDraft: {
+          "purpose": "Contain and safely remove blood or body-fluid spills to protect patients, staff and visitors and reduce environmental contamination, using the approved spill kit and local waste pathway.",
+          "indications": [
+                "A blood or body-fluid spill is identified in a patient-care or clinical environment.",
+                "A spill contains potentially infectious material or presents a slip, splash, sharps or chemical hazard.",
+                "A spill exceeds the staff member's training, available equipment or local cleanup authorization."
+          ],
+          "equipment": [
+                "Facility-approved spill kit suitable for the spill type and size.",
+                "PPE specified by the spill policy and anticipated splash/aerosol risk.",
+                "Approved absorbent materials, detergent and disinfectant compatible with the surface and organism risk.",
+                "Puncture-resistant sharps container if broken glass or sharps are present and staff are authorized to manage them.",
+                "Approved clinical waste bags/containers and hand hygiene supplies."
+          ],
+          "steps": [
+                "Prevent access to the affected area and warn others of slip, splash or exposure hazards. Call the designated cleaning or infection-prevention team if the spill is outside your role.",
+                "Identify the material and approximate extent of the spill without touching it. Consider blood/body fluid, chemical co-contamination, broken glass, sharps and high-risk infectious material.",
+                "Check the local spill policy and spill-kit instructions to select the correct PPE, absorbent materials, disinfectant and waste route.",
+                "Perform hand hygiene and put on the specified PPE before approaching the spill. Add face/eye protection where splash risk exists.",
+                "If sharps or broken glass are present, do not pick them up by hand. Use the approved mechanical collection tool only if trained and authorized; otherwise isolate the area and summon the responsible team.",
+                "Cover and absorb the spill using the kit's approved materials, working from the outside toward the centre where directed by the local procedure and avoiding splashing or aerosol generation.",
+                "Remove visible organic material using the approved detergent/cleaning process. Apply the designated disinfectant in accordance with its label, surface compatibility and required contact time.",
+                "Dispose of absorbents, PPE and contaminated materials using the local clinical waste classification. Do not compress waste by hand or overfill containers.",
+                "Clean reusable equipment according to its IFU, remove PPE using the approved doffing sequence and perform hand hygiene.",
+                "Report exposure, injury, large spill, equipment failure or suspected high-risk contamination through the local pathway. Document the incident where required."
+          ],
+          "safetyPrecautions": [
+                "Do not clean a spill beyond your training, authorization or available PPE; isolate the area and call the appropriate team.",
+                "Never handle broken glass or sharps directly by hand.",
+                "Avoid splashing, spraying or dry sweeping contaminated material.",
+                "Use only the disinfectant, concentration and contact time specified by the spill policy and product label; do not invent a universal recipe.",
+                "Do not mix chlorine products with acids, ammonia or other chemicals.",
+                "Follow the correct waste stream and exposure reporting pathway.",
+                "If a splash reaches eyes, mouth, broken skin or clothing, initiate the relevant first-aid and occupational exposure protocol immediately."
+          ],
+          "evidenceSourceIds": [
+                "cdc-core-infection-prevention-practices",
+                "cdc-environmental-cleaning-procedures-healthcare",
+                "who-environmental-cleaning-training-2023",
+                "ghana-moh-ipc-policy-2015"
+          ],
+          "videoCandidateIds": [
+                "gv-health-spill-cleanup-b006"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -224,6 +498,52 @@ export const draftProcedures = [
   {
     id: 'B-007',
     title: 'Preparation of a clean bedside procedure area',
+    workingDraft: {
+          "purpose": "Prepare a clean bedside work area and aseptic field that protects key parts and key sites during a procedure, reducing avoidable contamination and infection risk.",
+          "indications": [
+                "Before a procedure requiring an aseptic technique or clean field.",
+                "When preparing equipment and supplies for wound care, vascular access, catheter care or another task requiring protection of key parts/sites.",
+                "Whenever contamination of the work surface or field is suspected."
+          ],
+          "equipment": [
+                "Current procedure plan and local aseptic non-touch technique (ANTT) policy.",
+                "Clean trolley or bedside work surface and approved surface disinfectant.",
+                "Sterile or clean equipment appropriate to the procedure and ANTT approach.",
+                "Sterile field or tray where the procedure requires Surgical-ANTT.",
+                "Hand hygiene supplies, PPE and waste receptacle.",
+                "Labels or packaging needed to maintain traceability and sterile integrity."
+          ],
+          "steps": [
+                "Confirm the procedure and identify the key parts and key sites that must remain protected from contamination.",
+                "Select the aseptic approach required by the procedure and local policy. Standard-ANTT and Surgical-ANTT are distinct approaches; do not downgrade a procedure that requires a critical aseptic field.",
+                "Gather all required equipment before starting and check packaging integrity, expiry, compatibility and sterility where applicable.",
+                "Perform hand hygiene and apply task-appropriate PPE. Clean and disinfect the trolley or work surface using the approved product and its specified contact time; allow it to dry as directed.",
+                "Arrange equipment in a logical sequence, separating clean/sterile items from used or contaminated items. Avoid placing key parts directly on unprotected surfaces.",
+                "Open sterile packages using the approved aseptic method and establish the required field without reaching across or touching key parts or key sites.",
+                "Handle key parts only with sterile gloves or an approved non-touch method. If direct contact or contamination occurs, replace the contaminated item or re-establish the field.",
+                "Maintain the field throughout the procedure. Keep unnecessary personnel and movement away and prevent the field from becoming wet, touched or compromised.",
+                "If contamination occurs, stop the procedure when safe, identify the contaminated item/area and replace or re-establish the field according to local policy.",
+                "Dispose of waste safely, clean the area and reprocess equipment as required. Perform hand hygiene and document the procedure and any contamination event."
+          ],
+          "safetyPrecautions": [
+                "Identify key parts and key sites before opening equipment; asepsis is not achieved by simply placing items on a sterile drape.",
+                "Use the ANTT approach specified by the procedure and local policy; do not treat Standard-ANTT and Surgical-ANTT as interchangeable.",
+                "Do not use damaged, wet, opened or expired sterile packs.",
+                "If the field or a key part is contaminated, stop and replace it; do not attempt to restore sterility by wiping a sterile item.",
+                "Do not leave a prepared field unattended or expose it to avoidable traffic and splash.",
+                "Use exact surface-disinfectant instructions and contact time; allow the surface to dry as directed."
+          ],
+          "evidenceSourceIds": [
+                "antt-clinical-practice-framework-2024",
+                "who-standard-precautions-2022",
+                "nhs-england-nipcm-chapter-1"
+          ],
+          "videoCandidateIds": [
+                "antt-asap-reviewed-practical-video-b007"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -252,6 +572,47 @@ export const draftProcedures = [
   {
     id: 'B-008',
     title: 'Measurement of adult body temperature',
+    workingDraft: {
+          "purpose": "Obtain and document an adult body-temperature measurement using a route and device appropriate to the patient's condition, the clinical question and the manufacturer's instructions.",
+          "indications": [
+                "When temperature measurement is prescribed or required by the observation plan.",
+                "When the patient reports fever, chills, feeling unusually hot or cold, or has a clinical change that warrants measurement.",
+                "When monitoring response to treatment or assessing a possible infection, using the same route/device where appropriate for trending."
+          ],
+          "equipment": [
+                "Approved clinical thermometer suitable for the intended measurement route.",
+                "Compatible single-use probe covers or sensor consumables specified by the manufacturer.",
+                "PPE and hand hygiene supplies as indicated.",
+                "Observation chart or electronic record."
+          ],
+          "steps": [
+                "Verify patient identity and explain the measurement. Select the route and device appropriate to the patient, age, consciousness, clinical condition, contraindications and local policy.",
+                "Check the thermometer model, calibration/maintenance status, battery, probe and compatible single-use cover according to the manufacturer instructions.",
+                "Perform hand hygiene and apply PPE if required. Inspect the intended measurement site for contraindications, injury, recent surgery, device interference or other factors that could affect accuracy.",
+                "Apply the probe cover or sensor as directed by the device instructions. Use the selected route correctly; do not substitute an oral, tympanic, temporal, axillary or other method without checking route-specific technique.",
+                "Keep the probe in the required position until the device indicates completion. Avoid movement or poor contact that could produce an unreliable result.",
+                "Remove the device carefully and discard the single-use cover into the appropriate waste stream. Clean the thermometer according to the manufacturer's instructions and local policy.",
+                "Record the value, route, device/context and time. Use the same route and device for trends when clinically appropriate and document any change in method.",
+                "Compare the result with the patient's condition and the local observation/escalation pathway. Repeat an unexpected or implausible reading using the approved method and escalate clinical concerns."
+          ],
+          "safetyPrecautions": [
+                "Route selection and technique affect the result; always document the route and use the device as intended.",
+                "Do not use a route that is contraindicated by recent surgery, injury, altered consciousness or the patient's condition.",
+                "Do not reuse single-use probe covers or use a contaminated probe.",
+                "Clean and disinfect reusable thermometers between patients using the exact IFU and local policy.",
+                "Consider factors that affect measurement reliability, including recent intake, environmental exposure and device limitations, where relevant to the route.",
+                "Do not rely on a single temperature value when the patient is clinically deteriorating; assess and escalate the whole clinical picture."
+          ],
+          "evidenceSourceIds": [
+                "openstax-vital-signs-2023",
+                "ncbi-temperature-documentation-ch7"
+          ],
+          "videoCandidateIds": [
+                "leveluprn-temperature-measurement-b008"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -270,6 +631,47 @@ export const draftProcedures = [
   {
     id: 'B-009',
     title: 'Manual radial pulse assessment',
+    workingDraft: {
+          "purpose": "Assess an adult radial pulse for rate, rhythm and character as appropriate to the clinical question, and recognize when a peripheral pulse is insufficient or unreliable.",
+          "indications": [
+                "As part of routine observations or a prescribed cardiovascular assessment.",
+                "When the patient reports palpitations, dizziness, weakness, chest discomfort or another symptom requiring pulse assessment.",
+                "Before and after an intervention when pulse monitoring is included in the care plan."
+          ],
+          "equipment": [
+                "Clock or timer with a seconds display.",
+                "Observation chart or electronic record.",
+                "Stethoscope or alternative assessment equipment if a central/apical pulse is required by the clinical situation and within scope.",
+                "Hand hygiene supplies."
+          ],
+          "steps": [
+                "Verify patient identity, explain the assessment and position the arm comfortably with the wrist supported and relaxed.",
+                "Perform hand hygiene and locate the radial artery on the thumb side of the wrist using the pads of the index and middle fingers. Do not use your thumb because it has its own palpable pulse.",
+                "Apply gentle pressure until the pulse is clearly felt. If the pulse is difficult to locate, adjust finger position and pressure rather than compressing the artery firmly.",
+                "Assess rate using the timing method required by the local observation policy. If the rhythm is irregular or the pulse is weak, follow the policy for a longer assessment and obtain an apical/central assessment if indicated and authorized.",
+                "Assess rhythm for regularity and pulse character/volume or strength using the local documentation terminology.",
+                "Compare the pulse with the patient's symptoms, skin perfusion, blood pressure and overall condition. A palpable radial pulse does not by itself establish adequate perfusion.",
+                "If the pulse is absent, unexpectedly weak, irregular or associated with deterioration, obtain immediate assistance and follow the clinical escalation pathway.",
+                "Document rate, rhythm, character/volume where required, assessment site, symptoms and any escalation."
+          ],
+          "safetyPrecautions": [
+                "Do not use the thumb to palpate the radial pulse.",
+                "Avoid excessive pressure that can obliterate a weak pulse.",
+                "An irregular rhythm or an unexpectedly weak/absent radial pulse requires further assessment; do not rely on the radial pulse alone in an unstable patient.",
+                "If cardiac arrest is suspected, follow the current resuscitation protocol rather than spending time on routine pulse counting.",
+                "Document the assessment method and escalate symptoms or abnormal findings according to local policy."
+          ],
+          "evidenceSourceIds": [
+                "openstax-vital-signs-2023",
+                "torontomu-radial-pulse-oer-video"
+          ],
+          "videoCandidateIds": [
+                "registerednurserern-radial-pulse-b009",
+                "torontomu-radial-pulse-b009"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -288,6 +690,49 @@ export const draftProcedures = [
   {
     id: 'B-010',
     title: 'Adult respiratory rate measurement',
+    workingDraft: {
+          "purpose": "Measure an adult respiratory rate and observe respiratory pattern, depth and effort so that early respiratory deterioration is recognized rather than relying on rate alone.",
+          "indications": [
+                "As part of routine vital-sign observations or an early-warning observation set.",
+                "When the patient reports breathlessness, chest discomfort, dizziness or a change in respiratory symptoms.",
+                "When monitoring a patient with respiratory illness or after an intervention that may affect breathing."
+          ],
+          "equipment": [
+                "Clock or timer with a seconds display.",
+                "Observation chart or electronic record.",
+                "Pulse oximeter or other monitoring only when indicated by the observation plan.",
+                "Hand hygiene supplies."
+          ],
+          "steps": [
+                "Verify patient identity and explain the observation in a way that does not cause the patient to deliberately alter breathing. Position the patient comfortably.",
+                "Perform hand hygiene. Observe chest or abdominal movement discreetly while the patient is at rest, if clinically appropriate.",
+                "Count each complete respiratory cycle using the timing method required by the local observation policy. If breathing is irregular, shallow or interrupted, follow the policy for a longer count.",
+                "Observe rhythm, depth, pattern and work of breathing, including accessory muscle use, nasal flaring, posture, ability to speak and signs of fatigue.",
+                "Note audible wheeze, stridor, noisy breathing, cough, pauses or other abnormal sounds where present. Do not delay urgent assessment to complete a routine count if distress is evident.",
+                "Correlate the rate and pattern with oxygenation, pulse, consciousness, skin colour, symptoms and the patient's baseline. Oxygen saturation alone does not assess ventilation or work of breathing.",
+                "If there is acute respiratory distress, exhaustion, cyanosis, altered consciousness or rapidly worsening observations, call for urgent help and follow the emergency pathway.",
+                "Document rate, rhythm/pattern, depth/effort, position, symptoms and any escalation according to local policy."
+          ],
+          "safetyPrecautions": [
+                "Do not rely on respiratory rate alone; assess pattern, depth, effort and the patient's overall condition.",
+                "Avoid telling the patient that you are counting respirations if this would alter their breathing, unless explanation is needed for consent or cooperation.",
+                "Do not delay escalation for a routine measurement when respiratory distress or deterioration is obvious.",
+                "Use the timing method and escalation thresholds in the current local observation policy; do not transfer universal thresholds between systems.",
+                "Pulse oximetry does not replace direct assessment of respiratory effort, ventilation or mental status."
+          ],
+          "evidenceSourceIds": [
+                "ncbi-respiratory-assessment-ch10",
+                "jocn-respiratory-rate-integrative-review-2022",
+                "openstax-vital-signs-2023",
+                "nice-adult-acute-observations-cg50"
+          ],
+          "videoCandidateIds": [
+                "nurseminder-respiratory-rate-b010",
+                "uab-vital-signs-b010"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
