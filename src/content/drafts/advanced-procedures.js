@@ -657,8 +657,10 @@ export const advancedDraftProcedures = [
       videoCandidateIds:['ntsp-adult-tracheostomy-tube-change-a023','ntsp-tracheostomy-tube-change-a023'],
       reviewStatus:'draft',
       publicationStatus:'locked_pending_specialist_review'
-    },
-id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
+    }
+  }),
+  makeDraft({
+    id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
     outcomes:['Confirm the prescribed NIV mode, interface, targets and escalation plan.', 'Check the exact device, circuit, filter and interface compatibility.', 'Demonstrate supervised setup, fitting, leak/comfort assessment and alarm awareness.', 'Recognize intolerance, aspiration risk, deterioration and device failure.'],
     claims:['NIV setup and monitoring depend on prescription, patient selection, device model and interface.','Nurses must not independently prescribe or alter NIV settings unless explicitly authorized.'],
     conflict:{topic:'NIV prescription, interface, device settings and escalation',sourceIds:['bts-adult-oxygen-guideline','tsanz-acute-oxygen-adults-position-statement'],resolution:'The existing video candidate is device-specific; review the full video against current local respiratory policy and exact IFU. No universal settings or targets.'},
