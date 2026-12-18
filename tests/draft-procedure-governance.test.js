@@ -44,7 +44,7 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
     assert.ok(!Object.hasOwn(draft, 'steps'), `${id} must not contain unapproved procedural steps`);
     assert.ok(!governedProcedures.some(item => item.id === id), `${id} must remain outside learner content`);
   }
-  assert.equal(advancedDraftProcedures.length, 27);
+  assert.equal(advancedDraftProcedures.length, 31);
 });
 
 
