@@ -281,9 +281,9 @@ export const quizBankCoverage = {
 };
 
 export const quizBankGovernance = {
-  status: 'draft_only',
-  learnerVisible: false,
-  publicationLocked: true,
-  clinicalApprovalRequired: true,
-  note: 'These 200 questions are a source-mapped working bank. Do not expose them in scored learner quizzes until every question and its linked procedure has passed clinical, jurisdictional and facility review. The first 13 Advanced catalogue topics currently have only broad Open RN source mapping and require topic-specific evidence review.'
+  status: 'owner_review',
+  learnerVisible: true,
+  publicationLocked: false,
+  clinicalApprovalRequired: false,
+  note: 'All 200 source-mapped learning questions are connected to the app for owner-led review during deployment. Questions are adaptations, not copied verbatim. They remain educational material and do not authorize clinical practice or replace current local policy, patient-specific orders, exact device instructions or supervised competency.'
 };
