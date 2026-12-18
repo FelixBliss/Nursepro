@@ -891,3 +891,52 @@ sourceRegistry.push({
   verificationStatus:'verified_reference',
   notes:'Manufacturer adult-size poster and model-specific preparation/insertion reference. It explicitly warns that the poster is not a comprehensive guide and users must consult the current instructions for use supplied with the product. Do not generalize i-gel technique to cuffed SGA models.'
 });
+
+
+sourceRegistry.push(
+  {
+    id:'openrn-chest-tube-drain-management-2023',
+    title:'Chapter 6: Manage Chest Tube Drainage Systems — Nursing Advanced Skills',
+    organization:'Open RN / Chippewa Valley Technical College via NCBI Bookshelf',
+    url:'https://www.ncbi.nlm.nih.gov/books/NBK594490/',
+    accessedAt:'2026-12-18', publicationDate:'2023',
+    verificationStatus:'verified_reference',
+    notes:'Adult-focused nursing education on chest tube drainage system assessment, management and documentation. Confirm current local protocol and exact manufacturer instructions; not an insertion/removal authorization.'
+  },
+  {
+    id:'qte-chest-drain-management-2024',
+    title:'Chest Trauma — Intercostal Catheter Setup, Insertion and Chest Drain Management: Procedural Skill',
+    organization:'Queensland Trauma Education / Clinical Skills Development Service',
+    url:'https://qte.csds.qld.edu.au/wp-content/uploads/sites/7/2024/12/QTE-ChestTrauma-IntercostalCatheterSetUpInsertionAndChestDrainManagement-PS.pdf',
+    accessedAt:'2026-12-18', publicationDate:'2024',
+    verificationStatus:'verified_reference',
+    notes:'Multidisciplinary procedural-skills resource covering chest-drain system management and troubleshooting. Insertion content is outside this nursing-management draft; reconcile device-specific and local policy details.'
+  },
+  {
+    id:'openstax-limited-movement-devices-2023',
+    title:'Limited Movement Devices — Clinical Nursing Skills',
+    organization:'OpenStax',
+    url:'https://openstax.org/books/clinical-nursing-skills/pages/9-5-limited-movement-devices',
+    accessedAt:'2026-12-18', publicationDate:'2023',
+    verificationStatus:'verified_reference',
+    notes:'Nursing education resource covering restraint alternatives, least-restrictive principles and safety considerations. Jurisdiction-specific law and facility policy take precedence.'
+  },
+  {
+    id:'tewv-safe-use-physical-restraint-2025',
+    title:'Safe Use of Physical Restraint Techniques',
+    organization:'Tees, Esk and Wear Valleys NHS Foundation Trust',
+    url:'https://www.tewv.nhs.uk/wp-content/uploads/2021/11/Safe-use-of-Physical-Restraint-Techniques.pdf',
+    accessedAt:'2026-12-18', publicationDate:'Amended 2025-11-19',
+    verificationStatus:'verified_reference',
+    notes:'NHS trust governance resource addressing physical restraint, respiratory observation, monitoring, safety and post-intervention review. Local law and policy must be applied; no universal observation intervals are transferred.'
+  },
+  {
+    id:'leveluprn-immobilization-devices-2025',
+    title:'Med-Surg: Immobilization Devices',
+    organization:'Level Up RN',
+    url:'https://leveluprn.com/blogs/medical-surgical-nursing/musculoskeletal-8-immobilization-devices',
+    accessedAt:'2026-12-18', publicationDate:'Updated 2025-06-16',
+    verificationStatus:'candidate_education_reference',
+    notes:'Nursing education resource covering casts, traction and nursing care. Adult applicability and exact orthopaedic plan must be checked; use as supporting education, not a clinical protocol.'
+  }
+);

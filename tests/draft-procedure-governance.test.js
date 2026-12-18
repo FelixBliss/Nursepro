@@ -23,6 +23,19 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
     assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication), `${id} needs a release blocker`);
     assert.ok(draft.proposedSections.length >= 3, `${id} needs a learning structure`);
     assert.ok(draft.releaseRequirements.length >= 6, `${id} needs release requirements`);
+    const working = draft.workingDraft;
+    assert.ok(working, `${id} needs a populated practical working draft`);
+    assert.ok(working.purpose?.trim(), `${id} needs purpose/indications context`);
+    assert.ok(working.indications?.length >= 2, `${id} needs practical indications`);
+    assert.ok(working.equipment?.length >= 5, `${id} needs equipment`);
+    assert.ok(working.steps?.length >= 7, `${id} needs step-by-step procedure`);
+    assert.ok(working.safetyPrecautions?.length >= 5, `${id} needs safety precautions`);
+    assert.ok(working.evidenceSourceIds?.length >= 1, `${id} needs evidence links`);
+    for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `${id} working draft missing source: ${sourceId}`);
+    assert.deepEqual([...working.videoCandidateIds].sort(), [...draft.videoCandidateIds].sort(), `${id} practical video mapping must match the catalogue`);
+    assert.equal(working.reviewStatus, 'draft', `${id} must remain draft`);
+    assert.equal(working.publicationStatus, 'locked_pending_specialist_review', `${id} must remain publication-locked`);
+    for (const videoId of working.videoCandidateIds) assert.ok(videoIds.has(videoId), `${id} working draft missing video: ${videoId}`);
     for (const claim of draft.evidenceClaims) {
       assert.ok(claim.sourceIds.length > 0, `${id} has an unmapped evidence claim`);
       for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `${id} missing source: ${sourceId}`);
@@ -31,7 +44,7 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
     assert.ok(!Object.hasOwn(draft, 'steps'), `${id} must not contain unapproved procedural steps`);
     assert.ok(!governedProcedures.some(item => item.id === id), `${id} must remain outside learner content`);
   }
-  assert.equal(advancedDraftProcedures.length, 27);
+  assert.equal(advancedDraftProcedures.length, 31);
 });
 
 
@@ -1379,4 +1392,85 @@ test('A-022 adult tracheostomy suctioning draft is indication-led, tube-specific
   assert.match(all, /cannot pass/);
   assert.match(all, /adult tracheostomy emergency algorithm/);
   assert.equal(governedProcedures.some(item => item.id === 'A-022'), false);
+});
+
+test('A-023 adult tracheostomy tube change draft is specialist-governed and remains locked', () => {
+  const draft = getAdvancedDraftProcedure('A-023');
+  const working = draft.workingDraft;
+  const sourceIds = new Set(sourceRegistry.map(source => source.id));
+  const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
+  assert.ok(working);
+  assert.ok(working.purpose);
+  assert.ok(working.indications.length >= 3);
+  assert.ok(working.equipment.length >= 8);
+  assert.ok(working.steps.length >= 14);
+  assert.ok(working.safetyPrecautions.length >= 10);
+  assert.equal(working.reviewStatus, 'draft');
+  assert.equal(working.publicationStatus, 'locked_pending_specialist_review');
+  for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), 'A-023 missing source ' + sourceId);
+  for (const videoId of working.videoCandidateIds) {
+    assert.ok(candidates.has(videoId), 'A-023 missing video ' + videoId);
+    assert.equal(candidates.get(videoId).procedureId, 'A-023');
+    assert.equal(candidates.get(videoId).status, 'editorial_review_required');
+  }
+  const all = [...working.steps, ...working.safetyPrecautions].join(' ').toLowerCase();
+  assert.match(all, /first tube change/);
+  assert.match(all, /explicit authorization/);
+  assert.match(all, /patient-matched emergency rescue equipment/);
+  assert.match(all, /do not force a tube/);
+  assert.match(all, /blindly reinsert/);
+  assert.match(all, /false passage/);
+  assert.match(all, /specialist-led/);
+  assert.equal(governedProcedures.some(item => item.id === 'A-023'), false);
+});
+
+
+// The new catalogue additions are validated independently from learner-facing content.
+test('B-061 through B-066 new ward nursing drafts are complete, evidence-linked, video-mapped and locked', () => {
+  const sources = new Set(sourceRegistry.map(item => item.id));
+  const videos = new Map(videoResourceCandidates.map(item => [item.id, item]));
+  for (let n=61;n<=66;n++) {
+    const id = `B-${String(n).padStart(3,'0')}`;
+    const draft = getDraftProcedure(id);
+    assert.ok(draft, `Missing ${id}`);
+    assert.equal(draft.contentStatus,'draft');
+    assert.equal(draft.review.status,'draft');
+    assert.equal(draft.availability.status,'unavailable');
+    const w=draft.workingDraft;
+    assert.ok(w?.purpose);
+    assert.ok(w.indications.length>=2);
+    assert.ok(w.equipment.length>=5);
+    assert.ok(w.steps.length>=8);
+    assert.ok(w.safetyPrecautions.length>=5);
+    assert.equal(w.reviewStatus,'draft');
+    assert.equal(w.publicationStatus,'locked_pending_specialist_review');
+    for (const s of w.evidenceSourceIds) assert.ok(sources.has(s),`${id} missing evidence ${s}`);
+    assert.deepEqual([...w.videoCandidateIds].sort(),[...draft.videoCandidateIds].sort());
+    for (const v of w.videoCandidateIds) { assert.ok(videos.has(v),`${id} missing video ${v}`); assert.equal(videos.get(v).procedureId,id); assert.equal(videos.get(v).status,'editorial_review_required'); }
+    assert.ok(!governedProcedures.some(x=>x.id===id),`${id} must not be learner-published`);
+  }
+});
+
+test('A-041 through A-044 new specialist-governed drafts are complete and publication-locked', () => {
+  const sources = new Set(sourceRegistry.map(item => item.id));
+  const videos = new Map(videoResourceCandidates.map(item => [item.id,item]));
+  for (let n=41;n<=44;n++) {
+    const id=`A-${String(n).padStart(3,'0')}`;
+    const d=getAdvancedDraftProcedure(id), w=d?.workingDraft;
+    assert.ok(d, `Missing ${id}`);
+    assert.equal(d.contentStatus,'draft');
+    assert.equal(d.review.status,'draft');
+    assert.equal(d.availability.status,'unavailable');
+    assert.ok(w?.purpose);
+    assert.ok(w.indications.length>=2);
+    assert.ok(w.equipment.length>=5);
+    assert.ok(w.steps.length>=8);
+    assert.ok(w.safetyPrecautions.length>=5);
+    assert.equal(w.reviewStatus,'draft');
+    assert.equal(w.publicationStatus,'locked_pending_specialist_review');
+    for(const s of w.evidenceSourceIds) assert.ok(sources.has(s),`${id} missing evidence ${s}`);
+    assert.deepEqual([...w.videoCandidateIds].sort(),[...d.videoCandidateIds].sort());
+    for(const v of w.videoCandidateIds){assert.ok(videos.has(v),`${id} missing video ${v}`);assert.equal(videos.get(v).procedureId,id);assert.equal(videos.get(v).status,'editorial_review_required');}
+    assert.ok(!governedProcedures.some(x=>x.id===id),`${id} must not be learner-published`);
+  }
 });
