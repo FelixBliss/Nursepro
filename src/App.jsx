@@ -1,9 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
-import { procedures } from './data';
 import { filterProcedures, findProcedureMatch } from './catalogue';
-import { sourceRegistry, governedProcedures, governedQuestions, governedVideos } from './content/registry.js';
-import { isPublishableProcedure, isPublishableQuestion, isPublishableVideo } from './content/schema.js';
 import { jurisdictionProfiles, getJurisdictionProfile } from './content/jurisdictions.js';
 import { getSubregionsForJurisdiction } from './content/subregions.js';
 import { videoResourceCandidates } from './content/video-resources.js';
