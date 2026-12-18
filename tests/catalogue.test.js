@@ -3,7 +3,14 @@ import assert from 'node:assert/strict';
 import { filterProcedures, findProcedureMatch } from '../src/catalogue.js';
 
 const items = [
-  { id: 'hand', title: 'Hand hygiene', category: 'Infection prevention', level: 'Basic' },
+  {
+    id: 'hand',
+    title: 'Hand hygiene',
+    category: 'Infection prevention',
+    level: 'Basic',
+    summary: 'Reduce transfer of microorganisms between care activities.',
+    learningOutcomes: ['Recognize moments for hand decontamination']
+  },
   { id: 'iv', title: 'Peripheral IV cannulation', category: 'Vascular access', level: 'Advanced' },
   { id: 'ecg', title: '12-lead ECG acquisition', category: 'Cardiac assessment', level: 'Advanced' }
 ];
@@ -16,12 +23,18 @@ test('filters by category and case-insensitive search', () => {
   assert.deepEqual(filterProcedures(items, { level: 'Advanced', category: 'Cardiac assessment', query: 'ECG' }).map(x => x.id), ['ecg']);
 });
 
+test('search includes procedure summaries and learning outcomes', () => {
+  assert.deepEqual(filterProcedures(items, { query: 'microorganisms' }).map(x => x.id), ['hand']);
+  assert.deepEqual(filterProcedures(items, { query: 'decontamination' }).map(x => x.id), ['hand']);
+});
+
 test('returns an empty list when no procedure matches', () => {
   assert.deepEqual(filterProcedures(items, { level: 'Basic', query: 'catheter' }), []);
 });
 
-test('assistant catalogue lookup returns a matching item, not clinical advice', () => {
+test('assistant catalogue lookup includes summaries and learning outcomes, not clinical advice', () => {
   assert.equal(findProcedureMatch(items, 'vascular access').id, 'iv');
+  assert.equal(findProcedureMatch(items, 'transfer of microorganisms').id, 'hand');
   assert.equal(findProcedureMatch(items, 'unknown procedure'), null);
   assert.equal(findProcedureMatch(items, '  '), null);
 });
