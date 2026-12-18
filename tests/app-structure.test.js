@@ -52,3 +52,10 @@ test('the Video section supports searching resources and opening their related p
   assert.ok(appSource.includes('matchingCandidates.map(resource =>'));
   assert.ok(appSource.includes('onOpenProcedure(procedure)'));
 });
+
+test('location selector styling is absent from the learner app stylesheet', async () => {
+  const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+  for (const forbidden of ['.jurisdiction-picker', '.jurisdiction-status-notice', '.jurisdiction-notice', '.facility-profile-status']) {
+    assert.ok(!styles.includes(forbidden), 'Unexpected location selector style: ' + forbidden);
+  }
+});
