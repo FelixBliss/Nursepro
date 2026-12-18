@@ -2071,6 +2071,54 @@ export const draftProcedures = [
   {
     id: 'B-031',
     title: 'Bed bath and routine hygiene care',
+    workingDraft: {
+          "purpose": "Provide adult bed-bath and routine hygiene care that maintains comfort, dignity, skin integrity and infection prevention while encouraging independence.",
+          "indications": [
+                "The patient is unable to complete all or part of personal hygiene independently because of illness, reduced mobility, fatigue or disability.",
+                "Routine hygiene is required as part of the patient's individualized care plan.",
+                "A patient needs assistance with cleansing while maintaining privacy, warmth and skin protection."
+          ],
+          "equipment": [
+                "Basin or approved bathing system and warm water if used by local policy.",
+                "Clean washcloths, towels, disposable wipes and clean clothing/linen.",
+                "Patient-approved soap or skin cleanser, moisturizer and barrier product if indicated.",
+                "PPE, gloves and hand hygiene supplies.",
+                "Waste/linen receptacles and pressure-area or mobility aids as required."
+          ],
+          "steps": [
+                "Verify patient identity, explain the bath, obtain consent and ask about preferences, usual routine, pain, temperature sensitivity and areas requiring assistance.",
+                "Assess mobility, cognition, skin condition, lines/drains, wounds, precautions and the level of assistance required. Plan the safest method and request help or equipment when needed.",
+                "Prepare a warm, private environment. Gather supplies before beginning and ensure the call bell and emergency access remain available.",
+                "Perform hand hygiene and apply task-appropriate PPE. Maintain the patient's warmth and expose only the area being washed.",
+                "Encourage the patient to wash independently where possible. Clean from least contaminated to more contaminated areas, using a clean section of cloth for each area.",
+                "Wash and dry the face, upper body, arms, hands, trunk, legs and feet according to patient preference and the care plan. Pay attention to skin folds and areas where moisture may collect.",
+                "Provide perineal hygiene using the separate approved technique and clean supplies. For patients with a catheter, avoid traction and follow the separate catheter-care procedure.",
+                "Inspect visible skin during care for pressure damage, bruising, rash, moisture-associated damage, wounds, pain or device-related injury. Report new findings and document objectively.",
+                "Rinse or remove cleanser as directed, dry skin gently without rubbing fragile areas, and apply approved moisturizer or barrier product when indicated.",
+                "Assist the patient into clean clothing and comfortable alignment. Replace wet linen, dispose of waste, clean reusable equipment and ensure the call bell and personal items are within reach.",
+                "Remove PPE and perform hand hygiene. Document care, patient participation, skin findings, tolerance and any escalation."
+          ],
+          "safetyPrecautions": [
+                "Preserve dignity, privacy, consent and cultural preferences throughout the procedure.",
+                "Do not leave a patient at risk of falling unattended in a wet environment or during transfer.",
+                "Use safe patient-handling equipment and sufficient staff; do not manually lift beyond training or policy.",
+                "Protect lines, drains, catheters, wounds and monitoring devices from traction, disconnection or contamination.",
+                "Avoid hot water and harsh products that may injure fragile skin; follow patient preference and product instructions.",
+                "Keep the patient warm and dry skin folds carefully; stop if the patient becomes distressed, breathless or clinically unstable.",
+                "Escalate new pressure injury, skin breakdown, pain or infection concerns."
+          ],
+          "evidenceSourceIds": [
+                "nmc-standards-proficiency-nurses-2024",
+                "who-standard-precautions-2022",
+                "mater-dei-clinical-nursing-guide"
+          ],
+          "videoCandidateIds": [
+                "wistech-full-bed-bath-b031",
+                "wistech-modified-bed-bath-b031"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2868,6 +2916,56 @@ export const draftProcedures = [
   {
     id: 'B-046',
     title: 'Administration of a prescribed nebulized treatment',
+    workingDraft: {
+          "purpose": "Administer a prescribed nebulized medication using the compatible nebulizer system, monitoring the patient's response and maintaining medication and infection-prevention safety.",
+          "indications": [
+                "A prescriber has ordered a nebulized medication for an adult patient and the route/device are appropriate.",
+                "The patient requires a prescribed inhaled treatment and is able to use the selected interface or has an approved assisted-delivery plan."
+          ],
+          "equipment": [
+                "Current medication order and medication administration record.",
+                "Prescribed nebulized medication and compatible diluent if specified by the order/product.",
+                "Compatible nebulizer chamber, mask or mouthpiece, tubing and compressor or approved gas-driven source.",
+                "PPE and hand hygiene supplies; eye protection where splash risk exists.",
+                "Monitoring equipment appropriate to the patient's condition and emergency assistance access."
+          ],
+          "steps": [
+                "Verify patient identity, medication order, indication, allergies, medication rights, prescribed dose, route, timing and any patient-specific precautions.",
+                "Check the medication name, formulation, expiry, integrity and compatibility with the nebulizer chamber and other prescribed medicines. Do not mix medicines unless compatibility is confirmed by an authorized source.",
+                "Assess baseline respiratory status, symptoms, pulse/oxygenation and other observations required by the care plan. Identify any contraindication or previous adverse reaction and escalate concerns.",
+                "Perform hand hygiene and apply PPE. Prepare the medication using the approved aseptic medication-preparation process and exact product instructions.",
+                "Assemble the nebulizer chamber, tubing and interface according to the manufacturer instructions. Add only the prescribed medication and any specified diluent.",
+                "Position the patient comfortably, usually upright when clinically appropriate. Explain the treatment and demonstrate the correct mouthpiece or mask seal and breathing method.",
+                "Connect the device to the prescribed compressor or gas source. Use only the device-specific setup and prescribed source/flow; do not select a universal flow setting.",
+                "Start treatment and observe the patient for correct device function, aerosol delivery, tolerance, respiratory distress, tremor, palpitations or other medication effects.",
+                "Stop and seek urgent help if severe adverse reaction, paradoxical worsening, chest pain, significant desaturation or acute deterioration occurs.",
+                "When treatment is complete, switch off and disconnect the device safely. Clean, disinfect, dry and store reusable components according to the exact IFU and local policy.",
+                "Reassess respiratory symptoms and observations as required by the plan. Document medication, dose, device, response, adverse effects and escalation."
+          ],
+          "safetyPrecautions": [
+                "Administer only the prescribed medication, dose and route; do not substitute formulations or combine medications without compatibility confirmation.",
+                "Nebulizer flow/source settings and cleaning procedures are device-specific; follow the exact manufacturer instructions.",
+                "Use infection-prevention measures and patient-dedicated or reprocessed equipment as required by policy.",
+                "Monitor for adverse effects and paradoxical bronchospasm or worsening respiratory distress.",
+                "Do not delay emergency escalation when the patient deteriorates; nebulized therapy is not a substitute for urgent airway/respiratory support.",
+                "Use appropriate PPE where aerosol exposure is a concern and follow organism-specific precautions."
+          ],
+          "evidenceSourceIds": [
+                "nice-ng245-bts-nice-sign-asthma-2024",
+                "gina-asthma-summary-2025",
+                "who-medication-without-harm-policy-2024",
+                "msf-nebulizer-administration-video-2025",
+                "military-health-aerosolized-drugs-ipc",
+                "ncbi-respiratory-assessment-ch10",
+                "who-standard-precautions-2022",
+                "cdc-core-infection-prevention-practices"
+          ],
+          "videoCandidateIds": [
+                "msf-nebulizer-administration-b046"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2888,6 +2986,47 @@ export const draftProcedures = [
   {
     id: 'B-047',
     title: 'Coaching and monitoring use of an incentive spirometer',
+    workingDraft: {
+          "purpose": "Coach an adult patient to use an incentive spirometer correctly when prescribed or included in the respiratory care plan, and monitor technique, tolerance and response.",
+          "indications": [
+                "An adult has been prescribed or advised to use an incentive spirometer as part of a respiratory care or postoperative plan.",
+                "The patient requires coaching and monitoring to support sustained inspiratory effort and participation in the prescribed respiratory exercises."
+          ],
+          "equipment": [
+                "Patient-specific incentive spirometer of the prescribed type and its manufacturer instructions.",
+                "Hand hygiene supplies and patient education materials.",
+                "Pain assessment and respiratory monitoring equipment as indicated by the care plan."
+          ],
+          "steps": [
+                "Verify patient identity, the clinical plan and the specific device selected. Check that the patient is appropriate for the device and can understand or participate in the technique.",
+                "Explain the purpose and demonstrate the device, including the mouthpiece, indicator/feedback mechanism and patient-specific target if one has been prescribed.",
+                "Position the patient upright or in the position specified by the care plan. Address pain, nausea, fatigue or other barriers through the appropriate authorized pathway.",
+                "Ask the patient to exhale normally, seal the lips around the mouthpiece and inhale slowly and steadily through the device as demonstrated for that model.",
+                "Coach the patient to maintain the inspiratory effort and use the device feedback without forcing a breath or becoming distressed. Follow the specific device instructions for any breath-hold or pause.",
+                "Allow rest between attempts and encourage supported coughing or other prescribed respiratory exercises where included in the care plan.",
+                "Observe technique, patient tolerance, symptoms and any change in respiratory effort. Do not impose a universal target volume or repetition schedule.",
+                "Reinforce the individualized plan and ensure the device is clean, labelled and stored for the patient according to infection-prevention policy.",
+                "Document education, device type, prescribed target if applicable, patient return demonstration, tolerance, barriers and escalation."
+          ],
+          "safetyPrecautions": [
+                "Use the patient's prescribed device and individualized goal; do not apply a universal volume, frequency or repetition target.",
+                "Stop and reassess if the patient develops dizziness, severe pain, breathlessness, chest pain or distress.",
+                "Incentive spirometry does not replace mobilization, analgesia, coughing, airway clearance or other prescribed interventions.",
+                "Do not encourage forceful or rapid inhalation if the device instructions require a slow sustained breath.",
+                "Clean and store the device according to manufacturer instructions and local policy; avoid sharing patient-specific mouthpieces."
+          ],
+          "evidenceSourceIds": [
+                "ncbi-incentive-spirometry-2026",
+                "openstax-respiratory-system-incentive-spirometry-2023",
+                "aarc-airway-clearance-guideline-2013"
+          ],
+          "videoCandidateIds": [
+                "registerednurserern-incentive-spirometry-b047",
+                "archer-review-incentive-spirometry-b047"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2908,6 +3047,47 @@ export const draftProcedures = [
   {
     id: 'B-048',
     title: 'Adult peak expiratory flow measurement',
+    workingDraft: {
+          "purpose": "Measure adult peak expiratory flow using the correct meter and technique when indicated by the patient's asthma or respiratory action plan, and document the result in context.",
+          "indications": [
+                "A clinician has requested peak expiratory flow measurement as part of an adult respiratory assessment or asthma action plan.",
+                "The patient has been instructed to monitor peak flow and requires supervised technique or review.",
+                "A repeat measurement is required to assess change or response under the prescribed plan."
+          ],
+          "equipment": [
+                "Peak flow meter appropriate to the patient and exact manufacturer instructions.",
+                "Single-patient mouthpiece or approved disposable mouthpiece.",
+                "Hand hygiene supplies and observation chart/action plan."
+          ],
+          "steps": [
+                "Verify patient identity, indication, prescribed monitoring plan and the patient's usual or personal-best reference if documented.",
+                "Check the meter is clean, intact, reset and appropriate for the patient. Attach a clean mouthpiece if required.",
+                "Explain and demonstrate the technique. Ask the patient to stand or sit upright in the position specified by the plan.",
+                "Reset the indicator to the starting position. Ask the patient to take a full breath in, seal lips tightly around the mouthpiece and blow out once as hard and fast as possible.",
+                "Record the displayed value and repeat the manoeuvre according to the device instructions and local action plan, allowing the patient to rest as needed.",
+                "Use the best acceptable result or the method specified by the patient's plan. Do not average readings unless the local protocol specifically directs it.",
+                "Compare the result with the patient's documented personal best or action-plan zones, if available, and assess symptoms and respiratory effort.",
+                "Escalate a result or symptom pattern that meets the patient's action-plan instructions or local emergency criteria. Do not delay emergency treatment for repeated measurements when the patient is distressed.",
+                "Clean or dispose of the mouthpiece and meter according to the manufacturer instructions and local infection-prevention policy. Document results, technique, symptoms and escalation."
+          ],
+          "safetyPrecautions": [
+                "Use the exact meter instructions and the patient's individualized action plan; predicted values and action zones are patient-specific.",
+                "Do not use peak flow as the sole measure of respiratory severity or delay escalation when the patient is acutely breathless.",
+                "Poor technique, effort, fatigue, coughing or mouth leak can affect results; document an unreliable attempt and repeat only if safe.",
+                "Do not share mouthpieces and clean reusable meters according to policy.",
+                "Use the same meter for serial monitoring when the plan requires consistent comparison."
+          ],
+          "evidenceSourceIds": [
+                "acep-adult-pef-policy-2025",
+                "ncbi-peak-flow-measurement-2024",
+                "nice-ng245-bts-nice-sign-asthma-2024"
+          ],
+          "videoCandidateIds": [
+                "euforea-peak-flow-b048"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2923,6 +3103,57 @@ export const draftProcedures = [
   {
     id: 'B-049',
     title: 'Acquisition of a standard 12-lead ECG',
+    workingDraft: {
+          "purpose": "Acquire a technically adequate standard 12-lead ECG recording for clinician interpretation, ensuring correct patient identification, electrode placement, signal quality and timely escalation of urgent symptoms.",
+          "indications": [
+                "A clinician has requested a standard 12-lead ECG.",
+                "The patient presents with symptoms or a clinical concern for which a 12-lead ECG is indicated under the local pathway.",
+                "Repeat recording is requested to assess change or monitor a clinical condition."
+          ],
+          "equipment": [
+                "12-lead ECG machine with functioning leads, cables and power/battery.",
+                "Compatible electrodes and skin-preparation supplies.",
+                "Patient gown/drape and privacy provisions.",
+                "PPE and hand hygiene supplies.",
+                "ECG paper or electronic recording system and patient identification details."
+          ],
+          "steps": [
+                "Verify patient identity using the approved identifiers and confirm the request/clinical indication. Do not delay emergency response for a routine ECG when the patient is unstable.",
+                "Explain the procedure, obtain consent, provide privacy and position the patient comfortably, usually supine when tolerated. Record if the patient cannot lie flat.",
+                "Check the ECG machine, lead wires, electrodes, paper/electronic storage and date/time settings. Ensure the device is ready and maintained.",
+                "Prepare the skin as needed by local policy and manufacturer instructions; ensure electrode contact areas are clean and dry. Manage hair only using an approved method if necessary.",
+                "Identify anatomical landmarks and place limb and chest electrodes using the standard 12-lead placement diagram taught by the facility. Do not estimate chest positions from memory when landmarks are uncertain.",
+                "Connect each lead to the correct electrode and check for secure contact, cable tension and patient comfort.",
+                "Ask the patient to remain still and avoid talking during acquisition. Record the tracing and inspect it for artifact, lead-off messages or technical inadequacy.",
+                "If the tracing is poor, check electrode contact, placement, patient movement and cable connections, then repeat only as clinically appropriate. Do not alter electrode positions to make the tracing appear normal.",
+                "Label the ECG with correct patient identifiers, date/time and required clinical context. Ensure the tracing reaches the responsible clinician promptly.",
+                "If symptoms suggest an acute emergency or the tracing/device flags a critical concern, alert the responsible clinician immediately; do not independently diagnose or delay escalation.",
+                "Document acquisition time, technical issues, repeat recordings and handover."
+          ],
+          "safetyPrecautions": [
+                "Correct anatomical electrode placement is essential; misplaced chest leads can alter the tracing and interpretation.",
+                "Do not delay urgent assessment or treatment while obtaining a routine ECG in an unstable patient.",
+                "Maintain patient privacy and warmth while exposing only the areas needed for electrode placement.",
+                "Do not interpret or diagnose from the tracing unless specifically trained and authorized; promptly communicate urgent concerns.",
+                "Use clean, compatible electrodes and follow machine instructions; remove adhesive carefully to protect fragile skin.",
+                "Ensure correct patient identification on both the machine and saved tracing."
+          ],
+          "evidenceSourceIds": [
+                "nursing-standard-12lead-ecg-2025",
+                "acc-aha-ecg-competence-statement",
+                "openrn-ecg-recording-skill-2023",
+                "uhb-nhs-ecg-recording-training-2025",
+                "scst-recording-12-lead-ecg-consensus-2014",
+                "aha-ecg-standardization-electrode-placement-2007"
+          ],
+          "videoCandidateIds": [
+                "wistech-12lead-ecg-b049",
+                "leveluprn-12lead-electrode-b049",
+                "foamfrat-12lead-ecg-b049"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2938,6 +3169,48 @@ export const draftProcedures = [
   {
     id: 'B-050',
     title: 'Collection of a sputum specimen',
+    workingDraft: {
+          "purpose": "Collect an adult sputum specimen using the correct respiratory specimen method and laboratory container while minimizing contamination and exposure risk.",
+          "indications": [
+                "A clinician has requested sputum for microbiology, tuberculosis testing or another respiratory investigation.",
+                "A respiratory specimen is required under an infection-control or diagnostic pathway.",
+                "The patient can produce sputum spontaneously or has a separately authorized plan for induced specimen collection."
+          ],
+          "equipment": [
+                "Laboratory-approved sputum container with secure lid and correct test label.",
+                "PPE and respiratory protection appropriate to the suspected organism and local precautions.",
+                "Hand hygiene supplies, tissues and approved specimen transport bag.",
+                "Patient instructions and designated well-ventilated or isolation collection area as required."
+          ],
+          "steps": [
+                "Verify patient identity, requested test, specimen type and laboratory instructions. Confirm whether special collection timing, container or transport conditions apply.",
+                "Review the infection-prevention precautions for the suspected organism and prepare the appropriate collection location and PPE before the patient begins.",
+                "Explain that the sample should come from the lower respiratory tract rather than saliva. Provide tissues and the labelled container.",
+                "Ask the patient to rinse the mouth with water if the laboratory/local protocol directs, then take a deep breath and cough from the chest to produce sputum.",
+                "Collect the specimen directly into the container without touching the inside of the container or lid. Avoid contamination with saliva, food, water or tissue.",
+                "If the patient cannot produce sputum, do not perform sputum induction or airway suction unless a separate authorized order, training and equipment pathway exists.",
+                "Secure the lid and inspect the outside of the container. Label at the point of collection with required identifiers, date/time and collector details.",
+                "Place the specimen in the approved transport bag and send it to the laboratory within the specified timeframe and conditions. Document collection, quality concerns and any delay.",
+                "Remove PPE according to the relevant precautions, perform hand hygiene and clean the collection area as directed."
+          ],
+          "safetyPrecautions": [
+                "Use organism-specific PPE and collection precautions; suspected airborne infection may require a designated room and fit-tested respiratory protection.",
+                "Do not induce sputum or perform deep airway suction under this routine collection procedure.",
+                "Avoid saliva contamination and follow the laboratory's specimen volume/quality instructions.",
+                "Secure and transport the specimen using the approved biohazard pathway.",
+                "If the patient becomes breathless, distressed or acutely unwell, stop collection and escalate."
+          ],
+          "evidenceSourceIds": [
+                "who-afro-ipc-guideline-sputum-2023",
+                "msf-tb-respiratory-specimen-guidance-2023",
+                "johns-hopkins-microbiology-specimen-manual-2024"
+          ],
+          "videoCandidateIds": [
+                "cdc-npin-sputum-collection-b050"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2954,6 +3227,49 @@ export const draftProcedures = [
   {
     id: 'B-051',
     title: 'Oral medication administration',
+    workingDraft: {
+          "purpose": "Administer prescribed oral medication safely to an adult by verifying the order, patient, medicine, route and ability to swallow, and documenting the administration and response.",
+          "indications": [
+                "A valid prescription or authorized medication order requires administration by the oral route.",
+                "The patient is able and permitted to receive the medication orally under the medication plan."
+          ],
+          "equipment": [
+                "Current medication administration record and valid prescription.",
+                "Correct medication in its original or approved unit-dose packaging.",
+                "Medication cup or approved measuring device for liquid preparations.",
+                "Water or approved vehicle if permitted for the medication and patient.",
+                "PPE and hand hygiene supplies; medication documentation system."
+          ],
+          "steps": [
+                "Verify patient identity using approved identifiers and check the current prescription, medication rights, allergies, contraindications and relevant patient-specific parameters.",
+                "Review the medication name, formulation, dose, route, timing, expiry and any special instructions such as food interactions, modified-release formulation or monitoring.",
+                "Assess whether the patient is alert enough to swallow safely and whether swallowing restrictions, nil-by-mouth status, vomiting or enteral access changes the route plan.",
+                "Prepare the medication in a clean designated area using the approved medication-preparation process. Keep each patient's medicines separate and labelled.",
+                "Explain the medication and purpose, confirm the patient's agreement and address questions within your role. Do not conceal medication in food or drink without lawful authorization and an approved plan.",
+                "Administer the medication by the prescribed oral method. Support the patient to sit upright when appropriate and confirm the medicine has been taken without forcing or rushing.",
+                "If the patient refuses, vomits, cannot swallow, drops the medication or has a suspected adverse reaction, do not repeat or substitute the dose without checking the prescription and contacting the responsible clinician/pharmacist.",
+                "Dispose of packaging and used equipment safely, perform hand hygiene and monitor the patient as required by the medication plan.",
+                "Document administration, time, omissions/refusal, relevant observations, adverse effects and escalation in the approved record."
+          ],
+          "safetyPrecautions": [
+                "Never administer a medication without a valid order and identity/allergy checks.",
+                "Do not crush, split, open or disperse a medication unless the formulation and pharmacist/manufacturer guidance permit it.",
+                "Do not administer orally to a patient with unsafe swallowing, reduced consciousness or nil-by-mouth restriction without an authorized alternative plan.",
+                "Do not leave medication unattended at the bedside or document administration before it is taken.",
+                "Follow medication-specific monitoring and food/drink instructions; no dose advice is provided by this procedure.",
+                "Report medication errors, refusal, vomiting or suspected adverse reactions promptly."
+          ],
+          "evidenceSourceIds": [
+                "nmc-medication-proficiency-2024",
+                "who-medication-without-harm-2024",
+                "nmc-standards-proficiency-nurses-2024"
+          ],
+          "videoCandidateIds": [
+                "registerednurserern-medication-administration-b051"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2969,6 +3285,48 @@ export const draftProcedures = [
   {
     id: 'B-052',
     title: 'Topical medication application',
+    workingDraft: {
+          "purpose": "Apply a prescribed topical medication to an adult using the correct product, site, dose/amount and infection-prevention method while preventing cross-contamination.",
+          "indications": [
+                "A valid prescription or authorized care plan requires topical medication application.",
+                "A prescribed cream, ointment, lotion, gel or other topical product is due and the patient-specific site and method are clear."
+          ],
+          "equipment": [
+                "Current medication order and medication administration record.",
+                "Correct topical medication, applicator or measured device and manufacturer instructions.",
+                "Clean gloves and PPE appropriate to the product and body site.",
+                "Approved cleansing supplies and clean dressing if prescribed.",
+                "Hand hygiene supplies and documentation record."
+          ],
+          "steps": [
+                "Verify patient identity, medication order, allergies, correct product, site, dose/amount, route, timing and any special application instructions.",
+                "Check product name, strength, formulation, expiry, integrity and whether the medication is for intact skin, a wound, mucosa or another specific site.",
+                "Explain the procedure, obtain consent and provide privacy. Inspect the application site for skin integrity, irritation, infection or other findings that should be reported before application.",
+                "Perform hand hygiene and apply gloves/PPE. Clean the site only as directed by the prescription and local policy, then dry it as required.",
+                "Apply the prescribed amount using the approved applicator or gloved hand, spreading only over the intended site and avoiding contamination of the container or nozzle.",
+                "Do not apply the medication to additional areas, cover it with a dressing or massage it into the skin unless the order and product instructions direct this.",
+                "Dispose of single-use applicators and gloves safely. Close and store the medication container according to the manufacturer's instructions and facility policy.",
+                "Perform hand hygiene and document product, site, amount as required, time, skin findings, patient response and any refusal or adverse reaction."
+          ],
+          "safetyPrecautions": [
+                "Use the correct medication and application site; topical products are not interchangeable across skin, eye, ear or mucosal routes.",
+                "Avoid cross-contamination by using a clean applicator or gloves and not touching the container nozzle to the patient.",
+                "Do not apply to broken skin, wounds or mucosa unless specifically prescribed for that use.",
+                "Check for allergy, irritation and systemic absorption risk, especially with large areas or compromised skin.",
+                "Do not cover or occlude the medication site unless the product/order directs it.",
+                "Follow hazardous medication handling requirements for products that can be absorbed or cause staff exposure."
+          ],
+          "evidenceSourceIds": [
+                "nmc-medication-proficiency-2024",
+                "who-medication-without-harm-2024",
+                "cdc-safe-injection-practices-2026"
+          ],
+          "videoCandidateIds": [
+                "registerednurserern-topical-medication-b052"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2984,6 +3342,50 @@ export const draftProcedures = [
   {
     id: 'B-053',
     title: 'Ophthalmic medication administration',
+    workingDraft: {
+          "purpose": "Administer prescribed ophthalmic medication to an adult using a clean technique that delivers the medicine to the correct eye while preventing contamination and injury.",
+          "indications": [
+                "A valid prescription requires an ophthalmic drop or ointment.",
+                "The patient needs assistance with a prescribed eye medication and the correct eye/product are confirmed."
+          ],
+          "equipment": [
+                "Current medication order and medication administration record.",
+                "Correct ophthalmic preparation and manufacturer instructions.",
+                "Clean gloves if required by exposure risk or local policy.",
+                "Tissues or gauze and hand hygiene supplies.",
+                "Eye chart/record for documenting administration and response."
+          ],
+          "steps": [
+                "Verify patient identity, correct medication, formulation, dose, route, timing, allergies and the exact eye or eyes prescribed.",
+                "Check the product label, expiry, integrity and storage requirements. Confirm it is an ophthalmic preparation, not an otic or topical product.",
+                "Explain the procedure, obtain consent and position the patient comfortably with the head supported.",
+                "Perform hand hygiene and apply gloves if indicated. Inspect the eye and surrounding area for discharge, injury, pain or other concerns that require escalation.",
+                "If cleansing is required, use a clean moistened gauze for each eye and wipe from the inner to outer area according to local policy. Avoid cross-contamination between eyes.",
+                "Ask the patient to look upward. Gently lower the lower eyelid to expose the conjunctival sac without pressing on the eyeball.",
+                "Hold the dropper above the conjunctival sac without touching the eye, lashes, skin or other surface. Instill the prescribed drop(s) according to the order and product instructions.",
+                "Ask the patient to close the eye gently. Apply nasolacrimal occlusion only if indicated by the medication instructions or local protocol and within training.",
+                "For ointment, apply the prescribed ribbon inside the lower conjunctival sac using the product-specific method without touching the tip to the eye.",
+                "If more than one ophthalmic medication is prescribed, follow the product/local policy for spacing and order. Replace the cap and store the product correctly.",
+                "Document medication, eye/site, time, patient tolerance and any adverse reaction or escalation."
+          ],
+          "safetyPrecautions": [
+                "Confirm the correct eye and ophthalmic formulation before administration.",
+                "Do not touch the dropper or ointment tube tip to the eye, lashes, skin or other surfaces.",
+                "Do not press on the globe or apply force to an injured eye.",
+                "Use separate products for each patient and follow single-patient product rules.",
+                "Escalate severe pain, sudden vision change, eye injury, marked swelling or suspected adverse reaction.",
+                "Follow medication-specific instructions for contact lenses, spacing between drops and storage."
+          ],
+          "evidenceSourceIds": [
+                "nmc-medication-proficiency-2024",
+                "who-medication-without-harm-2024"
+          ],
+          "videoCandidateIds": [
+                "registerednurserern-eye-drops-b053"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -2999,6 +3401,51 @@ export const draftProcedures = [
   {
     id: 'B-054',
     title: 'Otic medication administration',
+    workingDraft: {
+          "purpose": "Administer prescribed otic medication to an adult using the correct ear, preparation and positioning while preventing contamination and avoiding inappropriate ear manipulation.",
+          "indications": [
+                "A valid prescription requires an otic drop or other ear medication.",
+                "The patient requires assistance with a prescribed ear preparation and the correct ear/product are confirmed."
+          ],
+          "equipment": [
+                "Current medication order and medication administration record.",
+                "Correct otic preparation and manufacturer instructions.",
+                "Clean gloves and PPE as indicated.",
+                "Tissues or gauze and hand hygiene supplies.",
+                "Patient positioning support."
+          ],
+          "steps": [
+                "Verify patient identity, medication, formulation, dose, route, timing, allergies and the exact ear prescribed.",
+                "Check that the product is intended for otic use and review any instructions relating to perforation, ear tubes, surgery or other contraindications.",
+                "Explain the procedure, obtain consent and position the patient with the affected ear accessible and comfortable.",
+                "Perform hand hygiene and apply gloves if indicated. Inspect the external ear for discharge, swelling, injury or other findings that should be reported.",
+                "Warm the medication container in the hands if permitted by the product instructions; do not heat it using an unapproved method.",
+                "For an adult, gently pull the pinna upward and backward to straighten the ear canal, unless the product instructions or patient-specific condition direct otherwise.",
+                "Instill the prescribed drops without touching the dropper tip to the ear canal, skin or other surfaces.",
+                "Keep the affected ear positioned as directed by the product/local policy to allow the medication to reach the intended area. Do not insert cotton or other material unless specifically directed.",
+                "Replace the cap, store the product correctly, assist the patient to a comfortable position and perform hand hygiene.",
+                "Document medication, ear/site, time, tolerance and any discharge, pain or adverse reaction reported."
+          ],
+          "safetyPrecautions": [
+                "Confirm the correct ear and otic formulation; do not use an ophthalmic or topical product in the ear unless specifically prescribed for that route.",
+                "Do not irrigate the ear or insert instruments as part of routine drop administration.",
+                "Check for perforated tympanic membrane, ear tubes, recent surgery or other restrictions before administration.",
+                "Avoid touching the dropper tip to the ear or skin and do not force the pinna if painful or injured.",
+                "Stop and escalate severe pain, dizziness, bleeding, sudden hearing change or suspected adverse reaction.",
+                "Follow the exact product instructions for positioning and whether the ear can be occluded."
+          ],
+          "evidenceSourceIds": [
+                "nmc-medication-proficiency-2024",
+                "who-medication-without-harm-2024",
+                "openrn-ear-medication-administration-2023",
+                "openstax-administering-ear-medications-2023"
+          ],
+          "videoCandidateIds": [
+                "openrn-ear-drops-administration-b054"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -3019,6 +3466,50 @@ export const draftProcedures = [
   {
     id: 'B-055',
     title: 'Subcutaneous injection',
+    workingDraft: {
+          "purpose": "Administer a prescribed subcutaneous injection to an adult using the correct medication, site and device-specific technique while preventing needlestick injury and tissue damage.",
+          "indications": [
+                "A valid prescription requires medication by the subcutaneous route.",
+                "The patient has an established treatment plan and the practitioner is trained and authorized for the specific medication/device."
+          ],
+          "equipment": [
+                "Current medication order and medication administration record.",
+                "Correct medication, concentration, syringe/pen and compatible needle or safety device.",
+                "Alcohol/skin antiseptic only if required by product and local policy.",
+                "Gloves and hand hygiene supplies as indicated.",
+                "Sharps container and documentation record."
+          ],
+          "steps": [
+                "Verify patient identity, medication rights, allergies, indication, dose, route, timing and any patient-specific monitoring or hold parameters.",
+                "Check medication name, concentration, expiry, appearance, storage and device compatibility. Confirm whether the product is a vial, prefilled syringe or pen and follow its instructions.",
+                "Select an approved subcutaneous site based on the medication, patient factors, prior injection sites and local policy. Inspect for bruising, inflammation, lipodystrophy, scars or infection.",
+                "Explain the injection, obtain consent and position the patient comfortably. Perform hand hygiene and prepare the medication using the approved aseptic process.",
+                "Apply gloves if indicated. Clean the site only as directed by the product/local policy and allow it to dry completely if antiseptic is used.",
+                "Prepare the skin fold and insert the needle using the angle and technique specified for the exact needle length, device and patient tissue depth. Do not assume one angle or needle length applies to every patient.",
+                "Administer the prescribed medication using the device instructions. Do not aspirate or massage the site unless the medication-specific policy explicitly directs it.",
+                "Withdraw the needle smoothly, activate the safety feature immediately and apply gentle pressure if needed. Do not recap or manually detach the used needle.",
+                "Dispose of the entire safety device or needle in the approved sharps container. Perform hand hygiene and monitor the patient for immediate reaction.",
+                "Document medication, dose, site, device, time, patient response and any adverse event or omission."
+          ],
+          "safetyPrecautions": [
+                "Use the correct route, device and medication-specific technique; do not generalize injection angles, needle lengths or site volumes.",
+                "Rotate sites where required by the medication plan and avoid areas with inflammation, bruising, infection or lipodystrophy.",
+                "Do not aspirate, massage or apply heat/cold unless the medication instructions and local policy direct it.",
+                "Never recap or manually manipulate used needles; activate the safety device and dispose immediately.",
+                "Check medication-specific monitoring, timing and hypoglycaemia or other adverse-effect precautions as applicable.",
+                "Do not administer if the prescription, product, dose or route is unclear; clarify with the responsible prescriber/pharmacist."
+          ],
+          "evidenceSourceIds": [
+                "cdc-safe-injection-practices-2026",
+                "clsi-pre02-venous-blood-collection-2025",
+                "who-medication-without-harm-2024"
+          ],
+          "videoCandidateIds": [
+                "leveluprn-injections-b055-b056"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -3034,6 +3525,50 @@ export const draftProcedures = [
   {
     id: 'B-056',
     title: 'Intramuscular injection',
+    workingDraft: {
+          "purpose": "Administer a prescribed intramuscular injection to an adult using an appropriate anatomical site, needle/device and medication-specific technique while preventing injury and needlestick exposure.",
+          "indications": [
+                "A valid prescription requires medication by the intramuscular route.",
+                "The medication and patient factors are appropriate for IM administration and the practitioner is trained and authorized for the specific product."
+          ],
+          "equipment": [
+                "Current medication order and medication administration record.",
+                "Correct medication, syringe, needle and safety device suitable for the product and patient.",
+                "Approved skin antiseptic if required by the medication and local policy.",
+                "Gloves and hand hygiene supplies as indicated.",
+                "Sharps container and documentation record."
+          ],
+          "steps": [
+                "Verify patient identity, medication rights, allergies, indication, dose, route, timing and relevant patient-specific precautions.",
+                "Check the medication formulation, concentration, expiry, storage, volume and manufacturer instructions. Confirm that the product is intended for IM use.",
+                "Select an approved anatomical site using the facility's current adult injection guidance and the patient's age, muscle mass, body habitus, medication volume and tissue condition.",
+                "Inspect the selected site for infection, bruising, scars, muscle wasting, injury or other contraindications. Select an alternative approved site if needed.",
+                "Explain the injection, obtain consent and position the patient to relax the selected muscle. Perform hand hygiene and prepare the medication using the approved aseptic process.",
+                "Apply gloves if indicated. Clean the site only as required by product/local policy and allow it to dry completely.",
+                "Use the needle length, gauge, insertion angle and technique specified for the exact medication, device and patient. Stabilize the tissue and insert using the approved method.",
+                "Administer the medication at the rate and by the technique specified by the product and local policy. Aspiration practices differ by medication and site; follow the current adopted guidance rather than assuming one universal rule.",
+                "Withdraw the needle smoothly, activate the safety device immediately and apply gentle pressure or dressing if needed. Do not massage unless the medication instructions direct it.",
+                "Dispose of the needle and syringe safely without recapping. Perform hand hygiene, observe the patient for reaction and document the administration."
+          ],
+          "safetyPrecautions": [
+                "Use only an approved adult IM site and confirm landmarks with current training; avoid major nerves and vessels.",
+                "Needle length, gauge, volume, insertion technique and aspiration practices are medication- and patient-specific.",
+                "Do not inject into inflamed, infected, bruised, scarred or unsuitable tissue.",
+                "Consider bleeding risk, anticoagulation, muscle mass and product-specific contraindications.",
+                "Never recap used needles; activate safety features and dispose immediately.",
+                "Clarify uncertain route, formulation, dose or site with the prescriber/pharmacist before administration."
+          ],
+          "evidenceSourceIds": [
+                "cdc-safe-injection-practices-2026",
+                "who-medication-without-harm-2024",
+                "nmc-medication-proficiency-2024"
+          ],
+          "videoCandidateIds": [
+                "doctor-education-im-injection-b056"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -3049,6 +3584,52 @@ export const draftProcedures = [
   {
     id: 'B-057',
     title: 'Adult venepuncture for routine blood sampling',
+    workingDraft: {
+          "purpose": "Collect an adult venous blood specimen safely and accurately for the requested laboratory tests while maintaining patient identification, specimen integrity and sharps safety.",
+          "indications": [
+                "A clinician has requested routine venous blood sampling for laboratory investigation.",
+                "A repeat or timed specimen is required under a prescribed diagnostic plan.",
+                "The practitioner is trained and authorized for adult venepuncture and the collection system used."
+          ],
+          "equipment": [
+                "Current laboratory request and approved specimen collection system.",
+                "Appropriate collection needles, holder or syringe system and compatible tubes.",
+                "Tourniquet, skin antiseptic, gauze, dressing and gloves.",
+                "Sharps container and specimen transport bag.",
+                "Patient labels, request form and hand hygiene supplies."
+          ],
+          "steps": [
+                "Verify patient identity using the approved identifiers and match the request form, tests and specimen requirements before preparing equipment.",
+                "Explain the procedure, obtain consent and assess allergies, previous difficulties, fainting history, bleeding risk, vascular access restrictions and limb suitability.",
+                "Select an appropriate vein and site using current training and local policy. Avoid restricted limbs, damaged skin, areas of infection or sites unsuitable for the requested sample.",
+                "Perform hand hygiene and apply gloves. Prepare the collection equipment and tubes required by the laboratory, checking expiry and compatibility.",
+                "Apply the tourniquet using the approved method and select the vein. Clean the site with the specified antiseptic and allow it to dry completely.",
+                "Perform venepuncture using the trained technique and safety-engineered device. Maintain control of the needle and follow the laboratory's current order-of-draw guidance.",
+                "Fill the required tubes according to their device markings and laboratory instructions. Release the tourniquet at the appropriate point and avoid unnecessary prolonged stasis.",
+                "Withdraw the needle, activate the safety feature immediately and apply pressure with gauze until bleeding is controlled. Apply a dressing as needed.",
+                "Dispose of the needle directly into the sharps container without recapping. Label each tube at the patient's side using the required identifiers, date/time and collector details.",
+                "Check the patient for bleeding, dizziness or distress. Place specimens in the approved transport bag, complete documentation and send them to the laboratory under required conditions."
+          ],
+          "safetyPrecautions": [
+                "Confirm patient identity and laboratory requirements before collection; wrong-patient specimens can cause serious harm.",
+                "Use a suitable site and respect vascular access, surgery, injury and infection restrictions.",
+                "Allow antiseptic to dry and follow the current laboratory order-of-draw guidance; do not rely on memory if uncertain.",
+                "Never recap, bend or manually detach a used needle.",
+                "Apply pressure and observe patients with bleeding risk or a history of fainting.",
+                "Label specimens at the bedside and ensure the request form matches the tubes.",
+                "Escalate failed attempts, nerve-like pain, significant bleeding, haematoma or patient deterioration."
+          ],
+          "evidenceSourceIds": [
+                "clsi-pre02-venous-blood-collection-2025",
+                "who-medication-without-harm-2024",
+                "nmc-standards-proficiency-nurses-2024"
+          ],
+          "videoCandidateIds": [
+                "cec-adult-venepuncture-b057"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -3064,6 +3645,50 @@ export const draftProcedures = [
   {
     id: 'B-058',
     title: 'Assessment and documentation of a peripheral IV site',
+    workingDraft: {
+          "purpose": "Inspect and document an established adult peripheral IV cannula site and surrounding limb to identify early complications and determine whether the device remains suitable for use.",
+          "indications": [
+                "At the intervals specified by the current PIVC care plan and local policy.",
+                "Before, during or after infusion or medication administration as required by the vascular-access policy.",
+                "When the patient reports pain, burning, swelling or discomfort or the infusion device alarms."
+          ],
+          "equipment": [
+                "Current IV access plan and local PIVC assessment tool/scale.",
+                "Adequate lighting and access to the insertion site and surrounding limb.",
+                "PPE and hand hygiene supplies.",
+                "Documentation chart/electronic record and escalation pathway."
+          ],
+          "steps": [
+                "Verify patient identity and identify the catheter site, insertion date, device type, ongoing indication and current infusion/medication plan.",
+                "Explain the assessment and ask the patient about pain, tenderness, burning, tightness or other symptoms at the site and along the limb.",
+                "Inspect the dressing and securement for cleanliness, dryness, integrity, visibility and signs of dislodgement or damage.",
+                "Inspect and gently assess the insertion site and surrounding tissue for redness, warmth, swelling, blanching, leakage, discharge, bruising, palpable cord or other abnormality.",
+                "Assess the limb distal to the insertion site for colour, temperature, sensation, movement and perfusion concerns where indicated.",
+                "Apply the facility's approved phlebitis or infiltration assessment tool if used. Document the tool and findings rather than substituting an unapproved scale.",
+                "Check the infusion system and tubing for kinks, leakage, disconnection or pump alarms. Do not flush the cannula as part of this inspection unless separately indicated and authorized.",
+                "If a complication is suspected, stop the infusion when safe and follow the local complication pathway. Notify the responsible clinician and determine whether the device must be removed or replaced under the authorized plan.",
+                "Reassess after any intervention and document site findings, symptoms, tool/score, infusion status, actions and escalation."
+          ],
+          "safetyPrecautions": [
+                "Do not continue using a cannula with suspected infiltration, extravasation, phlebitis, infection, dislodgement or mechanical damage.",
+                "For suspected vesicant extravasation, follow the specific medication and local extravasation protocol immediately; do not flush the line.",
+                "Do not use a single score or appearance alone; combine site findings, patient symptoms and the type of infusate.",
+                "Assessment frequency depends on the infusion, patient acuity and local policy; do not apply one universal interval.",
+                "Keep the insertion site visible and dressing clean, dry and intact.",
+                "Report pain, swelling, leakage, erythema, discharge or systemic infection signs promptly."
+          ],
+          "evidenceSourceIds": [
+                "who-peripheral-intravascular-catheter-guideline-2024",
+                "cdc-intravascular-catheter-infection-prevention",
+                "acsqhc-pivc-clinical-care-standard-2024",
+                "openrn-pivc-assessment-nursing-skills-2023"
+          ],
+          "videoCandidateIds": [
+                "nurse-niezl-vip-assessment-b058"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -3083,6 +3708,50 @@ export const draftProcedures = [
   {
     id: 'B-059',
     title: 'Removal of a peripheral IV cannula',
+    workingDraft: {
+          "purpose": "Remove an established adult peripheral IV cannula when the indication has ended or removal is otherwise authorized, while preventing bleeding, infection and retained-device complications.",
+          "indications": [
+                "The responsible clinician or approved nurse-led pathway has determined that peripheral IV access is no longer required.",
+                "The cannula is no longer suitable for use or a complication requires removal under the local protocol.",
+                "The practitioner is trained and authorized to remove the specific peripheral device."
+          ],
+          "equipment": [
+                "Current removal authorization and IV access documentation.",
+                "PPE and hand hygiene supplies.",
+                "Clean gauze and appropriate dressing.",
+                "Sharps container and waste receptacle.",
+                "Documentation chart."
+          ],
+          "steps": [
+                "Verify patient identity, removal authorization, catheter type/site and reason for removal. Check whether the device has special securement or restrictions.",
+                "Explain the procedure, obtain consent and position the patient comfortably with the site accessible.",
+                "Perform hand hygiene and apply gloves/PPE. Stop the infusion and disconnect the administration set using the local aseptic method.",
+                "Remove the dressing and securement carefully while stabilizing the catheter hub. Avoid pulling or damaging the skin.",
+                "Withdraw the catheter smoothly and steadily along the insertion path. Stop and seek assistance if resistance, pain or unexpected difficulty occurs.",
+                "Apply gentle pressure with clean gauze until bleeding has stopped, considering the patient's bleeding risk and local policy. Apply an appropriate dressing.",
+                "Inspect the removed catheter to ensure it appears intact and no portion is missing. If damage or incomplete removal is suspected, do not probe the site; escalate promptly.",
+                "Dispose of the catheter and sharps safely. Perform hand hygiene and assess the site for bleeding, swelling, pain or other concerns.",
+                "Document removal reason, date/time, site condition, catheter integrity, patient tolerance, dressing and any complication or escalation."
+          ],
+          "safetyPrecautions": [
+                "Remove only when authorized and after checking the ongoing need for IV access.",
+                "Do not pull against resistance or attempt to retrieve a suspected retained fragment by probing the site.",
+                "Apply pressure appropriate to the patient's bleeding risk and local policy; no universal compression time is provided.",
+                "Inspect the catheter for integrity after removal and escalate if it appears damaged or incomplete.",
+                "If the site shows infection, extravasation or other complication, follow the relevant pathway and document findings.",
+                "Dispose of the device safely and maintain hand hygiene."
+          ],
+          "evidenceSourceIds": [
+                "who-peripheral-intravascular-catheter-guideline-2024",
+                "cdc-intravascular-catheter-summary-recommendations",
+                "acsqhc-pivc-clinical-care-standard-2024"
+          ],
+          "videoCandidateIds": [
+                "openrn-piv-removal-b059"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -3098,6 +3767,49 @@ export const draftProcedures = [
   {
     id: 'B-060',
     title: 'Adult basic life support and AED use',
+    workingDraft: {
+          "purpose": "Describe the adult nurse's role in basic life support and AED use, including recognition of suspected cardiac arrest, emergency activation, high-quality CPR within current training, safe AED operation and team communication.",
+          "indications": [
+                "An adult is unresponsive and not breathing normally or cardiac arrest is otherwise suspected.",
+                "The local emergency response or resuscitation pathway has been activated and the nurse has a defined BLS/AED role.",
+                "A supervised adult BLS/AED skills session is being performed using the current adopted guideline."
+          ],
+          "equipment": [
+                "Current locally adopted adult BLS/AED algorithm and emergency activation method.",
+                "AED with compatible pads and manufacturer instructions.",
+                "Resuscitation trolley and barrier/PPE equipment as required by local policy.",
+                "Clock/timer or event documentation system.",
+                "Emergency response team and access to advanced resuscitation support."
+          ],
+          "steps": [
+                "Ensure scene safety and use appropriate PPE. Check the adult's responsiveness and assess breathing using the method taught in the current adopted BLS guideline.",
+                "Activate the local emergency response and call for an AED and resuscitation equipment. Ask a specific person to call for help and bring the AED where possible.",
+                "If cardiac arrest is suspected, begin adult CPR immediately within current training and the locally adopted algorithm. Minimize interruptions and use an appropriate surface and positioning.",
+                "When the AED arrives, switch it on and follow the device's spoken/visual prompts. Expose and prepare the chest as directed by the manufacturer and local protocol.",
+                "Apply the AED pads to the locations shown on the pads/device, ensuring good contact and avoiding placement over clothing or unsuitable surfaces.",
+                "Ensure everyone is clear of the patient when the AED analyzes the rhythm. Follow the AED prompt and confirm no one is touching the patient before any advised shock.",
+                "If a shock is advised, follow the AED instructions and local safety check. Deliver the shock only as directed by the device and immediately resume CPR when prompted.",
+                "If no shock is advised, resume CPR as directed by the AED and current algorithm. Continue until the patient shows signs of life, the resuscitation team takes over, the scene becomes unsafe or the protocol directs otherwise.",
+                "When the resuscitation team arrives, provide a concise handover including recognition, emergency activation, CPR/AED actions and any observed response.",
+                "After the event, support post-resuscitation care/transfer as directed, replace used AED supplies, report equipment faults and participate in debrief/documentation."
+          ],
+          "safetyPrecautions": [
+                "Follow one current locally adopted adult BLS/AED guideline; do not combine different council algorithms.",
+                "Do not delay emergency activation or CPR while searching for non-essential equipment.",
+                "Do not touch the patient during AED rhythm analysis or shock delivery; follow the device prompts and team-clear procedure.",
+                "Use only AED pads and accessories compatible with the exact device and follow manufacturer instructions.",
+                "Do not use this adult guide for paediatric, neonatal or special-circumstance resuscitation; those require separate current training and algorithms.",
+                "BLS/AED competence requires current training and practice; this guide does not confer authorization or replace hands-on assessment."
+          ],
+          "evidenceSourceIds": [
+                "aha-adult-bls-healthcare-2025",
+                "erc-adult-bls-guideline-2025",
+                "rcuk-adult-bls-2025"
+          ],
+          "videoCandidateIds": [],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
