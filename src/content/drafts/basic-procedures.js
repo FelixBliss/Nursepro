@@ -3819,7 +3819,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B060-C01', claim: 'Requires instructor-led or self-directed manikin/AED practice with feedback and formal assessment; excludes ALS and paediatric/neonatal algorithms.', sourceIds: ["aha-adult-bls-healthcare-2025","erc-adult-bls-guideline-2025","rcuk-adult-bls-2025"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B060-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["aha-adult-bls-healthcare-2025","erc-adult-bls-guideline-2025","rcuk-adult-bls-2025"], resolution: 'Jurisdiction/facility must adopt one current guideline edition and AED model; local activation, special circumstances and competency renewal must be explicit.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: [],
+    videoCandidateIds: ['rcuk-adult-bls-cpr-animation-b060'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
 
