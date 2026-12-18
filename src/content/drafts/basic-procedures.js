@@ -2563,7 +2563,7 @@ export const draftProcedures = [
         "Draft remains locked pending orthopaedic specialist review and competency validation."
       ],
       "evidenceSourceIds": [
-        "mater-dei-clinical-nursing-guide",
+        "leveluprn-immobilization-devices-2025",
         "openstax-clinical-nursing-skills-transferring-patients",
         "osha-safe-patient-handling-healthcare"
       ],
