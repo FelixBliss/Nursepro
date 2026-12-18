@@ -824,39 +824,189 @@ export const draftProcedures = [
 
   {
     id: 'B-015',
-    title: 'Adult body weight measurement',
+    title: 'Peripheral IV cannula flushing and patency assessment',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ['Select a suitable scale for mobility and clinical condition.', 'Check equipment status and use the exact scale IFU.', 'Maintain privacy, dignity and safe assistance.', 'Record the result, unit, scale type and limitations.', 'Distinguish measured from estimated weight.'],
+    learningOutcomes: ["Confirm the continuing indication and authorized plan for peripheral IV access.","Assess the site, limb and device before accessing the cannula.","Use the approved aseptic access and flushing method for the exact device.","Recognize resistance, infiltration, extravasation, phlebitis, infection and dislodgement."],
+    workingDraft: {
+          "purpose": "Maintain an established adult peripheral IV cannula safely when flushing or patency assessment is indicated by the care plan, while detecting complications early and avoiding forceful manipulation.",
+          "indications": [
+                "An adult has an established peripheral IV cannula with a documented ongoing indication for access.",
+                "A prescribed infusion or medication requires access assessment before administration, or local policy requires a device-specific maintenance check.",
+                "A trained and authorized practitioner is responsible for routine access and flushing of the exact peripheral device."
+          ],
+          "equipment": [
+                "Current IV access plan, medication/infusion order and exact catheter/connector manufacturer instructions.",
+                "Hand hygiene supplies and task-appropriate PPE.",
+                "Approved antiseptic hub/disinfection product and sterile compatible access device.",
+                "Prescribed or policy-approved compatible flush solution and syringe appropriate to the device.",
+                "Clean tray/work surface and waste receptacle.",
+                "Observation chart and escalation pathway."
+          ],
+          "steps": [
+                "Verify patient identity, continuing indication for IV access, device type/site, current orders and authorization to access or flush the cannula.",
+                "Explain the procedure and assess the patient for pain, tenderness, swelling, redness, leakage, coolness, blanching, palpable cord or other signs of complication before touching the device.",
+                "Inspect the dressing, securement, extension set, connector and visible insertion site. Do not use a cannula with suspected infiltration, extravasation, phlebitis, infection, dislodgement or damage.",
+                "Perform hand hygiene and apply PPE. Prepare the approved flush product and compatible syringe according to the device instructions and local policy; check solution identity, integrity and expiry.",
+                "Disinfect the needleless connector using the approved product and technique, then allow it to dry fully for the contact/drying period specified by local policy and the product instructions.",
+                "Access the connector using aseptic non-touch technique. Maintain a closed system and avoid touching cleaned connection surfaces.",
+                "If flushing is authorized, use the solution, syringe and method specified for the exact device and current policy. Apply only gentle pressure and observe the site and patient throughout.",
+                "Stop immediately if resistance, pain, swelling, leakage, blanching or other abnormal response occurs. Never force a flush or attempt to overcome an obstruction; disconnect safely if indicated and escalate.",
+                "After a successful authorized flush, secure the connector/cap and extension system according to the exact device instructions. Reassess the site and patient and confirm the line remains secured.",
+                "Document site findings, patency assessment, solution and device details required by policy, patient response, intervention and any escalation. Reassess ongoing need for the cannula."
+          ],
+          "safetyPrecautions": [
+                "Do not flush a cannula with suspected infiltration, extravasation, phlebitis, infection, dislodgement or mechanical damage.",
+                "Never force fluid against resistance; this may cause catheter damage, infiltration or tissue injury.",
+                "Flush solution, volume, syringe size, frequency and technique are device- and policy-specific. Do not copy a numeric value from a video or another institution.",
+                "Maintain aseptic non-touch technique and allow the connector disinfectant to dry as directed.",
+                "Do not access a line when the medication/infusion order, compatibility or practitioner authorization is unclear.",
+                "Escalate pain, swelling, leakage, resistance, erythema, discharge or systemic signs of infection promptly."
+          ],
+          "evidenceSourceIds": [
+                "who-peripheral-intravascular-catheter-guideline-2024",
+                "acsqhc-pivc-clinical-care-standard-2024",
+                "cdc-intravascular-catheter-infection-prevention"
+          ],
+          "videoCandidateIds": [
+                "b015-pivc-flushing-video"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     evidenceClaims: [
-      { id: 'B015-C01', claim: 'Weight measurement requires a suitable maintained scale and a reproducible method appropriate to mobility and clinical condition.', sourceIds: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment', 'ncbi-anthropometric-measurement-clinical-reference'], status: 'evidence_mapped_local_review_required' },
-      { id: 'B015-C02', claim: 'Standing, wheelchair, hoist and bed-scale measurements require device-specific methods and documentation; measured and estimated values must be distinguished.', sourceIds: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment'], status: 'evidence_mapped_local_review_required' }
+          {
+                "id": "B015-C01",
+                "claim": "Peripheral IV catheter maintenance requires ongoing assessment of the site, device integrity, indication and patient symptoms before access or flushing.",
+                "sourceIds": [
+                      "who-peripheral-intravascular-catheter-guideline-2024",
+                      "acsqhc-pivc-clinical-care-standard-2024",
+                      "cdc-intravascular-catheter-infection-prevention"
+                ],
+                "status": "evidence_mapped_local_review_required"
+          },
+          {
+                "id": "B015-C02",
+                "claim": "Flushing solution, volume, syringe, frequency and technique depend on the device, prescribed plan and local policy; resistance must never be overcome by force.",
+                "sourceIds": [
+                      "who-peripheral-intravascular-catheter-guideline-2024",
+                      "acsqhc-pivc-clinical-care-standard-2024"
+                ],
+                "status": "evidence_mapped_local_review_required"
+          }
     ],
-    unresolvedConflicts: [{ id: 'B015-CONFLICT-01', topic: 'Scale type, calibration, frequency and documentation', sources: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment'], resolution: 'Use the exact facility equipment/maintenance policy and clinical indication; no universal weighing frequency or clothing/linen adjustment rule.', blocksPublication: true }],
-    proposedSections: ['Measurement purpose and patient safety', 'Scale selection', 'Equipment checks', 'Direct weight measurement by scale type', 'Estimated versus measured values', 'Documentation and common errors'],
-    videoCandidateIds: [],
-    releaseRequirements: ['Facility scale inventory/IFUs and calibration policy verified', 'Mobility/hoist/bed scale workflow mapped', 'Adult nursing/clinical nutrition reviewer recorded', 'Practical demonstration produced or rights-cleared', 'Competency checklist approved', 'Governed facility profile active']
+    unresolvedConflicts: [
+          {
+                "id": "B015-CONFLICT-01",
+                "topic": "Flush solution, volume, syringe, technique and frequency",
+                "sources": [
+                      "who-peripheral-intravascular-catheter-guideline-2024",
+                      "acsqhc-pivc-clinical-care-standard-2024"
+                ],
+                "resolution": "Follow the exact catheter/connector IFU, prescribed plan and current facility policy. No universal flush volume, syringe size or interval is published in this guide.",
+                "blocksPublication": true
+          }
+    ],
+    proposedSections: ["Indication and authorization","Pre-access site and patient assessment","Aseptic hub access","Device-specific flushing and patency assessment","Stop criteria and escalation"],
+    videoCandidateIds: ["b015-pivc-flushing-video"],
+    releaseRequirements: ['Use current local vascular-access policy and exact device IFU', 'Confirm role authorization and competency', 'Confirm practical video applicability and accessibility'],
+    excludedContent: ['Central venous catheter care', 'Insertion of a new peripheral IV cannula', 'Treatment of established IV complications']
   },
   {
     id: 'B-016',
-    title: 'Adult height measurement',
+    title: 'Peripheral IV cannula dressing change and securement care',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
     review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
     availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
-    learningOutcomes: ['Select direct measurement appropriate to mobility and condition.', 'Use a maintained/calibrated stadiometer or approved alternative.', 'Record measured versus estimated height and method.', 'Recognize when direct measurement is unsafe or impracticable.'],
+    learningOutcomes: ["Identify when a peripheral IV dressing requires replacement under local policy.","Prepare the correct dressing and securement materials for the exact device.","Maintain aseptic technique while protecting the insertion site and catheter.","Recognize infection, infiltration, dislodgement and skin injury."],
+    workingDraft: {
+          "purpose": "Maintain a clean, dry, intact and secure dressing over an established adult peripheral IV cannula while preserving site visibility and reducing infection, dislodgement and skin injury.",
+          "indications": [
+                "The existing dressing is loose, wet, visibly soiled, damaged or no longer maintaining catheter securement.",
+                "A dressing change is required by the current device instructions or facility vascular-access policy.",
+                "A clinician has assessed the site and determined that dressing replacement is appropriate and within the practitioner's competency."
+          ],
+          "equipment": [
+                "Current IV access plan and exact catheter/dressing/securement instructions.",
+                "Hand hygiene supplies and task-appropriate PPE.",
+                "Clean gloves for removal and sterile gloves or approved ANTT supplies for the new dressing, according to local policy.",
+                "Approved skin antiseptic and compatible transparent semipermeable or other prescribed dressing.",
+                "Compatible stabilization/securement device and label where required.",
+                "Waste receptacle and documentation chart."
+          ],
+          "steps": [
+                "Verify patient identity, indication for dressing change, catheter type/site and local policy. Explain the procedure and obtain consent.",
+                "Assess the patient and limb for pain, swelling, redness, leakage, discharge, coolness, blanching, tenderness or other signs of complication before changing the dressing.",
+                "Perform hand hygiene, prepare a clean work area and gather all equipment. Check dressing and antiseptic compatibility with the device and patient's skin.",
+                "Apply clean gloves and gently remove the old dressing while stabilizing the catheter hub. Avoid pulling or dislodging the cannula; remove securement components only when the approved plan requires it.",
+                "Inspect the insertion site, catheter position/visible marking, surrounding skin and securement. If infection, infiltration, extravasation, phlebitis, dislodgement or damage is suspected, stop routine dressing replacement and follow the complication pathway.",
+                "Remove gloves and perform hand hygiene. Establish the aseptic field and apply sterile gloves or the local approved ANTT method before handling the prepared site and key parts.",
+                "Cleanse the site using the approved antiseptic and technique for the exact product and policy. Allow the site to dry completely as directed; do not blot or fan the area.",
+                "Apply the compatible dressing without obscuring the insertion site. Secure the catheter using the approved stabilization method without excessive tension or pressure.",
+                "Label the dressing with the information required by local policy. Ensure the extension tubing and connector are supported and the limb can move without pulling on the catheter.",
+                "Reassess comfort, site visibility and securement. Dispose of waste, remove PPE and perform hand hygiene. Document the reason for change, site findings, dressing/product used, patient tolerance and escalation."
+          ],
+          "safetyPrecautions": [
+                "Do not routinely change an intact, clean and dry dressing earlier than required by the local policy or manufacturer instructions.",
+                "Maintain catheter stability during removal and replacement; accidental dislodgement can cause harm and require replacement.",
+                "Use aseptic non-touch technique and allow antiseptic to dry completely as directed.",
+                "Do not cover a site with suspected infection, infiltration, extravasation or phlebitis and continue using the line; stop and escalate according to policy.",
+                "Use products compatible with the catheter, dressing and patient's skin; avoid excessive tension or circumferential constriction.",
+                "Do not apply a dressing that prevents site visibility unless the device and local policy specifically require an alternative."
+          ],
+          "evidenceSourceIds": [
+                "who-peripheral-intravascular-catheter-guideline-2024",
+                "acsqhc-pivc-clinical-care-standard-2024",
+                "cdc-intravascular-catheter-infection-prevention"
+          ],
+          "videoCandidateIds": [
+                "b016-pivc-dressing-change-video"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     evidenceClaims: [
-      { id: 'B016-C01', claim: 'Standing height is measured with a suitable stadiometer when the patient can safely stand; alternative methods are distinct and must be documented.', sourceIds: ['openstax-adult-anthropometric-measurements', 'torontomu-adult-weight-height-assessment', 'ncbi-anthropometric-measurement-clinical-reference'], status: 'evidence_mapped_local_review_required' },
-      { id: 'B016-C02', claim: 'Estimated height methods and formulas require population/context validation and must not be represented as direct measurement.', sourceIds: ['openstax-adult-anthropometric-measurements', 'ncbi-anthropometric-measurement-clinical-reference'], status: 'evidence_mapped_local_review_required' }
+          {
+                "id": "B016-C01",
+                "claim": "Peripheral IV dressings should remain clean, dry, intact and visible; replacement is indicated by local policy and when the dressing is loose, wet, soiled or compromised.",
+                "sourceIds": [
+                      "who-peripheral-intravascular-catheter-guideline-2024",
+                      "acsqhc-pivc-clinical-care-standard-2024",
+                      "cdc-intravascular-catheter-infection-prevention"
+                ],
+                "status": "evidence_mapped_local_review_required"
+          },
+          {
+                "id": "B016-C02",
+                "claim": "Dressing change and securement must use an aseptic technique and products compatible with the catheter and skin; the insertion site should remain observable.",
+                "sourceIds": [
+                      "who-peripheral-intravascular-catheter-guideline-2024",
+                      "acsqhc-pivc-clinical-care-standard-2024"
+                ],
+                "status": "evidence_mapped_local_review_required"
+          }
     ],
-    unresolvedConflicts: [{ id: 'B016-CONFLICT-01', topic: 'Approved estimated-height method and formula', sources: ['openstax-adult-anthropometric-measurements', 'ncbi-anthropometric-measurement-clinical-reference'], resolution: 'Use only locally validated methods and formulas with clear estimated-height documentation; do not publish universal estimation equations.', blocksPublication: true }],
-    proposedSections: ['Direct height measurement', 'Stadiometer and equipment checks', 'Alternative methods for patients unable to stand', 'Estimated versus measured documentation', 'Common errors and competency checklist'],
-    videoCandidateIds: [],
-    releaseRequirements: ['Facility stadiometer/alternative method policy verified', 'Exact equipment IFUs reviewed', 'Clinical nutrition/anthropometry reviewer recorded', 'Practical demonstrations produced or rights-cleared', 'Competency checklist approved', 'Governed facility profile active']
+    unresolvedConflicts: [
+          {
+                "id": "B016-CONFLICT-01",
+                "topic": "Dressing product, replacement interval, antiseptic and securement method",
+                "sources": [
+                      "who-peripheral-intravascular-catheter-guideline-2024",
+                      "acsqhc-pivc-clinical-care-standard-2024"
+                ],
+                "resolution": "Use the exact catheter and dressing IFU plus the facility vascular-access policy. No universal dressing replacement interval or antiseptic product is specified.",
+                "blocksPublication": true
+          }
+    ],
+    proposedSections: ["Indication for dressing change","Equipment and preparation","Aseptic dressing removal and site inspection","Skin antisepsis and drying","New dressing and securement","Documentation and escalation"],
+    videoCandidateIds: ["b016-pivc-dressing-change-video"],
+    releaseRequirements: ['Use current local vascular-access policy and exact device IFU', 'Confirm role authorization and competency', 'Confirm practical video applicability and accessibility'],
+    excludedContent: ['Central venous catheter care', 'Insertion of a new peripheral IV cannula', 'Treatment of established IV complications']
   },
   {
     id: 'B-017',
