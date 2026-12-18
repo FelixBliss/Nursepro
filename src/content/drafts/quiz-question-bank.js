@@ -166,7 +166,7 @@ const generalDistractors = [
 
 function distractorsFor(procedure, index) {
   const set = distractorSets.find(item => item.match.test(procedure.title))?.items || generalDistractors;
-  const offset = (index + Number((procedure.id.match(/\\d+/) || ['0'])[0])) % set.length;
+  const offset = (index + Number((procedure.id.match(/\d+/) || ['0'])[0])) % set.length;
   return Array.from({ length: 3 }, (_, i) => set[(offset + i) % set.length]);
 }
 
@@ -178,7 +178,7 @@ function makeQuestion(procedure, claim, index, trackIndex) {
     ? 'Adapted from the procedure-specific online evidence sources listed below; not reproduced verbatim.'
     : 'Adapted from the corresponding Open RN nursing skills reference; the topic-specific evidence link should be checked during owner review.';
   const distractors = distractorsFor(procedure, index);
-  const correctIndex = (index + Number((procedure.id.match(/\\d+/) || ['0'])[0])) % 4;
+  const correctIndex = (index + Number((procedure.id.match(/\d+/) || ['0'])[0])) % 4;
   const optionItems = [
     {
       text: claim.claim,
