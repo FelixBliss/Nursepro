@@ -35,7 +35,7 @@ test('every question is source-attributed, mapped and locked as a draft', () => 
     assert.ok(question.procedureId);
     assert.ok(question.sources.length > 0);
     assert.ok(question.sources.every(source => source.id && source.title && source.organization && /^https:\/\//.test(source.url)));
-    assert.equal(question.review.status, 'draft');
+    assert.equal(question.review.status, 'owner_review');
     assert.equal(question.sourceProvenance.originalQuestionCopied, false);
     assert.equal(question.options.length, 4);
     assert.equal(question.options.filter(option => option.id === question.correctOptionId).length, 1);
@@ -43,9 +43,10 @@ test('every question is source-attributed, mapped and locked as a draft', () => 
   }
 });
 
-test('question bank is not learner-visible or publishable by default', () => {
-  assert.equal(quizBankGovernance.status, 'draft_only');
-  assert.equal(quizBankGovernance.learnerVisible, false);
-  assert.equal(quizBankGovernance.publicationLocked, true);
-  assert.equal(quizBankGovernance.clinicalApprovalRequired, true);
+test('question bank is available for owner-led review without claiming clinical approval', () => {
+  assert.equal(quizBankGovernance.status, 'owner_review');
+  assert.equal(quizBankGovernance.learnerVisible, true);
+  assert.equal(quizBankGovernance.publicationLocked, false);
+  assert.equal(quizBankGovernance.clinicalApprovalRequired, false);
+  assert.ok(quizBankGovernance.note.includes('educational material'));
 });
