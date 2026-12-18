@@ -1425,6 +1425,7 @@ test('A-023 adult tracheostomy tube change draft is specialist-governed and rema
 });
 
 
+// The new catalogue additions are validated independently from learner-facing content.
 test('B-061 through B-066 new ward nursing drafts are complete, evidence-linked, video-mapped and locked', () => {
   const sources = new Set(sourceRegistry.map(item => item.id));
   const videos = new Map(videoResourceCandidates.map(item => [item.id, item]));
