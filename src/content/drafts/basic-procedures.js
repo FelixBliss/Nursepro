@@ -751,6 +751,50 @@ export const draftProcedures = [
   {
     id: 'B-011',
     title: 'Manual adult blood pressure measurement',
+    workingDraft: {
+          "purpose": "Obtain a reliable adult blood pressure using an appropriate manual cuff and auscultatory technique, and document the result with the measurement context.",
+          "indications": [
+                "As part of routine observations or a prescribed cardiovascular assessment.",
+                "When the patient reports symptoms or has a clinical change that warrants blood pressure measurement.",
+                "When confirming an unexpected automated reading or monitoring response to an intervention, as directed by local policy."
+          ],
+          "equipment": [
+                "Validated and maintained manual sphygmomanometer with an appropriate cuff size.",
+                "Stethoscope with functioning earpieces and diaphragm/bell.",
+                "Chair or bed that allows supported positioning and arm placement.",
+                "Observation chart or electronic record."
+          ],
+          "steps": [
+                "Verify patient identity, explain the measurement and ask about factors that may affect the selected arm or reading, including vascular access, injury, surgery or discomfort.",
+                "Allow the patient to rest and position them according to local measurement policy. Support the back and arm, keep the arm at the required reference level and avoid talking during measurement.",
+                "Select a cuff with a bladder size appropriate to the arm circumference and the device instructions. Do not use a cuff that is too small or too large.",
+                "Expose the upper arm without constricting clothing. Wrap the cuff snugly with its artery marker positioned as indicated by the manufacturer.",
+                "Palpate the brachial artery and estimate the systolic level using the locally taught method when required, especially if an auscultatory gap is possible.",
+                "Position the stethoscope over the brachial artery without placing it beneath the cuff. Inflate and deflate the cuff using the manual technique taught by the facility and device instructions.",
+                "Identify the systolic and diastolic points from the Korotkoff sounds according to the approved technique. If sounds are unclear or the result is implausible, reassess positioning, cuff size and technique before repeating.",
+                "Remove the cuff and ensure the patient is comfortable. Compare the result with symptoms, previous readings and the wider clinical picture.",
+                "Document the values, arm/site, patient position, cuff/device context and any relevant difficulty. Escalate abnormal or symptomatic findings according to the local observation pathway."
+          ],
+          "safetyPrecautions": [
+                "Use the correct cuff size and a validated device; incorrect cuff selection can produce misleading readings.",
+                "Avoid measuring on a limb where local policy or patient-specific factors prohibit it, such as an active vascular access site or relevant surgical/vascular restriction.",
+                "Do not place the cuff over clothing or allow clothing to constrict the arm.",
+                "Positioning, rest, talking, movement and pain can affect the reading; document relevant context.",
+                "Do not delay urgent assessment when the patient is symptomatic or deteriorating.",
+                "Use local escalation thresholds and clinical context; no universal treatment threshold is supplied."
+          ],
+          "evidenceSourceIds": [
+                "nice-adult-acute-observations-cg50",
+                "openstax-vital-signs-2023",
+                "bihs-auscultatory-bp-measurement-tutorials"
+          ],
+          "videoCandidateIds": [
+                "bihs-manual-bp-tutorials-b011",
+                "nottingham-manual-bp-video-b011"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -769,6 +813,49 @@ export const draftProcedures = [
   {
     id: 'B-012',
     title: 'Non-invasive oxygen saturation measurement',
+    workingDraft: {
+          "purpose": "Measure and interpret adult peripheral oxygen saturation using a pulse oximeter while checking signal reliability and correlating the result with the patient's clinical condition.",
+          "indications": [
+                "When oxygenation monitoring is prescribed or included in the observation plan.",
+                "When a patient reports breathlessness or develops respiratory/circulatory symptoms.",
+                "When monitoring response to oxygen therapy or another intervention, using the prescribed target and local pathway."
+          ],
+          "equipment": [
+                "Approved pulse oximeter and compatible sensor appropriate to the patient and measurement site.",
+                "Compatible probe cover or disposable sensor if required by the device.",
+                "Hand hygiene supplies and observation chart.",
+                "Additional monitoring or clinical assessment equipment as indicated by the patient's condition."
+          ],
+          "steps": [
+                "Verify patient identity, explain the measurement and check the prescribed oxygen target or monitoring plan where applicable.",
+                "Select a sensor and site suitable for the patient and exact device. Check for injury, poor perfusion, movement, nail products or other factors that may interfere with the reading.",
+                "Apply the sensor as directed by the manufacturer, ensuring correct alignment and fit without excessive pressure.",
+                "Allow the device to obtain a stable signal. Check the pulse indicator/waveform and compare the displayed pulse rate with the patient's observed pulse when appropriate.",
+                "If the signal is poor or the result is inconsistent with the patient, reposition the sensor, address movement or cold/perfusion issues and try an alternative approved site/device if appropriate.",
+                "Assess the patient's respiratory effort, work of breathing, colour, consciousness and symptoms. Do not rely on SpO2 alone to assess ventilation or clinical stability.",
+                "Record the saturation, oxygen delivery device/flow or prescribed setting, measurement site and any signal limitations according to local policy.",
+                "Escalate a result outside the patient's prescribed target, an unexpected trend, poor signal with clinical concern or any respiratory deterioration using the local pathway."
+          ],
+          "safetyPrecautions": [
+                "Pulse oximetry is an estimate and can be affected by poor perfusion, movement, sensor fit, nail products, skin temperature, ambient light and device limitations.",
+                "Some dyshemoglobins and other clinical factors can make readings misleading; correlate with clinical assessment and obtain further testing when indicated by the responsible clinician.",
+                "Do not change oxygen delivery or prescribed targets independently unless authorized by the patient's plan and local policy.",
+                "A normal SpO2 does not exclude hypoventilation, respiratory fatigue or clinical deterioration.",
+                "Use the correct sensor for the device and patient; avoid pressure injury from prolonged or tight placement.",
+                "Follow the prescribed target range and escalation policy; do not apply one universal target to every patient."
+          ],
+          "evidenceSourceIds": [
+                "fda-pulse-oximeter-basics",
+                "fda-pulse-oximeter-draft-guidance-2025",
+                "rch-oxygen-delivery",
+                "bts-adult-oxygen-guideline"
+          ],
+          "videoCandidateIds": [
+                "who-pulse-oximeter-setup-b012"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -787,6 +874,48 @@ export const draftProcedures = [
   {
     id: 'B-013',
     title: 'Adult pain assessment using an approved scale',
+    workingDraft: {
+          "purpose": "Assess and document an adult patient's pain using self-report whenever possible, an appropriate validated scale and a structured description of impact and response to treatment.",
+          "indications": [
+                "When a patient reports pain or discomfort.",
+                "As part of routine assessment and reassessment after an intervention or analgesic administration.",
+                "When a clinical condition, procedure or change in function may be associated with pain."
+          ],
+          "equipment": [
+                "Validated pain assessment scale appropriate to the patient's language, communication and cognitive status.",
+                "Interpreter or communication aids where needed.",
+                "Observation chart/electronic record and current pain-management plan.",
+                "Privacy and a comfortable environment for discussion."
+          ],
+          "steps": [
+                "Introduce the assessment, verify patient identity and ask the patient whether they are experiencing pain. Use self-report whenever the patient can communicate reliably.",
+                "Select a validated scale appropriate to the patient's language, age, cognition and communication needs. Explain how to use the scale and check understanding.",
+                "Ask the patient to describe the pain in their own words, including site, onset, character, radiation, associated symptoms and what makes it better or worse.",
+                "Assess severity using the selected scale and ask how the pain affects movement, breathing, sleep, mood or other relevant function.",
+                "Review relevant history, allergies, previous analgesia, current orders and patient preferences within the scope of the nursing assessment.",
+                "If self-report is not possible, use an approved behavioural/observational tool appropriate to the clinical context and document why it was selected. Do not treat a proxy score as equivalent to self-report.",
+                "Communicate the findings and any red flags or severe/uncontrolled pain to the responsible clinician using the local escalation pathway.",
+                "After an intervention, reassess pain and function at the time required by the treatment plan and local policy. Document the scale, result, intervention, response and adverse effects."
+          ],
+          "safetyPrecautions": [
+                "Self-report is the preferred source when the patient can communicate; do not dismiss pain because behaviour or vital signs appear normal.",
+                "Use a validated tool suitable for the patient and document the tool used; do not compare scores from different scales as if they were identical.",
+                "New severe pain, chest pain, acute abdominal pain, pain with neurological change or other red flags require prompt clinical assessment.",
+                "Do not administer or alter analgesia outside the current prescription and medication authorization.",
+                "Consider language, culture, cognition, communication disability and prior experiences when interpreting pain reports.",
+                "Reassess after interventions and escalate inadequate relief or adverse effects."
+          ],
+          "evidenceSourceIds": [
+                "nmc-adult-pain-assessment-marking-criteria",
+                "iasp-pain-assessment-measurements",
+                "eusem-acute-pain-guideline-2025"
+          ],
+          "videoCandidateIds": [
+                "thatnursingprof-pain-assessment-b013"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -805,6 +934,48 @@ export const draftProcedures = [
   {
     id: 'B-014',
     title: 'Adult level-of-consciousness assessment using an approved tool',
+    workingDraft: {
+          "purpose": "Assess and document an adult's level of consciousness using the Glasgow Coma Scale (GCS) or another tool specified by the clinical plan, recording component findings and changes over time.",
+          "indications": [
+                "When altered consciousness, head injury, neurological change or reduced responsiveness is suspected.",
+                "As part of a prescribed neurological observation plan.",
+                "When monitoring response to treatment or identifying deterioration in an adult patient."
+          ],
+          "equipment": [
+                "Current neurological observation plan and approved GCS chart/reference.",
+                "Adequate lighting and access to the patient.",
+                "Communication aids, interpreter or hearing/vision aids where relevant.",
+                "Observation chart/electronic record and escalation pathway."
+          ],
+          "steps": [
+                "Verify patient identity where possible, explain the assessment and review baseline neurological status, communication ability, language, sensory impairment, sedation and other factors that may affect the response.",
+                "Observe spontaneous eye opening and response to voice before applying a stimulus. Use the least intrusive appropriate stimulus first.",
+                "Assess the eye response using the approved GCS method and record the component result, including if it cannot be assessed and why.",
+                "Assess verbal response using the approved method, taking account of language, hearing, speech impairment, intubation, tracheostomy or other barriers. Record 'not testable' or the locally approved notation when appropriate rather than inventing a score.",
+                "Assess motor response using the standardized GCS method and appropriate command or stimulus. Use the least harmful stimulus and follow the official assessment method.",
+                "Record eye, verbal and motor components separately, the total score where appropriate, the stimulus used and any factors that limit interpretation.",
+                "Compare findings with the patient's baseline and previous observations. A change in any component may be clinically important even if the total score changes little.",
+                "Escalate a new reduction in consciousness, new focal deficit, seizure, unequal pupils or other neurological deterioration immediately according to the emergency pathway.",
+                "Document time, component findings, total if used, limitations, trend, associated observations and escalation."
+          ],
+          "safetyPrecautions": [
+                "Use the official standardized GCS method and record components separately; do not rely on the total score alone.",
+                "Do not apply painful stimuli that are not part of the approved assessment method or continue stimulation unnecessarily.",
+                "Sedation, paralysis, intoxication, language barriers, hearing loss, facial injury, intubation and pre-existing disability can affect testability; document these factors.",
+                "Do not interpret an untestable component as a normal response or assign an assumed value.",
+                "Any acute deterioration requires prompt escalation; do not wait for a repeat score if the patient is unstable.",
+                "Use the tool and escalation pathway specified by the current local neurological observation policy."
+          ],
+          "evidenceSourceIds": [
+                "glasgow-coma-scale-official-assessment-video",
+                "nice-adult-acute-observations-cg50"
+          ],
+          "videoCandidateIds": [
+                "glasgow-coma-scale-assessment-b014"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1011,6 +1182,56 @@ export const draftProcedures = [
   {
     id: 'B-017',
     title: 'Capillary blood glucose measurement',
+    workingDraft: {
+          "purpose": "Obtain an adult capillary blood glucose measurement using an approved point-of-care testing system, maintaining patient identification, infection prevention, device quality control and appropriate result escalation.",
+          "indications": [
+                "When a capillary glucose test is prescribed or included in the patient's monitoring plan.",
+                "When symptoms or clinical conditions suggest hypo- or hyperglycaemia and local policy authorizes point-of-care testing.",
+                "When monitoring response to treatment according to the current diabetes or acute-care plan."
+          ],
+          "equipment": [
+                "Approved professional point-of-care glucose meter with current quality-control status.",
+                "Compatible in-date test strips and manufacturer-approved control solutions where required.",
+                "Single-use safety lancet and appropriate sharps container.",
+                "Gloves, hand hygiene supplies, gauze and approved skin antiseptic if required by local policy.",
+                "Patient identification and point-of-care documentation system."
+          ],
+          "steps": [
+                "Verify patient identity, test request/indication, timing and any patient-specific instructions. Check whether the meter is assigned to the correct clinical area and quality-control status is current.",
+                "Check the meter, strip type, expiry, storage conditions, coding/calibration requirements and manufacturer's instructions before testing.",
+                "Perform hand hygiene and apply gloves. Select an appropriate fingertip site and inspect for injury, poor perfusion, contamination or other reasons to choose an alternative approved site.",
+                "Prepare the meter and strip according to the exact device instructions. Clean the site using the approved method and allow it to dry completely if antiseptic is used.",
+                "Use a single-use safety lancet on the side of the fingertip as taught by the local protocol. Avoid excessive squeezing or milking that may dilute or contaminate the sample.",
+                "Apply the blood sample to the strip exactly as directed by the meter instructions. Wait for the result and check for error messages or inadequate sample indicators.",
+                "Dispose of the lancet immediately into the sharps container. Apply gauze and ensure bleeding has stopped; remove gloves and perform hand hygiene.",
+                "Record the result, time, meter identification if required, symptoms and relevant treatment context. Compare the result with the patient's prescribed plan and local escalation pathway.",
+                "If the result is unexpected, inconsistent with symptoms or outside the meter's reportable range, follow the local confirmation pathway and notify the responsible clinician promptly. Do not delay treatment of a clinically unstable patient while repeating routine testing."
+          ],
+          "safetyPrecautions": [
+                "Use a professional meter and quality-control process approved for the clinical setting; personal/home meters may not be suitable for hospital point-of-care testing.",
+                "Do not share fingerstick devices or reuse lancets. Use single-use safety-engineered lancets and clean the meter between patients as directed.",
+                "Poor perfusion, shock, dehydration, haematocrit variation, contamination and device/strip limitations can affect accuracy; confirm results through the approved laboratory pathway when indicated.",
+                "Do not squeeze the finger excessively or apply blood to a strip in a way that conflicts with the device instructions.",
+                "Follow local thresholds and the patient's treatment plan; do not invent universal treatment doses or thresholds.",
+                "Report device errors, quality-control failures and results inconsistent with the patient's condition."
+          ],
+          "evidenceSourceIds": [
+                "aacc-ada-laboratory-analysis-diabetes-2023",
+                "ndss-capillary-blood-glucose-health-professionals-2025",
+                "canada-point-of-care-testing-quality-assurance",
+                "clsi-poct12-professional-blood-glucose-2013",
+                "jbds-dtn-inpatient-diabetes-technology-2025",
+                "ada-diabetes-care-hospital-standards-2025",
+                "clsi-gp42-capillary-blood-specimens",
+                "fda-prescription-poc-glucose-guidance-2020"
+          ],
+          "videoCandidateIds": [
+                "leveluprn-capillary-glucose-b017",
+                "registerednurserern-capillary-glucose-b017"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1030,6 +1251,46 @@ export const draftProcedures = [
   {
     id: 'B-018',
     title: 'Peripheral perfusion and capillary refill assessment',
+    workingDraft: {
+          "purpose": "Assess peripheral perfusion and capillary refill as one part of a broader circulatory assessment, recognizing factors that affect the finding and escalating signs of impaired perfusion.",
+          "indications": [
+                "When assessing circulation after injury, illness, surgery or a clinical change.",
+                "When evaluating a limb with pain, swelling, temperature or colour change, or suspected vascular compromise.",
+                "As part of a broader peripheral vascular or neurological observation plan."
+          ],
+          "equipment": [
+                "Adequate lighting and a comfortable environment.",
+                "Clock/timer if required by the local assessment method.",
+                "Observation chart and hand hygiene supplies."
+          ],
+          "steps": [
+                "Verify patient identity, explain the assessment and compare with the patient's baseline and the unaffected limb where appropriate.",
+                "Inspect the hand, fingers or selected site for colour, temperature, swelling, injury, nail products or other factors that may affect assessment.",
+                "Choose the site and method specified by local policy. Apply gentle pressure to the nail bed or approved skin site until blanching occurs, then release.",
+                "Observe return of colour using the locally taught method. Consider ambient temperature, patient temperature, site selection and lighting when interpreting the finding.",
+                "Assess other perfusion indicators, including skin colour/temperature, peripheral pulses, sensation, movement, pain and overall haemodynamic status as clinically indicated.",
+                "Compare findings between limbs and with previous observations. Document the site and any limitations rather than recording a single isolated number without context.",
+                "Escalate delayed or absent refill, new pallor/cyanosis, coolness, severe pain, sensory/motor change or other evidence of impaired perfusion promptly."
+          ],
+          "safetyPrecautions": [
+                "Capillary refill is affected by temperature, age, site, lighting and technique; it is not a standalone test of circulation.",
+                "Do not use a single universal time threshold without reference to the current local assessment policy and clinical context.",
+                "Assess pulses, skin temperature, colour, pain, sensation and movement when vascular compromise is suspected.",
+                "Do not delay urgent escalation for a limb with acute ischaemic signs or rapidly worsening perfusion.",
+                "Document factors that limit reliability, including cold extremities, nail products or injury."
+          ],
+          "evidenceSourceIds": [
+                "openstax-peripheral-edema-assessment",
+                "torontomu-capillary-refill-oer-video",
+                "openstax-vital-signs-2023"
+          ],
+          "videoCandidateIds": [
+                "registerednurserern-capillary-refill-b018",
+                "torontomu-capillary-refill-b018"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1048,6 +1309,48 @@ export const draftProcedures = [
   {
     id: 'B-019',
     title: 'Adult peripheral oedema assessment',
+    workingDraft: {
+          "purpose": "Assess and document adult peripheral oedema by describing its location, distribution, symmetry, character and associated findings, and escalating new or worsening changes.",
+          "indications": [
+                "When swelling is reported or observed in a limb or dependent area.",
+                "As part of cardiovascular, renal, vascular or postoperative monitoring when oedema assessment is included in the plan.",
+                "When monitoring response to an intervention or change in fluid status."
+          ],
+          "equipment": [
+                "Adequate lighting and privacy.",
+                "Approved local oedema assessment/grading tool if used by the facility.",
+                "Measuring tape only if a prescribed or locally approved measurement method is required.",
+                "Observation chart and hand hygiene supplies."
+          ],
+          "steps": [
+                "Verify patient identity, explain the assessment and ask about onset, progression, pain, breathlessness, recent injury, mobility and other associated symptoms.",
+                "Inspect both limbs or relevant body areas for symmetry, distribution, skin colour, temperature, wounds, tightness or skin changes.",
+                "Palpate the affected area gently and assess whether swelling is pitting or non-pitting using the local method. Avoid causing pain or injury.",
+                "If a grading scale is used, apply the specific scale adopted by the facility and document which scale was used; do not assume different grading systems are interchangeable.",
+                "Assess relevant associated findings such as peripheral pulses, capillary refill, skin temperature, pain, mobility and respiratory symptoms as indicated by the clinical context.",
+                "Review trends and compare with previous findings, weight/fluid-balance records or other relevant observations where available and within role.",
+                "Escalate sudden unilateral swelling, pain, redness, warmth, acute breathlessness, chest pain, rapid progression or signs of impaired perfusion promptly.",
+                "Document location, laterality, distribution, pitting/non-pitting, scale used, associated findings, patient symptoms and escalation."
+          ],
+          "safetyPrecautions": [
+                "Oedema is a clinical finding, not a diagnosis; do not infer a cause from appearance alone.",
+                "Use one locally approved grading method consistently and identify the scale in documentation.",
+                "Sudden unilateral swelling, pain or warmth may indicate an urgent vascular problem and requires prompt assessment.",
+                "Bilateral oedema with breathlessness or other acute symptoms requires urgent clinical review.",
+                "Avoid excessive pressure over painful, fragile or injured tissue.",
+                "Do not use measurements or grading values as a substitute for full patient assessment."
+          ],
+          "evidenceSourceIds": [
+                "aafp-peripheral-edema-evaluation-2022",
+                "openstax-peripheral-edema-assessment"
+          ],
+          "videoCandidateIds": [
+                "medbridge-peripheral-edema-b019",
+                "geekymedics-peripheral-edema-b019"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1068,6 +1371,51 @@ export const draftProcedures = [
   {
     id: 'B-020',
     title: 'Recording oral and enteral fluid intake',
+    workingDraft: {
+          "purpose": "Measure and accurately record oral and enteral fluid intake as part of the adult fluid-balance record, distinguishing actual intake from estimated or unmeasured amounts.",
+          "indications": [
+                "When fluid intake/output monitoring is prescribed or required by the patient's care plan.",
+                "When monitoring patients with fluid-balance concerns, renal/cardiac conditions, dehydration risk or enteral feeding.",
+                "When evaluating response to fluid restriction, hydration or nutrition interventions."
+          ],
+          "equipment": [
+                "Current fluid-balance chart or electronic record and patient-specific monitoring plan.",
+                "Graduated drinking vessels or calibrated containers appropriate to the fluid.",
+                "Enteral feeding/flush record and compatible measuring equipment where applicable.",
+                "Hand hygiene supplies and documentation tools."
+          ],
+          "steps": [
+                "Verify patient identity and check the current fluid-balance plan, prescribed restrictions and which intake categories must be recorded.",
+                "Explain the recording process to the patient and caregiver where appropriate. Encourage them to report all oral drinks and enteral fluids that are included in the chart.",
+                "Measure each oral fluid using a calibrated container where possible. Record the actual amount consumed, not merely the amount offered or served.",
+                "For enteral feeding, record the amount actually delivered according to the pump or feeding record, including prescribed water flushes and other enteral fluids as required by local policy.",
+                "Record the time, fluid type and amount promptly after intake. Avoid relying on memory at the end of the shift.",
+                "If intake is spilled, vomited, refused or only partly consumed, record the amount actually taken and document the event according to local policy.",
+                "Distinguish oral/enteral intake from prescribed parenteral fluids, which are recorded separately in the appropriate chart section.",
+                "Add the totals using the chart's required units and check for omissions, duplication or implausible values. Communicate significant changes or concerns to the responsible nurse/clinician.",
+                "Document limitations such as unmeasured drinks, missing records or patient/caregiver estimates and hand over unresolved discrepancies."
+          ],
+          "safetyPrecautions": [
+                "Record actual intake rather than the amount offered; clearly identify estimates and unmeasured amounts.",
+                "Do not double-count enteral feed, flushes or oral fluids recorded in another section.",
+                "Follow the patient-specific fluid restriction and enteral prescription; do not independently alter volumes or rates.",
+                "Use calibrated measuring vessels and the chart's required units consistently.",
+                "Report poor intake, vomiting, inability to tolerate feeds or significant fluid-balance concerns promptly.",
+                "Parenteral intake is recorded separately to avoid omission or double-counting."
+          ],
+          "evidenceSourceIds": [
+                "sigma-ghana-fluid-balance-documentation-2017",
+                "openstax-clinical-nursing-skills-fluid-balance",
+                "worcestershire-adult-fluid-balance-policy-2024",
+                "western-trust-adult-fluid-balance-policy-comparator"
+          ],
+          "videoCandidateIds": [
+                "nursing-uk-fluid-balance-chart-b020",
+                "osmosis-intake-output-b020"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
