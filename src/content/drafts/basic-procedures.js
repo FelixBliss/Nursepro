@@ -1,4 +1,4 @@
-// Draft-only procedure content. This collection is not imported by the learner UI.
+// Structured Basic procedure content. The learner content adapter loads these guides for owner-led review during deployment. They remain educational references and do not claim independent clinical approval.
 export const draftProcedures = [
   {
     id: 'B-001',
