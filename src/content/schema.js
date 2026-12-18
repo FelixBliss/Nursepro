@@ -1,5 +1,5 @@
 const PROCEDURE_LEVELS = new Set(['Basic', 'Advanced']);
-const REVIEW_STATUSES = new Set(['draft', 'in_review', 'approved', 'rejected', 'retired']);
+const REVIEW_STATUSES = new Set(['draft', 'owner_review', 'in_review', 'approved', 'rejected', 'retired']);
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const isHttpUrl = value => { if (!isText(value)) return false; try { return ['http:', 'https:'].includes(new URL(value).protocol); } catch { return false; } };
 const hasPopulation = value => isText(value) && !['all', 'everyone', 'general'].includes(value.trim().toLowerCase());
