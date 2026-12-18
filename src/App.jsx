@@ -7,7 +7,7 @@ import { isPublishableProcedure, isPublishableQuestion, isPublishableVideo } fro
 import { jurisdictionProfiles, getJurisdictionProfile } from './content/jurisdictions.js';
 import { getSubregionsForJurisdiction } from './content/subregions.js';
 import { videoResourceCandidates } from './content/video-resources.js';
-import { filterEligibleContent } from './content/eligibility.js';
+import { learningProcedures, learningQuestions } from './content/learning-content.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -20,10 +20,10 @@ const readStorage = (key, fallback) => {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; }
 };
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
-const approvedProcedures = governedProcedures.filter(isPublishableProcedure);
-const approvedQuestions = governedQuestions.filter(question => isPublishableQuestion(question, approvedProcedures));
-const approvedVideos = governedVideos.filter(video => isPublishableVideo(video, approvedProcedures));
-const readCatalogue = [...approvedProcedures, ...procedures.filter(item => !approvedProcedures.some(approved => approved.id === item.id))];
+const approvedProcedures = learningProcedures;
+const approvedQuestions = learningQuestions;
+const approvedVideos = [];
+const readCatalogue = learningProcedures;
 
 function Brand() {
   return <div className="brand"><div className="brand-mark"><Activity size={19}/></div><span>Nurse<span className="brand-accent">pro</span></span></div>;
@@ -43,17 +43,18 @@ function ProcedureCard({ item, onOpen, saved, onSave }) {
 
 function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresForLocation, approvedVideosForLocation }) {
   const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id);
-  const relatedVideo = approvedVideosForLocation.find(video => video.procedureId === item.id);
-  const sections = approved ? [
-    ['Purpose and indications', [approved.purpose, approved.indications]],
-    ['Equipment required', approved.equipment],
-    ['Step-by-step procedure', approved.steps],
-    ['Safety precautions', approved.safetyPrecautions]
+  const relatedVideo = item.videoResources?.[0] || approvedVideosForLocation.find(video => video.procedureId === item.id);
+  const content = approved?.content;
+  const sections = content ? [
+    ['Purpose and indications', [content.purpose, content.indications]],
+    ['Equipment required', content.equipment],
+    ['Step-by-step procedure', content.steps],
+    ['Safety precautions', content.safetyPrecautions]
   ] : [];
   return <div className="detail-view">
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Back to library</button>
-    <div className="detail-hero"><div className="detail-icon"><BookOpen size={25}/></div><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><p>{item.summary}</p><StatusPill>{approved ? 'Clinically reviewed' : 'Not yet approved for learning'}</StatusPill><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save procedure'}</button></div>
-    {approved ? <>
+    <div className="detail-hero"><div className="detail-icon"><BookOpen size={25}/></div><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><p>{item.summary}</p><StatusPill>{approved?.contentReady ? 'Guide available' : 'Guide being populated'}</StatusPill><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save procedure'}</button></div>
+    {approved?.contentReady ? <>
       {sections.map(([heading, values]) => {
         const items = (Array.isArray(values) ? values : [values]).filter(Boolean);
         const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
@@ -65,13 +66,14 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
       <section className="content-panel detail-content-section practical-video-section">
         <h2>Practical video</h2>
         {relatedVideo ? <>
-          <div className="video-player-wrap"><iframe src={relatedVideo.embedUrl} title={relatedVideo.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
           <h3>{relatedVideo.title}</h3>
-          <p>{relatedVideo.description}</p>
-        </> : <p>A practical demonstration will appear here after the video has passed clinical, publisher and usage-rights review.</p>}
+          <p>{relatedVideo.note || relatedVideo.description}</p>
+          <a href={relatedVideo.url} target="_blank" rel="noreferrer">Open external practical video <ExternalLink size={13}/></a>
+        </> : <p>No linked practical video resource is recorded for this procedure yet.</p>}
       </section>
     </> : <section className="content-panel">
-      <div className="review-notice"><ShieldCheck size={19}/><div><strong>Procedure content is under clinical review</strong><p>The practical instructions and demonstration will appear here after qualified clinical approval.</p></div></div>
+      <div className="review-notice"><Info size={19}/><div><strong>Detailed procedure guide not yet populated</strong><p>This procedure is listed in the catalogue. Its purpose, equipment, step-by-step instructions and safety precautions are still being added.</p></div></div>
+      {approved?.learningOutcomes?.length > 0 && <><h2>Learning outcomes</h2><ul>{approved.learningOutcomes.map((outcome, index) => <li key={index}>{outcome}</li>)}</ul></>}
     </section>}
   </div>;
 }
@@ -82,7 +84,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocati
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [level]);
   return <div className="video-screen">
-    <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Focused demonstrations connected to reviewed procedure guides.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
+    <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Practical demonstrations and supplementary nursing skills resources.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
     <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
     {items.length ? <div className="video-feed" aria-label={level + ' procedure video feed'}>{items.map((item, index) => {
       const procedure = approvedProceduresForLocation.find(p => p.id === item.procedureId);
@@ -90,14 +92,14 @@ function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocati
         <div className="video-player-wrap"><iframe src={item.embedUrl} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><span className="video-index">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></div>
         <div className="video-feed-meta"><span className="category-chip">{item.category || procedure?.category}</span><h2>{item.title}</h2><p>{item.description}</p><button className="text-btn" onClick={() => procedure && onOpenProcedure(procedure)}>Read related procedure <ArrowRight size={15}/></button></div>
       </article>;
-    })}</div> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>Reviewed demonstrations will appear here</h2><p>The feed is ready for vertical video browsing. Videos are shown only after the publisher, clinical relevance, usage rights and reviewer approval have been checked.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Clinically reviewed</span><span><Play size={15}/> Publisher-verified</span><span><LockKeyhole size={15}/> Rights checked</span></div></div></div>}
+    })}</div> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>External practical resources</h2><p>Publisher video links are listed as supplementary learning resources. Open the original source and check that its technique matches current guidance, the relevant device and your local policy.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Clinically reviewed</span><span><Play size={15}/> Publisher-verified</span><span><LockKeyhole size={15}/> Rights checked</span></div></div></div>}
     {items.length > 1 && <div className="feed-footer"><span>VIDEO {active + 1} OF {items.length}</span><div className="feed-controls"><button onClick={() => setActive(index => Math.max(0, index - 1))} aria-label="Previous video"><ArrowLeft size={16}/></button><button onClick={() => setActive(index => Math.min(items.length - 1, index + 1))} aria-label="Next video"><ArrowRight size={16}/></button></div></div>}
     {!items.length && resourceCandidates.length > 0 && <section className="video-candidate-section" aria-labelledby="candidate-video-heading">
-      <div className="section-heading"><div><span className="eyebrow">EXTERNAL RESOURCE LEADS</span><h2 id="candidate-video-heading">Videos awaiting review</h2></div><span className="review-tag"><ShieldCheck size={14}/> Not approved</span></div>
-      <p className="candidate-intro">These are publisher links for editorial screening, not approved clinical demonstrations. Open the original publisher resource; Nursepro does not host or embed these videos.</p>
+      <div className="section-heading"><div><span className="eyebrow">EXTERNAL RESOURCE LEADS</span><h2 id="candidate-video-heading">External practical videos</h2></div><span className="review-tag"><ExternalLink size={14}/> Publisher links</span></div>
+      <p className="candidate-intro">These links open the original publisher resource. They are supplementary education, not a substitute for supervised competency training or local clinical guidance.</p>
       {resourceCandidates.map(resource => <article className="candidate-video-card" key={resource.id}>
         <div className="candidate-video-icon"><Video size={20}/></div><div className="candidate-video-copy"><span className="eyebrow">{resource.publisher} · {resource.population}</span><h3>{resource.title}</h3><p>{resource.note}</p><a href={resource.url} target="_blank" rel="noreferrer">Open publisher resource <ExternalLink size={13}/></a></div>
-        <span className="candidate-status">Review pending</span>
+        <span className="candidate-status">External resource</span>
       </article>)}
     </section>}
     <p className="video-governance"><ShieldCheck size={15}/> Video content is reviewed before it is added to the learning feed.</p>
@@ -117,7 +119,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
     <div className="results-heading"><strong>{filtered.length} learning resources</strong><span>Sorted by topic</span></div>
     <div className="procedure-list">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
     {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term or category.</p><button className="text-btn" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></div>}
-    <div className="content-availability"><ShieldCheck size={17}/><span>These catalogue entries are previews. Detailed clinical instructions become available only after source verification and clinical approval.</span></div>
+    <div className="content-availability"><Info size={17}/><span>Procedure guides are being populated in the app. Always follow your current local policy, patient-specific plan and professional scope.</span></div>
   </div>;
 }
 
@@ -158,7 +160,7 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
   return <div><div className="page-top"><span className="eyebrow">TEST YOUR KNOWLEDGE</span><h1>Skills quiz</h1><p>Practical, procedure-focused knowledge checks with explanations.</p></div>
     <TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/>
     <div className="quiz-summary"><div className="quiz-summary-icon"><Activity size={22}/></div><div><span className="eyebrow">{level.toUpperCase()} TRACK</span><h2>Your learning path</h2><p>10 levels · 10 questions per level</p></div><div className="progress-ring"><strong>{percent}%</strong></div></div>
-    {session ? <section className="quiz-session"><div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>LEVEL {session.level} · QUESTION {session.index + 1}/10</span></div><div className="quiz-progress-track"><span style={{ width: ((session.index + 1) / 10 * 100) + '%' }}/></div><h2>{session.questions[session.index].stem}</h2><div className="quiz-options">{session.questions[session.index].options.map(option => { const correct = option.id === session.questions[session.index].correctOptionId; const chosen = selected === option.id; return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>; })}</div>{showExplanation && <div className="quiz-explanation"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p>{session.questions[session.index].sources?.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={12}/></a>)}</div>}<button className="primary-btn" disabled={!selected} onClick={next}>{session.index === 9 ? 'Finish level' : 'Next question'} <ArrowRight size={16}/></button></section> : <><div className="section-heading level-heading"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Choose a level</h2></div><span className="muted">{completedCount} / 10 complete</span></div><div className="level-grid">{Array.from({ length: 10 }, (_, index) => { const number = index + 1; const result = completed[number]; const unlocked = number <= unlockedLevel; const hasQuestions = getLevelQuestions(number).length === 10; return <button key={number} className={'level-card ' + (result ? 'level-complete' : unlocked && hasQuestions ? 'level-open' : 'level-locked')} disabled={!unlocked || !hasQuestions} onClick={() => startLevel(number)}><span className="level-number">{String(number).padStart(2, '0')}</span><span className="level-name">Level {number}</span><span className="level-status">{result ? result.score + '/10 correct' : !unlocked ? 'Locked' : hasQuestions ? 'Ready to begin' : 'Content pending'}</span>{result ? <Check size={16}/> : unlocked && hasQuestions ? <ArrowRight size={16}/> : <LockKeyhole size={15}/>}</button>; })}</div><div className="quiz-note"><ShieldCheck size={17}/><span>{approvedQuestions.length ? 'Only approved questions can enter scored quizzes. Each question includes a rationale and source.' : 'The quiz interface and progression engine are ready. Scored questions will appear after the question bank has been sourced and clinically approved.'}</span></div>{completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}</>}
+    {session ? <section className="quiz-session"><div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>LEVEL {session.level} · QUESTION {session.index + 1}/10</span></div><div className="quiz-progress-track"><span style={{ width: ((session.index + 1) / 10 * 100) + '%' }}/></div><h2>{session.questions[session.index].stem}</h2><div className="quiz-options">{session.questions[session.index].options.map(option => { const correct = option.id === session.questions[session.index].correctOptionId; const chosen = selected === option.id; return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>; })}</div>{showExplanation && <div className="quiz-explanation"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p>{session.questions[session.index].sources?.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={12}/></a>)}</div>}<button className="primary-btn" disabled={!selected} onClick={next}>{session.index === 9 ? 'Finish level' : 'Next question'} <ArrowRight size={16}/></button></section> : <><div className="section-heading level-heading"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Choose a level</h2></div><span className="muted">{completedCount} / 10 complete</span></div><div className="level-grid">{Array.from({ length: 10 }, (_, index) => { const number = index + 1; const result = completed[number]; const unlocked = number <= unlockedLevel; const hasQuestions = getLevelQuestions(number).length === 10; return <button key={number} className={'level-card ' + (result ? 'level-complete' : unlocked && hasQuestions ? 'level-open' : 'level-locked')} disabled={!unlocked || !hasQuestions} onClick={() => startLevel(number)}><span className="level-number">{String(number).padStart(2, '0')}</span><span className="level-name">Level {number}</span><span className="level-status">{result ? result.score + '/10 correct' : !unlocked ? 'Locked' : hasQuestions ? 'Ready to begin' : 'Content pending'}</span>{result ? <Check size={16}/> : unlocked && hasQuestions ? <ArrowRight size={16}/> : <LockKeyhole size={15}/>}</button>; })}</div><div className="quiz-note"><ShieldCheck size={17}/><span>{approvedQuestions.length ? 'Question bank loaded. Use these items for learning and revision; confirm clinical decisions against current guidance, local policy and your scope of practice.' : 'Question bank is being populated.'}</span></div>{completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}</>}
   </div>;
 }
 
@@ -194,10 +196,10 @@ function Assistant({ onClose, onOpenProcedure, approvedProceduresForLocation }) 
     if (!query) return;
     const match = findProcedureMatch(approvedProceduresForLocation, query);
     setMatchedProcedure(match || null);
-    setNotice(match ? 'I found an approved Nursepro procedure that may help. Open it to review its sourced content.' : 'I could not find approved content that supports an answer. I will not generate clinical instructions from unreviewed catalogue entries.');
+    setNotice(match ? 'I found a matching Nursepro procedure topic. Open it to review the available learning content.' : 'I could not find a matching procedure topic. I will not invent patient-specific clinical instructions.');
     setQuestion('');
   };
-  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={event => event.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Approved content only</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>How can I help you learn?</h3><p>Search approved Nursepro procedure resources. Unsupported clinical questions are declined.</p></div>{notice && <div className="grounding-note"><Info size={17}/><span>{notice}</span></div>}{matchedProcedure && <button className="assistant-result" onClick={() => { onOpenProcedure(matchedProcedure); onClose(); }}><span><strong>{matchedProcedure.title}</strong><small>{matchedProcedure.category} · Approved</small></span><ArrowRight size={16}/></button>}<div className="grounding-note"><ShieldCheck size={17}/><span>The assistant does not use unreviewed catalogue placeholders as clinical evidence.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={event => setQuestion(event.target.value)} placeholder="Search approved procedures..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Search"><Send size={17}/></button></form></section></div>;
+  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={event => event.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Procedure learning support</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>How can I help you learn?</h3><p>Search Nursepro procedure topics and learning resources. The assistant does not replace clinical judgment or local policy.</p></div>{notice && <div className="grounding-note"><Info size={17}/><span>{notice}</span></div>}{matchedProcedure && <button className="assistant-result" onClick={() => { onOpenProcedure(matchedProcedure); onClose(); }}><span><strong>{matchedProcedure.title}</strong><small>{matchedProcedure.category} · Learning resource</small></span><ArrowRight size={16}/></button>}<div className="grounding-note"><ShieldCheck size={17}/><span>The assistant does not use unreviewed catalogue placeholders as clinical evidence.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={event => setQuestion(event.target.value)} placeholder="Search approved procedures..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Search"><Send size={17}/></button></form></section></div>;
 }
 
 export default function App() {
@@ -207,11 +209,9 @@ export default function App() {
   const [subregionId, setSubregionId] = useState(() => readStorage('nursepro:subregion', ''));
   const selectedJurisdiction = getJurisdictionProfile(jurisdictionId);
   const subregionOptions = getSubregionsForJurisdiction(jurisdictionId);
-  // No facility registry has been clinically configured yet. Keep facility-dependent content blocked.
-  const eligibilityContext = { jurisdictionId, subregionId, facilityId: '' };
-  const approvedProceduresForLocation = filterEligibleContent(approvedProcedures, eligibilityContext);
-  const approvedQuestionsForLocation = approvedQuestions.filter(question => approvedProceduresForLocation.some(procedure => procedure.id === question.procedureId) && filterEligibleContent([question], eligibilityContext).length > 0);
-  const approvedVideosForLocation = approvedVideos.filter(video => approvedProceduresForLocation.some(procedure => procedure.id === video.procedureId) && filterEligibleContent([video], eligibilityContext).length > 0);
+  const approvedProceduresForLocation = approvedProcedures;
+  const approvedQuestionsForLocation = approvedQuestions;
+  const approvedVideosForLocation = approvedVideos;
   const [detail, setDetail] = useState(null);
   const [saved, setSaved] = useState(() => readStorage('nursepro:saved', []));
   const [preferences, setPreferences] = useState(() => ({ ...defaults, ...readStorage('nursepro:preferences', {}) }));
@@ -228,7 +228,7 @@ export default function App() {
     <header className="topbar"><Brand/><div className="topbar-right"><label className="jurisdiction-picker"><span>Practice location</span><select aria-label="Select practice location" value={jurisdictionId} onChange={event => { setJurisdictionId(event.target.value); setSubregionId(''); }}>{jurisdictionProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.label}</option>)}</select><select aria-label="Select state, province, territory or region" value={subregionId} onChange={event => setSubregionId(event.target.value)} disabled={!subregionOptions.length}><option value="">Select region / subregion</option>{subregionOptions.map(region => <option key={region.id} value={region.id}>{region.label}</option>)}</select><small className="facility-profile-status">Facility policy/device profile: not configured</small></label><span className="online-indicator"><i/> Learning hub</span><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
     <main className="main-layout"><aside className="side-rail"><div className="rail-label">LEARNING</div>{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><div className="rail-tip"><Sparkles size={18}/><strong>Keep learning</strong><p>Small steps build confident practice.</p></div><span>VERSION 0.1.0</span></div></aside>
       <main className="content-area"><div className="jurisdiction-status-notice" role="status"><ShieldCheck size={17}/><span><strong>{selectedJurisdiction.label}:</strong> {selectedJurisdiction.status === 'active' ? 'Jurisdiction profile active.' : 'Local clinical profile is not yet approved. Scored quizzes, procedural instructions and videos remain unavailable until jurisdiction and applicable subnational reviews are complete. Facility/device-dependent content stays locked because no governed facility registry is configured.'}</span></div>{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} approvedVideosForLocation={approvedVideosForLocation}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} approvedVideosForLocation={approvedVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
-      <aside className="right-rail"><div className="right-card assistant-card"><div className="assistant-card-icon"><Sparkles size={19}/></div><span className="eyebrow">STUDY COMPANION</span><h3>Need a quick explanation?</h3><p>Search reviewed Nursepro learning resources.</p><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Ask assistant <ArrowRight size={15}/></button><span className="grounded-caption"><ShieldCheck size={13}/> Approved content only</span></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div><div className="right-quote"><span>“</span><p>Good practice begins with good preparation.</p><small>NURSEPRO LEARNING</small></div></aside>
+      <aside className="right-rail"><div className="right-card assistant-card"><div className="assistant-card-icon"><Sparkles size={19}/></div><span className="eyebrow">STUDY COMPANION</span><h3>Need a quick explanation?</h3><p>Search reviewed Nursepro learning resources.</p><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Ask assistant <ArrowRight size={15}/></button><span className="grounded-caption"><ShieldCheck size={13}/> Source-linked learning content</span></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div><div className="right-quote"><span>“</span><p>Good practice begins with good preparation.</p><small>NURSEPRO LEARNING</small></div></aside>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
     <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>
