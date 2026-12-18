@@ -11,6 +11,10 @@ test('the app content adapter exposes the complete 66 Basic and 44 Advanced cata
   assert.equal(learningContentCoverage.procedureCount, 110);
   assert.equal(learningContentCoverage.basicProcedureCount, 66);
   assert.equal(learningContentCoverage.advancedProcedureCount, 44);
+  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 66);
+  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 31);
+  assert.equal(learningContentCoverage.proceduresWithFullGuide, 97);
+  assert.deepEqual(learningContentCoverage.proceduresAwaitingStepContent, Array.from({length:13}, (_, index) => 'A-' + String(index + 1).padStart(3, '0')));
   assert.equal(new Set(learningProcedures.map(item => item.id)).size, 110);
 });
 
@@ -46,4 +50,18 @@ test('video links are mapped to procedure-specific external resources', () => {
       assert.ok(video.title);
     }
   }
+});
+
+
+test('the basic catalogue excludes low-value height and weight measurement topics', () => {
+  const byId = new Map(learningProcedures.map(item => [item.id, item]));
+  assert.equal(byId.get('B-015').title, 'Peripheral IV cannula flushing and patency assessment');
+  assert.equal(byId.get('B-016').title, 'Peripheral IV cannula dressing change and securement care');
+  assert.ok(!learningProcedures.some(item => /body weight measurement|height measurement/i.test(item.title)));
+});
+
+test('all Basic procedure topics now have the five structured guide sections', () => {
+  const basic = learningProcedures.filter(item => item.level === 'Basic');
+  assert.equal(basic.length, 66);
+  assert.ok(basic.every(item => item.contentReady));
 });
