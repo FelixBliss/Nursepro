@@ -66,3 +66,9 @@ test('all Basic procedure topics now have the five structured guide sections', (
   assert.equal(basic.length, 66);
   assert.ok(basic.every(item => item.contentReady));
 });
+
+test('every Basic and Advanced procedure has at least one mapped practical-video resource', () => {
+  const proceduresWithoutVideo = learningProcedures.filter(procedure => procedure.videoResources.length === 0);
+  assert.deepEqual(proceduresWithoutVideo.map(procedure => procedure.id), []);
+  assert.equal(learningContentCoverage.videosLinked, 110);
+});
