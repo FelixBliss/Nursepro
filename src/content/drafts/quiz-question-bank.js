@@ -190,7 +190,8 @@ function makeQuestion(procedure, claim, index, trackIndex) {
     ...item,
     originalIndex
   }));
-  const rotated = [...ordered.slice(correctIndex), ...ordered.slice(0, correctIndex)];
+  const rotationStart = (4 - correctIndex) % 4;
+  const rotated = [...ordered.slice(rotationStart), ...ordered.slice(0, rotationStart)];
   const optionIds = ['a', 'b', 'c', 'd'];
   const options = rotated.map((item, optionIndex) => ({
     id: optionIds[optionIndex],
