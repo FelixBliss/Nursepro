@@ -45,3 +45,10 @@ test('More retains the agreed supporting app destinations', () => {
     assert.ok(appSource.includes(expected), 'Missing More destination: ' + expected);
   }
 });
+
+test('the Video section supports searching resources and opening their related procedure guides', () => {
+  assert.ok(appSource.includes('const [videoQuery, setVideoQuery] = useState(\'\')'));
+  assert.ok(appSource.includes('Search by procedure, video or publisher...'));
+  assert.ok(appSource.includes('matchingCandidates.map(resource =>'));
+  assert.ok(appSource.includes('onOpenProcedure(procedure)'));
+});

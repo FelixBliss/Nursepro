@@ -140,3 +140,10 @@
   color: var(--muted);
   font-size: 9px;
 }
+
+
+/* Practical video search and linked procedure actions */
+.video-search-field { margin-top: 14px; }
+.candidate-video-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.candidate-video-actions .text-btn { font-size: 10px; padding: 0; }
+@media (max-width: 760px) { .candidate-video-actions { gap: 9px; } }
