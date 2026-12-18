@@ -120,7 +120,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
     <div className="results-heading"><strong>{filtered.length} learning resources</strong><span>Sorted by topic</span></div>
     <div className="procedure-list">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
     {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term or category.</p><button className="text-btn" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></div>}
-    <div className="content-availability"><Info size={17}/><span>Procedure guides are being populated in the app. Always follow your current local policy, patient-specific plan and professional scope.</span></div>
+    <div className="content-availability"><Info size={17}/><span>All 110 procedure topics have structured guides and linked source/video resources. Review the material against current local policy, patient-specific orders, device instructions and professional scope.</span></div>
   </div>;
 }
 
