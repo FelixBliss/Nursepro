@@ -3806,7 +3806,7 @@ export const draftProcedures = [
                 "erc-adult-bls-guideline-2025",
                 "rcuk-adult-bls-2025"
           ],
-          "videoCandidateIds": [],
+          "videoCandidateIds": ["rcuk-adult-bls-cpr-animation-b060"],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
     },
