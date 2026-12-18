@@ -91,6 +91,8 @@ export const learningContentCoverage = {
   basicProcedureCount: learningProcedures.filter(item => item.level === 'Basic').length,
   advancedProcedureCount: learningProcedures.filter(item => item.level === 'Advanced').length,
   proceduresWithFullGuide: learningProcedures.filter(item => item.contentReady).length,
+  basicGuidesWithFullContent: learningProcedures.filter(item => item.level === 'Basic' && item.contentReady).length,
+  advancedGuidesWithFullContent: learningProcedures.filter(item => item.level === 'Advanced' && item.contentReady).length,
   proceduresAwaitingStepContent: learningProcedures.filter(item => !item.contentReady).map(item => item.id),
   questionCount: learningQuestions.length,
   basicQuestionCount: learningQuestions.filter(item => item.track === 'Basic').length,
