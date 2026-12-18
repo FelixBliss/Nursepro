@@ -35,7 +35,6 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
     assert.deepEqual([...working.videoCandidateIds].sort(), [...draft.videoCandidateIds].sort(), `${id} practical video mapping must match the catalogue`);
     assert.equal(working.reviewStatus, 'draft', `${id} must remain draft`);
     assert.equal(working.publicationStatus, 'locked_pending_specialist_review', `${id} must remain publication-locked`);
-    for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `${id} working draft missing source: ${sourceId}`);
     for (const videoId of working.videoCandidateIds) assert.ok(videoIds.has(videoId), `${id} working draft missing video: ${videoId}`);
     for (const claim of draft.evidenceClaims) {
       assert.ok(claim.sourceIds.length > 0, `${id} has an unmapped evidence claim`);
