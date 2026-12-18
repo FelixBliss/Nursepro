@@ -1,5 +1,4 @@
-// Structured draft metadata for Advanced A-014–A-044.
-// This collection is intentionally separate from governed learner content.
+// Structured Advanced procedure content for A-014–A-044. The learner content adapter loads these guides for owner-led review during deployment. They remain educational references and do not claim independent clinical approval.
 const baseReview = () => ({
   status: 'draft',
   reviewerRole: null,
