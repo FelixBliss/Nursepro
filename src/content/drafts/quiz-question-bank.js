@@ -1,4 +1,5 @@
-// Draft-only, source-mapped question bank. Never import this into governedQuestions
+// Source-mapped owner-review question bank. The learner content adapter connects these adapted educational items to the app's quiz interface.
+// Questions do not authorize clinical practice or replace current local policy, patient-specific orders, device instructions or supervised competency.
 // until every item and its linked procedure have completed clinical and jurisdictional review.
 import { draftProcedures as basicDraftProcedures } from './basic-procedures.js';
 import { advancedDraftProcedures } from './advanced-procedures.js';
