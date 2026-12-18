@@ -675,52 +675,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-024',title:'Adult non-invasive ventilation setup and monitoring',
-    workingDraft: {
-          "purpose": "Provide safe nursing setup support and ongoing monitoring for an adult receiving prescribed non-invasive ventilation (NIV), recognizing intolerance, treatment failure and complications early. NIV is delivered only under an authorized prescription and a defined escalation plan.",
-          "indications": [
-                "An adult has a documented clinical decision and prescription for NIV with the indication, mode, interface, target parameters and review/escalation plan recorded.",
-                "A trained nurse is assigned to prepare the prescribed device, support interface fitting, monitor response and report concerns within the local respiratory or critical-care pathway."
-          ],
-          "equipment": [
-                "Current NIV prescription, patient-specific respiratory plan and escalation criteria.",
-                "Exact NIV device, compatible circuit, filters, humidification components and manufacturer instructions for use.",
-                "Prescribed interface in the appropriate model and size, headgear and approved skin-protection materials.",
-                "Monitoring required by the patient's condition and local NIV policy, including oxygenation and clinical observations.",
-                "Oxygen supply and connection only as prescribed and compatible with the exact device.",
-                "Suction, emergency call system and locally required alternative respiratory-support equipment immediately accessible."
-          ],
-          "steps": [
-                "Confirm patient identity, indication, responsible clinician, prescription, device model, interface, prescribed settings/targets and review/escalation plan. Clarify any missing or conflicting order before setup.",
-                "Explain the treatment, assess ability to cooperate and communicate, and identify factors that may affect mask tolerance, secretion clearance, vomiting/aspiration risk, facial injury or ability to remove the interface. Escalate concerns before starting.",
-                "Check the exact device, circuit, filter, humidifier and interface for compatibility, integrity, cleanliness and correct assembly using the manufacturer instructions. Do not interchange components unless compatibility is confirmed.",
-                "Perform hand hygiene and apply task-appropriate PPE. Position the patient as prescribed and appropriate to their condition, ensuring access to the call system and a way to communicate distress.",
-                "Connect the circuit and prescribed oxygen source using the exact device instructions. A practitioner authorized to set up the device verifies the prescribed mode and parameters against the written order; do not independently select or alter settings.",
-                "Fit the prescribed interface with the patient involved where possible. Check alignment, comfort, skin contact and avoid excessive strap tension. Confirm that the patient can signal distress and that the interface can be removed promptly if required.",
-                "Start therapy only when the responsible clinician's plan and local authorization permit. Observe the patient closely during initiation for synchrony, comfort, respiratory effort, mental status, oxygenation and signs of deterioration.",
-                "Reassess the patient and interface at the frequency required by the clinical plan and local policy. Check for leak, pressure injury, eye irritation, dryness, gastric distension, secretion retention, aspiration concern and device alarms.",
-                "Respond to alarms by assessing the patient first, then checking the interface, circuit, power, oxygen supply and device display within training. Do not silence or disable alarms without identifying and addressing the cause.",
-                "Report lack of improvement, worsening work of breathing, altered consciousness, inability to protect the airway, haemodynamic instability, persistent intolerance or other deterioration immediately through the escalation pathway. Prepare for the prescribed alternative support plan without delaying emergency help.",
-                "Document the prescription verified, device/interface used, observations, tolerance, skin checks, alarms, interventions, response, escalation and communication according to local policy."
-          ],
-          "safetyPrecautions": [
-                "NIV is not suitable for every patient. Airway protection, consciousness, vomiting/aspiration risk, secretion burden, facial injury, haemodynamic status and the underlying cause require clinician-led assessment.",
-                "Do not independently prescribe NIV, choose a mode, change pressure/oxygen settings or alter alarm limits unless specifically authorized and trained under local governance.",
-                "A patient who deteriorates or cannot tolerate the interface requires prompt clinical reassessment; do not persist with NIV simply to complete setup.",
-                "Do not leave a newly initiated or unstable patient unobserved. Monitoring intensity and location must match the prescribed plan and local policy.",
-                "Avoid excessive mask strap tension; inspect skin and protect pressure areas without compromising the seal or device function.",
-                "Use only compatible circuits, filters, humidifiers and interfaces. Follow the exact manufacturer's instructions and infection-prevention requirements.",
-                "Do not allow the mask or circuit to obstruct emergency access, and ensure a rapid removal and escalation plan is understood by the team."
-          ],
-          "evidenceSourceIds": [
-                "bts-adult-oxygen-guideline",
-                "tsanz-acute-oxygen-adults-position-statement"
-          ],
-          "videoCandidateIds": [
-                "west-yorkshire-niv-cpap-setup-a024"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Confirm the prescribed NIV mode, interface, targets and escalation plan.', 'Check the exact device, circuit, filter and interface compatibility.', 'Demonstrate supervised setup, fitting, leak/comfort assessment and alarm awareness.', 'Recognize intolerance, aspiration risk, deterioration and device failure.'],
     claims:['NIV setup and monitoring depend on prescription, patient selection, device model and interface.','Nurses must not independently prescribe or alter NIV settings unless explicitly authorized.'],
     conflict:{topic:'NIV prescription, interface, device settings and escalation',sourceIds:['bts-adult-oxygen-guideline','tsanz-acute-oxygen-adults-position-statement'],resolution:'The existing video candidate is device-specific; review the full video against current local respiratory policy and exact IFU. No universal settings or targets.'},
@@ -729,55 +683,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-025',title:'Adult invasive mechanical ventilation monitoring and nursing care',
-    workingDraft: {
-          "purpose": "Provide a structured nursing approach to monitoring an adult receiving invasive mechanical ventilation, maintaining airway and circuit safety, recognizing alarms and deterioration, and escalating promptly. This guide does not prescribe ventilator settings or authorize independent ventilator management.",
-          "indications": [
-                "An adult is receiving invasive mechanical ventilation through an established endotracheal or tracheostomy airway under a documented critical-care plan.",
-                "A nurse is assigned to provide patient, airway, circuit, equipment and alarm surveillance within current critical-care competency and local policy."
-          ],
-          "equipment": [
-                "Current ventilation prescription and patient-specific critical-care plan.",
-                "Exact ventilator model, compatible circuit, humidification system, filters and manufacturer instructions.",
-                "Established artificial airway securement system and airway emergency equipment specified by local policy.",
-                "Monitoring prescribed for the patient, including oxygenation, ventilation and haemodynamic monitoring as applicable.",
-                "Suction equipment and airway clearance supplies authorized for the patient's airway.",
-                "Bag-valve-mask and emergency oxygen source available according to the unit's emergency airway plan.",
-                "Documentation chart and alarm/escalation pathway."
-          ],
-          "steps": [
-                "Receive a structured handover covering airway type and size, insertion/position documentation, securement, prescribed ventilator mode and settings, target range, recent changes, sedation/analgesia plan, secretion burden and escalation instructions.",
-                "Identify the exact ventilator model and confirm that the displayed prescription matches the current authorized order. Do not independently change mode, tidal volume, pressures, rate, oxygen concentration, alarm limits or other settings.",
-                "Assess the patient before interpreting the ventilator display: consciousness/sedation, chest movement, respiratory effort, synchrony, skin colour, oxygenation, haemodynamic status and signs of distress.",
-                "Inspect the artificial airway and securement for position markings, fixation integrity, oral/nasal or stoma condition, cuff-management plan and signs of displacement or pressure injury. Do not manipulate cuff pressure or airway position outside authorization.",
-                "Trace the circuit from patient to ventilator. Check connections, tubing support, condensate management, humidification, filters and visible obstruction or damage using the exact device instructions.",
-                "Check that alarms are enabled and audible and that the alarm limits are consistent with the authorized plan. Never silence, disable or widen alarms merely to reduce nuisance alerts.",
-                "When an alarm occurs, assess the patient immediately. Call for help if the cause is not rapidly clear or the patient is deteriorating. Check airway patency, chest movement, oxygenation, circuit connections, kinks, obstruction, disconnection and power/gas supply within training.",
-                "If ventilation appears ineffective or the patient is acutely compromised, activate the emergency response and follow the unit's ventilator-failure and airway-rescue protocol. Use an alternative ventilation method only if trained, authorized and directed by the emergency plan.",
-                "Provide oral care, positioning, pressure-area care, secretion management and ventilator-associated infection prevention measures according to the patient's plan and local bundle. Coordinate sedation, spontaneous-breathing and weaning assessments with the responsible team; do not independently initiate or alter them.",
-                "Reassess after any intervention, alarm, repositioning, airway-care activity or clinical change. Report trends and concerns early, including increasing oxygen/ventilation support, poor synchrony, secretion changes or haemodynamic instability.",
-                "Document patient assessment, airway and circuit checks, displayed settings as required, alarms, interventions, response, communication and escalation."
-          ],
-          "safetyPrecautions": [
-                "Ventilator settings and alarm limits are prescription- and patient-specific. Do not use remembered values or generic settings.",
-                "Treat the patient, not the monitor: a reassuring display does not exclude airway displacement, obstruction or clinical deterioration.",
-                "Never leave an unstable ventilated patient without the observation and staffing required by the critical-care plan.",
-                "Do not disconnect the circuit or change components unless clinically indicated, trained and authorized; maintain infection prevention and circuit integrity.",
-                "If accidental extubation, disconnection, obstruction or ventilator failure is suspected, summon airway-skilled help and activate the emergency pathway immediately.",
-                "Use the exact ventilator manufacturer's instructions; interfaces, alarm logic and controls differ between models.",
-                "This guide does not teach ventilator prescription, independent setting changes, intubation, extubation or advanced airway rescue."
-          ],
-          "evidenceSourceIds": [
-                "aarc-patient-ventilator-assessment-2024",
-                "ucdavis-adult-critical-care-ventilation-skills-checklist-2025",
-                "baccn-safe-management-invasive-ventilation-quicklook"
-          ],
-          "videoCandidateIds": [
-                "bmj-ventilator-care-bundle-video-a025",
-                "ana-ventilator-alarms-assessment-troubleshooting-a025"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Identify ventilator model, prescribed mode/settings, airway device and patient plan.', 'Perform a systematic patient-airway-circuit-ventilator assessment.', 'Respond to alarms with immediate patient assessment and authorized escalation.', 'Recognize disconnection, obstruction, accidental extubation and ventilator failure.'],
     claims:['Patient-ventilator assessment and alarm response require current specialist guidance and exact ventilator familiarity.','Ventilator prescription and independent setting changes are outside this learning object general nursing scope.'],
     conflict:{topic:'Ventilator model, prescribed settings, alarm limits and nursing authority',sourceIds:['aarc-patient-ventilator-assessment-2024','ucdavis-adult-critical-care-ventilation-skills-checklist-2025','baccn-safe-management-invasive-ventilation-quicklook'],resolution:'No sufficiently reviewed standalone practical nursing-care video is approved. Commission an exact-device simulation; all settings and limits remain prescriber/facility controlled.'},
@@ -787,52 +692,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-026',title:'Adult advanced life support',
-    workingDraft: {
-          "purpose": "Support an authorized nurse's role in an adult advanced life support (ALS) response, including team preparation, role-specific actions, closed-loop communication, monitoring, documentation and post-event care. ALS algorithms must be selected and followed as a single current jurisdictional standard.",
-          "indications": [
-                "An adult has suspected cardiac arrest or a peri-arrest emergency and the local emergency response/ALS team has been activated.",
-                "The nurse has a defined role in the current adult resuscitation algorithm and is trained for the assigned actions."
-          ],
-          "equipment": [
-                "Current locally adopted adult ALS algorithm and emergency response checklist.",
-                "Resuscitation trolley with sealed/check-listed equipment and locally approved airway, monitoring and defibrillation devices.",
-                "Appropriate PPE, monitoring electrodes, oxygenation/ventilation equipment and suction.",
-                "Emergency medication resources managed under the current medication policy and authorized prescriber direction.",
-                "Clock/timer or event-recording system and approved resuscitation documentation."
-          ],
-          "steps": [
-                "Recognize suspected cardiac arrest or peri-arrest deterioration and activate the local emergency response immediately. Call for the resuscitation team and bring the designated emergency equipment.",
-                "Confirm that the adult algorithm and local response pathway being used are the current versions adopted by the facility. Do not combine steps, drug sequences or shock recommendations from different councils.",
-                "Take the assigned team role under the team leader. Clarify responsibilities, communicate clearly and use closed-loop confirmation for delegated actions.",
-                "Support high-quality basic life support actions within current competency while the designated team members manage advanced interventions. Do not delay immediate resuscitation while gathering non-essential equipment.",
-                "Prepare monitoring, defibrillation and airway equipment as assigned. Check device readiness and accessories using the exact manufacturer instructions and local resuscitation trolley checklist.",
-                "Provide observations, rhythm information or other findings to the team leader without independently making treatment decisions outside your role. Ensure rhythm analysis and treatment decisions occur within the selected algorithm and authorized team structure.",
-                "Assist with interventions only when trained, competent and authorized. Medication preparation/administration, advanced airway procedures and manual defibrillation require the relevant authorization and exact local protocol.",
-                "Maintain patient and team safety during movement, electrical therapy, airway interventions and medication handling. Keep the area clear and follow the team leader's safety commands.",
-                "Record event times, observations, interventions, medication/device details as required, response and handover information using the approved resuscitation record. Do not delay patient care to complete documentation.",
-                "After return of spontaneous circulation or termination of the event, support the post-resuscitation pathway, transfer/handover, equipment reset and team debrief as assigned."
-          ],
-          "safetyPrecautions": [
-                "Use one current, locally adopted adult ALS algorithm; do not merge AHA, ERC, RCUK or other algorithms.",
-                "ALS actions require role-specific current competency. A learning guide does not confer resuscitation-team authorization.",
-                "Do not delay emergency activation, chest compressions or other immediate actions within your training while seeking this guide.",
-                "Medication choices, doses, routes, timing, energy selection and airway decisions must remain tied to the selected current algorithm and authorized prescriber/team leader.",
-                "Maintain electrical, sharps, medication and manual-handling safety during the event.",
-                "Paediatric, neonatal, pregnancy-specific and other special-circumstance algorithms are outside this adult guide unless separately taught and authorized.",
-                "After the event, ensure appropriate post-resuscitation care, documentation, equipment checks and debrief."
-          ],
-          "evidenceSourceIds": [
-                "aha-adult-als-guideline-2025",
-                "erc-adult-als-guideline-2025",
-                "rcuk-adult-als-guideline-2025"
-          ],
-          "videoCandidateIds": [
-                "rcuk-casdemo-adult-als-a026"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
-    videos:['rcuk-casdemo-adult-als-a026'],
     outcomes:['Identify the selected current resuscitation-council algorithm and adult population boundary.', 'Demonstrate role-specific team actions in multidisciplinary manikin simulation.', 'Use closed-loop communication, role allocation and event documentation.', 'Participate in post-event handover, equipment readiness and debrief.'],
     claims:['Adult ALS actions must follow one explicitly selected current council algorithm and local team governance.','ALS competence requires current instructor-led simulation and role-specific assessment.'],
     conflict:{topic:'Different resuscitation-council algorithms and local role authorization',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025','rcuk-adult-als-guideline-2025'],resolution:'Do not synthesize AHA, ERC/RCUK or other algorithms. Select the current authority for the jurisdiction and keep medication, shock and airway details tied to that version.'},
@@ -841,49 +700,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-027',title:'Adult manual defibrillation',
-    workingDraft: {
-          "purpose": "Describe the authorized nursing role in preparing for and assisting with adult manual defibrillation during a resuscitation response, maintaining team safety and supporting documentation. Rhythm interpretation, shock decisions and energy selection remain governed by the adopted algorithm and authorized team role.",
-          "indications": [
-                "An adult resuscitation team leader has determined that manual defibrillation is indicated under the current locally adopted adult algorithm.",
-                "The nurse is specifically trained and authorized for the assigned defibrillator-related task, or is assisting an authorized operator."
-          ],
-          "equipment": [
-                "Exact manual defibrillator model with current manufacturer instructions and compatible pads or paddles.",
-                "Compatible ECG/defibrillation electrodes, cables and accessories specified for the device.",
-                "Appropriate PPE and patient monitoring equipment.",
-                "Resuscitation trolley, oxygenation/ventilation equipment and emergency response resources.",
-                "Approved documentation record and device event log access where available."
-          ],
-          "steps": [
-                "Confirm activation of the adult resuscitation response and clarify the nurse's assigned role with the team leader.",
-                "Identify the exact defibrillator model and confirm that the current adult algorithm and local device policy are being followed. Do not transfer controls or settings from another model.",
-                "Check device condition, power, battery, cables, pads/paddles and accessory compatibility using the manufacturer's pre-use instructions.",
-                "Prepare the patient and equipment as directed by the authorized operator. Apply monitoring/therapy electrodes only as trained, ensuring appropriate contact and avoiding placement over medication patches or implanted device sites unless the device/policy provides a specific method.",
-                "Maintain the resuscitation workflow and communicate readiness to the operator. Do not independently interpret the rhythm or select treatment unless that is within the nurse's authorized role.",
-                "Before any shock, follow the operator's command and perform the locally taught safety sweep: confirm all team members are clear, no one is touching the patient or bed, and oxygen/flammable hazards are managed according to device instructions.",
-                "The authorized operator selects and delivers therapy using the exact device and current algorithm. The assisting nurse confirms the team-clear command and does not press controls unless specifically assigned and authorized.",
-                "After therapy, resume the assigned resuscitation role promptly and support reassessment, monitoring and documentation. Observe for device alerts, pad problems or equipment malfunction and report them immediately.",
-                "After the event, preserve device event data as required, report equipment faults, replace used consumables and complete the local equipment-readiness checklist."
-          ],
-          "safetyPrecautions": [
-                "Manual defibrillation is a high-risk electrical intervention. Do not operate the device or select energy unless specifically trained and authorized.",
-                "Energy selection, waveform, pad/paddle use and control sequence are device- and algorithm-specific; no universal settings are provided here.",
-                "Never deliver therapy while anyone is in contact with the patient, bed or connected equipment unless the exact device and approved protocol explicitly permit the configuration.",
-                "Manage oxygen flow, wet surfaces, conductive materials and flammable hazards according to the exact device instructions and local policy.",
-                "Do not use damaged cables, pads, paddles or a device with unresolved faults; obtain replacement equipment and escalate.",
-                "Do not confuse unsynchronized defibrillation with synchronized cardioversion or transcutaneous pacing.",
-                "This guide does not replace manufacturer training, resuscitation simulation or authorization."
-          ],
-          "evidenceSourceIds": [
-                "aha-adult-als-guideline-2025",
-                "erc-adult-als-guideline-2025"
-          ],
-          "videoCandidateIds": [
-                "practical-anesthesia-zoll-r-series-defibrillation-a027"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Distinguish manual defibrillation from AED, synchronized cardioversion and pacing.', 'Identify exact defibrillator model, accessories and pre-use checks.', 'Demonstrate authorized device operation and team-clearance communication in simulation.', 'Recognize equipment faults and return to the locally governed resuscitation workflow.'],
     claims:['Manual defibrillation controls and safety checks are device- and algorithm-specific.','Energy selection and rhythm-treatment decisions require current guideline and role authorization.'],
     conflict:{topic:'Defibrillator model, algorithm version and energy selection',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'Use exact-model manufacturer training and the selected council algorithm; do not publish universal energy settings.'},
@@ -892,51 +708,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-028',title:'Adult synchronized cardioversion assistance and monitoring',
-    workingDraft: {
-          "purpose": "Support the nursing preparation, monitoring and post-procedure care for an adult undergoing synchronized cardioversion under an authorized clinician's direction. The guide distinguishes synchronized cardioversion from unsynchronized defibrillation and does not authorize independent treatment decisions.",
-          "indications": [
-                "A responsible clinician has documented the indication and plan for synchronized cardioversion in an adult.",
-                "The nurse is assigned to prepare monitoring/equipment, support the team, observe the patient and document care within current competency."
-          ],
-          "equipment": [
-                "Current clinician's order/plan and applicable adult resuscitation or cardioversion pathway.",
-                "Exact monitor/defibrillator model, compatible ECG cable, pads and manufacturer instructions.",
-                "Continuous monitoring appropriate to the clinical condition and local protocol.",
-                "Airway, oxygenation, suction and emergency response equipment required by the sedation/procedure plan.",
-                "Vascular access and prescribed medication resources managed under local medication policy.",
-                "Documentation chart and recovery/transfer handover tools."
-          ],
-          "steps": [
-                "Confirm patient identity, indication, responsible clinician, consent/emergency authorization pathway, prescribed plan and intended team roles.",
-                "Check that the patient is in the appropriate monitored clinical area with staff and equipment capable of managing deterioration and complications.",
-                "Identify the exact monitor/defibrillator model. Check pads, cables, power and accessories using the manufacturer's instructions.",
-                "Apply ECG and other monitoring as prescribed. Verify signal quality and ensure the patient is connected to the monitoring required by the local procedure plan.",
-                "Prepare the patient and support the clinician's pre-procedure checks. Sedation, analgesia, fasting considerations and medication decisions must follow the authorized medical and medication plan.",
-                "The authorized operator verifies synchronized mode and device-specific markers/control state before therapy. The nurse should not independently select energy, activate therapy or alter settings unless specifically trained and authorized.",
-                "Maintain the prescribed monitoring and assist with team communication. Ensure the team follows the local clear-patient procedure before therapy and that oxygen/airway safety measures are in place.",
-                "Observe the patient continuously during the procedure for rhythm change, perfusion, consciousness, respiratory compromise, pain or other deterioration. Call for immediate assistance if instability occurs.",
-                "After the procedure, continue monitoring and observation according to the recovery plan. Report recurrence of arrhythmia, hypotension, chest discomfort, neurological change, skin injury or other complication promptly.",
-                "Document the clinician's plan, monitoring, device/pad details as required, patient response, complications, medications administered under authorization and handover."
-          ],
-          "safetyPrecautions": [
-                "Synchronized cardioversion is not interchangeable with unsynchronized defibrillation or transcutaneous pacing.",
-                "Only an authorized operator should select therapy, confirm synchronization and deliver the shock.",
-                "Sedation and analgesia require a separate authorized plan, appropriate monitoring and staff able to manage airway/respiratory complications.",
-                "Check synchronization markers and device state according to the exact model; do not assume controls are identical across manufacturers.",
-                "Do not delay emergency treatment for administrative steps in an unstable patient; follow the emergency authorization pathway and local law.",
-                "Maintain electrical safety, patient monitoring and immediate access to airway/resuscitation support.",
-                "No universal energy settings, sedation doses or post-procedure observation intervals are specified."
-          ],
-          "evidenceSourceIds": [
-                "aha-adult-als-guideline-2025",
-                "erc-adult-als-guideline-2025"
-          ],
-          "videoCandidateIds": [
-                "stryker-lifepak15-synchronized-cardioversion-a028"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Distinguish synchronized cardioversion from unsynchronized defibrillation and pacing.', 'Prepare monitoring and exact device under direction from the responsible clinician.', 'Verify synchronization mode only as authorized and device-specific.', 'Monitor response and recognize synchronization failure, deterioration and complications.'],
     claims:['Synchronized cardioversion requires exact-device mode verification and current clinical authorization.','Sedation, energy selection and treatment decisions must follow local medical and medication governance.'],
     conflict:{topic:'Synchronization controls, sedation and treatment authority',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'Use the exact monitor/defibrillator IFU and selected council algorithm; do not extrapolate controls or settings between devices.'},
@@ -945,51 +716,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-029',title:'Adult transcutaneous pacing assistance and monitoring',
-    workingDraft: {
-          "purpose": "Describe nursing assistance and monitoring for adult transcutaneous pacing when directed by an authorized clinician, emphasizing device-specific preparation, electrical and clinical capture reassessment, patient comfort and escalation.",
-          "indications": [
-                "A responsible clinician has prescribed or directed transcutaneous pacing under the current adult emergency/cardiac pathway.",
-                "The nurse is assigned to prepare the exact device, apply compatible pads, monitor response or document care within current competency and authorization."
-          ],
-          "equipment": [
-                "Current clinician-directed pacing plan and locally adopted adult emergency algorithm.",
-                "Exact monitor/defibrillator model with pacing capability, compatible pads/cables and manufacturer instructions.",
-                "ECG and haemodynamic monitoring required by the patient's condition and local policy.",
-                "Airway, oxygenation, suction and emergency equipment appropriate to the patient's acuity.",
-                "Prescribed analgesia/sedation resources managed under medication policy and authorized clinician direction.",
-                "Documentation and transfer/handover resources."
-          ],
-          "steps": [
-                "Activate the appropriate emergency response and confirm the responsible clinician, indication, plan and assigned team roles.",
-                "Identify the exact pacing-capable monitor/defibrillator and verify device condition, compatible pads, cables, power and accessories using the manufacturer instructions.",
-                "Prepare the patient, explain the procedure if possible, apply monitoring and place therapy pads using the exact device instructions and local protocol.",
-                "The authorized clinician selects pacing mode and prescribed parameters. Do not independently choose or change rate, output, sensitivity or other device settings.",
-                "Support the clinician with device setup and team communication. Ensure the team understands who is operating the device and who is assessing the patient.",
-                "Observe the ECG display for pacing activity and report concerns. The authorized clinician confirms electrical capture and evaluates whether mechanical capture and adequate perfusion are present using the prescribed clinical assessment.",
-                "Monitor consciousness, pulse/perfusion, blood pressure, oxygenation, respiratory status, pain/discomfort and skin condition. Electrical capture alone does not establish effective circulation.",
-                "Administer analgesia or sedation only when prescribed and within medication authorization, with monitoring and airway support appropriate to the plan.",
-                "Escalate failure to capture, loss of capture, worsening perfusion, altered consciousness, respiratory compromise, severe discomfort or device malfunction immediately.",
-                "Continue monitoring and documentation until the responsible clinician transitions the patient to the next treatment plan or level of care."
-          ],
-          "safetyPrecautions": [
-                "Transcutaneous pacing is a bridge/support intervention requiring urgent clinician oversight and a definitive treatment plan.",
-                "Only authorized personnel may select or change pacing parameters or operate therapy controls.",
-                "Electrical capture does not prove mechanical capture or adequate perfusion; reassess the patient, not only the monitor.",
-                "Device controls, pad placement, capture indicators and alarm behavior vary by manufacturer and model.",
-                "Analgesia/sedation may compromise ventilation or consciousness and requires an authorized plan and appropriate monitoring.",
-                "Escalate promptly if capture is not achieved, lost or not accompanied by adequate perfusion.",
-                "No universal pacing rate, output, analgesia dose or observation interval is specified."
-          ],
-          "evidenceSourceIds": [
-                "aha-adult-als-guideline-2025",
-                "erc-adult-als-guideline-2025"
-          ],
-          "videoCandidateIds": [
-                "stryker-lifepak15-pacing-a029"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Distinguish transcutaneous pacing from defibrillation and cardioversion.', 'Identify the prescribed plan, exact device and monitoring requirements.', 'Demonstrate authorized model-specific setup in simulation.', 'Assess and communicate capture indicators, perfusion, discomfort and complications.'],
     claims:['Transcutaneous pacing setup and controls are monitor/defibrillator-specific.','Electrical capture indicators require clinical reassessment and do not alone establish adequate perfusion.'],
     conflict:{topic:'Device-specific pacing controls, prescribed parameters and analgesia/sedation',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025'],resolution:'No universal pacing values. Require current local protocol, exact model training and authorized clinician direction.'},
@@ -998,51 +724,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-030',title:'Adult continuous ECG and cardiac rhythm monitoring',
-    workingDraft: {
-          "purpose": "Provide a systematic nursing approach to adult continuous ECG and cardiac rhythm monitoring, including correct equipment preparation, signal-quality checks, alarm response, patient assessment and escalation. Continuous monitoring is not a substitute for diagnostic ECG acquisition or clinician interpretation.",
-          "indications": [
-                "An adult has a documented indication for continuous ECG monitoring and an authorized monitoring plan.",
-                "The nurse is responsible for applying/maintaining the prescribed monitoring system, assessing alarms and escalating findings within local policy."
-          ],
-          "equipment": [
-                "Current monitoring order/plan and local telemetry or bedside-monitoring policy.",
-                "Exact bedside monitor/telemetry system, compatible lead wires, electrode type and manufacturer instructions.",
-                "Skin-preparation supplies and electrodes appropriate to the patient and device.",
-                "Monitoring chart/electronic record and locally approved alarm escalation pathway.",
-                "Alternative ECG acquisition equipment when a diagnostic 12-lead ECG is separately ordered."
-          ],
-          "steps": [
-                "Verify patient identity, monitoring indication, prescribed lead configuration, alarm plan and responsible clinician/team.",
-                "Identify the exact monitor and compatible lead set/electrodes. Check cables, connectors, battery/network status and device condition according to the manufacturer instructions.",
-                "Explain the monitoring process and prepare the skin according to local policy and electrode instructions. Avoid compromised skin where possible and report irritation or injury.",
-                "Apply electrodes in the configuration specified by the order, device instructions and local policy. Do not substitute a different lead placement or monitoring mode without authorization.",
-                "Connect leads, confirm signal quality and check that displayed rhythm and heart rate are plausible for the patient. Correct obvious lead-off or artifact problems and reassess the patient if the display is unexpected.",
-                "Set or verify alarm limits only according to the authorized order and local alarm policy. Do not widen, disable or silence alarms to suppress repeated alerts without assessing the cause and escalating unresolved alarms.",
-                "When an alarm occurs, assess the patient first for symptoms, consciousness, perfusion and clinical stability. Then check electrode contact, lead placement, cable integrity, motion artifact and monitor function.",
-                "If the patient is unstable or symptomatic, activate the appropriate emergency response and obtain immediate clinician review. Do not delay care while troubleshooting artifact.",
-                "Report new or sustained rhythm changes, symptomatic bradycardia/tachycardia, pauses, lead failure or repeated technical alarms using the local escalation pathway. Obtain a diagnostic 12-lead ECG when ordered or indicated by the responsible clinician.",
-                "Reassess skin and electrode adhesion as required by the device and local policy. Replace electrodes and clean reusable components according to infection-prevention and manufacturer instructions.",
-                "Document indication, lead configuration, monitoring checks, alarms, patient assessment, actions, escalation and handover."
-          ],
-          "safetyPrecautions": [
-                "Continuous ECG monitoring does not independently diagnose all arrhythmias and does not replace a 12-lead ECG when indicated.",
-                "Assess the patient before reacting to a displayed rhythm; artifact and lead failure can mimic clinical events.",
-                "Do not independently change monitoring indication, lead configuration or alarm limits outside local authorization.",
-                "Ensure alarms remain active, audible and appropriately configured; escalate persistent technical or clinical alarms.",
-                "Protect skin and use compatible electrodes/cables. Follow the exact monitor instructions and infection-prevention policy.",
-                "Report symptomatic or unstable patients immediately; do not rely solely on remote telemetry or a monitor display.",
-                "Do not use one universal alarm threshold or lead placement for every patient, monitor or clinical indication."
-          ],
-          "evidenceSourceIds": [
-                "aha-ecg-monitoring-hospital-2017",
-                "acc-aha-ecg-competence-statement"
-          ],
-          "videoCandidateIds": [
-                "stryker-lifepak15-ecg-monitoring-a030"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Identify monitor, lead set, electrode type and approved configuration.', 'Demonstrate skin preparation, electrode placement and signal-quality checks.', 'Recognize artifact and lead-off conditions and assess the patient when alarms occur.', 'Apply local alarm and escalation governance without unauthorized limit changes.'],
     claims:['Continuous ECG monitoring standards depend on indication, lead configuration and clinical context.','Monitor alarms require patient assessment and governed escalation; they are not a substitute for diagnostic ECG interpretation.'],
     conflict:{topic:'Monitoring indication, lead configuration and alarm governance',sourceIds:['aha-ecg-monitoring-hospital-2017','acc-aha-ecg-competence-statement'],resolution:'Use the exact monitor and local alarm policy; separate continuous monitoring from 12-lead acquisition and diagnostic interpretation.'},
@@ -1051,51 +732,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-031',title:'Adult invasive arterial pressure monitoring',
-    workingDraft: {
-          "purpose": "Support safe nursing surveillance of an established adult arterial pressure monitoring system, including patient assessment, waveform/system checks, site and distal perfusion observation, and escalation. Line insertion, sampling, flushing and system manipulation remain role- and facility-authorized activities.",
-          "indications": [
-                "An adult has an established arterial catheter connected to a pressure monitoring system under a documented clinical plan.",
-                "The nurse is assigned to monitor the patient, insertion site, distal circulation, transducer system and displayed waveform within current competency."
-          ],
-          "equipment": [
-                "Current arterial-line prescription/plan and exact monitor/transducer system instructions.",
-                "Compatible arterial pressure transducer, pressure tubing, flush device and monitor cable supplied for the exact system.",
-                "Appropriate PPE and aseptic supplies for authorized line access or dressing care.",
-                "Monitoring equipment for distal perfusion and the patient's overall haemodynamic status.",
-                "Approved arterial sampling supplies only where sampling is prescribed and within scope.",
-                "Documentation and escalation pathway."
-          ],
-          "steps": [
-                "Confirm patient identity, arterial catheter site/type, indication, insertion documentation, prescribed monitoring plan and who may manipulate or sample the line.",
-                "Identify the exact transducer, pressure tubing, flush system and monitor channel. Check compatibility, secure connections, visible damage and the manufacturer's instructions.",
-                "Assess the patient and limb distal to the catheter for colour, temperature, pain, sensation, movement and perfusion concerns. Inspect the insertion site and dressing for bleeding, leakage, inflammation or displacement.",
-                "Trace the tubing from the patient to the transducer and monitor. Look for kinks, disconnections, air, clot, leaks, unsecured connections or accidental traction. Do not open the system or flush it unless specifically authorized.",
-                "Check the transducer reference level and zeroing status using the locally approved procedure and exact equipment instructions. Only staff authorized and trained for this system should perform leveling, zeroing or calibration actions.",
-                "Assess waveform quality and plausibility alongside the patient's clinical condition. Consider damping, artifact, movement, catheter position and system faults; do not treat a displayed number as reliable without assessing signal quality.",
-                "Respond to alarms by assessing the patient first, then checking connections, transducer position, tubing and monitor function within training. Escalate unexpected readings, waveform loss or persistent alarms.",
-                "If bleeding, disconnection, suspected air entry, acute distal ischaemia, severe pain, neurological change or haemodynamic deterioration occurs, call for urgent help and follow the arterial-line emergency pathway. Do not improvise line repair.",
-                "Perform dressing care, sampling or other access only under the current order, aseptic policy, device instructions and practitioner authorization. Reassess the site and limb after any authorized intervention.",
-                "Document patient/limb assessment, site condition, waveform/system checks, authorized interventions, alarms, communication and escalation."
-          ],
-          "safetyPrecautions": [
-                "Arterial lines can cause serious haemorrhage, air entry, thrombosis, infection and distal ischaemia; keep connections secure and observe the limb and site.",
-                "Never administer medication or routine IV fluids through an arterial line.",
-                "Do not independently flush, sample, disconnect, re-level, zero or alter the system unless trained and authorized.",
-                "Displayed pressure values may be misleading when the waveform or transducer setup is faulty; correlate with the patient and escalate discrepancies.",
-                "Use only compatible pressure tubing, transducer and flush components; follow exact device instructions and local policy.",
-                "For disconnection or bleeding, activate the emergency pathway and apply only the locally taught response; do not leave the patient unattended.",
-                "No universal alarm thresholds, flush solution or pressure-system settings are supplied."
-          ],
-          "evidenceSourceIds": [
-                "arterial-pressure-monitoring-practice-survey-2025",
-                "anzsrs-arterial-blood-gas-position-statement-2024"
-          ],
-          "videoCandidateIds": [
-                "stryker-lifepak15-invasive-pressure-a031"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Identify arterial catheter, transducer, tubing, flush system and monitor channel.', 'Assess insertion site, distal perfusion, connections and waveform plausibility.', 'Explain leveling and zeroing and perform only locally authorized actions.', 'Recognize bleeding, air-entry, thrombosis/ischaemia, infection and artifact.'],
     claims:['Invasive arterial pressure measurement reliability depends on correct system setup and patient/device assessment.','Arterial line manipulation, sampling and numeric alarm thresholds require local authorization and device policy.'],
     conflict:{topic:'Transducer system, reference level, zeroing and alarm limits',sourceIds:['arterial-pressure-monitoring-practice-survey-2025','anzsrs-arterial-blood-gas-position-statement-2024'],resolution:'The video candidate is device-specific; confirm the actual transducer/monitor, facility procedure and authorized line-management actions.'},
@@ -1104,49 +740,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-032',title:'Adult central venous pressure monitoring',
-    workingDraft: {
-          "purpose": "Describe nursing surveillance and authorized setup checks for an adult central venous pressure (CVP) monitoring system, emphasizing measurement conditions, transducer integrity, patient assessment and limitations of interpretation.",
-          "indications": [
-                "An adult has a central venous catheter connected to a pressure transducer under a documented monitoring plan.",
-                "The nurse is assigned to observe the patient and monitor system and to perform only those line/transducer actions permitted by local policy and competency."
-          ],
-          "equipment": [
-                "Current CVP monitoring order and patient-specific plan.",
-                "Exact pressure transducer, compatible tubing, flush system and monitor channel.",
-                "Manufacturer instructions for the catheter, transducer and monitoring system.",
-                "Appropriate PPE and aseptic supplies for authorized line access/dressing care.",
-                "Patient monitoring equipment and documentation chart."
-          ],
-          "steps": [
-                "Confirm patient identity, indication, catheter type/lumen, monitoring plan and the responsible clinician's instructions.",
-                "Identify the exact transducer and monitor system. Check tubing, stopcocks, connections and cable compatibility using the manufacturer's instructions.",
-                "Assess the patient, catheter site and dressing for respiratory/circulatory deterioration, bleeding, infection, leakage or displacement before interpreting the monitor.",
-                "Confirm the prescribed patient position and measurement conditions. Position changes, bed angle, respiratory phase and reference level can affect readings; follow the local measurement protocol.",
-                "Check transducer leveling and zeroing only if trained and authorized, using the exact system instructions and locally approved reference landmark.",
-                "Observe the waveform and displayed value for plausibility and signal quality. Check for air, kinks, loose connections, obstruction, damping and movement artifact within training.",
-                "Interpret CVP only in the context of the patient's overall assessment, prescribed monitoring plan and other clinical information. Do not use a single CVP value as a standalone measure of fluid responsiveness or volume status.",
-                "Respond to alarms by assessing the patient first, then checking the monitor and system. Escalate unexpected trends, absent waveform, suspected catheter complication or clinical deterioration.",
-                "Do not access, flush, aspirate, inject or alter catheter lumens for the purpose of CVP measurement unless specifically ordered, trained and authorized.",
-                "Document patient position/measurement conditions as required, system checks, trends, site condition, interventions, communication and escalation."
-          ],
-          "safetyPrecautions": [
-                "CVP is affected by measurement conditions and does not independently determine fluid responsiveness or the need for fluid administration.",
-                "Do not manipulate a central venous catheter or transducer system outside the exact authorization and aseptic protocol.",
-                "Air entry, disconnection, bleeding, catheter migration, infection and thrombosis are serious risks; secure all connections and escalate concerns immediately.",
-                "Do not transfer transducer leveling or zeroing steps between different devices without checking their instructions.",
-                "A displayed value without a credible waveform and correct measurement conditions may be inaccurate.",
-                "No universal CVP target or treatment threshold is provided."
-          ],
-          "evidenceSourceIds": [
-                "cvp-measurement-interpretation-review-2025",
-                "association-anaesthetists-cvp-review-2025"
-          ],
-          "videoCandidateIds": [
-                "critical-rn-skills-cvp-monitoring-a032"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Identify catheter lumen, transducer, reference level and documented measurement conditions.', 'Explain the influence of position, respiratory phase and system integrity.', 'Demonstrate only locally authorized setup checks on the exact system.', 'Recognize artifact, disconnection, air-entry risk, infection and thrombosis.'],
     claims:['CVP measurement and interpretation are sensitive to measurement conditions and should not be used as a standalone fluid-responsiveness test.','Transducer setup and line manipulation require exact system instructions and local authorization.'],
     conflict:{topic:'Reference landmark, patient position, measurement conditions and interpretation',sourceIds:['cvp-measurement-interpretation-review-2025','association-anaesthetists-cvp-review-2025'],resolution:'No universal CVP target or treatment trigger. Require current specialist review and exact monitor/transducer setup.'},
@@ -1155,55 +748,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-033',title:'Adult indwelling urinary catheter insertion',
-    workingDraft: {
-          "purpose": "Describe the preparation, aseptic principles and safety checks for adult indwelling urinary catheter insertion by a practitioner who is trained, competent and authorized. Female and male pathways and catheter systems require separate instruction and supervised competency.",
-          "indications": [
-                "A current clinical indication for an indwelling urinary catheter has been documented and less invasive alternatives have been considered.",
-                "The adult patient has been informed and consented or the applicable emergency/legal pathway is documented.",
-                "The practitioner is authorized for the specific adult insertion pathway and device."
-          ],
-          "equipment": [
-                "Current indication/order and local urinary catheter policy.",
-                "Appropriate catheter type, material, size and balloon system selected according to patient factors and exact manufacturer instructions.",
-                "Sterile catheterization pack and sterile field supplies.",
-                "Approved antiseptic/cleansing solution and sterile lubricant appropriate to the patient and product.",
-                "Sterile gloves, PPE, drapes, light source and waste receptacle.",
-                "Closed sterile drainage system, securement device and specimen container if prescribed.",
-                "Chaperone/support and analgesia resources where indicated and authorized."
-          ],
-          "steps": [
-                "Verify patient identity, indication, allergies/sensitivities, relevant anatomy, prior urological history, consent, privacy and need for a chaperone. Confirm that alternatives have been considered.",
-                "Check the catheter type, material, size, balloon design and drainage system against the patient-specific plan and manufacturer instructions. Do not select a device solely by habit.",
-                "Explain the procedure, position the patient appropriately and maintain dignity. Prepare equipment and a clean working environment before beginning.",
-                "Perform hand hygiene, apply PPE and establish the sterile field using the local aseptic catheterization procedure. Keep sterile components protected from contamination.",
-                "Clean the urethral area using the approved solution and technique for the relevant anatomical pathway. Maintain separation between clean and contaminated items and repeat cleansing if contamination occurs according to policy.",
-                "Apply sterile lubricant and insert the catheter using the separately taught female or male pathway. Advance gently and never force against resistance, pain or unexpected anatomy.",
-                "If resistance, severe pain, bleeding, suspected false passage or uncertainty occurs, stop. Do not inflate the balloon or make repeated blind attempts; seek senior/urology assistance under the local pathway.",
-                "Confirm urine drainage and any required additional position checks before balloon inflation. Inflate only with the exact specified fluid and volume stated in the device instructions, and only after position is confirmed.",
-                "Connect the sterile closed drainage system, secure the catheter without traction and position the drainage bag below bladder level without touching the floor or obstructing flow.",
-                "Reassess comfort, urine drainage, securement and any adverse response. Document indication, catheter details, aseptic insertion, attempts, urine characteristics, balloon details where required, complications and review/removal plan."
-          ],
-          "safetyPrecautions": [
-                "Do not insert a catheter without a valid indication, informed consent or applicable lawful emergency basis.",
-                "Use aseptic technique and maintain a closed drainage system; contamination increases infection risk.",
-                "Never force insertion or inflate a balloon until correct intravesical position is confirmed according to the approved pathway.",
-                "Stop and escalate for resistance, significant pain, bleeding, suspected urethral injury, abnormal anatomy or failed attempts.",
-                "Catheter size, material, lubrication, balloon fluid and volume are device- and patient-specific; follow the exact IFU and local policy.",
-                "Do not make repeated traumatic attempts or use an unapproved guidewire/introducer technique.",
-                "Review ongoing need daily or at the locally required review point and remove promptly when no longer indicated."
-          ],
-          "evidenceSourceIds": [
-                "eaun-indwelling-catheterisation-adults-2024",
-                "nice-qs61-urinary-catheter-quality-standard"
-          ],
-          "videoCandidateIds": [
-                "geekymedics-female-catheterisation-a033",
-                "registerednurserern-male-foley-a033",
-                "leveluprn-female-catheter-insertion-removal-a033-a034"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Confirm indication, alternatives, consent, privacy, allergies and patient-specific risk.', 'Distinguish adult female and male pathways and exact catheter/device requirements.', 'Demonstrate aseptic insertion separately on appropriate task trainers.', 'Recognize resistance, pain, bleeding, suspected injury and infection risk.'],
     claims:['Adult catheter insertion requires indication review, aseptic practice and device-specific selection.','Female and male insertion pathways require separate demonstration and assessment; local scope and product IFU govern practice.'],
     conflict:{topic:'Indication, anatomy-specific technique, catheter selection and authorization',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Use adult urology/continence guidance and local policy; do not substitute paediatric RCH guidance or patient-facing videos for nurse competency.'},
@@ -1212,53 +756,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-034',title:'Adult indwelling urinary catheter removal',
-    workingDraft: {
-          "purpose": "Describe safe adult urinary catheter removal after an authorized decision, including device identification, balloon deflation according to the exact product instructions, post-removal observation and escalation.",
-          "indications": [
-                "The responsible clinician or approved nurse-led pathway has determined that the indwelling catheter is no longer required or removal is otherwise indicated.",
-                "The catheter type, balloon mechanism and any specialist instructions are known.",
-                "The practitioner is trained and authorized to remove the specific catheter."
-          ],
-          "equipment": [
-                "Current removal order/pathway and catheter documentation.",
-                "Exact catheter manufacturer instructions for the balloon and removal system.",
-                "Appropriate PPE, hand hygiene supplies and clean gloves.",
-                "Approved syringe or device required for the exact balloon system.",
-                "Absorbent protection, waste receptacle and patient hygiene supplies.",
-                "Urine collection/voiding record and local post-removal monitoring pathway."
-          ],
-          "steps": [
-                "Verify patient identity, removal authorization, indication, catheter type, balloon design and any urology/surgical instructions.",
-                "Explain the procedure, obtain consent, provide privacy and position the patient comfortably.",
-                "Perform hand hygiene and apply PPE. Prepare the exact device-compatible equipment and protect bedding.",
-                "Inspect the catheter, drainage tubing and meatus for visible damage, traction, bleeding or discharge. Report concerns before proceeding.",
-                "Empty the drainage bag if required by local policy and disconnect or manage the drainage system only as directed by the removal pathway.",
-                "Deflate the balloon using the exact manufacturer's instructions and the specified compatible device. Withdraw fluid gently and confirm the balloon is fully deflated as indicated by the product.",
-                "If the balloon does not deflate as expected, stop. Do not cut the catheter, overinflate, pull forcefully or improvise a deflation method; obtain senior/urology advice and follow the device-specific escalation pathway.",
-                "Once fully deflated and removal is authorized, withdraw the catheter gently and smoothly. Stop for resistance, pain, bleeding or unexpected difficulty and escalate rather than pulling forcefully.",
-                "Inspect the removed catheter and balloon for completeness where appropriate. Provide hygiene and comfort care and dispose of equipment safely.",
-                "Begin the locally approved post-removal observation plan. Record first void, urine output, discomfort, retention symptoms or other concerns according to the local pathway.",
-                "Document authorization, catheter type, removal method, integrity, patient tolerance, urine/voiding follow-up and any escalation."
-          ],
-          "safetyPrecautions": [
-                "Never pull a catheter with an inflated or incompletely deflated balloon.",
-                "Do not cut, puncture, overinflate or use improvised techniques to deflate a balloon; follow the exact catheter IFU and seek specialist help if it fails.",
-                "Stop for resistance, significant pain, bleeding or suspected urethral injury.",
-                "Post-removal voiding and retention assessment must follow the local adult pathway; do not assume a universal time window or bladder-volume threshold.",
-                "Provide privacy and monitor for discomfort, haematuria, inability to void or other complications.",
-                "Do not remove a catheter when a specialist plan or explicit order requires it to remain in place."
-          ],
-          "evidenceSourceIds": [
-                "eaun-indwelling-catheterisation-adults-2024",
-                "nice-qs61-urinary-catheter-quality-standard"
-          ],
-          "videoCandidateIds": [
-                "leveluprn-female-catheter-insertion-removal-a033-a034",
-                "leveluprn-male-catheter-removal-a034"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Confirm removal authorization, catheter type and any specialist plan.', 'Identify the exact balloon system and follow its IFU.', 'Demonstrate supervised removal and post-removal assessment.', 'Recognize resistance, pain, incomplete balloon deflation, bleeding and catheter damage.'],
     claims:['Catheter removal is a distinct competency with device-specific balloon management and stop criteria.','Post-removal voiding/retention assessment must follow the local adult pathway.'],
     conflict:{topic:'Balloon design, removal authorization and post-removal pathway',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Review insertion and removal video segments separately; do not assume a video that shows insertion adequately teaches removal.'},
@@ -1267,51 +764,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-035',title:'Adult bladder irrigation under an authorized protocol',
-    workingDraft: {
-          "purpose": "Support nursing care of an adult receiving prescribed bladder irrigation, including system identification, ordered-solution verification, drainage monitoring and recognition of obstruction or complications. Continuous irrigation, intermittent irrigation and manual washout are distinct interventions.",
-          "indications": [
-                "A responsible urology clinician has prescribed a defined bladder-irrigation method and documented the catheter/system, solution, purpose and monitoring plan.",
-                "The nurse is trained and authorized for the specific irrigation system and task; manual washout requires separate explicit authorization."
-          ],
-          "equipment": [
-                "Current urology order and patient-specific irrigation plan.",
-                "Exact three-way catheter or irrigation device and compatible closed irrigation/drainage system.",
-                "Prescribed sterile irrigation solution and compatible administration equipment.",
-                "Appropriate PPE, aseptic supplies and waste receptacle.",
-                "Graduated measuring container or calibrated drainage collection system and fluid-balance record.",
-                "Monitoring and escalation pathway for pain, obstruction, bleeding and reduced outflow."
-          ],
-          "steps": [
-                "Confirm patient identity, indication, irrigation type (continuous or intermittent), responsible prescriber, catheter configuration, prescribed solution and the authorized nursing actions.",
-                "Check the exact catheter, irrigation set, solution, connectors and manufacturer's instructions. Do not substitute solutions or devices without an authorized order.",
-                "Explain the procedure, provide privacy and assess baseline pain, bladder discomfort, drainage appearance and patient condition.",
-                "Perform hand hygiene and apply PPE. Prepare the system using the local aseptic technique and maintain the closed drainage pathway wherever possible.",
-                "For continuous irrigation, connect and manage the prescribed solution and system only as directed by the order and device instructions. Do not independently select flow rates or adjust the irrigation plan.",
-                "Observe inflow and outflow, drainage colour/character, clots, leakage, catheter patency and patient comfort at the frequency required by the prescribed plan and local policy.",
-                "Record irrigation input and drainage output separately and calculate net urine output according to the local fluid-balance method. Escalate discrepancies or unexpected changes.",
-                "If outflow slows or stops, assess the patient for pain, bladder distension, leakage, kinking, dependent loops or system obstruction. Do not force fluid into the bladder or perform manual washout unless explicitly ordered and authorized.",
-                "Escalate increasing haematuria, large or persistent clots, bladder spasms, pain, leakage, suspected obstruction, reduced output or clinical deterioration promptly to the responsible urology team.",
-                "When irrigation is discontinued, changed or converted to another method, follow the prescriber's order and local policy. Document the solution, system, input/output, observations, interventions and escalation."
-          ],
-          "safetyPrecautions": [
-                "Never improvise the irrigation solution, volume, flow rate or catheter configuration; these are order- and device-specific.",
-                "Do not force irrigation against resistance or perform manual washout without explicit authorization and competency.",
-                "Maintain the closed drainage system and aseptic technique to reduce infection risk.",
-                "A blocked catheter with pain or bladder distension requires urgent assessment and escalation; do not delay while repeatedly manipulating the system.",
-                "Accurately distinguish irrigation input from urine output to avoid misleading fluid-balance records.",
-                "Stop and escalate for severe pain, suspected perforation, significant bleeding, worsening clots or systemic deterioration.",
-                "Do not confuse continuous irrigation with intermittent irrigation or manual washout; they have different indications and risks."
-          ],
-          "evidenceSourceIds": [
-                "eaun-indwelling-catheterisation-adults-2024",
-                "nice-qs61-urinary-catheter-quality-standard"
-          ],
-          "videoCandidateIds": [
-                "ctmf-continuous-bladder-irrigation-a035"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Distinguish continuous bladder irrigation from intermittent irrigation and manual washout.', 'Verify the specific urology order, catheter configuration, solution and equipment.', 'Demonstrate approved setup and monitoring on a task trainer after specialist review.', 'Recognize obstruction, pain, leakage, bladder distension and bleeding/clot concerns.'],
     claims:['Bladder irrigation type, solution, flow and monitoring depend on the urology order and exact catheter/system.','Manual washout and continuous irrigation are distinct interventions and must not be conflated.'],
     conflict:{topic:'No approved practical video; solution, flow, catheter and escalation pathway are order-specific',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Maintain video gap. Commission a urology-reviewed simulation with the exact three-way catheter and irrigation set; no volumes or rates may be invented.'},
@@ -1321,52 +773,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-036',title:'Adult nasogastric tube insertion',
-    workingDraft: {
-          "purpose": "Describe safe adult nasogastric tube insertion preparation and supervised insertion principles, with a strict separation between insertion and position verification. A newly inserted tube must remain unused until its position is confirmed by the approved local method.",
-          "indications": [
-                "A responsible clinician has documented an appropriate indication for an adult nasogastric tube and considered contraindications and alternatives.",
-                "The selected tube type and intended use are documented and the practitioner is trained and authorized for adult NG insertion."
-          ],
-          "equipment": [
-                "Current NG insertion order/pathway and patient-specific plan.",
-                "Appropriate NG tube type and size selected for the intended purpose and exact manufacturer instructions.",
-                "Appropriate PPE, hand hygiene supplies, clean gloves and protective covering.",
-                "Water-soluble lubricant and approved securing device.",
-                "Cup/straw only if the patient can safely swallow and the local method permits it.",
-                "Approved pH testing supplies and/or radiography pathway resources for subsequent position verification.",
-                "Emesis basin, tissues, waste receptacle and emergency call access."
-          ],
-          "steps": [
-                "Verify patient identity, indication, intended tube use, consent, relevant history and risk factors. Check the local policy for contraindications/precautions such as facial or skull-base trauma, oesophageal disease, recent surgery or bleeding risk.",
-                "Confirm the tube type, material, size and intended route against the order and manufacturer instructions. Explain the procedure and establish a stop signal with the patient if able.",
-                "Position the patient as directed by the local adult insertion protocol, usually upright when clinically appropriate. Prepare equipment and maintain privacy.",
-                "Perform hand hygiene and apply PPE. Inspect the nares and select the appropriate nostril according to patient factors and local policy; do not force passage through an obstructed or injured nostril.",
-                "Measure and mark the insertion length using the locally approved method for the exact tube and patient. Do not use an assumed universal measurement.",
-                "Lubricate the tube with the approved water-soluble product. Begin insertion using the trained technique and advance gently along the nasal floor, not upward against resistance.",
-                "If the patient can safely swallow and the local technique permits, coordinate swallowing as taught while advancing. Monitor continuously for distress, coughing, choking, respiratory difficulty, voice change or desaturation.",
-                "Stop immediately and withdraw/reassess if respiratory distress, persistent coughing, choking, cyanosis, unexpected resistance, bleeding or other signs of airway entry or injury occur. Activate emergency assistance if the patient is compromised.",
-                "Do not use auscultation after air insufflation, bubbling, absence of cough or aspirate appearance alone to confirm position. Secure temporarily and arrange the approved position-verification method.",
-                "Keep the tube clearly labelled and unavailable for feeding, medication, flushing or suction until the approved verification result is documented and authorized.",
-                "Document indication, tube type/size, insertion attempt, patient tolerance, external length/mark, complications and the pending position-verification step."
-          ],
-          "safetyPrecautions": [
-                "Never use a newly inserted NG tube until position is confirmed and documented by the locally approved method.",
-                "Do not rely on the whoosh test (air insufflation with auscultation), bubbling, aspirate appearance or absence of respiratory symptoms to confirm position.",
-                "Stop for coughing, choking, respiratory distress, voice change, bleeding, severe pain or resistance; do not force the tube or make repeated traumatic attempts.",
-                "Follow the local pathway for patients with facial/skull-base trauma, altered anatomy, recent surgery, oesophageal disease or other insertion risks.",
-                "Use only the approved tube, lubricant and measurement method; device types and local policies differ.",
-                "Insertion and position verification are separate competencies and must be documented separately."
-          ],
-          "evidenceSourceIds": [
-                "nhs-wales-ng-insertion-policy-2024",
-                "nhs-england-ng-tube-position-safety-standards"
-          ],
-          "videoCandidateIds": [
-                "nursing-school-explained-ng-insertion-a036"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Confirm indication, contraindications/precautions, consent and local pathway.', 'Identify NG tube type, intended use and manufacturer instructions.', 'Demonstrate supervised adult insertion simulation and stop criteria.', 'Keep the tube unavailable for use until approved position verification is documented.'],
     claims:['NG insertion is separate from position verification and from feeding/medication administration.','A newly inserted tube must not be used until position is confirmed by the approved local method.'],
     conflict:{topic:'Adult insertion technique and local verification policy',sourceIds:['nhs-wales-ng-insertion-policy-2024','nhs-england-ng-tube-position-safety-standards'],resolution:'Use current adult policy and exact tube IFU; paediatric guidance and animations cannot substitute for an adult hands-on demonstration.'},
@@ -1375,50 +781,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-037',title:'Adult nasogastric tube position verification',
-    workingDraft: {
-          "purpose": "Describe the independent safety process for confirming adult nasogastric tube position before any feeding, medication, flushing or other use. Position verification must follow the current locally approved pathway and be documented by an authorized practitioner.",
-          "indications": [
-                "An adult has a newly inserted or potentially displaced NG tube and position confirmation is required before use.",
-                "A current local policy defines the approved verification method and the staff roles permitted to perform, interpret and document it."
-          ],
-          "equipment": [
-                "Current adult NG position-verification policy and patient-specific plan.",
-                "Approved aspirate collection equipment and pH testing materials where permitted by policy.",
-                "Radiography request/result pathway and authorized image interpretation process when required.",
-                "PPE, hand hygiene supplies and waste receptacle.",
-                "Documentation system for recording the method, result, external tube marking and authorization to use."
-          ],
-          "steps": [
-                "Identify the patient and NG tube, confirm the reason for verification and check the current local policy for the permitted method and authorized verifier.",
-                "Review insertion documentation, tube type, external length/mark, patient factors and any event that could have caused displacement, such as coughing, vomiting, retching or transfer.",
-                "Perform hand hygiene and apply PPE. Obtain aspirate only using the method and equipment permitted by the local policy and device instructions.",
-                "If aspirate is obtained, test it using the approved pH method and interpret the result only against the locally adopted threshold and policy. Do not invent or transfer a threshold from another jurisdiction.",
-                "If aspirate cannot be obtained, the result is inconclusive or the policy requires imaging, keep the tube unused and arrange the approved radiographic pathway.",
-                "Where radiography is used, ensure the image is interpreted and position explicitly confirmed by the practitioner authorized under local policy. Do not self-authorize use from an image that has not been formally confirmed.",
-                "Compare the external tube marking with the documented insertion length and assess for displacement. A change in external length or clinical concern requires re-verification under policy.",
-                "Record the verification method, result, date/time, verifier, external length/mark and explicit decision about whether the tube may be used.",
-                "Label or communicate the tube status clearly to the care team. If position is not confirmed, maintain a clear 'do not use' status and escalate for further assessment.",
-                "Repeat verification whenever required by local policy or when displacement is suspected, and document each check."
-          ],
-          "safetyPrecautions": [
-                "Do not use the tube for feeding, medication, flushing or suction until position has been confirmed and documented by an authorized practitioner.",
-                "Air insufflation with auscultation is not an acceptable position-confirmation method.",
-                "Do not use aspirate colour/appearance, absence of coughing or a seemingly unchanged external mark as the sole confirmation method.",
-                "Use only the pH threshold and radiographic interpretation pathway adopted by the current local policy; no universal numeric threshold is supplied here.",
-                "If confirmation is absent, inconclusive or disputed, treat the tube as unsafe to use and escalate.",
-                "A previously confirmed tube may become displaced; re-verify after events or symptoms identified by local policy."
-          ],
-          "evidenceSourceIds": [
-                "nhs-england-ng-tube-position-safety-standards",
-                "nhs-wales-ng-insertion-policy-2024"
-          ],
-          "videoCandidateIds": [
-                "leveluprn-ng-tube-pH-placement-check-a037",
-                "chss-ng-position-confirmation-safety-video-a037"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Identify the current local adult NG verification policy and permitted methods.', 'Demonstrate approved pH sampling/testing only where permitted by local policy.', 'Identify when radiography is required and who may interpret/authorize it.', 'Reject air insufflation with auscultation and do not use a tube when confirmation is absent or inconclusive.'],
     claims:['NG tube position verification is an independent safety gate before tube use.','Air insufflation with auscultation is not a safe confirmation method; local approved pH/radiographic pathways govern.'],
     conflict:{topic:'No approved practical video; verification rules differ by jurisdiction and policy',sourceIds:['nhs-england-ng-tube-position-safety-standards','nhs-wales-ng-insertion-policy-2024'],resolution:'Maintain video gap. Commission separate jurisdiction-labelled pH and radiography simulations with radiology/enteral review; fail closed when verification is inconclusive.'},
@@ -1428,52 +790,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-038',title:'Adult enteral feeding through an established and verified tube',
-    workingDraft: {
-          "purpose": "Describe nursing administration and monitoring of prescribed adult enteral feeding through an established tube whose position and use have been confirmed. Feeding method, formula, delivery rate and flush plan must follow the current prescription and local nutrition policy.",
-          "indications": [
-                "An adult has a current enteral nutrition prescription and an established tube with documented confirmation of position and authorization for use.",
-                "The nurse is trained and authorized for the prescribed pump, gravity or bolus feeding method and exact equipment."
-          ],
-          "equipment": [
-                "Current dietitian/medical enteral-feeding prescription and patient-specific nutrition plan.",
-                "Confirmed and labelled feeding tube with documented position-verification status.",
-                "Prescribed enteral formula, compatible administration set and pump or gravity/bolus equipment as ordered.",
-                "Water and flushing supplies specified by the prescription and local policy.",
-                "PPE, hand hygiene supplies, clean work surface and waste receptacle.",
-                "Monitoring chart for intake, tolerance, fluid balance and complications."
-          ],
-          "steps": [
-                "Verify patient identity, formula, route, tube identity, prescribed method, rate/volume, timing, water/flush plan and any positioning or monitoring instructions.",
-                "Confirm that the tube has documented position verification and remains appropriate for use. Check external marking and any signs of displacement or damage before connecting.",
-                "Review the patient for current concerns such as vomiting, abdominal distension, pain, respiratory compromise, aspiration risk or intolerance. Escalate concerns before feeding.",
-                "Perform hand hygiene and prepare equipment using the local clean technique. Check formula name, expiry, integrity and storage instructions; use only the prescribed product.",
-                "Position the patient according to the individualized plan and local aspiration-prevention policy. Do not apply one universal angle or positioning duration to every patient.",
-                "Connect the compatible administration set using the prescribed method. Prime the set and program the pump only according to the written prescription and exact pump instructions, if authorized.",
-                "Administer feeding using the prescribed pump, gravity or bolus pathway. Do not change formula, rate, volume, schedule or route without an authorized order.",
-                "Provide tube flushing only with the prescribed fluid and volume and according to local policy, tube type and medication/feeding compatibility. Do not assume one universal flush volume.",
-                "Monitor tolerance and the patient’s condition during and after feeding according to the care plan. Watch for coughing, choking, respiratory change, vomiting, abdominal pain/distension, diarrhoea, leakage, blockage or displacement.",
-                "Stop feeding and escalate promptly if aspiration is suspected, the tube is displaced, the patient deteriorates, or the system malfunctions. Do not attempt to push a blocked tube clear with force.",
-                "Document formula, route, method, prescribed amount delivered, flushes, tolerance, intake/output, complications and communication."
-          ],
-          "safetyPrecautions": [
-                "Never feed through a tube without documented position confirmation and authorization for use.",
-                "Do not administer a formula, medication or flush through a tube of uncertain position or suspected displacement.",
-                "Formula, rate, volume, timing, water flush and positioning are prescription- and patient-specific; no universal values are provided.",
-                "Use only compatible equipment and follow pump, formula and tube manufacturer instructions.",
-                "Stop and escalate for suspected aspiration, respiratory deterioration, vomiting, severe abdominal symptoms, tube displacement or device failure.",
-                "Prevent contamination by following formula handling, hang-time and administration-set policy.",
-                "Do not crush or mix medications into formula unless a pharmacist-approved, tube-specific plan explicitly permits it."
-          ],
-          "evidenceSourceIds": [
-                "bapen-enteral-feed-monitoring",
-                "rch-enteral-feeding-medication"
-          ],
-          "videoCandidateIds": [
-                "leveluprn-enteral-tube-feeding-a038"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Confirm prescription, patient, formula, route, tube identity and verified position.', 'Distinguish pump, gravity and bolus delivery systems.', 'Demonstrate approved setup, handling, administration and monitoring for the exact system.', 'Recognize intolerance, aspiration concern, displacement, obstruction and device failure.'],
     claims:['Enteral feeding requires a verified tube, current prescription and device/formula-specific workflow.','Pump, gravity and bolus methods and flush plans are distinct and governed by local nutrition policy.'],
     conflict:{topic:'Formula, pump model, delivery method and flush plan',sourceIds:['bapen-enteral-feed-monitoring','rch-enteral-feeding-medication'],resolution:'Use adult nutrition guidance and local prescription; RCH is paediatric and only a comparison source. Do not generalize rates, formula or flush volumes.'},
@@ -1482,50 +798,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-039',title:'Adult gastrostomy tube site and device care',
-    workingDraft: {
-          "purpose": "Describe routine nursing assessment and care of an established adult gastrostomy or related enteral access device, distinguishing tube type, tract maturity and device-specific care. Insertion, replacement and tract manipulation are outside this routine-care guide.",
-          "indications": [
-                "An adult has an established gastrostomy or related enteral access device with a documented care plan and known device type.",
-                "The nurse is assigned to perform routine site/device care within current competency and the exact manufacturer's instructions."
-          ],
-          "equipment": [
-                "Current enteral access plan and documentation of device type, insertion date/tract maturity and replacement restrictions.",
-                "Exact gastrostomy device manufacturer instructions for use.",
-                "Hand hygiene supplies, PPE and clean/aseptic site-care supplies as directed by the plan.",
-                "Approved cleansing solution, gauze and skin-protection products where indicated.",
-                "Compatible securement materials and prescribed extension sets where applicable.",
-                "Documentation and escalation pathway."
-          ],
-          "steps": [
-                "Verify patient identity, device type (such as PEG, balloon-retained tube, button, RIG or jejunal extension), insertion date, tract maturity and any specialist restrictions.",
-                "Review the care plan and manufacturer instructions. Do not assume that rotation, advancement, balloon checks or securement changes apply to every device.",
-                "Explain the care, obtain consent, provide privacy and assess the patient's comfort and symptoms before handling the device.",
-                "Perform hand hygiene and apply PPE. Inspect the stoma and surrounding skin for redness, pain, swelling, leakage, bleeding, odour, discharge, granulation tissue or pressure damage.",
-                "Clean the site and device using the product-specific and local routine-care method. Dry the area carefully and avoid harsh agents or unprescribed creams.",
-                "Check external fixation, tube length/mark, connector integrity and securement. Avoid traction, kinking or pressure against the skin.",
-                "Perform rotation, advancement, balloon checks or extension changes only if the exact device instructions and current specialist plan explicitly require them and the practitioner is trained and authorized.",
-                "If feeding or medication is planned, confirm that the tube remains approved for use and follow the separate enteral-feeding/medication procedure and prescription.",
-                "Escalate displacement, suspected tract loss, new severe pain, peritonism, significant bleeding, persistent leakage, blockage, fever or signs of infection. Do not blindly reinsert a displaced tube.",
-                "Document device type, site/skin findings, care provided, external marking, patient tolerance, complications, education and escalation."
-          ],
-          "safetyPrecautions": [
-                "Do not replace or reinsert a displaced gastrostomy tube unless specifically authorized and trained for the tract maturity and device; an immature tract can close or create a false passage.",
-                "Do not rotate, advance or manipulate every gastrostomy device in the same way; follow exact IFU and specialist instructions.",
-                "Severe abdominal pain, peritonism, major bleeding, displacement or systemic infection concerns require urgent escalation.",
-                "Do not force flushing or use unapproved instruments to clear an obstruction.",
-                "Use skin products and dressings compatible with the device and local wound/enteral policy.",
-                "Do not confuse routine site care with initial insertion, tube replacement or jejunal extension manipulation."
-          ],
-          "evidenceSourceIds": [
-                "asge-gastrostomy-tube-guideline-2025",
-                "eaun-indwelling-catheterisation-adults-2024"
-          ],
-          "videoCandidateIds": [
-                "zorgwijs-peg-button-care-a039"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Identify PEG, balloon-retained tube, button, RIG or jejunal extension and insertion/tract maturity details.', 'Assess stoma, skin, leakage, fixation and patient comfort.', 'Demonstrate only routine care approved for the exact device and tract stage.', 'Recognize displacement, blockage, bleeding, peritonism and infection.'],
     claims:['Gastrostomy care must distinguish device type and tract maturity; rotation, advancement and balloon checks are not universal.','Device manipulation and replacement require exact IFU and specialist authorization.'],
     conflict:{topic:'PEG/button/RIG/PEG-J design, tract maturity and model-specific actions',sourceIds:['asge-gastrostomy-tube-guideline-2025','eaun-indwelling-catheterisation-adults-2024'],resolution:'Review exact device and specialist instructions; translate non-English candidates and verify terminology before use. No generic tube-care video is sufficient.'},
@@ -1534,52 +806,6 @@ export const advancedDraftProcedures = [
   }),
   makeDraft({
     id:'A-040',title:'Adult negative-pressure wound therapy dressing and system management',
-    workingDraft: {
-          "purpose": "Describe nursing surveillance and authorized routine management of an established adult negative-pressure wound therapy (NPWT) system, including device identification, seal and alarm checks, wound observation and escalation. Dressing application and setting changes require exact-system competency and a wound-care plan.",
-          "indications": [
-                "An adult has a wound-care plan prescribing NPWT using a specific pump, dressing family and prescribed settings.",
-                "The nurse is trained and authorized for the routine checks or dressing task assigned and has access to the exact device instructions."
-          ],
-          "equipment": [
-                "Current wound-care plan, dressing order and exact NPWT model instructions.",
-                "Prescribed NPWT pump, compatible canister, tubing, connectors and dressing materials.",
-                "Appropriate PPE, hand hygiene and aseptic wound-care supplies for authorized dressing tasks.",
-                "Wound assessment/documentation materials and prescribed skin-protection products.",
-                "Power supply/battery and replacement consumables compatible with the exact system.",
-                "Escalation contact and emergency supplies for bleeding or device failure."
-          ],
-          "steps": [
-                "Verify patient identity, wound plan, indication, exact NPWT manufacturer/model, dressing type, prescribed settings and authorized nursing tasks.",
-                "Check the pump, power/battery, canister, tubing, connectors and dressing integrity using the exact manufacturer's instructions. Do not assume different systems share controls or consumables.",
-                "Assess the patient and wound as permitted by the plan: pain, bleeding, exudate, odour, periwound skin, signs of infection and dressing condition.",
-                "Check that tubing is not kinked, compressed or disconnected and that the canister is correctly seated. Confirm the device display and alarm status against the prescribed plan.",
-                "Assess the dressing seal and drape for leaks or lifting. Use only the manufacturer's and wound-care team's approved method to address minor seal problems; do not improvise additional layers or change the dressing plan.",
-                "Do not change prescribed pressure settings, therapy mode, cycle or dressing interval unless explicitly ordered and within device-specific authorization.",
-                "If an alarm occurs, assess the patient and wound first, then identify the alarm type and follow the exact model troubleshooting instructions. Escalate unresolved alarms or therapy interruption according to the wound plan.",
-                "If bleeding, sudden heavy sanguineous drainage, severe pain, suspected exposed vessel/organ, wound deterioration or systemic infection is suspected, stop routine troubleshooting and obtain urgent clinical assistance under the emergency plan.",
-                "Dressing changes or wound-bed interventions must be performed only by staff competent for the exact system and wound type, following the prescribed aseptic technique and specialist plan.",
-                "Document wound observations, device model, prescribed settings as required, seal/canister/tubing checks, alarms, interventions, therapy interruptions, patient response and escalation."
-          ],
-          "safetyPrecautions": [
-                "NPWT is not appropriate for every wound; suitability and contraindications must be determined by the responsible wound-care clinician.",
-                "Do not change therapy settings, dressing type or dressing interval without an authorized order and exact product instructions.",
-                "Sudden bleeding or heavy sanguineous output can be life-threatening; prioritize patient safety and urgent escalation over device troubleshooting.",
-                "Do not place NPWT foam or gauze directly over exposed vessels, organs or other contraindicated structures unless a specialist plan and device-specific dressing protocol explicitly address the situation.",
-                "Use only compatible pump, canister, tubing and dressing components; systems are not interchangeable.",
-                "Do not leave an unresolved alarm or interrupted therapy unreported; follow the patient-specific plan for temporary management.",
-                "This guide does not authorize independent wound debridement, dressing selection or NPWT initiation."
-          ],
-          "evidenceSourceIds": [
-                "npwt-expert-panel-recommendations-2025",
-                "wounds-canada-npwt-bpr-2025"
-          ],
-          "videoCandidateIds": [
-                "smith-nephew-renasys-edge-npwt-a040",
-                "dbth-renasys-gauze-application-a040"
-          ],
-          "reviewStatus": "draft",
-          "publicationStatus": "locked_pending_specialist_review"
-    },
     outcomes:['Verify wound plan, exact NPWT model, dressing type and prescribed settings.', 'Identify pump, canister, tubing, dressing and alarm indicators.', 'Demonstrate checks or dressing application only for the exact product and authorized competency.', 'Recognize bleeding, seal failure, blockage, infection concerns and device malfunction.'],
     claims:['NPWT dressing and system management are manufacturer-, dressing- and wound-specific.','A demonstration for one NPWT system cannot be generalized to another manufacturer or dressing family.'],
     conflict:{topic:'System-specific dressing technique, prescribed settings and wound suitability',sourceIds:['npwt-expert-panel-recommendations-2025','wounds-canada-npwt-bpr-2025'],resolution:'Separate RENASYS, PICO and other systems; require wound specialist and exact IFU review. Settings and dressing intervals remain prescription/device-specific.'},
