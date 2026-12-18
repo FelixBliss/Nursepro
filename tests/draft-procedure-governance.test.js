@@ -23,6 +23,20 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
     assert.ok(draft.unresolvedConflicts.some(conflict => conflict.blocksPublication), `${id} needs a release blocker`);
     assert.ok(draft.proposedSections.length >= 3, `${id} needs a learning structure`);
     assert.ok(draft.releaseRequirements.length >= 6, `${id} needs release requirements`);
+    const working = draft.workingDraft;
+    assert.ok(working, `${id} needs a populated practical working draft`);
+    assert.ok(working.purpose?.trim(), `${id} needs purpose/indications context`);
+    assert.ok(working.indications?.length >= 2, `${id} needs practical indications`);
+    assert.ok(working.equipment?.length >= 5, `${id} needs equipment`);
+    assert.ok(working.steps?.length >= 7, `${id} needs step-by-step procedure`);
+    assert.ok(working.safetyPrecautions?.length >= 5, `${id} needs safety precautions`);
+    assert.ok(working.evidenceSourceIds?.length >= 1, `${id} needs evidence links`);
+    assert.deepEqual([...working.evidenceSourceIds].sort(), [...new Set(draft.evidenceClaims.flatMap(claim => claim.sourceIds))].sort(), `${id} working draft evidence must match its mapped claims`);
+    assert.deepEqual([...working.videoCandidateIds].sort(), [...draft.videoCandidateIds].sort(), `${id} practical video mapping must match the catalogue`);
+    assert.equal(working.reviewStatus, 'draft', `${id} must remain draft`);
+    assert.equal(working.publicationStatus, 'locked_pending_specialist_review', `${id} must remain publication-locked`);
+    for (const sourceId of working.evidenceSourceIds) assert.ok(sourceIds.has(sourceId), `${id} working draft missing source: ${sourceId}`);
+    for (const videoId of working.videoCandidateIds) assert.ok(videoIds.has(videoId), `${id} working draft missing video: ${videoId}`);
     for (const claim of draft.evidenceClaims) {
       assert.ok(claim.sourceIds.length > 0, `${id} has an unmapped evidence claim`);
       for (const sourceId of claim.sourceIds) assert.ok(sourceIds.has(sourceId), `${id} missing source: ${sourceId}`);
