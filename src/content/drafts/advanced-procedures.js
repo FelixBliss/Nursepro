@@ -1,4 +1,4 @@
-// Structured draft metadata for Advanced A-014–A-040.
+// Structured draft metadata for Advanced A-014–A-044.
 // This collection is intentionally separate from governed learner content.
 const baseReview = () => ({
   status: 'draft',
