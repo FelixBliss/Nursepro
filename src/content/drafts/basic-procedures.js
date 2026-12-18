@@ -1919,7 +1919,6 @@ export const draftProcedures = [
     releaseRequirements: ['Legal/employer scope authorization verified', 'Country/subnational and facility policy confirmed', 'Exact device/consumable IFUs reviewed', 'Specialist clinical reviewer/approver recorded', 'Supervised practice and direct-observation validation approved', 'Practical video fully reviewed and reuse rights cleared']
   },
 
-,
   {
     "id": "B-061",
     "title": "Adult surgical drain care and management",
