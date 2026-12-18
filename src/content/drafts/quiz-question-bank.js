@@ -96,7 +96,8 @@ const variants = [
 function makeQuestion(procedure, claim, index, trackIndex) {
   const variant = variants[index % variants.length];
   const mappedSources = (claim.sourceIds || []).map(sourceFor).filter(Boolean).map(toSource);
-  const fallbackSource = procedure.track === 'Basic' ? OPENRN_BASIC : OPENRN_ADVANCED;\n  const sources = mappedSources.length ? mappedSources : [fallbackSource];
+  const fallbackSource = procedure.track === 'Basic' ? OPENRN_BASIC : OPENRN_ADVANCED;
+  const sources = mappedSources.length ? mappedSources : [fallbackSource];
   const sourceLabel = mappedSources.length
     ? 'Adapted from the procedure-specific online evidence sources listed below; not reproduced verbatim.'
     : 'Adapted as a draft safety-learning item from the corresponding Open RN nursing skills reference; exact topic-level source mapping remains a review requirement.';
