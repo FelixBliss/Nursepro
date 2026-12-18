@@ -212,7 +212,7 @@ export const advancedDraftProcedures = [
         'Monitor continuously for ineffective ventilation, gastric inflation, regurgitation, aspiration, barotrauma risk, hypoxia and deterioration. Stop and escalate when harm or failure is suspected.'
       ],
       evidenceSourceIds: ['resuscitation-council-uk-adult-als-2025', 'aha-adult-bls-healthcare-2025', 'msd-professional-bvm-video'],
-      videoCandidateIds: ['west-london-nhs-bvm-demonstration-a016', 'msd-professional-bvm-video-a016'],
+      videoCandidateIds: ['west-london-nhs-bvm-2026-a016', 'uct-oer-bvm-a016', 'dvids-bvm-apneic-adult-a016'],
       reviewStatus: 'draft',
       publicationStatus: 'locked_pending_specialist_review'
     },
