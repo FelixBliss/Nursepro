@@ -841,7 +841,7 @@ export const advancedDraftProcedures = [
     id:"A-044", title:"Adult safe restraint care and monitoring",
     outcomes:["Explain indications, authorization and patient-specific planning for adult safe restraint care and monitoring.","Prepare the required equipment and participate only within current competency and local policy.","Recognize complications, stop criteria and escalation requirements."],
     claims:["Adult safe restraint care and monitoring requires patient-specific planning, explicit scope authorization, current local policy and exact device instructions.","This draft is educational only and does not authorize independent practice; specialist review and competency validation are mandatory."],
-    conflict:{topic:"Scope, patient selection, device-specific parameters and local governance",sourceIds:["mater-dei-clinical-nursing-guide","osha-safe-patient-handling-healthcare"],resolution:"Reconcile current jurisdictional guidance, specialist direction, facility policy and exact manufacturer IFU before publication; do not generalize patient-specific settings or thresholds."},
+    conflict:{topic:"Scope, patient selection, device-specific parameters and local governance",sourceIds:["openstax-limited-movement-devices-2023","tewv-safe-use-physical-restraint-2025"],resolution:"Reconcile current jurisdictional guidance, specialist direction, facility policy and exact manufacturer IFU before publication; do not generalize patient-specific settings or thresholds."},
     sections:["Purpose and indications","Equipment","Step-by-step procedure","Safety precautions","Practical video"],
     videos:["a044-restraint-care-video"], reviewer:"Emergency / mental-health / patient-rights and clinical governance specialist"
   })
