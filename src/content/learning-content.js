@@ -72,7 +72,7 @@ export const learningProcedures = allProcedureRecords.map(record => {
     evidenceClaims: record.evidenceClaims || [],
     sources: evidenceSources,
     videoResources,
-    contentStatus: contentReady ? 'Available' : 'Content being populated'
+    contentStatus: contentReady ? 'populated' : 'not_started'
   };
 });
 
