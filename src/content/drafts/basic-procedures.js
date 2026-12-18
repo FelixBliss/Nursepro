@@ -1434,6 +1434,49 @@ export const draftProcedures = [
   {
     id: 'B-021',
     title: 'Recording prescribed parenteral fluid intake',
+    workingDraft: {
+          "purpose": "Accurately record prescribed parenteral fluid actually delivered to an adult patient as part of the fluid-balance record, distinguishing prescribed volume from volume infused.",
+          "indications": [
+                "When IV fluids, blood components or other prescribed parenteral fluids are administered and fluid balance is being monitored.",
+                "When reviewing cumulative intake, fluid restriction or response to treatment.",
+                "When a pump, bag, syringe or infusion system is changed, paused or discontinued and delivered volume must be reconciled."
+          ],
+          "equipment": [
+                "Current fluid prescription and administration record.",
+                "Infusion pump or calibrated administration device used for the prescribed therapy.",
+                "Fluid-balance chart/electronic record and approved method for determining actual delivered volume.",
+                "Hand hygiene supplies and documentation tools."
+          ],
+          "steps": [
+                "Verify patient identity, current prescription, fluid type, route, prescribed volume and monitoring plan before recording intake.",
+                "Identify the infusion device and determine the actual volume delivered using the pump history, calibrated chamber, container markings or approved local method.",
+                "Do not record the full bag or syringe volume as intake if some remains unused, was discarded, spilled or was not delivered.",
+                "Record the actual volume delivered in the correct parenteral intake category, with time and fluid type as required by the chart.",
+                "When an infusion is paused, changed or discontinued, reconcile the volume delivered to that point and avoid double-counting the same fluid during handover.",
+                "Record blood components and other prescribed parenteral products in the appropriate dedicated chart as well as the fluid-balance system when local policy requires.",
+                "Check the cumulative total and compare it with the prescription, patient condition and other intake/output records. Escalate significant discrepancies or unexpected delivery.",
+                "Document interruptions, pump alarms, discarded volume, line changes and communication that affect the recorded intake."
+          ],
+          "safetyPrecautions": [
+                "Record volume actually delivered, not the volume prescribed or originally hung.",
+                "Do not alter pump settings or prescribed infusion rates to reconcile a chart; contact the responsible clinician if the prescription or device record is unclear.",
+                "Avoid double-counting fluid during shift handover, bag changes or transfer between charts.",
+                "Use the approved method for the exact infusion device; container markings may not provide an exact delivered volume.",
+                "Escalate discrepancies, unexpected rapid delivery, pump malfunction or signs of fluid overload promptly.",
+                "Blood products and medication infusions may require separate documentation in addition to fluid balance."
+          ],
+          "evidenceSourceIds": [
+                "openstax-clinical-nursing-skills-fluid-balance",
+                "sigma-ghana-fluid-balance-documentation-2017",
+                "western-trust-adult-fluid-balance-policy-comparator",
+                "worcestershire-adult-fluid-balance-policy-2024"
+          ],
+          "videoCandidateIds": [
+                "englishmeded-parenteral-intake-b021"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1452,6 +1495,51 @@ export const draftProcedures = [
   {
     id: 'B-022',
     title: 'Measurement and recording of urine output',
+    workingDraft: {
+          "purpose": "Measure and document adult urine output accurately using the collection method in place, while maintaining infection prevention and recognizing changes that require escalation.",
+          "indications": [
+                "When urine output is part of routine observations or a prescribed fluid-balance plan.",
+                "When monitoring patients with urinary catheterization, renal/cardiac concerns, acute illness or postoperative care.",
+                "When a change in urine volume, colour or character is clinically relevant."
+          ],
+          "equipment": [
+                "Graduated urine-measuring container or calibrated drainage-bag chamber.",
+                "PPE and hand hygiene supplies.",
+                "Fluid-balance chart/electronic record.",
+                "Waste receptacle and approved cleaning supplies for reusable equipment."
+          ],
+          "steps": [
+                "Verify patient identity and check the prescribed urine-output monitoring method and frequency.",
+                "Explain the process and provide privacy. Use the patient's dedicated measuring container or the calibrated chamber on the existing drainage system.",
+                "For a catheterized patient, inspect the closed drainage system and ensure the bag/chamber is positioned for safe measurement. Do not disconnect the catheter from the drainage tubing to measure output.",
+                "Empty the drainage bag or chamber using the designated outlet into the measuring container, avoiding contact between the outlet and the container or other surfaces.",
+                "Read the volume at eye level using the container markings and record the actual amount with the time and relevant observations.",
+                "Observe urine colour, clarity, visible blood, sediment or unusual odour where clinically relevant. Do not diagnose infection from appearance alone.",
+                "Dispose of urine and clean or discard the measuring container according to local infection-prevention policy. Perform hand hygiene.",
+                "Review the trend and compare with the patient's clinical condition, intake and prescribed monitoring plan. Escalate unexpected reduction, absence, blood or other concerning changes.",
+                "Document volume, time, method, urine characteristics and escalation."
+          ],
+          "safetyPrecautions": [
+                "Maintain a closed urinary drainage system; do not disconnect the catheter to measure output.",
+                "Use a patient-dedicated receptacle and avoid splash or contact with the drainage outlet.",
+                "Record actual output and time; do not estimate when measurement is possible.",
+                "Do not apply universal urine-output thresholds without the patient's context and local escalation policy.",
+                "Escalate sudden absence or marked reduction in output, visible blood, clots, pain, bladder distension or clinical deterioration.",
+                "Use PPE and hand hygiene when handling urine and drainage equipment."
+          ],
+          "evidenceSourceIds": [
+                "openstax-clinical-nursing-skills-fluid-balance",
+                "sigma-ghana-fluid-balance-documentation-2017",
+                "geekymedics-urine-output-measurement-video-2023",
+                "worcestershire-adult-fluid-balance-policy-2024",
+                "western-trust-adult-fluid-balance-policy-comparator"
+          ],
+          "videoCandidateIds": [
+                "geekymedics-urine-output-measurement-b022"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1470,6 +1558,51 @@ export const draftProcedures = [
   {
     id: 'B-023',
     title: 'Adult fluid-balance chart completion',
+    workingDraft: {
+          "purpose": "Maintain an accurate adult fluid-balance record by reconciling all relevant intake and output categories, identifying gaps and communicating trends that may affect clinical care.",
+          "indications": [
+                "When a fluid-balance chart is prescribed or required by the patient's clinical plan.",
+                "When monitoring patients with fluid restriction, fluid loss, renal/cardiac conditions or acute illness.",
+                "At handover, transfer or review when cumulative intake/output needs reconciliation."
+          ],
+          "equipment": [
+                "Current patient-specific fluid-balance plan and local chart/electronic record.",
+                "Calibrated measuring containers and device records for relevant intake/output.",
+                "Medication, infusion, enteral feeding and drainage documentation.",
+                "Hand hygiene supplies and approved calculation/documentation tools."
+          ],
+          "steps": [
+                "Verify patient identity and review the current fluid-balance order, chart categories, units and required recording frequency.",
+                "Identify all intake sources relevant to the patient, including oral, enteral, prescribed parenteral fluids, blood products and other documented sources.",
+                "Identify all output sources required by the chart, such as urine, vomit, drains, stoma output, diarrhoea or other measured losses.",
+                "Reconcile each entry against the original observation, pump/device record or measured volume. Distinguish measured values from estimates and clearly document unmeasured losses.",
+                "Enter each volume in the correct category with the correct time and unit. Avoid duplicate entries when the same volume appears in medication, infusion or enteral records.",
+                "Calculate subtotals and the balance using the chart's approved method. Check arithmetic, unit conversion and the time period covered.",
+                "Review the trend alongside patient assessment, prescribed plan, observations and relevant laboratory results available to the responsible team. Do not interpret a positive or negative balance in isolation.",
+                "Identify missing entries, implausible values, sudden changes or discrepancies and seek clarification from the responsible nurse/clinician rather than inventing a value.",
+                "Communicate clinically important trends or concerns during handover and document actions, escalation and unresolved data gaps."
+          ],
+          "safetyPrecautions": [
+                "Do not fabricate or retrospectively guess missing volumes; label estimates and gaps clearly.",
+                "Avoid double-counting fluids recorded in multiple systems or categories.",
+                "Use consistent units and the local calculation method; check conversions before entering totals.",
+                "A fluid balance is one part of assessment and does not independently diagnose fluid overload or depletion.",
+                "Escalate unexpected trends, large losses, poor intake or clinical deterioration according to the patient's plan.",
+                "Include the correct start/end time for cumulative totals and handover."
+          ],
+          "evidenceSourceIds": [
+                "sigma-ghana-fluid-balance-documentation-2017",
+                "openstax-clinical-nursing-skills-fluid-balance",
+                "western-trust-adult-fluid-balance-policy-comparator",
+                "worcestershire-adult-fluid-balance-policy-2024"
+          ],
+          "videoCandidateIds": [
+                "nursing-uk-fluid-balance-chart-b020",
+                "leveluprn-fluid-balance-calculation-b023"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1488,6 +1621,52 @@ export const draftProcedures = [
   {
     id: 'B-024',
     title: 'Routine care of an existing indwelling urinary catheter and drainage system',
+    workingDraft: {
+          "purpose": "Provide routine nursing care of an established adult indwelling urinary catheter and closed drainage system to maintain unobstructed flow, reduce infection risk and identify complications early.",
+          "indications": [
+                "An adult has an indwelling urinary catheter that remains clinically indicated and has a documented care plan.",
+                "Routine hygiene, securement, drainage-system observation or troubleshooting is required within the nurse's role."
+          ],
+          "equipment": [
+                "Current catheter care plan and exact catheter/drainage-bag instructions.",
+                "Hand hygiene supplies and task-appropriate PPE.",
+                "Clean water and approved hygiene supplies for routine meatal/perineal care.",
+                "Catheter securement device and replacement supplies only if indicated and authorized.",
+                "Urine measuring equipment and documentation chart."
+          ],
+          "steps": [
+                "Verify patient identity, catheter indication, catheter type, insertion date and any patient-specific restrictions or specialist instructions.",
+                "Assess the patient for discomfort, bladder distension, leakage, bypassing, haematuria, fever or other signs of complication.",
+                "Inspect the catheter and closed drainage system for securement, kinks, dependent loops, obstruction, leakage or disconnection. Keep the drainage bag below bladder level and off the floor.",
+                "Provide routine perineal hygiene using the local policy and patient-appropriate method. Clean visible soiling and maintain skin integrity without unnecessary manipulation of the catheter.",
+                "Secure the catheter to prevent traction while allowing movement. Check that tubing is not pulling, compressed or trapped beneath the patient.",
+                "Maintain the closed drainage system. Avoid unnecessary disconnection, routine irrigation or antiseptic meatal cleaning unless specifically indicated by the care plan and local policy.",
+                "Empty and measure the drainage bag using the dedicated receptacle and outlet method when required; maintain the outlet clean and avoid contact with the container.",
+                "Review ongoing catheter necessity and prompt removal pathway during the required care-plan review. Escalate if the indication is no longer clear or complications are suspected.",
+                "Document catheter type/site, system checks, hygiene, output where required, patient symptoms, ongoing indication and escalation."
+          ],
+          "safetyPrecautions": [
+                "Maintain a closed drainage system and avoid unnecessary disconnection.",
+                "Keep the drainage bag below bladder level and off the floor; prevent kinks and dependent loops.",
+                "Do not routinely instill antiseptics, irrigate or disconnect the system unless ordered and authorized.",
+                "Do not tug, pull or reposition the catheter by force; report pain, leakage, obstruction or suspected displacement.",
+                "Use hand hygiene and PPE when handling the catheter or drainage system.",
+                "Review ongoing indication and remove promptly when no longer required under the approved pathway."
+          ],
+          "evidenceSourceIds": [
+                "cdc-cauti-summary-recommendations",
+                "eaun-indwelling-catheter-adults-guideline",
+                "eaun-catheter-equipment-drainage-bags",
+                "cdc-cauti-summary-maintenance",
+                "nice-qs61-urinary-catheter-quality-standard",
+                "ghana-moh-ipc-catheter-policy-2015"
+          ],
+          "videoCandidateIds": [
+                "osmosis-indwelling-catheter-care"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1506,6 +1685,50 @@ export const draftProcedures = [
   {
     id: 'B-025',
     title: 'Emptying and measuring an existing urinary drainage bag',
+    workingDraft: {
+          "purpose": "Empty and measure an existing adult urinary drainage bag safely while maintaining the closed drainage system and accurately recording output.",
+          "indications": [
+                "A drainage bag or calibrated chamber requires emptying to maintain safe capacity and unobstructed flow.",
+                "Urine output is being measured as part of the patient's observation or fluid-balance plan.",
+                "The nurse is assigned to routine catheter drainage care within current policy."
+          ],
+          "equipment": [
+                "PPE and hand hygiene supplies.",
+                "Patient-dedicated graduated measuring container or calibrated chamber.",
+                "Waste receptacle and approved cleaning supplies.",
+                "Fluid-balance chart/electronic record."
+          ],
+          "steps": [
+                "Verify patient identity and check whether output measurement is required and where it should be documented.",
+                "Perform hand hygiene and apply gloves/PPE. Ensure the drainage bag remains below bladder level and supported during emptying.",
+                "Position the measuring container beneath the drainage outlet without allowing the outlet to touch the container or another surface.",
+                "Open the outlet using the manufacturer's instructions and drain urine into the container without disconnecting the catheter tubing from the bag.",
+                "Close the outlet securely and check for leakage. Return the drainage bag to its supported position below bladder level and off the floor.",
+                "Read the volume at eye level and record the amount and time in the correct fluid-balance section.",
+                "Observe urine appearance and note visible blood, clots or unusual changes where clinically relevant. Report concerns according to local policy.",
+                "Dispose of urine, clean or discard the measuring container and perform hand hygiene after removing PPE.",
+                "Document volume, time, observations and any concerns or escalation."
+          ],
+          "safetyPrecautions": [
+                "Do not disconnect the catheter from the drainage bag to empty it.",
+                "Do not allow the outlet to touch the measuring container or floor; maintain outlet cleanliness.",
+                "Keep the drainage bag below bladder level and prevent kinks or traction.",
+                "Use a patient-dedicated container and avoid splashing.",
+                "Escalate sudden changes in output, visible blood, clots, pain, leakage or obstruction.",
+                "Follow the exact drainage-bag instructions and local infection-prevention policy."
+          ],
+          "evidenceSourceIds": [
+                "apic-cauti-implementation-guide-2025",
+                "cdc-cauti-summary-recommendations",
+                "eaun-catheter-equipment-drainage-bags",
+                "ahrq-cauti-ltc-catheter-care"
+          ],
+          "videoCandidateIds": [
+                "openrn-emptying-drainage-bag-b025"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1526,6 +1749,50 @@ export const draftProcedures = [
   {
     id: 'B-026',
     title: 'Midstream urine specimen collection',
+    workingDraft: {
+          "purpose": "Collect an adult midstream urine specimen using the correct clean-catch method and laboratory container to reduce contamination and support accurate testing.",
+          "indications": [
+                "A clinician has requested a urine test that requires a midstream specimen, such as urinalysis or culture.",
+                "The patient is able to provide a clean-catch specimen or can be assisted using the approved method."
+          ],
+          "equipment": [
+                "Laboratory-approved sterile or specified urine specimen container with secure lid.",
+                "Patient instructions and appropriate cleansing supplies if required by the local laboratory protocol.",
+                "PPE and hand hygiene supplies.",
+                "Specimen label, request form and approved specimen transport bag."
+          ],
+          "steps": [
+                "Verify patient identity, requested test, specimen type and receiving laboratory instructions. Check whether the laboratory requires a particular container, preservative or transport condition.",
+                "Explain the clean-catch method and provide privacy. Use an interpreter or written instructions where needed.",
+                "Perform hand hygiene and apply gloves if assisting with collection. Provide the patient with the correct container and clear instructions not to touch the inside of the container or lid.",
+                "Ask the patient to begin voiding into the toilet, then collect the midstream portion in the container without interrupting the stream if the patient can do so safely.",
+                "For patients requiring assistance, follow the approved cleansing and collection method for the patient's anatomy and local laboratory instructions. Avoid contamination from skin, stool or environmental surfaces.",
+                "Secure the lid without touching the inside surfaces. Check the container exterior for contamination and clean it according to policy if needed.",
+                "Label the specimen at the point of collection using the required patient identifiers, date/time and collector details. Complete the request form and record the collection method.",
+                "Place the specimen in the approved transport bag and send it to the laboratory within the required timeframe and storage conditions. Document collection and any delay."
+          ],
+          "safetyPrecautions": [
+                "Use the correct container and follow the receiving laboratory's instructions; different tests may require different specimens or preservatives.",
+                "Do not touch the inside of the container or lid and avoid contamination with stool, toilet water or skin contact.",
+                "Do not collect from a drainage bag for a culture specimen; catheter specimens require a separate approved sampling procedure.",
+                "Label at the point of collection and ensure identifiers match the request.",
+                "Use PPE and hand hygiene when assisting with collection.",
+                "If the patient cannot provide a midstream specimen, contact the responsible clinician for an alternative approved method."
+          ],
+          "evidenceSourceIds": [
+                "uksha-uti-urine-sampling-quick-reference",
+                "who-afro-ipc-guideline-urine-stool-collection-2023",
+                "idsa-asm-microbiology-laboratory-utilization-2024",
+                "rcgp-target-adult-msu-collection-videos-2026",
+                "cuh-laboratory-urine-collection-video-2024"
+          ],
+          "videoCandidateIds": [
+                "rcgp-target-msu-adult-b026",
+                "cuh-urine-collection-b026"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1544,6 +1811,52 @@ export const draftProcedures = [
   {
     id: 'B-027',
     title: 'Stool specimen collection',
+    workingDraft: {
+          "purpose": "Collect an adult stool specimen in the correct container while avoiding contamination and preserving the sample for the requested laboratory test.",
+          "indications": [
+                "A clinician has requested a stool test, such as microbiology, parasitology, occult blood or another laboratory investigation.",
+                "The patient is able to provide a specimen or can be assisted using the approved collection method."
+          ],
+          "equipment": [
+                "Laboratory-approved stool specimen container, spoon or collection device.",
+                "Clean dry collection receptacle or disposable collection aid that prevents contact with toilet water.",
+                "PPE, hand hygiene supplies and waste receptacle.",
+                "Specimen label, laboratory request form and approved transport bag."
+          ],
+          "steps": [
+                "Verify patient identity, requested test, specimen type and receiving laboratory instructions, including whether a specific container, preservative or timing is required.",
+                "Explain the collection method and provide privacy. Instruct the patient to avoid contaminating the specimen with urine, toilet water, disinfectant or tissue.",
+                "Perform hand hygiene and apply PPE if assisting. Prepare a clean, dry collection receptacle or approved collection aid.",
+                "Ask the patient to pass stool into the clean receptacle. For assisted collection, use the approved method and avoid contact with the toilet bowl or other surfaces.",
+                "Transfer the required portion into the laboratory container using the supplied spoon or collection device. Include visible abnormal material only if the laboratory instructions request it.",
+                "Secure the lid and check that the outside of the container is clean. Do not add water, preservative or other material unless supplied or directed by the laboratory.",
+                "Label the specimen at the point of collection with the required identifiers, date/time and collector details. Complete the laboratory request form.",
+                "Place the specimen in the approved transport bag and send it to the laboratory within the required timeframe and storage conditions. Document collection and any delay.",
+                "Dispose of collection materials safely, remove PPE and perform hand hygiene."
+          ],
+          "safetyPrecautions": [
+                "Follow the laboratory-specific instructions because different stool tests may require different containers, amounts or transport conditions.",
+                "Avoid contamination with urine, toilet water, disinfectant or tissue.",
+                "Do not open or transfer specimens unnecessarily; secure the lid and use the approved transport bag.",
+                "Use appropriate PPE and hand hygiene because stool may contain infectious organisms.",
+                "Label at the point of collection and verify patient identifiers.",
+                "Escalate inability to obtain a specimen or any collection/transport problem."
+          ],
+          "evidenceSourceIds": [
+                "who-stool-specimen-processing-sop-2026",
+                "cdc-dpdx-stool-specimen-collection",
+                "who-afro-ipc-guideline-urine-stool-collection-2023",
+                "nhs-stool-sample-patient-collection",
+                "atu-clinic-sop-specimen-collection-2024",
+                "osmosis-stool-specimen-collection-video"
+          ],
+          "videoCandidateIds": [
+                "osmosis-stool-specimen-b027",
+                "nhs-midlands-stool-sample-animation-b027"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1562,6 +1875,53 @@ export const draftProcedures = [
   {
     id: 'B-028',
     title: 'Adult skin inspection and documentation',
+    workingDraft: {
+          "purpose": "Perform a systematic adult skin and tissue inspection, documenting baseline findings and changes that may indicate pressure injury, infection, moisture damage or impaired perfusion.",
+          "indications": [
+                "On admission, transfer or change in clinical condition when a skin assessment is required.",
+                "During routine care, hygiene, repositioning or device checks where skin integrity can be inspected.",
+                "When the patient reports pain, itching, burning or discomfort or when a wound/device-related injury is suspected."
+          ],
+          "equipment": [
+                "Adequate lighting and privacy.",
+                "Gloves and PPE appropriate to anticipated contact.",
+                "Approved skin assessment documentation tool and body map where used.",
+                "Pressure-relieving equipment or wound-care supplies if already prescribed and indicated."
+          ],
+          "steps": [
+                "Explain the assessment, obtain consent and preserve dignity. Identify areas that require focused inspection based on mobility, devices, wounds, moisture exposure and the patient's symptoms.",
+                "Inspect the skin systematically, including pressure points, skin folds, heels, sacrum, bony prominences and areas beneath or around medical devices as appropriate.",
+                "Observe colour, temperature, moisture, integrity, texture, swelling, bruising, non-blanching changes, blistering, open areas and signs of infection.",
+                "Assess darker skin tones carefully using changes in temperature, firmness, tenderness, swelling and colour relative to surrounding tissue; do not rely only on visible redness.",
+                "Palpate gently where appropriate to compare temperature, firmness, moisture and tenderness. Avoid pressure over fragile, painful or injured areas.",
+                "Inspect existing wounds and dressings according to the wound-care plan. Do not remove a dressing solely for routine inspection unless the plan or local policy indicates it.",
+                "Document location, size or other required descriptors, tissue appearance, surrounding skin, symptoms and device-related concerns using the approved terminology and body map.",
+                "Escalate new pressure damage, non-blanching changes, skin breakdown, infection signs, rapidly worsening wounds or suspected device-related injury. Initiate the individualized prevention or wound-care plan as authorized.",
+                "Reposition or offload pressure areas according to the patient's individualized plan and document interventions and response."
+          ],
+          "safetyPrecautions": [
+                "Skin appearance varies with skin tone; assess temperature, firmness, tenderness and tissue changes rather than relying only on redness.",
+                "Do not massage persistent erythema or areas of suspected pressure damage.",
+                "Protect privacy and avoid unnecessary exposure; inspect under devices only when safe and authorized.",
+                "Do not remove wound dressings or alter prescribed wound treatment outside the plan and scope.",
+                "Escalate suspected deep tissue injury, infection, rapidly progressing damage or device-related injury promptly.",
+                "Document objective findings and avoid unsupported staging or diagnosis unless trained and authorized."
+          ],
+          "evidenceSourceIds": [
+                "international-pressure-injury-guideline-4e-2026",
+                "rnao-pressure-injury-management-4e-2024",
+                "npiap-epuap-pppia-2026-quick-reference",
+                "anhi-skin-tone-pressure-injury-assessment-2026",
+                "dark-skin-tone-skin-assessment-video-2023"
+          ],
+          "videoCandidateIds": [
+                "anhi-diverse-skin-tone-assessment-b028",
+                "sage-skin-assessment-b028",
+                "dark-skin-assessment-b028"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1580,6 +1940,52 @@ export const draftProcedures = [
   {
     id: 'B-029',
     title: 'Adult pressure-injury risk assessment using an approved tool',
+    workingDraft: {
+          "purpose": "Use the pressure-injury risk tool adopted by the facility to identify risk factors and inform an individualized prevention plan, while combining the score with clinical judgment.",
+          "indications": [
+                "When the facility requires pressure-injury risk assessment on admission, transfer or at defined review points.",
+                "When mobility, nutrition, perfusion, sensation, moisture exposure or clinical condition changes.",
+                "When planning preventive interventions for an adult at risk of pressure injury."
+          ],
+          "equipment": [
+                "Facility-approved validated pressure-injury risk tool and current instructions.",
+                "Patient assessment record and individualized prevention/care plan.",
+                "Skin inspection supplies and documentation tool.",
+                "Pressure-redistributing mattress, cushion or heel offloading equipment when prescribed."
+          ],
+          "steps": [
+                "Verify patient identity and review the local policy for the risk tool, assessment timing and staff responsibilities.",
+                "Explain the assessment and obtain information from the patient, caregiver and record as appropriate.",
+                "Assess each domain of the facility-approved tool using its definitions, including mobility/activity, sensory perception, moisture, nutrition, friction/shear or other tool-specific factors.",
+                "Inspect the skin and consider medical devices, perfusion, clinical instability, age, existing injury and other risk factors that may not be fully represented by the tool.",
+                "Score each domain according to the tool's instructions. Do not substitute another scale or use a score from memory.",
+                "Interpret the result using the facility's adopted categories and combine it with clinical judgment and the patient's individual needs.",
+                "Develop or update the prevention plan with appropriate interventions, such as individualized repositioning, pressure redistribution, heel offloading, moisture management, nutrition support and device checks.",
+                "Communicate the plan to the patient, caregiver and care team. Document the tool/version, score, assessment findings, individualized actions and review triggers.",
+                "Repeat the assessment when required by local policy or after a significant change in condition, mobility, skin status or treatment."
+          ],
+          "safetyPrecautions": [
+                "Use the specific tool adopted by the facility; scales and thresholds are not interchangeable.",
+                "A risk score does not replace skin inspection or clinical judgment and does not guarantee that pressure injury will or will not occur.",
+                "Do not use one universal repositioning interval or equipment plan for all patients; individualize according to risk, tolerance, mobility and clinical condition.",
+                "Include medical-device pressure risk and skin tone considerations.",
+                "Escalate existing pressure injury or rapid skin deterioration through the wound-care pathway.",
+                "Document the tool/version and actions taken, not only the score."
+          ],
+          "evidenceSourceIds": [
+                "international-pressure-injury-guideline-4e-2026",
+                "rnao-pressure-injury-management-4e-2024",
+                "ahrq-pressure-injury-risk-assessment-training",
+                "sekoia-waterlow-assessment-video",
+                "npiap-epuap-pppia-2026-quick-reference"
+          ],
+          "videoCandidateIds": [
+                "sekoia-waterlow-risk-assessment-b029",
+                "ahrq-pressure-injury-risk-assessment-b029"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
@@ -1598,6 +2004,54 @@ export const draftProcedures = [
   {
     id: 'B-030',
     title: 'Repositioning an adult patient according to an approved care plan',
+    workingDraft: {
+          "purpose": "Reposition and support an adult patient according to an individualized mobility, comfort and pressure-injury prevention plan while protecting the patient, staff, lines and devices.",
+          "indications": [
+                "When repositioning is required for comfort, mobility, pressure redistribution, hygiene or clinical care.",
+                "When a prescribed mobility or pressure-injury prevention plan requires assisted movement.",
+                "When the patient cannot reposition independently or needs support to maintain a safe therapeutic position."
+          ],
+          "equipment": [
+                "Current mobility/repositioning plan and manual-handling risk assessment.",
+                "Appropriate number of trained staff for the patient's condition and movement.",
+                "Slide sheets, transfer aids, hoist or other approved equipment suitable for the patient and task.",
+                "Pillows, wedges, heel offloading and pressure-redistributing supports as prescribed.",
+                "PPE and hand hygiene supplies where indicated."
+          ],
+          "steps": [
+                "Verify patient identity, explain the movement and obtain consent or cooperation. Review the mobility plan, weight-bearing restrictions, pain, cognition, lines, drains, wounds and other relevant precautions.",
+                "Assess the patient's ability to assist and determine the safest method, equipment and number of staff required. Do not attempt a manual lift beyond training or local safe-handling policy.",
+                "Prepare the environment: clear obstacles, lock bed wheels, adjust bed height and ensure the destination surface and equipment are ready.",
+                "Check and secure IV lines, catheters, drains, oxygen tubing and monitoring cables so they will not be pulled, kinked or disconnected during movement.",
+                "Use the approved slide sheet, repositioning aid or hoist technique for the patient's ability and the task. Coordinate the movement with clear instructions and a designated team lead.",
+                "Move the patient smoothly using safe body mechanics and the equipment instructions. Avoid dragging across the bed or pulling on limbs, skin, lines or devices.",
+                "Position the patient according to the individualized plan, ensuring alignment, comfort, pressure redistribution and protection of bony prominences and medical devices.",
+                "Reassess breathing, comfort, pain, skin pressure points, limb alignment and the security/function of lines and devices after the move.",
+                "Ensure the call bell and needed items are within reach, bed safety measures follow the care plan and the patient understands how to request assistance.",
+                "Document position, method/equipment, assistance required, tolerance, skin observations, any issues and the next planned review according to local policy."
+          ],
+          "safetyPrecautions": [
+                "Do not apply a universal turning interval; follow the individualized plan and reassess based on risk, skin response, tolerance and clinical condition.",
+                "Use appropriate slide sheets/hoists and sufficient trained staff; do not manually lift or drag a patient beyond safe-handling guidance.",
+                "Check lines, drains, catheters and airway devices before and after movement.",
+                "Stop and reassess if the patient develops pain, breathlessness, dizziness, distress or device displacement.",
+                "Avoid shear and friction; use equipment rather than dragging the patient across bedding.",
+                "Follow spinal, orthopaedic, post-operative and weight-bearing restrictions."
+          ],
+          "evidenceSourceIds": [
+                "international-pressure-injury-guideline-4e-2026",
+                "rnao-pressure-injury-management-4e-2024"
+          ],
+          "videoCandidateIds": [
+                "homerton-moving-handling-practical-b030",
+                "enfermagem-total-repositioning-b030",
+                "rnao-western-nsw-repositioning-b030",
+                "ttsh-bed-mobility-b030",
+                "wounds-africa-repositioning-b030"
+          ],
+          "reviewStatus": "draft",
+          "publicationStatus": "locked_pending_specialist_review"
+    },
     track: 'Basic',
     population: 'Adults aged 18 years and over',
     contentStatus: 'draft',
