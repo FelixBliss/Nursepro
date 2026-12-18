@@ -76,6 +76,13 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
 function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocation, approvedProceduresForLocation }) {
   const items = approvedVideosForLocation.filter(video => video.track === level);
   const resourceCandidates = videoResourceCandidates.filter(resource => resource.track === level);
+  const [videoQuery, setVideoQuery] = useState('');
+  const matchingCandidates = resourceCandidates.filter(resource => {
+    const procedure = approvedProceduresForLocation.find(item => item.id === resource.procedureId);
+    const searchableText = [resource.title, resource.publisher, resource.population, resource.note, procedure?.title, procedure?.category]
+      .filter(Boolean).join(' ').toLowerCase();
+    return searchableText.includes(videoQuery.trim().toLowerCase());
+  });
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [level]);
   return <div className="video-screen">
@@ -90,12 +97,17 @@ function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocati
     })}</div> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>External practical resources</h2><p>Publisher video links are listed as supplementary learning resources. Open the original source and check that its technique matches current guidance, the relevant device and your local policy.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Source-linked</span><span><Play size={15}/> External video</span><span><Info size={15}/> Check local guidance</span></div></div></div>}
     {items.length > 1 && <div className="feed-footer"><span>VIDEO {active + 1} OF {items.length}</span><div className="feed-controls"><button onClick={() => setActive(index => Math.max(0, index - 1))} aria-label="Previous video"><ArrowLeft size={16}/></button><button onClick={() => setActive(index => Math.min(items.length - 1, index + 1))} aria-label="Next video"><ArrowRight size={16}/></button></div></div>}
     {!items.length && resourceCandidates.length > 0 && <section className="video-candidate-section" aria-labelledby="candidate-video-heading">
-      <div className="section-heading"><div><span className="eyebrow">EXTERNAL RESOURCE LEADS</span><h2 id="candidate-video-heading">External practical videos</h2></div><span className="review-tag"><ExternalLink size={14}/> Publisher links</span></div>
-      <p className="candidate-intro">These links open the original publisher resource. They are supplementary education, not a substitute for supervised competency training or local clinical guidance.</p>
-      {resourceCandidates.map(resource => <article className="candidate-video-card" key={resource.id}>
-        <div className="candidate-video-icon"><Video size={20}/></div><div className="candidate-video-copy"><span className="eyebrow">{resource.publisher} · {resource.population}</span><h3>{resource.title}</h3><p>{resource.note}</p><a href={resource.url} target="_blank" rel="noreferrer">Open publisher resource <ExternalLink size={13}/></a></div>
-        <span className="candidate-status">External resource</span>
-      </article>)}
+      <div className="section-heading"><div><span className="eyebrow">PRACTICAL VIDEO LIBRARY</span><h2 id="candidate-video-heading">External practical videos</h2></div><span className="review-tag"><ExternalLink size={14}/> Publisher links</span></div>
+      <div className="search-field video-search-field"><Search size={18}/><input value={videoQuery} onChange={event => setVideoQuery(event.target.value)} placeholder="Search by procedure, video or publisher..." aria-label="Search practical videos"/>{videoQuery && <button onClick={() => setVideoQuery('')} aria-label="Clear video search"><X size={16}/></button>}</div>
+      <div className="results-heading"><strong>{matchingCandidates.length} practical resources</strong><span>{level} track</span></div>
+      <p className="candidate-intro">Open the original publisher resource for the demonstration. Use the related procedure guide to study the structured steps and safety precautions.</p>
+      {matchingCandidates.length ? matchingCandidates.map(resource => {
+        const procedure = approvedProceduresForLocation.find(item => item.id === resource.procedureId);
+        return <article className="candidate-video-card" key={resource.id}>
+          <div className="candidate-video-icon"><Video size={20}/></div><div className="candidate-video-copy"><span className="eyebrow">{resource.publisher} · {resource.population}</span><h3>{resource.title}</h3><p>{resource.note}</p><div className="candidate-video-actions"><a href={resource.url} target="_blank" rel="noreferrer">Open publisher resource <ExternalLink size={13}/></a>{procedure && <button className="text-btn" onClick={() => onOpenProcedure(procedure)}>Open procedure guide <ArrowRight size={14}/></button>}</div></div>
+          <span className="candidate-status">External resource</span>
+        </article>;
+      }) : <div className="empty-state"><Search size={22}/><h3>No matching videos</h3><p>Try a procedure name, publisher or another search term.</p><button className="text-btn" onClick={() => setVideoQuery('')}>Clear search</button></div>}
     </section>}
     <p className="video-governance"><Info size={15}/> External video links open the original publisher. Check the technique against current guidance, local policy and the exact device before applying it.</p>
   </div>;
