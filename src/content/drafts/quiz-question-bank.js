@@ -1,8 +1,8 @@
 // Draft-only, source-mapped question bank. Never import this into governedQuestions
 // until every item and its linked procedure have completed clinical and jurisdictional review.
-import { procedures as catalogue } from '../../data.js';
 import { draftProcedures as basicDraftProcedures } from './basic-procedures.js';
 import { advancedDraftProcedures } from './advanced-procedures.js';
+import { advancedCoreProcedures } from '../advanced-core-procedures.js';
 import { sourceRegistry } from '../registry.js';
 
 const OPENRN_ADVANCED = {
@@ -35,17 +35,7 @@ const toSource = source => source && ({
 });
 
 const basicProcedures = basicDraftProcedures;
-const advancedCatalogOnly = catalogue
-  .filter(item => item.level === 'Advanced' && /^A-00[1-9]$|^A-01[0-3]$/.test(item.id))
-  .map(item => ({
-    id: item.id,
-    title: item.title,
-    track: 'Advanced',
-    population: 'Adults aged 18 years and over',
-    evidenceClaims: [],
-    learningOutcomes: []
-  }));
-const advancedProcedures = [...advancedCatalogOnly, ...advancedDraftProcedures]
+const advancedProcedures = [...advancedCoreProcedures, ...advancedDraftProcedures]
   .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 
 const safetyFallbackClaims = procedure => [
