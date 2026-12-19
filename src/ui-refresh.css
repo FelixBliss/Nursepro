@@ -1,0 +1,641 @@
+/*
+ * Nursepro UI refresh.
+ * One colour system for light, dark and system-dark. Loaded last so it takes
+ * precedence over styles.css and theme-overrides.css. Selectors use
+ * .app-shell:is(.theme-light, .theme-dark, .theme-system) to match the
+ * specificity of the older theme rules, so the cascade order decides.
+ */
+
+/* ---------- Tokens ---------- */
+.app-shell {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --surface-2: #edf3f1;
+  --text: #14201e;
+  --text-2: #3c4f4b;
+  --muted: #56696b;
+  --line: #d5e1dd;
+  --accent: #0a6b64;
+  --accent-strong: #075650;
+  --accent-soft: #e1f2ee;
+  --on-accent: #ffffff;
+  --ok-bg: #e2f4ea;
+  --ok-text: #135c35;
+  --bad-bg: #fbe8e6;
+  --bad-text: #9a2b1e;
+  color-scheme: light;
+}
+
+.app-shell.theme-dark {
+  --bg: #0d1412;
+  --surface: #152019;
+  --surface-2: #1e2c27;
+  --text: #eef5f2;
+  --text-2: #cfdcd7;
+  --muted: #a7b9b3;
+  --line: #2c3d37;
+  --accent: #74d4c6;
+  --accent-strong: #a6ebe0;
+  --accent-soft: #1b3a35;
+  --on-accent: #04201c;
+  --ok-bg: #16372a;
+  --ok-text: #a4e6c2;
+  --bad-bg: #3b1c1a;
+  --bad-text: #ffb8ae;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-shell.theme-system {
+    --bg: #0d1412;
+    --surface: #152019;
+    --surface-2: #1e2c27;
+    --text: #eef5f2;
+    --text-2: #cfdcd7;
+    --muted: #a7b9b3;
+    --line: #2c3d37;
+    --accent: #74d4c6;
+    --accent-strong: #a6ebe0;
+    --accent-soft: #1b3a35;
+    --on-accent: #04201c;
+    --ok-bg: #16372a;
+    --ok-text: #a4e6c2;
+    --bad-bg: #3b1c1a;
+    --bad-text: #ffb8ae;
+    color-scheme: dark;
+  }
+}
+
+/* Higher contrast: secondary text and dividers pick up the primary text colour. */
+.app-shell.high-contrast { --muted: var(--text-2); --line: var(--muted); }
+
+body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
+@media (prefers-color-scheme: dark) {
+  body:has(> #root > .app-shell.theme-system) { background: #0d1412; }
+}
+
+/* ---------- Base ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) {
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .page-top h1 {
+  font: 800 30px/1.1 Manrope, sans-serif;
+  letter-spacing: -.6px;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .page-top p,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .muted { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .eyebrow {
+  color: var(--accent);
+  font: 700 12px/1.2 DM Sans, sans-serif;
+  letter-spacing: .08em;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .results-heading { color: var(--muted); font-size: 14px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .results-heading strong { color: var(--text); font-weight: 700; }
+
+/* ---------- Tabs: text only, indicator on the active tab, no borders or fills ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .track-switch {
+  display: flex;
+  gap: 28px;
+  width: 100%;
+  margin: 14px 0 18px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .track-switch button,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls button {
+  position: relative;
+  height: 46px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--muted);
+  font: 600 16px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .track-switch button:hover,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls button:hover { color: var(--text); }
+
+/* The video library stays immersive black in both themes, so its tabs use light text. */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library .video-library-controls button { color: #b9c8c4; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library .video-library-controls button:hover { color: #ffffff; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library .video-library-controls button.active { color: #ffffff; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library .video-library-controls button.active::after { background: #74d4c6; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library .video-library-controls .video-search-tab,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library .video-library-controls .video-search-tab svg { color: #ffffff; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .track-switch button.active,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls button.active {
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .track-switch button.active::after,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls button.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  gap: 0;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls .video-search-tab {
+  color: var(--text);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls .video-search-tab svg { color: var(--text); }
+
+/* ---------- Search and filter chips ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .search-field {
+  height: 52px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  margin: 16px 0 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .search-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .search-field input {
+  color: var(--text);
+  font-size: 16px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .search-field input::placeholder { color: var(--muted); opacity: 1; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-strip { padding: 2px 0 14px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-strip button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 600 14px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-strip button.chosen {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+/* ---------- Learning: grouped, collapsible categories ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-groups { display: grid; gap: 10px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group summary,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group summary::-webkit-details-marker,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion summary::-webkit-details-marker { display: none; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group summary:focus-visible,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-title,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion summary h2 {
+  flex: 1;
+  margin: 0;
+  font: 700 17px/1.3 Manrope, sans-serif;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-count {
+  min-width: 30px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 13px/24px DM Sans, sans-serif;
+  text-align: center;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-chevron,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion .category-group-chevron {
+  color: var(--muted);
+  flex: none;
+  transition: transform .2s ease;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group[open] > summary .category-group-chevron,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion[open] > summary .category-group-chevron { transform: rotate(180deg); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-body { border-top: 1px solid var(--line); }
+
+/* Procedure rows inside a group: flat rows separated by hairlines. */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-body .procedure-card {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-body .procedure-card:last-child { border-bottom: 0; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-group-body .procedure-card:hover { background: var(--surface-2); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card .card-main {
+  width: 100%;
+  min-height: 62px;
+  padding: 13px 52px 13px 16px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  text-align: left;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card .card-copy h3 {
+  margin: 0;
+  font: 600 16px/1.35 DM Sans, sans-serif;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card .card-chevron { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card .save-btn { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .procedure-card .save-btn.saved { color: var(--accent); }
+
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .content-availability {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .content-availability svg { color: var(--accent); flex: none; margin-top: 2px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .empty-state { color: var(--text-2); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .empty-state h3 { color: var(--text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .text-btn,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .back-link { color: var(--accent); font: 600 15px DM Sans, sans-serif; }
+
+/* ---------- Procedure detail ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 20px;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-hero h1 {
+  margin: 8px 0 16px;
+  font: 800 26px/1.2 Manrope, sans-serif;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .save-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 14px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .save-detail.saved {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion { margin-top: 12px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion-body { padding: 0 18px 18px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 8px 0;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion ol,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion ul { padding-left: 22px; margin: 0; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .detail-accordion li::marker { color: var(--accent); font-weight: 700; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .content-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+}
+
+/* ---------- Quiz ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-summary {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: none;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-summary h2 {
+  font: 800 20px Manrope, sans-serif;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-summary p { color: var(--text-2); font-size: 14px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-summary .eyebrow { color: var(--accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .progress-ring { color: var(--accent); border-color: var(--accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card .level-number { color: var(--accent); font-weight: 800; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card .level-status { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card.level-open { border-color: var(--accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card.level-complete {
+  background: var(--ok-bg);
+  border-color: var(--ok-text);
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card.level-complete svg { color: var(--ok-text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card.level-locked { opacity: .65; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card svg { color: var(--accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-session {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-session h2 {
+  font: 700 19px/1.4 Manrope, sans-serif;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-session-top span { color: var(--muted); font-size: 13px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-progress-track { background: var(--surface-2); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-progress-track span { background: var(--accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-options button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  font: 500 15px/1.45 DM Sans, sans-serif;
+  text-align: left;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-options button span { color: var(--accent); font-weight: 700; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-options button.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-options button.correct svg { color: var(--ok-text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-options button.incorrect {
+  background: var(--bad-bg);
+  border-color: var(--bad-text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-options button:disabled { opacity: 1; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-explanation {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .quiz-explanation strong { color: var(--text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 16px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .primary-btn svg { color: var(--on-accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .primary-btn:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .primary-btn:disabled svg { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .reset-progress { margin-top: 14px; }
+
+/* ---------- More ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row + .more-row,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row > button { border-top: 0; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font: 600 16px DM Sans, sans-serif;
+  text-align: left;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row:last-child > button { border-bottom: 0; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row > button svg { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-icon svg { color: var(--accent); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-detail-panel,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .settings-panel,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .support-panel,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .saved-library {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text-2);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .setting-row {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .setting-row small { color: var(--muted); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .setting-row select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 15px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .setting-row input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .support-form input,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .support-form select,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .support-form textarea {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .support-form label,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .support-form strong { color: var(--text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .saved-library button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* ---------- Navigation ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .mobile-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .mobile-nav button {
+  color: var(--muted);
+  font: 600 12px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .mobile-nav button svg { color: inherit; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .mobile-nav button.active { color: var(--accent); font-weight: 700; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .mobile-nav button.active svg { color: var(--accent); }
+
+/* Ask AI: solid accent, readable in both themes */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .floating-assistant {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+  font: 700 15px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .floating-assistant svg { color: var(--on-accent); }
+
+/* ---------- Video overlays (fixed colours: they sit on top of video) ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-swipe-hint {
+  background: rgba(12, 18, 16, .92);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 14px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-swipe-hint strong { color: #ffffff; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-swipe-hint span { color: #d6e2de; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-swipe-hint button {
+  background: #74d4c6;
+  color: #04201c;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 76px;
+  font: 700 14px DM Sans, sans-serif;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-swipe-hint button:focus-visible { outline-color: #ffffff; }
+
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-description-dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-description-dialog h2 { color: var(--text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-description-dialog p { color: var(--text-2); font-size: 15px; line-height: 1.6; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-description-close { color: var(--text); background: var(--surface-2); border: 0; border-radius: 10px; }
+
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .embedded-video-footer { color: var(--text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .embedded-video-footer small { color: var(--muted); }
+
+/* ---------- Focus and touch targets ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) button:focus-visible,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) input:focus-visible,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) select:focus-visible,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) textarea:focus-visible,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .category-strip button,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .track-switch button { min-height: 44px; }
+
+/* ---------- Quiz level cards: stacked, icon in the corner ---------- */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 92px;
+  padding: 14px;
+  text-align: left;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card > svg {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  grid-column: auto;
+  grid-row: auto;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card .level-name {
+  font: 700 16px/1.3 DM Sans, sans-serif;
+  color: var(--text);
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card .level-number {
+  font: 800 22px/1 Manrope, "DM Sans", system-ui, sans-serif;
+  letter-spacing: -.3px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .level-card .level-status {
+  font: 500 14px/1.3 DM Sans, sans-serif;
+  margin-top: 2px;
+}
+
+/* Headings always get a sans-serif fallback, even if the web font fails to load. */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) h1,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) h2,
+.app-shell:is(.theme-light, .theme-dark, .theme-system) h3 {
+  font-family: Manrope, "DM Sans", system-ui, sans-serif;
+}
