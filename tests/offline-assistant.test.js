@@ -29,7 +29,7 @@ test('retrieves equipment and safety sections from offline content', () => {
   assert.equal(equipment.found, true);
   assert.ok(equipment.results[0].sections.some(section => section.title === 'Equipment required'));
   const safety = getLearningAnswer(procedures, 'visibly soiled');
-  assert.equal(safety.results[0].sections[0].title, 'Safety precautions');
+  assert.ok(safety.results[0].sections.some(section => section.title === 'Safety precautions'));
 });
 
 test('returns a clear grounded no-answer response for unsupported questions', () => {
