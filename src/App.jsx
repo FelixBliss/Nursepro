@@ -266,6 +266,7 @@ export default function App() {
     return ['system', 'light', 'dark'].includes(stored) ? stored : 'system';
   });
   const [splash, setSplash] = useState(true);
+  const [assistant, setAssistant] = useState(false);
   useEffect(() => {
     const timer = window.setTimeout(() => setSplash(false), 2400);
     return () => window.clearTimeout(timer);
@@ -294,5 +295,7 @@ export default function App() {
       </main>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
+    {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>}
+    {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }
