@@ -187,3 +187,140 @@
   .video-search-page { padding:18px 14px 90px; }
   .video-search-heading h1 { font-size:23px; }
 }
+
+
+/* Home video action controls: keep the description and procedure actions in a
+   dedicated vertical rail; neutralize the legacy absolute description rule. */
+.video-action-rail {
+  position:absolute;
+  z-index:6;
+  top:14px;
+  right:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  width:44px;
+  height:auto;
+}
+.video-action-rail .video-description-button,
+.video-action-rail .video-procedure-button,
+.video-action-rail button {
+  position:static !important;
+  inset:auto !important;
+  float:none !important;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  min-height:42px;
+  margin:0 !important;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:1px solid #ffffff70;
+  border-radius:50%;
+  background:#101515e8;
+  color:#fff;
+  box-shadow:0 2px 8px #0005;
+}
+.video-action-rail button svg { width:19px; height:19px; color:#fff; }
+.video-library-controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-start;
+}
+.video-library-controls .video-search-tab {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:38px;
+  padding:8px 15px;
+  border:1px solid #d8e3db;
+  border-radius:9px;
+  background:#fff;
+  color:#202929;
+  font-size:13px;
+  font-weight:650;
+}
+.video-library-controls .video-search-tab svg { color:#287a45; }
+.app-shell.theme-light .content-area,
+.app-shell.theme-system .content-area { background:#fff; color:#111827; }
+.app-shell.theme-light .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small),
+.app-shell.theme-system .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small) { color:#111827; }
+.app-shell.theme-light .content-area svg,
+.app-shell.theme-system .content-area svg { color:#287a45; }
+.app-shell.theme-light .embedded-video-stage svg,
+.app-shell.theme-system .embedded-video-stage svg,
+.app-shell.theme-light .video-action-rail svg,
+.app-shell.theme-system .video-action-rail svg { color:#fff; }
+.app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.quiz-summary,.quiz-session,.more-detail-panel,.settings-panel,.support-panel,.saved-library,.assistant-result-card,.level-card,.external-video-card),
+.app-shell.theme-system .content-area :is(.procedure-card,.content-panel,.detail-hero,.quiz-summary,.quiz-session,.more-detail-panel,.settings-panel,.support-panel,.saved-library,.assistant-result-card,.level-card,.external-video-card) {
+  background:#fff;
+  color:#111827;
+  border-color:#e2e8e4;
+}
+.app-shell.theme-light .content-area :is(button,input,select,textarea),
+.app-shell.theme-system .content-area :is(button,input,select,textarea) { color:#111827; }
+.app-shell.theme-light .video-library-controls .video-search-tab,
+.app-shell.theme-system .video-library-controls .video-search-tab { background:#fff; color:#111827; border-color:#d8e3db; }
+.app-shell.theme-light .video-library-controls .video-search-tab svg,
+.app-shell.theme-system .video-library-controls .video-search-tab svg { color:#287a45; }
+.app-shell.theme-light .track-switch,
+.app-shell.theme-system .track-switch { background:#edf3ef; }
+.app-shell.theme-light .track-switch button.active,
+.app-shell.theme-system .track-switch button.active { background:#fff; color:#287a45; }
+.app-shell.theme-dark .content-area { background:#000; color:#fff; }
+.app-shell.theme-dark .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,dt,dd,legend),
+.app-shell.theme-dark .content-area :is(button,a) { color:#fff; }
+.app-shell.theme-dark .content-area svg { color:#fff; }
+.app-shell.theme-dark .embedded-video-stage svg,
+.app-shell.theme-dark .video-action-rail svg { color:#fff; }
+.app-shell.theme-dark .content-area :is(.procedure-card,.content-panel,.detail-hero,.quiz-summary,.quiz-session,.more-detail-panel,.settings-panel,.support-panel,.saved-library,.assistant-result-card,.level-card,.external-video-card,.video-search-results>button) {
+  background:#111;
+  color:#fff;
+  border-color:#303030;
+}
+.app-shell.theme-dark .content-area :is(input,select,textarea) { background:#111; color:#fff; border-color:#444; }
+.app-shell.theme-dark .content-area input::placeholder,
+.app-shell.theme-dark .content-area textarea::placeholder { color:#b8b8b8; }
+.app-shell.theme-dark .video-library-controls .video-search-tab { background:#171717; color:#fff; border-color:#444; }
+.app-shell.theme-dark .video-library-controls .video-search-tab svg { color:#fff; }
+.app-shell.theme-dark .track-switch { background:#171717; }
+.app-shell.theme-dark .track-switch button { color:#fff; }
+.app-shell.theme-dark .track-switch button.active { background:#303030; color:#fff; }
+.app-shell.theme-dark .embedded-video-footer { background:#090d0d; color:#fff; }
+.app-shell.theme-dark .embedded-video-footer small { color:#d5d5d5; }
+@media (prefers-color-scheme:dark) {
+  .app-shell.theme-system .content-area { background:#000; color:#fff; }
+  .app-shell.theme-system .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,dt,dd,legend),
+  .app-shell.theme-system .content-area :is(button,a) { color:#fff; }
+  .app-shell.theme-system .content-area svg { color:#fff; }
+  .app-shell.theme-system .embedded-video-stage svg,
+  .app-shell.theme-system .video-action-rail svg { color:#fff; }
+  .app-shell.theme-system .content-area :is(.procedure-card,.content-panel,.detail-hero,.quiz-summary,.quiz-session,.more-detail-panel,.settings-panel,.support-panel,.saved-library,.assistant-result-card,.level-card,.external-video-card,.video-search-results>button) {
+    background:#111;
+    color:#fff;
+    border-color:#303030;
+  }
+  .app-shell.theme-system .content-area :is(input,select,textarea) { background:#111; color:#fff; border-color:#444; }
+  .app-shell.theme-system .content-area input::placeholder,
+  .app-shell.theme-system .content-area textarea::placeholder { color:#b8b8b8; }
+  .app-shell.theme-system .video-library-controls .video-search-tab { background:#171717; color:#fff; border-color:#444; }
+  .app-shell.theme-system .video-library-controls .video-search-tab svg { color:#fff; }
+  .app-shell.theme-system .track-switch { background:#171717; }
+  .app-shell.theme-system .track-switch button { color:#fff; }
+  .app-shell.theme-system .track-switch button.active { background:#303030; color:#fff; }
+  .app-shell.theme-system .embedded-video-footer { background:#090d0d; color:#fff; }
+  .app-shell.theme-system .embedded-video-footer small { color:#d5d5d5; }
+}
+@media(max-width:480px) {
+  .video-library-controls { gap:6px; }
+  .video-library-controls>button { padding:8px 12px; }
+  .video-library-controls .video-search-tab { padding:8px 11px; }
+  .video-action-rail { top:10px; right:10px; gap:9px; }
+}
