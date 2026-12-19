@@ -28,6 +28,7 @@ test('each procedure video candidate is linked to the same procedure and learnin
       const mappedProcedureIds = Array.isArray(video.procedureIds) ? video.procedureIds : [video.procedureId];
       assert.ok(mappedProcedureIds.includes(procedure.id), video.id + ' procedure mapping');
       assert.ok(mappedProcedureIds.every(id => proceduresById.has(id)), video.id + ' mapped procedure IDs must exist');
+      assert.equal(video.procedureId, procedure.id, video.id + ' must resolve to the guide currently displaying it');
       assert.equal(video.track, procedure.level, video.id + ' track mapping');
       assert.ok(video.title?.trim(), video.id + ' title');
       assert.ok(/^https:\/\//.test(video.url), video.id + ' secure URL');
