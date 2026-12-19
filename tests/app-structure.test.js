@@ -90,7 +90,7 @@ test('location selector styling is absent from the learner app stylesheet', asyn
 test('keyboard users can skip navigation and identify the active destination', () => {
   assert.ok(appSource.includes('className="skip-link" href="#main-content"'));
   assert.ok(appSource.includes('id="main-content" tabIndex={-1}'));
-  assert.ok(appSource.includes("aria-current={tab === item.id ? 'page' : undefined}"));
+  assert.ok(appSource.includes("aria-current={tab === item.id && !videoSearch ? 'page' : undefined}"));
 });
 
 test('quiz progress and answer feedback expose accessible status semantics', () => {
