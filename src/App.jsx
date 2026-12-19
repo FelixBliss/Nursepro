@@ -3,6 +3,7 @@ import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, Ch
 import { filterProcedures, findProcedureMatch } from './catalogue';
 import { videoResourceCandidates } from './content/video-resources.js';
 import { learningProcedures, learningQuestions } from './content/learning-content.js';
+import { getQuizTrackStats, normalizeQuizProgress, recordQuizLevelResult, resetQuizTrack } from './quiz-progress.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -131,15 +132,14 @@ function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
 }
 
 function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
-  const [progress, setProgress] = useState(() => readStorage('nursepro:quiz-progress', {}));
+  const [progress, setProgress] = useState(() => normalizeQuizProgress(readStorage('nursepro:quiz-progress', {})));
   const [session, setSession] = useState(null);
   const [selected, setSelected] = useState(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const questionsForTrack = approvedQuestionsForLocation.filter(question => question.track === level);
   const completed = progress[level] || {};
   const getLevelQuestions = levelNumber => questionsForTrack.filter(question => question.level === levelNumber).slice(0, 10);
-  const completedCount = Object.keys(completed).length;
-  const unlockedLevel = Math.min(10, completedCount + 1);
+  const { completedCount, percent, unlockedLevel } = getQuizTrackStats(progress, level);
   const startLevel = levelNumber => {
     const questions = getLevelQuestions(levelNumber);
     if (levelNumber > unlockedLevel || questions.length !== 10) return;
@@ -158,12 +158,11 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
     if (!session) return;
     if (session.index === session.questions.length - 1) {
       const result = { score: session.score, total: session.questions.length, completedAt: new Date().toISOString() };
-      const updated = { ...progress, [level]: { ...completed, [session.level]: result } };
+      const updated = recordQuizLevelResult(progress, level, session.level, result);
       setProgress(updated); writeStorage('nursepro:quiz-progress', updated); setSession(null); setSelected(null); setShowExplanation(false);
     } else { setSession(old => ({ ...old, index: old.index + 1 })); setSelected(null); setShowExplanation(false); }
   };
-  const resetTrack = () => { const updated = { ...progress, [level]: {} }; setProgress(updated); writeStorage('nursepro:quiz-progress', updated); };
-  const percent = completedCount ? Math.round(Object.values(completed).reduce((sum, item) => sum + item.score, 0) / Object.values(completed).reduce((sum, item) => sum + item.total, 0) * 100) : 0;
+  const resetTrack = () => { const updated = resetQuizTrack(progress, level); setProgress(updated); writeStorage('nursepro:quiz-progress', updated); };
   return <div><div className="page-top"><span className="eyebrow">TEST YOUR KNOWLEDGE</span><h1>Skills quiz</h1><p>Practical, procedure-focused knowledge checks with explanations.</p></div>
     <TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/>
     <div className="quiz-summary"><div className="quiz-summary-icon"><Activity size={22}/></div><div><span className="eyebrow">{level.toUpperCase()} TRACK</span><h2>Your learning path</h2><p>10 levels · 10 questions per level</p></div><div className="progress-ring"><strong>{percent}%</strong></div></div>
