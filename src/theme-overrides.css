@@ -1,0 +1,159 @@
+/* Nursepro theme, video navigation, search and history refinements. */
+.app-shell.theme-light,
+.app-shell.theme-system {
+  --app-bg:#ffffff;
+  --app-text:#111827;
+  --nav-bg:#ffffff;
+  --nav-border:#e5e7eb;
+  --nav-muted:#667085;
+  --nav-active:#287a45;
+  background:#fff;
+  color:#111827;
+}
+.app-shell.theme-light .content-area,
+.app-shell.theme-system .content-area { background:#fff; color:#111827; }
+.app-shell.theme-light .mobile-nav,
+.app-shell.theme-system .mobile-nav { background:#fff; border-top-color:#e5e7eb; }
+.app-shell.theme-light .mobile-nav button,
+.app-shell.theme-system .mobile-nav button { color:#667085; }
+.app-shell.theme-light .mobile-nav button.active,
+.app-shell.theme-light .mobile-nav button.active svg,
+.app-shell.theme-light .mobile-nav .nav-search-button.active,
+.app-shell.theme-light .mobile-nav .nav-search-button.active svg,
+.app-shell.theme-system .mobile-nav button.active,
+.app-shell.theme-system .mobile-nav button.active svg,
+.app-shell.theme-system .mobile-nav .nav-search-button.active,
+.app-shell.theme-system .mobile-nav .nav-search-button.active svg { color:#287a45; }
+.app-shell.theme-dark {
+  --app-bg:#000000;
+  --app-text:#ffffff;
+  --nav-bg:#101010;
+  --nav-border:#292929;
+  --nav-muted:#d0d0d0;
+  --nav-active:#ffffff;
+  background:#000;
+  color:#fff;
+}
+.app-shell.theme-dark .content-area { background:#000; color:#fff; }
+.app-shell.theme-dark .mobile-nav { background:#101010; border-top-color:#292929; }
+.app-shell.theme-dark .mobile-nav button,
+.app-shell.theme-dark .mobile-nav button svg { color:#fff; }
+.app-shell.theme-dark .mobile-nav button.active,
+.app-shell.theme-dark .mobile-nav button.active svg,
+.app-shell.theme-dark .mobile-nav .nav-search-button.active,
+.app-shell.theme-dark .mobile-nav .nav-search-button.active svg { color:#fff; }
+.app-shell.theme-dark .page-top h1,
+.app-shell.theme-dark .page-top p,
+.app-shell.theme-dark .detail-hero h1,
+.app-shell.theme-dark .eyebrow,
+.app-shell.theme-dark .results-heading,
+.app-shell.theme-dark .section-heading,
+.app-shell.theme-dark .muted { color:#fff; }
+.app-shell.theme-dark .procedure-card,
+.app-shell.theme-dark .content-panel,
+.app-shell.theme-dark .detail-hero,
+.app-shell.theme-dark .quiz-summary,
+.app-shell.theme-dark .quiz-session,
+.app-shell.theme-dark .more-detail-panel,
+.app-shell.theme-dark .settings-panel,
+.app-shell.theme-dark .support-panel,
+.app-shell.theme-dark .saved-library,
+.app-shell.theme-dark .assistant-result-card { background:#111; color:#fff; border-color:#303030; }
+.app-shell.theme-dark .card-main,
+.app-shell.theme-dark .card-copy h3,
+.app-shell.theme-dark .detail-content-section,
+.app-shell.theme-dark .more-row>button,
+.app-shell.theme-dark .setting-row,
+.app-shell.theme-dark .saved-library button { color:#fff; }
+.app-shell.theme-dark .search-field,
+.app-shell.theme-dark .search-field input,
+.app-shell.theme-dark .support-form input,
+.app-shell.theme-dark .support-form select,
+.app-shell.theme-dark .support-form textarea { background:#111; color:#fff; border-color:#444; }
+.app-shell.theme-dark .video-search-page { background:#000; color:#fff; }
+.app-shell.theme-dark .video-search-input,
+.app-shell.theme-dark .video-search-results button { background:#111; color:#fff; border-color:#333; }
+.app-shell.theme-dark .video-search-results small,
+.app-shell.theme-dark .video-history small { color:#c5c5c5; }
+.app-shell.theme-dark .video-history button { color:#fff; border-color:#333; }
+@media (prefers-color-scheme:dark) {
+  .app-shell.theme-system {
+    --app-bg:#000000; --app-text:#ffffff; --nav-bg:#101010;
+    --nav-border:#292929; --nav-muted:#d0d0d0; --nav-active:#ffffff;
+    background:#000; color:#fff;
+  }
+  .app-shell.theme-system .content-area { background:#000; color:#fff; }
+  .app-shell.theme-system .mobile-nav { background:#101010; border-top-color:#292929; }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#fff; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#fff; }
+  .app-shell.theme-system .page-top h1,
+  .app-shell.theme-system .page-top p,
+  .app-shell.theme-system .detail-hero h1,
+  .app-shell.theme-system .eyebrow,
+  .app-shell.theme-system .results-heading,
+  .app-shell.theme-system .section-heading,
+  .app-shell.theme-system .muted { color:#fff; }
+  .app-shell.theme-system .procedure-card,
+  .app-shell.theme-system .content-panel,
+  .app-shell.theme-system .detail-hero,
+  .app-shell.theme-system .quiz-summary,
+  .app-shell.theme-system .quiz-session,
+  .app-shell.theme-system .more-detail-panel,
+  .app-shell.theme-system .settings-panel,
+  .app-shell.theme-system .support-panel,
+  .app-shell.theme-system .saved-library,
+  .app-shell.theme-system .assistant-result-card { background:#111; color:#fff; border-color:#303030; }
+  .app-shell.theme-system .card-main,
+  .app-shell.theme-system .card-copy h3,
+  .app-shell.theme-system .more-row>button,
+  .app-shell.theme-system .setting-row,
+  .app-shell.theme-system .saved-library button { color:#fff; }
+  .app-shell.theme-system .search-field,
+  .app-shell.theme-system .search-field input,
+  .app-shell.theme-system .support-form input,
+  .app-shell.theme-system .support-form select,
+  .app-shell.theme-system .support-form textarea { background:#111; color:#fff; border-color:#444; }
+}
+.video-action-rail { position:absolute; z-index:4; right:12px; top:14px; display:flex; flex-direction:column; gap:10px; }
+.video-action-rail button { width:42px; height:42px; display:grid; place-items:center; border:1px solid #ffffff55; border-radius:50%; background:#101515d9; color:#fff; }
+.video-swipe-hint { position:absolute; z-index:5; left:12px; right:64px; bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #ffffff40; border-radius:12px; background:#101515ed; color:#fff; box-shadow:0 8px 28px #0005; }
+.video-swipe-hint div { display:grid; gap:4px; min-width:0; }
+.video-swipe-hint strong { font-size:13px; }
+.video-swipe-hint span { font-size:11px; color:#e2e8e5; }
+.video-swipe-hint button { flex:none; border:0; border-radius:7px; padding:8px 10px; background:#fff; color:#18231e; font-size:12px; font-weight:700; }
+.embedded-video-footer small { color:var(--muted); white-space:nowrap; }
+.video-search-page { min-height:calc(100dvh - 68px); padding:24px 18px 90px; background:#fff; color:#111827; }
+.video-search-heading { display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+.video-search-heading button { width:40px; height:40px; border:0; border-radius:50%; background:transparent; color:inherit; display:grid; place-items:center; }
+.video-search-heading h1 { margin:0; font-size:25px; }
+.video-search-input { height:54px; display:flex; align-items:center; gap:11px; padding:0 15px; border:1px solid #d8ded9; border-radius:12px; background:#f8faf9; color:#456d68; }
+.video-search-input input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:inherit; font:inherit; }
+.video-search-input button { border:0; background:transparent; color:inherit; display:grid; place-items:center; }
+.video-search-results { margin-top:14px; display:grid; gap:7px; }
+.video-search-results>button { width:100%; display:flex; align-items:center; gap:12px; padding:13px 10px; border:1px solid #e7ece8; border-radius:10px; background:#fff; color:#17231c; text-align:left; }
+.video-search-results>button>span:nth-child(2) { flex:1; min-width:0; display:grid; gap:4px; }
+.video-search-results strong { font-size:14px; line-height:1.35; }
+.video-search-results small { color:#65716b; font-size:11px; line-height:1.35; }
+.video-search-result-icon { width:34px; height:34px; flex:none; display:grid; place-items:center; border-radius:50%; background:#eaf2ec; color:#287a45; }
+.video-search-empty { padding:18px 4px; color:#667085; font-size:14px; }
+.video-history button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:13px 0; text-align:left; }
+.video-history button>span { display:grid; gap:4px; }
+.video-history small { color:#667085; font-size:12px; }
+.app-shell.theme-dark .video-search-heading button { color:#fff; }
+@media (prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-search-heading button { color:#fff; }
+  .app-shell.theme-system .video-search-page { background:#000; color:#fff; }
+  .app-shell.theme-system .video-search-input,
+  .app-shell.theme-system .video-search-results button { background:#111; color:#fff; border-color:#333; }
+  .app-shell.theme-system .video-search-results small,
+  .app-shell.theme-system .video-history small { color:#c5c5c5; }
+  .app-shell.theme-system .video-history button { color:#fff; border-color:#333; }
+}
+@media(max-width:700px) {
+  .video-swipe-hint { left:9px; right:58px; bottom:10px; padding:10px; }
+  .video-swipe-hint span { font-size:10px; }
+  .video-search-page { padding:18px 14px 90px; }
+  .video-search-heading h1 { font-size:23px; }
+}
