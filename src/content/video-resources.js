@@ -1497,14 +1497,14 @@ export const videoResourceCandidates = [
     note: 'Public 3:01 demonstration uploaded 2023-01-24 by an NHS respiratory advanced clinical practitioner. Shows a patient being changed from Venturi oxygen to nasal cannula, including the clinical context for maintaining oxygen during eating and drinking. Use only the relevant setup/transition segment; follow the current prescription, target saturation range, device instructions and local oxygen policy. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
   },
   {
-    id: 'stlcc-small-volume-nebulizer-b061',
+    id: 'stlcc-small-volume-nebulizer-b067',
     title: 'Small Volume Nebulizer Administration Demonstration',
     publisher: 'STLCC Respiratory Program',
     url: 'https://www.youtube.com/watch?v=ntuRxx9wY0c',
     embedUrl: 'https://www.youtube.com/embed/ntuRxx9wY0c',
     embedVerified: true,
     embedCheckedAt: '2026-12-19',
-    procedureId: 'B-061',
+    procedureId: 'B-067',
     track: 'Basic',
     population: 'Adult simulated-patient small-volume nebulizer administration',
     status: 'editorial_review_required',
@@ -1778,14 +1778,14 @@ videoResourceCandidates.push(
     note: 'Public 4:16 hands-on nursing skills demonstration uploaded 2026-11-28. Transcript covers patient preparation, positioning, deep-cough specimen collection, avoiding saliva contamination, labelling and transport. Confirm local laboratory container, volume, timing, infection-control precautions and transport requirements; TB/isolation precautions are patient- and jurisdiction-specific. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
   },
   {
-    id: 'nursingcom-colostomy-pouch-change-b062',
+    id: 'nursingcom-colostomy-pouch-change-b068',
     title: 'Stoma Care: Changing a Colostomy Bag Step by Step',
     publisher: 'NURSING.com',
     url: 'https://www.youtube.com/watch?v=_K4phsNsy5U',
     embedUrl: 'https://www.youtube.com/embed/_K4phsNsy5U',
     embedVerified: true,
     embedCheckedAt: '2026-12-19',
-    procedureId: 'B-062',
+    procedureId: 'B-068',
     track: 'Basic',
     population: 'Adult colostomy pouch change and stoma assessment; nursing skills demonstration',
     status: 'editorial_review_required',
