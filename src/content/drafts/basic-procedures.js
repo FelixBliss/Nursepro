@@ -2046,7 +2046,8 @@ export const draftProcedures = [
                 "enfermagem-total-repositioning-b030",
                 "rnao-western-nsw-repositioning-b030",
                 "ttsh-bed-mobility-b030",
-                "wounds-africa-repositioning-b030"
+                "wounds-africa-repositioning-b030",
+                "homerton-moving-handling-practical-b030"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -3082,7 +3083,9 @@ export const draftProcedures = [
                 "nice-ng245-bts-nice-sign-asthma-2024"
           ],
           "videoCandidateIds": [
-                "euforea-peak-flow-b048"
+                "euforea-peak-flow-b048",
+                "acm-academy-pefr-osce-b048",
+                "american-lung-association-peak-flow-b048"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
