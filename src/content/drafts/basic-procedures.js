@@ -4732,7 +4732,7 @@ export const draftProcedures = [
   },
 
   {
-    id: 'B-061',
+    id: 'B-067',
     title: 'Adult nebulized medication administration using a small-volume nebulizer',
     track: 'Basic',
     population: 'Adults aged 18 years and over',
@@ -4781,14 +4781,14 @@ export const draftProcedures = [
         'Do not share single-patient interfaces or reusable components without the required cleaning, disinfection or replacement process.'
       ],
       evidenceSourceIds: [],
-      videoCandidateIds: ['stlcc-small-volume-nebulizer-b061'],
+      videoCandidateIds: ['stlcc-small-volume-nebulizer-b067'],
       reviewStatus: 'draft',
       publicationStatus: 'locked_pending_specialist_review'
     },
     evidenceClaims: [],
     unresolvedConflicts: [],
     proposedSections: ['Prescription and patient checks', 'Equipment preparation', 'Medication preparation', 'Nebulizer administration', 'Monitoring and documentation', 'Cleaning and storage'],
-    videoCandidateIds: ['stlcc-small-volume-nebulizer-b061'],
+    videoCandidateIds: ['stlcc-small-volume-nebulizer-b067'],
     releaseRequirements: [
       'Medication and nebulizer device instructions checked against the exact products used',
       'Local oxygen/compressed-gas, medication and infection-prevention policies reconciled',
@@ -4798,7 +4798,7 @@ export const draftProcedures = [
   },
 
   {
-    id: 'B-062',
+    id: 'B-068',
     title: 'Adult colostomy pouch change and stoma care',
     track: 'Basic',
     population: 'Adults aged 18 years and over with an established colostomy',
@@ -4847,14 +4847,14 @@ export const draftProcedures = [
         'A video does not replace ostomy specialist instruction, supervised practice or patient-specific assessment.'
       ],
       evidenceSourceIds: [],
-      videoCandidateIds: ['nursingcom-colostomy-pouch-change-b062'],
+      videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
       reviewStatus: 'draft',
       publicationStatus: 'locked_pending_specialist_review'
     },
     evidenceClaims: [],
     unresolvedConflicts: [],
     proposedSections: ['Stoma and skin assessment', 'Pouch removal', 'Peristomal skin care', 'New pouch application', 'Documentation and escalation'],
-    videoCandidateIds: ['nursingcom-colostomy-pouch-change-b062'],
+    videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
     releaseRequirements: [
       'Exact pouching system and accessories matched to the intended patient group',
       'Local waste, skin-care and ostomy specialist escalation pathways reconciled',
