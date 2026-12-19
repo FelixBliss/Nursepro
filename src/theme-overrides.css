@@ -73,6 +73,15 @@
 .app-shell.theme-dark .support-form select,
 .app-shell.theme-dark .support-form textarea { background:#111; color:#fff; border-color:#444; }
 .app-shell.theme-dark .video-search-page { background:#000; color:#fff; }
+.app-shell.theme-dark .quiz-options button,
+.app-shell.theme-dark .level-card,
+.app-shell.theme-dark .track-switch button,
+.app-shell.theme-dark .category-strip button { background:#111; color:#fff; border-color:#3a3a3a; }
+.app-shell.theme-dark .quiz-options button.correct { background:#17271c; border-color:#507a67; }
+.app-shell.theme-dark .quiz-options button.incorrect { background:#2a1b19; border-color:#a36b61; }
+.app-shell.theme-dark .track-switch button.active,
+.app-shell.theme-dark .category-strip button.chosen { background:#252525; color:#fff; }
+
 .app-shell.theme-dark .video-search-input,
 .app-shell.theme-dark .video-search-results button { background:#111; color:#fff; border-color:#333; }
 .app-shell.theme-dark .video-search-results small,
@@ -157,6 +166,15 @@
 @media (prefers-color-scheme:dark) {
   .app-shell.theme-system .video-search-heading button { color:#fff; }
   .app-shell.theme-system .video-search-page { background:#000; color:#fff; }
+  .app-shell.theme-system .quiz-options button,
+  .app-shell.theme-system .level-card,
+  .app-shell.theme-system .track-switch button,
+  .app-shell.theme-system .category-strip button { background:#111; color:#fff; border-color:#3a3a3a; }
+  .app-shell.theme-system .quiz-options button.correct { background:#17271c; border-color:#507a67; }
+  .app-shell.theme-system .quiz-options button.incorrect { background:#2a1b19; border-color:#a36b61; }
+  .app-shell.theme-system .track-switch button.active,
+  .app-shell.theme-system .category-strip button.chosen { background:#252525; color:#fff; }
+
   .app-shell.theme-system .video-search-input,
   .app-shell.theme-system .video-search-results button { background:#111; color:#fff; border-color:#333; }
   .app-shell.theme-system .video-search-results small,
