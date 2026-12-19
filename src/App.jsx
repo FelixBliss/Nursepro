@@ -6,7 +6,7 @@ import { videoResourceCandidates } from './content/video-resources.js';
 import { learningProcedures, learningQuestions } from './content/learning-content.js';
 import { getQuizTrackStats, normalizeQuizProgress, recordQuizLevelResult, resetQuizTrack } from './quiz-progress.js';
 import { normalizePreferences, normalizeSavedProcedures } from './learner-storage.js';
-import { flattenContentItems, formatContentItem } from './procedure-presentation.js';
+import { flattenContentItems, formatContentItem, splitProcedureSteps } from './procedure-presentation.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -52,7 +52,7 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Learning</button>
     <div className="detail-hero"><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save'}</button></div>
     {approved?.contentReady ? sections.map(([heading, values]) => {
-      const items = flattenContentItems(values);
+      const items = heading === 'Step-by-step procedure' ? splitProcedureSteps(values) : flattenContentItems(values);
       const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
       return <section className="content-panel detail-content-section" key={heading}>
         <h2>{heading}</h2>
@@ -176,7 +176,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVid
       <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic</button>
       <button role="tab" aria-selected={mode === 'embedded' && level === 'Advanced'} className={mode === 'embedded' && level === 'Advanced' ? 'active' : ''} onClick={() => { setLevel('Advanced'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Advanced</button>
       <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setReplayVideoId(null); setActive(0); }}>External</button>
-      <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search nursing videos"><Search size={16}/><span>Search</span></button>
+      <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search videos" title="Search videos"><Search size={19}/></button>
     </div>
     {mode === 'embedded' ? current ? <section className="embedded-video-feed" aria-label={level + ' procedure videos'}>
       <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>

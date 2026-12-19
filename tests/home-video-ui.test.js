@@ -8,10 +8,18 @@ const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'ut
 
 test('video search is a fourth top-level video tab beside Basic, Advanced and External', () => {
   assert.ok(app.includes('className="video-search-tab"'));
-  assert.ok(app.includes('<span>Search</span></button>'));
+  assert.ok(app.includes('<Search size={19}/></button>'));
+  assert.ok(app.includes('aria-label="Search videos"'));
+  assert.ok(theme.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
+  assert.ok(theme.includes('display:grid !important'));
   assert.ok(app.includes('onSearch={() => setVideoSearch(true)}'));
   assert.ok(!app.includes('nav-search-button'));
   assert.ok(!app.includes("aria-label=\"Search videos\" aria-current={videoSearch"));
+});
+
+test('video tabs remain four visible controls and search is icon-only', () => {
+  assert.ok(theme.includes('.app-shell .video-library-controls > button'));
+  assert.ok(theme.includes('min-width:0'));
 });
 
 test('description and procedure actions are forced into a non-overlapping vertical rail', () => {
@@ -42,4 +50,12 @@ test('legacy absolute description-button positioning is overridden inside the ac
   assert.ok(styles.includes('.video-description-button{position:absolute'));
   assert.ok(theme.includes('.video-action-rail .video-description-button'));
   assert.ok(theme.includes('position:static !important'));
+});
+
+
+test('card surfaces use dark text and green icons on white, white text and icons on dark', () => {
+  assert.ok(theme.includes('.app-shell.theme-light .content-area svg'));
+  assert.ok(theme.includes('color:#287a45'));
+  assert.ok(theme.includes('.app-shell.theme-dark .content-area'));
+  assert.ok(theme.includes('color:#fff'));
 });

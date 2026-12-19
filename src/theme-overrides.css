@@ -324,3 +324,112 @@
   .video-library-controls .video-search-tab { padding:8px 11px; }
   .video-action-rail { top:10px; right:10px; gap:9px; }
 }
+
+
+/* Stable four-control video navigation: prevent mobile grid rules from hiding tabs. */
+.app-shell .video-library-controls {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  justify-content:stretch;
+  gap:6px;
+  width:100%;
+  height:auto;
+  min-height:48px;
+  flex-wrap:nowrap;
+  margin:0 0 12px;
+}
+.app-shell .video-library-controls > button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:8px 4px;
+  margin:0;
+  border:1px solid #d8e3db;
+  border-radius:9px;
+  background:#fff;
+  color:#17212b;
+  font-size:clamp(11px,2.8vw,14px);
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:visible;
+}
+.app-shell .video-library-controls > button svg { width:19px; height:19px; flex:none; }
+.app-shell .video-library-controls > button.active {
+  background:#287a45;
+  border-color:#287a45;
+  color:#fff;
+}
+.app-shell .video-library-controls > button.active svg { color:#fff; }
+.app-shell .video-library-controls .video-search-tab { padding:8px 0; }
+.app-shell.theme-light .video-library-controls > button,
+.app-shell.theme-system .video-library-controls > button { background:#fff; color:#17212b; border-color:#d8e3db; }
+.app-shell.theme-light .video-library-controls > button svg,
+.app-shell.theme-system .video-library-controls > button svg { color:#287a45; }
+.app-shell.theme-light .video-library-controls > button.active,
+.app-shell.theme-system .video-library-controls > button.active { background:#287a45; color:#fff; border-color:#287a45; }
+.app-shell.theme-light .video-library-controls > button.active svg,
+.app-shell.theme-system .video-library-controls > button.active svg { color:#fff; }
+.app-shell.theme-dark .video-library-controls > button { background:#111; color:#fff; border-color:#444; }
+.app-shell.theme-dark .video-library-controls > button svg { color:#fff; }
+.app-shell.theme-dark .video-library-controls > button.active { background:#287a45; border-color:#287a45; color:#fff; }
+.app-shell.theme-dark .video-library-controls > button.active svg { color:#fff; }
+@media (prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-library-controls > button { background:#111; color:#fff; border-color:#444; }
+  .app-shell.theme-system .video-library-controls > button svg { color:#fff; }
+  .app-shell.theme-system .video-library-controls > button.active { background:#287a45; border-color:#287a45; color:#fff; }
+  .app-shell.theme-system .video-library-controls > button.active svg { color:#fff; }
+}
+
+/* Card contrast follows the actual surface: white surfaces use dark copy/green icons;
+   dark surfaces use white copy/white icons. */
+.app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) {
+  background:#fff;
+  color:#17212b;
+  border-color:#e2e8e4;
+}
+.app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,button) { color:#17212b; }
+.app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) svg { color:#287a45; }
+.app-shell.theme-light .content-area .quiz-summary,
+.app-shell.theme-system .content-area .quiz-summary { background:linear-gradient(115deg,#104b47,#087f76); color:#fff; }
+.app-shell.theme-light .content-area .quiz-summary :is(h2,p,strong,span),
+.app-shell.theme-system .content-area .quiz-summary :is(h2,p,strong,span),
+.app-shell.theme-light .content-area .quiz-summary svg,
+.app-shell.theme-system .content-area .quiz-summary svg { color:#fff; }
+.app-shell.theme-dark .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) {
+  background:#111;
+  color:#fff;
+  border-color:#303030;
+}
+.app-shell.theme-dark .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,button) { color:#fff; }
+.app-shell.theme-dark .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) svg { color:#fff; }
+.app-shell.theme-dark .content-area .quiz-summary,
+.app-shell.theme-system .content-area .quiz-summary { background:linear-gradient(115deg,#104b47,#087f76); color:#fff; }
+.app-shell.theme-dark .content-area .quiz-summary :is(h2,p,strong,span),
+.app-shell.theme-system .content-area .quiz-summary :is(h2,p,strong,span),
+.app-shell.theme-dark .content-area .quiz-summary svg,
+.app-shell.theme-system .content-area .quiz-summary svg { color:#fff; }
+@media (prefers-color-scheme:dark) {
+  .app-shell.theme-system .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) {
+    background:#111; color:#fff; border-color:#303030;
+  }
+  .app-shell.theme-system .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,button),
+  .app-shell.theme-system .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) svg { color:#fff; }
+}
+.app-shell .detail-content-section.content-panel { padding:14px; }
+.app-shell .detail-content-section ol,
+.app-shell .detail-content-section ul { margin:0; padding-left:22px; }
+.app-shell .detail-content-section li { margin:0; padding:0; line-height:1.6; }
+.app-shell .detail-content-section li + li { margin-top:8px; }
+.app-shell .detail-hero { padding:18px; }
+@media(max-width:700px) {
+  .app-shell .detail-content-section.content-panel { padding:12px; }
+  .app-shell .detail-hero { padding:15px; }
+  .app-shell .video-library-controls { gap:4px; }
+  .app-shell .video-library-controls > button { min-height:42px; padding:7px 2px; font-size:11px; }
+  .app-shell .video-library-controls .video-search-tab { padding:7px 0; }
+}
