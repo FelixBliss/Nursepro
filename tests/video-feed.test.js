@@ -21,7 +21,9 @@ test('video search suggestions come only from verified embeddable video catalogu
   assert.ok(app.includes('function VideoSearchScreen'));
   assert.ok(app.includes('videos.filter(video =>'));
   assert.ok(app.includes('onSelect={openVideo}'));
-  assert.ok(app.includes('nav-search-button'));
+  assert.ok(app.includes('className="video-search-tab"'));
+  assert.ok(app.includes('onSearch={() => setVideoSearch(true)}'));
+  assert.ok(!app.includes('nav-search-button'));
 });
 
 test('first-use swipe guidance explains both directions and is remembered', () => {

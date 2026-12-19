@@ -74,7 +74,7 @@ function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
   </article>;
 }
 
-function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
+function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
   const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
   const [mode, setMode] = useState('embedded');
   const [active, setActive] = useState(0);
@@ -176,6 +176,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
       <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic</button>
       <button role="tab" aria-selected={mode === 'embedded' && level === 'Advanced'} className={mode === 'embedded' && level === 'Advanced' ? 'active' : ''} onClick={() => { setLevel('Advanced'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Advanced</button>
       <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setReplayVideoId(null); setActive(0); }}>External</button>
+      <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search nursing videos"><Search size={16}/><span>Search</span></button>
     </div>
     {mode === 'embedded' ? current ? <section className="embedded-video-feed" aria-label={level + ' procedure videos'}>
       <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
@@ -408,13 +409,13 @@ export default function App() {
       <main className="content-area" id="main-content" tabIndex={-1}>
         {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === video.procedureId) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
-          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
+          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> :
           tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme}/>}
       </main>
     </main>
-    <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}<button className={'nav-search-button ' + (videoSearch ? 'active' : '')} aria-label="Search videos" aria-current={videoSearch ? 'page' : undefined} onClick={() => { setDetail(null); setTab('video'); setVideoSearch(true); }}><Search size={20}/><span>Search</span></button></nav>
+    <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
     {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>}
     {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
