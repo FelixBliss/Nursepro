@@ -220,7 +220,7 @@ function makeQuestion(procedure, claim, index, trackIndex) {
     rationale: item.rationale
   }));
   return {
-    id: 'Q-' + procedure.id + '-' + String(index + 1).padStart(2, '0'),
+    id: 'Q-' + procedure.id + '-' + String(index + 1).padStart(3, '0'),
     procedureId: procedure.id,
     track: procedure.track || (procedure.id.startsWith('B-') ? 'Basic' : 'Advanced'),
     level: Math.floor(trackIndex / 10) + 1,
