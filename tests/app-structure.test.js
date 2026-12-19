@@ -59,3 +59,28 @@ test('location selector styling is absent from the learner app stylesheet', asyn
     assert.ok(!styles.includes(forbidden), 'Unexpected location selector style: ' + forbidden);
   }
 });
+
+test('keyboard users can skip navigation and identify the active destination', () => {
+  assert.ok(appSource.includes('className="skip-link" href="#main-content"'));
+  assert.ok(appSource.includes('id="main-content" tabIndex={-1}'));
+  assert.ok(appSource.includes("aria-current={tab === item.id ? 'page' : undefined}"));
+});
+
+test('quiz progress and answer feedback expose accessible status semantics', () => {
+  assert.ok(appSource.includes('role="progressbar" aria-label="Quiz question progress"'));
+  assert.ok(appSource.includes('role="status" aria-live="polite"'));
+});
+
+test('keyboard focus indicators cover links and form controls, not only buttons', async () => {
+  const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+  assert.ok(styles.includes('a:focus-visible'));
+  assert.ok(styles.includes('select:focus-visible'));
+  assert.ok(styles.includes('.skip-link:focus'));
+});
+
+test('accessibility preferences include high contrast, large text and reduced motion styles', async () => {
+  const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+  assert.ok(styles.includes('.large-text'));
+  assert.ok(styles.includes('.high-contrast'));
+  assert.ok(styles.includes('.reduce-motion'));
+});

@@ -39,7 +39,8 @@ function videoResourcesFor(record, content) {
   ]);
   return [...ids]
     .map(id => videoResourceCandidates.find(video => video.id === id))
-    .filter(Boolean);
+    .filter(Boolean)
+    .map(video => ({ ...video, procedureId: record.id }));
 }
 
 export const learningProcedures = allProcedureRecords.map(record => {
