@@ -53,7 +53,7 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
     <div className="detail-hero"><div className="detail-icon"><BookOpen size={25}/></div><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><p>{item.summary}</p><StatusPill>{approved?.contentReady ? 'Guide available' : 'Guide being populated'}</StatusPill><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save procedure'}</button></div>
     {approved?.contentReady ? <>
       {sections.map(([heading, values]) => {
-        const items = (Array.isArray(values) ? values : [values]).filter(Boolean);
+        const items = (Array.isArray(values) ? values.flat(Infinity) : [values]).filter(value => value !== null && value !== undefined && value !== '');
         const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
         return <section className="content-panel detail-content-section" key={heading}>
           <h2>{heading}</h2>
