@@ -1467,6 +1467,50 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Public 16:58 hands-on nursing demonstration, published 2026-04-07. Covers order verification, patient identification, assessment of allergies and site suitability, equipment, venipuncture, tube collection, sharps safety and dressing. Tube order, tube types, collection device and specimen handling must follow the receiving laboratory and local policy. Technical embed endpoint checked 2026-12-19; no rehosting rights inferred.'
   },
+
+  {
+    id: 'nveta-measuring-urine-output-b025',
+    title: 'Measuring Urinary Output from a Foley Drainage Bag',
+    publisher: 'NVETA CNA NETWORK',
+    url: 'https://www.youtube.com/watch?v=KIEaFMNsVC4',
+    embedUrl: 'https://www.youtube.com/embed/KIEaFMNsVC4',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-025',
+    track: 'Basic',
+    population: 'Nursing assistant and nursing learners; adult urinary drainage bag output measurement',
+    status: 'editorial_review_required',
+    note: 'Public 2:55 hands-on demonstration uploaded 2012-10-26. Transcript demonstrates PPE, graduated-container measurement, avoiding contact between outlet and container, reading volume at eye level and recording output. Older demonstration; review all handling, container placement, outlet disinfection and waste steps against current local catheter-care policy and exact drainage-bag instructions. Do not copy outdated or unsafe positioning from the video. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
+  },
+  {
+    id: 'harrogate-nhs-nasal-cannula-oxygen-b044',
+    title: 'Oxygen Therapy: Setting Up a Patient on a Nasal Cannula',
+    publisher: 'Harrogate and District NHS Foundation Trust',
+    url: 'https://www.youtube.com/watch?v=jl0M17N3Vuo',
+    embedUrl: 'https://www.youtube.com/embed/jl0M17N3Vuo',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-044',
+    track: 'Basic',
+    population: 'Adult oxygen therapy; NHS respiratory clinical demonstration',
+    status: 'editorial_review_required',
+    note: 'Public 3:01 demonstration uploaded 2023-01-24 by an NHS respiratory advanced clinical practitioner. Shows a patient being changed from Venturi oxygen to nasal cannula, including the clinical context for maintaining oxygen during eating and drinking. Use only the relevant setup/transition segment; follow the current prescription, target saturation range, device instructions and local oxygen policy. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
+  },
+  {
+    id: 'stlcc-small-volume-nebulizer-b061',
+    title: 'Small Volume Nebulizer Administration Demonstration',
+    publisher: 'STLCC Respiratory Program',
+    url: 'https://www.youtube.com/watch?v=ntuRxx9wY0c',
+    embedUrl: 'https://www.youtube.com/embed/ntuRxx9wY0c',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-061',
+    track: 'Basic',
+    population: 'Adult simulated-patient small-volume nebulizer administration',
+    status: 'editorial_review_required',
+    note: 'Public 10:14 hands-on respiratory-care demonstration uploaded 2020-10-20. Transcript includes patient identification, explanation, positioning, baseline checks, preparation of an albuterol treatment, mask application and administration. Medication, dose, driving gas and flow are specific to the demonstration and must not be copied; use the exact prescription and nebulizer IFU. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
+  },
+
 ];
 
 videoResourceCandidates.push(
