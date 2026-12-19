@@ -17,5 +17,5 @@ test('procedure detail list removes empty values without dropping valid text', (
 test('procedure detail formatter supports plain strings and structured text entries', () => {
   assert.equal(formatContentItem('Clean the site'), 'Clean the site');
   assert.equal(formatContentItem({ text: 'Check patient identity' }), 'Check patient identity');
-  assert.equal(formatContentItem({ note: 'Document findings' }), '[object Object]');
+  assert.equal(formatContentItem({ note: 'Document findings' }), '{"note":"Document findings"}');
 });
