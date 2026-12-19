@@ -1483,5 +1483,18 @@ videoResourceCandidates.push(
 
   { id: 'b015-pivc-flushing-video', title: 'IV Flush: How to Flush an IV Line (Cannula, Catheter) Saline Lock Nursing Skill', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=6qe9DIA9bjM', procedureId: 'B-015', track: 'Basic', population: 'Adult peripheral IV maintenance education', status: 'editorial_review_required', note: 'Practical peripheral IV flush demonstration. The video includes a particular saline flush approach and example volume; do not copy numeric parameters, connector sequence or frequency without the exact catheter IFU and local policy. External link only.' },
   { id: 'b016-pivc-dressing-change-video', title: 'IV Site Dressing Changes — Clinical Procedures for Safer Patient Care', publisher: 'BCcampus / Thompson Rivers University', url: 'https://opentextbc.ca/clinicalprocedures/chapter/8-10-iv-site-dressing-changes/', procedureId: 'B-016', track: 'Basic', population: 'Nursing learners; peripheral IV dressing demonstration', status: 'editorial_review_required', note: 'Open nursing procedure page with an embedded peripheral IV dressing-change video and checklist. Reconcile dressing products, aseptic technique and securement with current local policy and the exact device IFU. External link only.' },
-  { id: 'rcuk-adult-bls-cpr-animation-b060', title: 'Adult CPR and AED animation — 2025 Resuscitation Guidelines', publisher: 'Resuscitation Council UK', url: 'https://www.resus.org.uk/about-us/news-and-events/rcuk-launches-new-cpr-animation-make-lifesaving-skills-more', procedureId: 'B-060', track: 'Basic', population: 'Adult BLS/AED learning resource', status: 'editorial_review_required', note: 'Official RCUK animation announcement and video resource aligned to the 2025 Resuscitation Guidelines. Confirm the linked animation remains accessible and matches the guideline edition adopted by the local facility. External link only.' },
+  { id: 'rcuk-adult-bls-cpr-animation-b060', title: 'Adult CPR and AED animation — 2025 Resuscitation Guidelines', publisher: 'Resuscitation Council UK', url: 'https://www.resus.org.uk/about-us/news-and-events/rcuk-launches-new-cpr-animation-make-lifesaving-skills-more', procedureId: 'B-060', track: 'Basic', population: 'Adult BLS/AED learning resource', status: 'editorial_review_required', note: 'Official RCUK animation announcement and video resource aligned to the 2025 Resuscitation Guidelines. Confirm the linked animation remains accessible and matches the guideline edition adopted by the local facility. External link only.' },,
+
+  {
+    id: 'fortis-patient-fall-prevention-education-b043',
+    title: 'Patient Fall Prevention Education',
+    publisher: 'Fortis Hospital, Bannerghatta Road',
+    url: 'https://www.youtube.com/watch?v=MFyZ_T-z6G4',
+    procedureId: 'B-043',
+    track: 'Basic',
+    population: 'Adult hospital patients and caregivers; supporting patient-education segment only',
+    status: 'editorial_review_required',
+    note: 'Published 2026-06-09. Demonstrates patient-facing education on calling for assistance before getting up, keeping the call bell within reach, appropriate footwear, lighting, grab bars and wet-floor awareness. This is a supplementary patient-education resource, not a complete nursing demonstration of individualized falls assessment, intervention selection, care-plan documentation or reassessment. Review the full video against the patient-specific plan and local policy; verify captions, accessibility and reuse rights. External link only.'
+  },
+
 );
