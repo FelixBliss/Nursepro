@@ -9,7 +9,7 @@ The primary navigation is intentionally limited to four sections:
 1. **Video** — practical nursing demonstrations and external video resources, organized by Basic and Advanced tracks.
 2. **Learning** — searchable procedure catalogue, topic filters, structured procedure guides and saved procedures.
 3. **Quiz** — progressive knowledge checks with immediate feedback, explanations, scoring and locally stored progress.
-4. **More** — About Nursepro, Privacy & data, Terms of use, Settings and the saved-procedure library.
+4. **More** — four grouped sections: About Nursepro (including Privacy & data and Terms of use), Settings, Support & app reports, and Saved procedures.
 
 Basic and Advanced tracks are shared across Video, Learning and Quiz.
 
@@ -48,7 +48,7 @@ The populated content is available in the app for owner inspection and correctio
 
 ## Current app behavior and boundaries
 
-- The assistant searches the local procedure catalogue, including procedure summaries and learning outcomes, and opens matching topics. It is not connected to a live AI retrieval or answer-generation backend.
+- The Nursepro assistant uses lightweight, fully offline retrieval across local procedure titles, summaries, indications, equipment, steps, safety precautions and learning outcomes. It displays source-labelled extracts and links to matching guides; it does not download a language model, call an external AI API or invent answers when local content has no match. It is a search-and-extraction helper, not a generative chatbot.
 - The Video section currently presents external practical-resource candidates; it does not yet have an approved embedded video library.
 - Bookmarks, quiz progress and preferences use browser local storage. There is no account or cloud-sync layer.
 - Content remains educational material. Users must apply their own professional judgment, current local policy, patient-specific orders, device instructions and scope of practice.
@@ -64,7 +64,7 @@ npm run dev
 npm run build
 ```
 
-**Latest verified CI:** GitHub Actions completed successfully on main commit `2667727ea27362ba170baa8b52dc02b5d34ad576`. Dependency installation passed, all **313 automated tests passed**, and the production Vite build completed successfully. Automated coverage now includes sequential quiz unlocking, score aggregation, per-track reset, malformed local storage, shared-video procedure routing and keyboard/assistive accessibility hooks. This confirms automated tests and compilation; it does not replace browser/device, visual, accessibility or real-user workflow checks.
+**Latest verified assistant CI:** GitHub Actions passed on PR #157 head commit `e2e02213baeb635f3db5970c2057a2d1c29ec55a`: dependency installation, automated tests and the production Vite build all succeeded. The suite now includes offline assistant retrieval, equipment/safety extracts and safe no-answer behavior, alongside quiz progression, content integrity and accessibility coverage. The post-merge main-branch verification is running. CI confirms automated tests and compilation; it does not replace browser/device, visual, accessibility or real-user workflow checks.
 
 ## Remaining roadmap
 
