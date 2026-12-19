@@ -4729,7 +4729,7 @@ export const draftProcedures = [
       "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
       "Publication lock retained until all release requirements are met"
     ]
-  }
+  },
 
   {
     id: 'B-061',
