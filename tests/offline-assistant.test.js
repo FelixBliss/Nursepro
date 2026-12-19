@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getLearningAnswer, searchLearningContent } from '../src/offline-assistant.js';
+import { learningProcedures } from '../src/content/learning-content.js';
 
 const procedures = [
   {
@@ -41,4 +42,17 @@ test('returns a clear grounded no-answer response for unsupported questions', ()
 test('handles empty and stop-word-only queries safely', () => {
   assert.deepEqual(searchLearningContent(procedures, ''), []);
   assert.deepEqual(searchLearningContent(procedures, 'how can you do it'), []);
+});
+
+test('matches the real 110-guide corpus by exact procedure titles', () => {
+  assert.equal(learningProcedures.length, 110);
+  for (const procedure of learningProcedures) {
+    const results = searchLearningContent(learningProcedures, procedure.title, 1);
+    assert.equal(results[0]?.procedure.id, procedure.id, procedure.title);
+  }
+});
+
+test('does not match partial words as if they were clinical keywords', () => {
+  const heartRate = { id: 'heart', title: 'Heart rate monitoring', category: 'Observation', summary: 'Monitor the pulse.' };
+  assert.deepEqual(searchLearningContent([heartRate], 'art'), []);
 });
