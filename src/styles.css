@@ -122,3 +122,14 @@
 .support-email{font-size:11px!important}
 .support-email a{color:var(--teal-dark);font-weight:700}
 .footer-brand small{display:block;color:var(--muted);font-size:9px;margin-top:6px}
+
+/* Compact grouped More sections */
+.more-detail-panel{margin-top:12px;padding:17px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.more-detail-panel>p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 13px}
+.about-meta{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:11px}
+.about-meta span{color:var(--muted)}.about-meta strong{color:var(--ink);text-align:right}
+.about-legal-links{margin-top:7px;border-top:1px solid var(--line)}
+.about-legal-links button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--teal-dark);font-size:12px;font-weight:700;text-align:left}
+.about-legal-links button[aria-expanded="true"] svg{transform:rotate(90deg)}
+.about-legal-links p{margin:0;padding:12px 0 14px;color:var(--muted);font-size:11px;line-height:1.7}
+.more-list .more-row+ .more-row{margin-top:8px}
