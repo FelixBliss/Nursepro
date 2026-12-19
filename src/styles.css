@@ -133,3 +133,9 @@
 .about-legal-links button[aria-expanded="true"] svg{transform:rotate(90deg)}
 .about-legal-links p{margin:0;padding:12px 0 14px;color:var(--muted);font-size:11px;line-height:1.7}
 .more-list .more-row+ .more-row{margin-top:8px}
+
+
+.assistant-result-card{margin:12px 0;padding:12px;border:1px solid var(--border-color,#dce4ed);border-radius:14px;background:var(--surface,#fff)}
+.assistant-extract{padding:10px 2px 2px;border-top:1px solid var(--border-color,#e4eaf0);margin-top:8px}
+.assistant-extract strong{display:block;font-size:.82rem;color:var(--text-strong,#243449);margin-bottom:5px}
+.assistant-extract p{font-size:.88rem;line-height:1.55;color:var(--text-muted,#526174);margin:0;white-space:normal}
