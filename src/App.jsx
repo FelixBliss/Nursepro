@@ -21,7 +21,7 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const approvedVideos = [];
+const approvedVideos = videoResourceCandidates.filter(video => video.embedVerified === true && video.embedUrl).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 function Brand() {
@@ -77,7 +77,7 @@ function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
 function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocation, approvedProceduresForLocation }) {
   const embedded = approvedVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
   const external = videoResourceCandidates
-    .filter(resource => resource.track === level && /youtube\.com|youtu\.be/.test(resource.url))
+    .filter(resource => resource.track === level && /youtube\.com|youtu\.be/.test(resource.url) && !embedded.some(video => video.procedureId === resource.procedureId))
     .reduce((items, resource) => {
       const ids = resource.procedureIds || [resource.procedureId];
       ids.forEach(procedureId => {
