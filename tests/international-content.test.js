@@ -17,7 +17,7 @@ test('unknown jurisdiction falls back to a visible selectable profile', () => {
   assert.equal(getJurisdictionProfile('not-a-country').id, jurisdictionProfiles[0].id);
 });
 
-test('video candidates are external editorial leads, never approved or embedded clinical content', () => {
+test('video candidates remain clinically unapproved; only explicitly verified players are embeddable', () => {
   assert.ok(videoResourceCandidates.length >= 1);
   for (const resource of videoResourceCandidates) {
     assert.ok(resource.title);
@@ -26,6 +26,11 @@ test('video candidates are external editorial leads, never approved or embedded 
     assert.ok(/^https:\/\//.test(resource.url));
     assert.equal(resource.status, 'editorial_review_required');
     assert.ok(resource.note);
-    assert.equal('embedUrl' in resource, false);
+    if (resource.embedVerified === true) {
+      assert.match(resource.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//);
+      assert.match(resource.embedCheckedAt, /^\d{4}-\d{2}-\d{2}$/);
+    } else {
+      assert.equal('embedUrl' in resource, false);
+    }
   }
 });

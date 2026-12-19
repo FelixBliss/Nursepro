@@ -53,13 +53,18 @@ test('More groups app information, settings, support and saved procedures into f
   assert.ok(!appSource.includes("id: 'terms'"), 'Terms must not be a top-level More section');
 });
 
-test('the Video section supports searching resources and opening their related procedure guides', () => {
-  assert.ok(appSource.includes('const [videoQuery, setVideoQuery] = useState(\'\')'));
-  assert.ok(appSource.includes('Search by procedure, video or publisher...'));
-  assert.ok(appSource.includes('matchingCandidates.map(resource =>'));
+test('the Video section separates autoplaying embedded videos from minimal external YouTube cards', () => {
+  assert.ok(appSource.includes('aria-label="Video type"'));
+  assert.ok(appSource.includes('video.embedVerified === true && video.embedUrl'));
+  assert.ok(appSource.includes('embeddableVideosForLocation={embeddableVideosForLocation}'));
+  assert.ok(appSource.includes('autoplay=1&mute=1&playsinline=1'));
+  assert.ok(appSource.includes('onTouchStart={handleTouchStart}'));
+  assert.ok(appSource.includes('onTouchEnd={handleTouchEnd}'));
+  assert.ok(appSource.includes('https://i.ytimg.com/vi/'));
+  assert.ok(appSource.includes('ExternalVideoCard'));
   assert.ok(appSource.includes('onOpenProcedure(procedure)'));
+  assert.ok(!appSource.includes('resource.note}</p>'));
 });
-
 test('location selector styling is absent from the learner app stylesheet', async () => {
   const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
   for (const forbidden of ['.jurisdiction-picker', '.jurisdiction-status-notice', '.jurisdiction-notice', '.facility-profile-status']) {

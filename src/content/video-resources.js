@@ -1,12 +1,15 @@
-// External learning-resource leads. These are links for editorial review, not approved
-// clinical demonstrations. They are intentionally not embedded or presented as procedure
-// instructions until clinical equivalence, rights, captions and local policy have been checked.
+// External learning-resource leads. Technical embed verification only confirms that a player endpoint is available;
+// it does not approve clinical equivalence, rights, captions or use as a procedure instruction.
+// Items without embedVerified remain external-only.
 export const videoResourceCandidates = [
   {
     id: 'registerednurserern-incentive-spirometry-b047',
     title: 'Incentive Spirometry (Spirometer) Demonstration Instruction | Incentive Spirometer Procedure',
     publisher: 'RegisteredNurseRN',
     url: 'https://www.youtube.com/watch?v=pZxq6oroGhk',
+    embedUrl: 'https://www.youtube.com/embed/pZxq6oroGhk',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
     procedureId: 'B-047',
     track: 'Basic',
     population: 'Nursing learners and patients; adult ward applicability requires full clinical review',
@@ -30,6 +33,9 @@ export const videoResourceCandidates = [
     title: 'Nursing Skills Demonstrations: Ear Drops Administration',
     publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN Project',
     url: 'https://www.youtube.com/watch?v=3fxgxiJQIa0',
+    embedUrl: 'https://www.youtube.com/embed/3fxgxiJQIa0',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
     procedureId: 'B-054',
     track: 'Basic',
     population: 'Nursing learners; adult and paediatric technique distinctions are covered in associated Open RN material; confirm the exact demonstration context',
@@ -42,6 +48,9 @@ export const videoResourceCandidates = [
     title: 'Nebulizer administration method — Learning video for nursing care providers',
     publisher: 'MSF Academy for Healthcare (Médecins Sans Frontières)',
     url: 'https://www.youtube.com/watch?v=7OPBP_DCY-c',
+    embedUrl: 'https://www.youtube.com/embed/7OPBP_DCY-c',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
     procedureId: 'B-046',
     track: 'Basic',
     population: 'Nursing care providers; adult applicability, clinical setting and medication/device context require full review',
