@@ -1075,14 +1075,14 @@ export const videoResourceCandidates = [
   },
   {
     id: 'leveluprn-female-catheter-insertion-removal-a033-a034',
-    title: 'Indwelling Urinary Catheter Insertion and Removal (Female)',
+    title: 'Indwelling Urinary Catheter Removal (Female) — Practical Video Segment',
     publisher: 'Level Up RN',
     url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
-    procedureId: 'A-033',
+    procedureId: 'A-034',
     track: 'Advanced',
-    population: 'Adult female catheter insertion and removal demonstration',
+    population: 'Adult female catheter removal segment; insertion is covered separately under A-033',
     status: 'editorial_review_required',
-    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. Catalogue the removal segment separately under A-034 only after independent review; insertion content is A-033. Verify local policy, exact catheter IFU and permissions.'
+    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. This mapping is specifically for the removal segment under A-034; do not use the insertion portion as evidence for removal. Verify the complete removal segment, local policy, exact catheter IFU and permissions.'
   },
   {
     id: 'leveluprn-male-catheter-removal-a034',
