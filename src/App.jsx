@@ -21,7 +21,7 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const approvedVideos = videoResourceCandidates.filter(video => video.embedVerified === true && video.embedUrl).map(video => ({ ...video, category: video.track }));
+const embeddableVideos = videoResourceCandidates.filter(video => video.embedVerified === true && video.embedUrl).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 function Brand() {
@@ -74,8 +74,8 @@ function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
   </article>;
 }
 
-function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocation, approvedProceduresForLocation }) {
-  const embedded = approvedVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
+function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLocation, approvedProceduresForLocation }) {
+  const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
   const external = videoResourceCandidates
     .filter(resource => resource.track === level && /youtube\.com|youtu\.be/.test(resource.url) && !embedded.some(video => video.procedureId === resource.procedureId))
     .reduce((items, resource) => {
@@ -253,7 +253,7 @@ export default function App() {
   const [level, setLevel] = useState('Basic');
   const approvedProceduresForLocation = approvedProcedures;
   const approvedQuestionsForLocation = approvedQuestions;
-  const approvedVideosForLocation = approvedVideos;
+  const embeddableVideosForLocation = embeddableVideos;
   const [detail, setDetail] = useState(null);
   const [saved, setSaved] = useState(() => normalizeSavedProcedures(readStorage('nursepro:saved', []), new Set(readCatalogue.map(item => item.id))));
   const [preferences, setPreferences] = useState(() => normalizePreferences(readStorage('nursepro:preferences', {}), defaults));
@@ -267,7 +267,7 @@ export default function App() {
   return <div className={'app-shell ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>\n    <a className="skip-link" href="#main-content">Skip to main content</a>
     <header className="topbar"><Brand/><div className="topbar-right"><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
     <main className="main-layout"><aside className="side-rail">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><span>VERSION 0.1.0</span></div></aside>
-      <main className="content-area" id="main-content" tabIndex={-1}>{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} approvedVideosForLocation={approvedVideosForLocation}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} approvedVideosForLocation={approvedVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
+      <main className="content-area" id="main-content" tabIndex={-1}>{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} embeddableVideosForLocation={embeddableVideosForLocation}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
       <aside className="right-rail"><div className="right-card assistant-card"><h3>Learning search</h3><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Open search <ArrowRight size={15}/></button></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div></aside>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
