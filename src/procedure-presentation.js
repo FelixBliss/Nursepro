@@ -6,5 +6,5 @@ export function flattenContentItems(values) {
 export function formatContentItem(value) {
   if (typeof value === 'string') return value;
   if (value && typeof value === 'object' && typeof value.text === 'string') return value.text;
-  return String(value ?? '');
+  return value && typeof value === 'object' ? JSON.stringify(value) : String(value ?? '');
 }
