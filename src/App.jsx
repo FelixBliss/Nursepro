@@ -64,9 +64,9 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
 
 function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
   const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1] || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1] || '';
-  const thumbnail = videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '';
+  const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
   return <article className="external-video-card">
-    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Watch ' + procedure.title + ' on YouTube'}>
+    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Open external video for ' + procedure.title}>
       {thumbnail ? <img src={thumbnail} alt="" loading="lazy" onError={event => { event.currentTarget.style.visibility = 'hidden'; }}/> : <span className="external-thumb-fallback"><Play size={26}/></span>}
       <span className="external-play"><Play size={22} fill="currentColor"/></span>
     </a>
