@@ -3222,7 +3222,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B050-C01', claim: 'Excludes induced sputum, bronchoscopy, tracheal aspirate, specimen interpretation and antimicrobial decisions.', sourceIds: ["who-afro-ipc-guideline-sputum-2023","msf-tb-respiratory-specimen-guidance-2023","johns-hopkins-microbiology-specimen-manual-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B050-CONFLICT-01', topic: 'Prescription, device, laboratory and local escalation requirements', sources: ["who-afro-ipc-guideline-sputum-2023","msf-tb-respiratory-specimen-guidance-2023","johns-hopkins-microbiology-specimen-manual-2024"], resolution: 'Timing, quantity, number of samples, container, transport and respiratory isolation depend on assay and laboratory; no generic sputum schedule or volume is approved.', blocksPublication: true }],
     proposedSections: ['Order/prescription and patient verification', 'Device/specimen preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["cdc-npin-sputum-collection-b050"],
+    videoCandidateIds: ["cdc-npin-sputum-collection-b050", 'miris-sputum-specimen-b050'],
     releaseRequirements: ['Country/subnational policy and learner scope verified', 'Prescription or requested test requirements confirmed', 'Exact device IFU or laboratory manual matched', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
 
@@ -4796,7 +4796,74 @@ export const draftProcedures = [
       'Direct-observation competency expectations defined for the intended learner group'
     ]
   },
+
+  {
+    id: 'B-062',
+    title: 'Adult colostomy pouch change and stoma care',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over with an established colostomy',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Assess an established colostomy stoma, output and surrounding skin.',
+      'Remove and replace a compatible colostomy pouching system while protecting peristomal skin.',
+      'Recognize complications, document findings and escalate concerns.'
+    ],
+    workingDraft: {
+      purpose: 'Provide routine care of an established adult colostomy by assessing the stoma and peristomal skin and changing a compatible pouching system while maintaining comfort, dignity and skin integrity.',
+      indications: [
+        'An established colostomy pouch requires emptying or replacement because it is full, leaking, damaged or due for change under the patient-specific plan.',
+        'Peristomal skin and stoma assessment is required during routine pouch care.',
+        'A supervised skills session is being conducted using a compatible pouching system and simulated or appropriately consented patient.'
+      ],
+      equipment: [
+        'Patient-specific colostomy pouching system and compatible replacement accessories.',
+        'Clean gloves, apron and additional PPE according to anticipated exposure and local policy.',
+        'Warm water or approved skin-cleaning materials, soft wipes or gauze and a towel.',
+        'Stoma measuring guide, scissors if required by the product, and a template for the correct opening size.',
+        'Waste bag, disposal supplies and hand-hygiene materials.',
+        'Skin barrier or other accessories only when indicated by the patient plan and exact product instructions.'
+      ],
+      steps: [
+        'Confirm patient identity, explain the procedure, obtain consent, provide privacy and check the patient-specific stoma and pouching plan.',
+        'Assess pain, general condition, stoma output and the current pouch for leakage, wear, fit or damage; note any recent change in output.',
+        'Prepare the correct replacement system and accessories before removing the existing pouch. Perform hand hygiene and apply appropriate PPE.',
+        'If the pouch contains output, empty it into the designated receptacle using the approved method before removal.',
+        'Gently loosen the adhesive barrier while supporting the surrounding skin; use only an approved adhesive remover if required by the product and care plan.',
+        'Inspect the stoma and peristomal skin for colour, moisture, size, shape, bleeding, irritation, breakdown, leakage or other changes.',
+        'Clean the peristomal skin with the approved method, avoid unnecessary friction and dry the area thoroughly before applying the new barrier.',
+        'Measure the stoma when required and prepare the barrier opening according to the exact pouching-system instructions, allowing the correct fit without constricting the stoma or exposing excessive skin.',
+        'Apply the barrier and pouch in the correct position, smooth and secure the seal, and check that the outlet is closed and the system is comfortable.',
+        'Dispose of used materials safely, remove PPE and perform hand hygiene.',
+        'Document stoma appearance, peristomal skin condition, output characteristics when relevant, pouch system used, patient tolerance, education and any escalation.'
+      ],
+      safetyPrecautions: [
+        'Follow the patient-specific ostomy plan and exact manufacturer instructions; do not apply a universal pouch-change interval.',
+        'Do not forcefully remove an adhesive barrier or scrub fragile peristomal skin.',
+        'Do not use powders, creams, solvents or skin products unless they are approved for the patient and compatible with the pouching system.',
+        'A dusky, purple or black stoma, significant or persistent bleeding, severe pain, marked retraction or prolapse, obstruction symptoms, severe skin breakdown or sudden high output requires prompt clinical assessment and escalation.',
+        'Do not generalize a colostomy demonstration to ileostomy or urostomy care; output characteristics, hydration risks and product plans differ.',
+        'A video does not replace ostomy specialist instruction, supervised practice or patient-specific assessment.'
+      ],
+      evidenceSourceIds: [],
+      videoCandidateIds: ['nursingcom-colostomy-pouch-change-b062'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
+    evidenceClaims: [],
+    unresolvedConflicts: [],
+    proposedSections: ['Stoma and skin assessment', 'Pouch removal', 'Peristomal skin care', 'New pouch application', 'Documentation and escalation'],
+    videoCandidateIds: ['nursingcom-colostomy-pouch-change-b062'],
+    releaseRequirements: [
+      'Exact pouching system and accessories matched to the intended patient group',
+      'Local waste, skin-care and ostomy specialist escalation pathways reconciled',
+      'Practical video reviewed for clinical accuracy, captions and rights',
+      'Supervised competency expectations defined for the intended learner group'
+    ]
+  },
 ];
-\nexport function getDraftProcedure(id) {
+
+export function getDraftProcedure(id) {
   return draftProcedures.find(procedure => procedure.id === id) || null;
 }
