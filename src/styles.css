@@ -108,3 +108,17 @@
 .candidate-video-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
 .candidate-video-actions .text-btn { font-size: 10px; padding: 0; }
 @media (max-width: 760px) { .candidate-video-actions { gap: 9px; } }
+
+/* Bliss Innovation support and app-report form */
+.support-panel{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.support-panel>p{font-size:12px;line-height:1.65;color:var(--muted)}
+.support-form{display:grid;gap:13px;margin-top:14px}
+.support-form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:var(--ink)}
+.support-form input,.support-form select,.support-form textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;font-size:12px;min-width:0}
+.support-form textarea{resize:vertical;line-height:1.55}
+.support-form .primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px}
+.support-privacy{font-size:10px!important;color:var(--muted);margin:0}
+.support-notice{font-size:11px!important;color:var(--teal-dark)!important;background:#eef7f4;border-radius:8px;padding:10px;margin:0}
+.support-email{font-size:11px!important}
+.support-email a{color:var(--teal-dark);font-weight:700}
+.footer-brand small{display:block;color:var(--muted);font-size:9px;margin-top:6px}
