@@ -4780,12 +4780,12 @@ export const draftProcedures = [
         'Monitor for worsening respiratory distress, hypoxaemia, paradoxical bronchospasm, tachycardia, tremor or other medicine-specific adverse effects and escalate promptly.',
         'Do not share single-patient interfaces or reusable components without the required cleaning, disinfection or replacement process.'
       ],
-      evidenceSourceIds: [],
+      evidenceSourceIds: ['openstax-clinical-nursing-skills-inhaled-medications-2023', 'utoledo-nebulizer-policy-3364-125-23'],
       videoCandidateIds: ['stlcc-small-volume-nebulizer-b067'],
       reviewStatus: 'draft',
       publicationStatus: 'locked_pending_specialist_review'
     },
-    evidenceClaims: [],
+    evidenceClaims: [{ id: 'B067-C01', claim: 'Adult small-volume nebulizer medication administration requires a valid prescription, compatible device setup, patient monitoring and device-specific cleaning and processing.', sourceIds: ['openstax-clinical-nursing-skills-inhaled-medications-2023', 'utoledo-nebulizer-policy-3364-125-23'], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [],
     proposedSections: ['Prescription and patient checks', 'Equipment preparation', 'Medication preparation', 'Nebulizer administration', 'Monitoring and documentation', 'Cleaning and storage'],
     videoCandidateIds: ['stlcc-small-volume-nebulizer-b067'],
@@ -4846,12 +4846,12 @@ export const draftProcedures = [
         'Do not generalize a colostomy demonstration to ileostomy or urostomy care; output characteristics, hydration risks and product plans differ.',
         'A video does not replace ostomy specialist instruction, supervised practice or patient-specific assessment.'
       ],
-      evidenceSourceIds: [],
+      evidenceSourceIds: ['openrn-nursing-skills-2e-2023'],
       videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
       reviewStatus: 'draft',
       publicationStatus: 'locked_pending_specialist_review'
     },
-    evidenceClaims: [],
+    evidenceClaims: [{ id: 'B068-C01', claim: 'Adult colostomy pouch care requires stoma and peristomal skin assessment, a compatible pouching system and patient-specific product instructions.', sourceIds: ['openrn-nursing-skills-2e-2023'], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [],
     proposedSections: ['Stoma and skin assessment', 'Pouch removal', 'Peristomal skin care', 'New pouch application', 'Documentation and escalation'],
     videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
