@@ -64,7 +64,7 @@ npm run dev
 npm run build
 ```
 
-**Latest verified assistant CI:** GitHub Actions passed on PR #157 head commit `e2e02213baeb635f3db5970c2057a2d1c29ec55a`: dependency installation, automated tests and the production Vite build all succeeded. The suite now includes offline assistant retrieval, equipment/safety extracts and safe no-answer behavior, alongside quiz progression, content integrity and accessibility coverage. The post-merge main-branch verification is running. CI confirms automated tests and compilation; it does not replace browser/device, visual, accessibility or real-user workflow checks.
+**Latest verified main CI:** GitHub Actions passed on main commit `9cccf9349eb1057e8ebba208e1709e45b726aaf8`: dependency installation, all **319 automated tests passed**, and the production Vite build completed successfully. Coverage includes offline assistant retrieval across all 110 procedure guides, exact-word matching, equipment/safety extracts and safe no-answer behavior, alongside quiz progression, content integrity and accessibility. CI confirms automated tests and compilation; it does not replace browser/device, visual, accessibility or real-user workflow checks.
 
 ## Remaining roadmap
 
