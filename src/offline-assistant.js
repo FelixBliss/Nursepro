@@ -23,7 +23,7 @@ function sectionsFor(procedure) {
 }
 
 function scoreText(text, queryTokens) {
-  const words = normalize(text).split(/\\s+/);
+  const words = normalize(text).split(/\s+/);
   const counts = new Map();
   for (const word of words) counts.set(word, (counts.get(word) || 0) + 1);
   return queryTokens.reduce((score, token) => score + (counts.get(token) || 0), 0);
