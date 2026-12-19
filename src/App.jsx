@@ -5,6 +5,7 @@ import { videoResourceCandidates } from './content/video-resources.js';
 import { learningProcedures, learningQuestions } from './content/learning-content.js';
 import { getQuizTrackStats, normalizeQuizProgress, recordQuizLevelResult, resetQuizTrack } from './quiz-progress.js';
 import { normalizePreferences, normalizeSavedProcedures } from './learner-storage.js';
+import { flattenContentItems, formatContentItem } from './procedure-presentation.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -53,11 +54,11 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
     <div className="detail-hero"><div className="detail-icon"><BookOpen size={25}/></div><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><p>{item.summary}</p><StatusPill>{approved?.contentReady ? 'Guide available' : 'Guide being populated'}</StatusPill><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save procedure'}</button></div>
     {approved?.contentReady ? <>
       {sections.map(([heading, values]) => {
-        const items = (Array.isArray(values) ? values : [values]).filter(Boolean);
+        const items = flattenContentItems(values);
         const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
         return <section className="content-panel detail-content-section" key={heading}>
           <h2>{heading}</h2>
-          <List>{items.map((value, index) => <li key={index}>{typeof value === 'string' ? value : value.text || JSON.stringify(value)}</li>)}</List>
+          <List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List>
         </section>;
       })}
       <section className="content-panel detail-content-section practical-video-section">
