@@ -23,8 +23,14 @@ function sectionsFor(procedure) {
 }
 
 function scoreText(text, queryTokens) {
-  const haystack = normalize(text);
-  return queryTokens.reduce((score, token) => score + (haystack.includes(token) ? (haystack.split(token).length - 1) : 0), 0);
+  const words = normalize(text).split(/\\s+/);
+  const counts = new Map();
+  for (const word of words) counts.set(word, (counts.get(word) || 0) + 1);
+  return queryTokens.reduce((score, token) => score + (counts.get(token) || 0), 0);
+}
+
+function containsPhrase(text, phrase) {
+  return phrase ? (' ' + normalize(text) + ' ').includes(' ' + phrase + ' ') : false;
 }
 
 export function searchLearningContent(procedures, query, limit = 3) {
@@ -37,7 +43,7 @@ export function searchLearningContent(procedures, query, limit = 3) {
     const categoryScore = scoreText(procedure.category, queryTokens) * 2;
     const rankedSections = sections.map(section => ({
       ...section,
-      score: scoreText(section.text, queryTokens) + (normalize(section.text).includes(phrase) ? 3 : 0)
+      score: scoreText(section.text, queryTokens) + (containsPhrase(section.text, phrase) ? 3 : 0)
     })).filter(section => section.score > 0).sort((a, b) => b.score - a.score);
     const score = titleScore + categoryScore + rankedSections.reduce((sum, section) => sum + section.score, 0);
     return { procedure, score, sections: rankedSections.slice(0, 2) };
