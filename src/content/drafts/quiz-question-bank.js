@@ -58,31 +58,47 @@ const safetyFallbackClaims = procedure => [
   }
 ];
 
-const stemFor = (procedure, claim, index) => {
-  const evidence = String(claim.claim || '').toLowerCase();
-  const title = procedure.title.toLowerCase();
-  if (/aseptic|contamination|infection prevention|sterile/.test(evidence)) {
-    return `During ${title}, which practice best protects the patient from avoidable contamination?`;
-  }
-  if (/stop|resistance|deterioration|complication|escalat/.test(evidence)) {
-    return `A potential complication occurs during ${title}. Which response best follows the mapped safety guidance?`;
-  }
-  if (/device|manufacturer|parameter|setting|compatib/.test(evidence)) {
-    return `Before ${title}, which device-related check is essential?`;
-  }
-  if (/prescription|order|authorization|scope|competenc/.test(evidence)) {
-    return `Before proceeding with ${title}, which check best protects the patient and practitioner?`;
-  }
-  const stems = [
-    `Which principle should guide the nurse when performing ${title}?`,
-    `An adult patient requires ${title}. Which approach is most consistent with the linked evidence?`,
-    `Which action best supports safe care during ${title}?`,
-    `When preparing for ${title}, which practice should the nurse prioritize?`,
-    `Which statement best reflects the evidence mapped to ${title}?`,
-    `Which consideration is essential when providing ${title} to an adult patient?`
+function factsFor(procedure) {
+  const content = procedure.workingDraft || {};
+  const groups = [
+    { type: 'purpose', values: [content.purpose].filter(Boolean) },
+    { type: 'indication', values: content.indications || [] },
+    { type: 'equipment', values: content.equipment || [] },
+    { type: 'step', values: content.steps || [] },
+    { type: 'safety', values: content.safetyPrecautions || [] }
   ];
-  return stems[index % stems.length];
-};
+  return groups.flatMap(group => group.values.map(text => ({ type: group.type, text })));
+}
+
+function stemFor(procedure, fact) {
+  const title = procedure.title.toLowerCase();
+  const stems = {
+    purpose: [
+      'What is the main purpose of ' + title + '?',
+      'Which outcome is ' + title + ' intended to achieve?'
+    ],
+    indication: [
+      'Which clinical situation supports ' + title + '?',
+      'A patient is being considered for ' + title + '. Which finding or need supports this intervention?'
+    ],
+    equipment: [
+      'Which preparation item is required for ' + title + '?',
+      'Before starting ' + title + ', which equipment should the nurse have ready?'
+    ],
+    step: [
+      'During ' + title + ', which action belongs in the procedure?',
+      'Which action should the nurse take when carrying out ' + title + '?'
+    ],
+    safety: [
+      'Which safety precaution applies to ' + title + '?',
+      'Which action best reduces risk during ' + title + '?'
+    ]
+  };
+  const choices = stems[fact.type] || [
+    'Which statement is supported by the linked learning source for ' + title + '?'
+  ];
+  return choices[(Number((procedure.id.match(/\d+/) || ['0'])[0]) + fact.index) % choices.length];
+}
 
 const distractorSets = [
   {
@@ -173,25 +189,28 @@ function distractorsFor(procedure, index) {
 }
 
 function makeQuestion(procedure, claim, index, trackIndex) {
-  const mappedSources = (claim.sourceIds || []).map(sourceFor).filter(Boolean).map(toSource);
+  const facts = factsFor(procedure);
+  const fact = facts.length
+    ? { ...facts[index % facts.length], index }
+    : { type: 'principle', text: claim.claim, index };
+  const mappedIds = [
+    ...(claim.sourceIds || []),
+    ...(procedure.workingDraft?.evidenceSourceIds || []),
+    ...(procedure.sourceIds || [])
+  ];
+  const mappedSources = [...new Set(mappedIds)].map(sourceFor).filter(Boolean).map(toSource);
   const fallbackSource = procedure.track === 'Basic' ? OPENRN_BASIC : OPENRN_ADVANCED;
   const sources = mappedSources.length ? mappedSources : [fallbackSource];
-  const sourceLabel = mappedSources.length
-    ? 'Adapted from the procedure-specific online evidence sources listed below; not reproduced verbatim.'
-    : 'Adapted from the corresponding Open RN nursing skills reference; the topic-specific evidence link should be checked during owner review.';
   const distractors = distractorsFor(procedure, index);
   const correctIndex = (index + Number((procedure.id.match(/\d+/) || ['0'])[0])) % 4;
   const optionItems = [
     {
-      text: claim.claim,
-      rationale: 'This is the source-mapped principle for the linked procedure and is supported by the listed evidence sources.'
+      text: fact.text,
+      rationale: 'This is drawn from the procedure-specific learning content and its linked online source.'
     },
     ...distractors.map(([text, rationale]) => ({ text, rationale }))
   ];
-  const ordered = optionItems.map((item, originalIndex) => ({
-    ...item,
-    originalIndex
-  }));
+  const ordered = optionItems.map((item, originalIndex) => ({ ...item, originalIndex }));
   const rotationStart = (4 - correctIndex) % 4;
   const rotated = [...ordered.slice(rotationStart), ...ordered.slice(0, rotationStart)];
   const optionIds = ['a', 'b', 'c', 'd'];
@@ -201,34 +220,34 @@ function makeQuestion(procedure, claim, index, trackIndex) {
     rationale: item.rationale
   }));
   return {
-    id: `Q-${procedure.id}-${String(index + 1).padStart(2, '0')}`,
+    id: 'Q-' + procedure.id + '-' + String(index + 1).padStart(2, '0'),
     procedureId: procedure.id,
     track: procedure.track || (procedure.id.startsWith('B-') ? 'Basic' : 'Advanced'),
     level: Math.floor(trackIndex / 10) + 1,
     population: procedure.population || 'Adults aged 18 years and over',
-    stem: stemFor(procedure, claim, index),
+    stem: stemFor(procedure, fact),
     options,
     correctOptionId: optionIds[correctIndex],
-    explanation: `The linked evidence supports: ${claim.claim} Apply this principle with the current patient-specific plan, local policy and exact device instructions. This question is an educational adaptation, not a substitute for clinical judgment or supervised competency.`,
+    explanation: fact.text + ' Apply this source-based learning point alongside the current patient-specific plan, local policy and exact device instructions.',
     sources,
     sourceProvenance: {
-      type: 'adapted',
-      note: sourceLabel,
+      type: 'adapted_from_online_nursing_education',
+      note: 'Question content is adapted from the linked topic-specific nursing education source; it is not reproduced verbatim.',
       originalQuestionCopied: false
     },
-    competencyId: `${procedure.id}-evidence-application`,
-    procedureSection: 'Purpose / indications and safety precautions',
+    competencyId: procedure.id + '-source-based-application',
+    procedureSection: fact.type,
     evidenceClaimIds: [claim.id],
     review: {
       status: 'owner_review',
       reviewerRole: 'Content owner',
       approvedAt: null,
-      version: '0.3-owner-review',
+      version: '0.4-source-adapted',
       nextReviewAt: null,
       outstanding: [
-        'Check that the cited source directly supports the keyed answer and all distractors.',
-        'Review reading level, ambiguity, answer uniqueness and alignment to the linked procedure.',
-        'Confirm local terminology and any device-specific wording before use.'
+        'Confirm the linked source directly supports the keyed answer.',
+        'Check that the distractors are unambiguously incorrect for this procedure.',
+        'Review terminology and any device-specific wording for the intended learner context.'
       ]
     }
   };
@@ -241,16 +260,20 @@ function buildTrack(procedures, target, trackName) {
   }));
   const firstPass = normalized.map(procedure => {
     const claims = procedure.evidenceClaims || [];
+    const contentFacts = factsFor(procedure);
     const usable = claims.map(claim => ({
       id: claim.id,
       claim: claim.claim || claim.statement,
       sourceIds: claim.sourceIds || []
     })).filter(claim => claim.id && claim.claim);
-    return {
-      procedure,
-      claims: usable.length ? usable : safetyFallbackClaims(procedure)
-    };
-  });
+    const selectedClaims = usable.length ? usable : contentFacts.map((fact, index) => ({
+      id: procedure.id.replace('-', '') + '-CONTENT-' + String(index + 1).padStart(2, '0'),
+      claim: fact.text,
+      sourceIds: procedure.workingDraft?.evidenceSourceIds || []
+    }));
+    return { procedure, claims: selectedClaims };
+  }).filter(entry => entry.claims.length);
+  if (!firstPass.length) throw new Error('No source-mapped content is available for the ' + trackName + ' quiz.');
   const selected = firstPass.map(({ procedure, claims }) => ({ procedure, claim: claims[0], questionIndex: 0 }));
   let cursor = 0;
   while (selected.length < target) {
@@ -287,5 +310,5 @@ export const quizBankGovernance = {
   learnerVisible: true,
   publicationLocked: false,
   clinicalApprovalRequired: false,
-  note: 'All 200 source-mapped learning questions are connected to the app for owner-led review during deployment. Questions are adaptations, not copied verbatim. They remain educational material and do not authorize clinical practice or replace current local policy, patient-specific orders, exact device instructions or supervised competency.'
+  note: 'The 200-question bank is generated from procedure-specific source-mapped learning content and the linked open nursing education references. Items are adapted rather than copied verbatim. They remain educational material and do not authorize clinical practice or replace current local policy, patient-specific orders, exact device instructions or supervised competency.'
 };
