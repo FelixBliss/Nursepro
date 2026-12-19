@@ -870,7 +870,7 @@ export const videoResourceCandidates = [
   { id: 'doctor-aliya-simple-mask-oxygen-b045', title: 'Oxygen Therapy — Simple Face Mask Setup', publisher: 'DOCTOR ALIYA', url: 'https://www.youtube.com/watch?v=fQBuETHDGBU', procedureId: 'B-045', track: 'Basic', population: 'Adult standard simple face-mask oxygen setup demonstration', status: 'editorial_review_required', note: 'Published November 2026 by an independent educator. Candidate only; review the simple-mask segment separately from the nasal-cannula segment, verify the exact mask minimum operating flow and all settings against local prescription and device IFU, and exclude unsupported techniques. No rights clearance assumed.' },
   { id: 'doctor-aliya-oxygen-therapy-b044-b045', title: 'Oxygen Therapy — Nasal Cannula and Simple Mask Setup', publisher: 'DOCTOR ALIYA', url: 'https://www.youtube.com/watch?v=fQBuETHDGBU', procedureId: 'B-044', track: 'Basic', population: 'Adult oxygen device setup, cannula and simple face mask demonstration', status: 'editorial_review_required', note: 'Published November 2026 by an independent educator. Candidate only; review the nasal-cannula segment separately from the simple-mask segment, check every setting against local prescription and exact device IFU, and exclude any unsupported technique. No rights clearance assumed.' },
   { id: 'euforea-peak-flow-b048', title: 'How to Measure Your Peak Flow Correctly', publisher: 'EUFOREA', url: 'https://www.euforea.org/news/how-to-measure-your-peak-flow-correctly-step-by-step-guide/', procedureId: 'B-048', track: 'Basic', population: 'Healthcare professional demonstrates adult peak-flow meter technique', status: 'editorial_review_required', note: 'Practical demonstration with device preparation, measurement and recording. Confirm local meter and action plan; no universal threshold.' },
-  { id: 'wistech-12lead-ecg-b049', title: 'Obtaining a 12-Lead ECG — Instructor Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College', url: 'https://www.youtube.com/watch?v=Ud6nr-hxA80', procedureId: 'B-049', track: 'Basic', population: 'Adult 12-lead ECG acquisition and electrode placement', status: 'editorial_review_required', note: 'Open RN/NCBI cites this instructor demonstration as CC BY 4.0; attribute as required. Acquisition only; verify against current facility placement standard.' },
+  { id: 'wistech-12lead-ecg-b049', title: 'Obtaining a 12-Lead ECG — Instructor Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College', url: 'https://www.youtube.com/watch?v=Ud6nr-hxA80', embedUrl: 'https://www.youtube.com/embed/Ud6nr-hxA80', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-049', track: 'Basic', population: 'Adult 12-lead ECG acquisition and electrode placement', status: 'editorial_review_required', note: 'Public 7:11 instructor demonstration by WisTech Open/Open RN, published 2023-01-13, with a descriptive transcript. The publisher states CC BY 4.0; attribute as required. Acquisition only; verify placement and machine workflow against current facility standards. Technical embed endpoint checked 2026-12-19.' },
   { id: 'leveluprn-12lead-electrode-b049', title: 'Applying Electrodes for a 12-Lead EKG', publisher: 'Level Up RN', url: 'https://leveluprn.com/blogs/clinical-nursing-skills/19-applying-electrodes-for-a-12-lead-ekg', procedureId: 'B-049', track: 'Basic', population: 'Nursing skill video for 12-lead electrode placement', status: 'editorial_review_required', note: 'Updated September 2025; practical placement demonstration. Review local placement reference and avoid using it to teach interpretation.' },
   { id: 'foamfrat-12lead-ecg-b049', title: 'How to Acquire a Clean 12-Lead ECG', publisher: 'FOAMfrat', url: 'https://www.youtube.com/watch?v=nUFijcs6oU0', procedureId: 'B-049', track: 'Basic', population: '12-lead electrode placement and artifact reduction', status: 'editorial_review_required', note: '2026 placement tutorial for EMS/clinical learners. Validate limb/precordial placement against facility standard; no reuse rights assumed.' },
   { id: 'cdc-npin-sputum-collection-b050', title: 'Collecting Your Sputum Sample', publisher: 'County of San Diego Health and Human Services Agency / CDC NPIN', url: 'https://npin.cdc.gov/publication/collecting-your-sputum-sample-video', procedureId: 'B-050', track: 'Basic', population: 'Patient-facing sputum collection guidance for TB specimen', status: 'editorial_review_required', note: '2018 patient instruction video. Supplement only; match current TB assay, local lab requirements and respiratory isolation policy.' },
@@ -1417,6 +1417,49 @@ export const videoResourceCandidates = [
     population: 'Medical-student clinical skills demonstration; adult population and collection route require verification',
     status: 'editorial_review_required',
     note: 'Published 2012. The University of Michigan OER page describes a practical blood culture procedure video created by the University of Cape Town Clinical Skills Laboratory, emphasizing sterile gloving, aseptic technique and procedural steps to reduce compromised samples. Valuable African educational context, but dated and not a current nursing protocol. Review complete footage, device/bottle system, patient population, asepsis, contamination prevention, sample volume and local laboratory rules. Page-level CC BY 4.0 statement does not establish that the externally linked third-party video itself is licensed for reuse; link-only pending explicit rights verification.'
+  },
+
+  {
+    id: 'lecturio-clean-catch-urine-b026',
+    title: 'How to Collect a Clean Catch Urine Sample',
+    publisher: 'Lecturio Nursing',
+    url: 'https://www.youtube.com/watch?v=oFChXnQqZek',
+    embedUrl: 'https://www.youtube.com/embed/oFChXnQqZek',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-026',
+    track: 'Basic',
+    population: 'Adult patient self-collection education; male and female clean-catch guidance',
+    status: 'editorial_review_required',
+    note: 'Public 3:51 nursing education video by Lecturio Nursing, published 2022-09-06. Demonstrates patient instructions and clean-catch collection to reduce skin-flora contamination. Use only as a patient-teaching adjunct; it is not a nurse-performed or dependent-patient collection competency. Confirm local laboratory container, cleansing instructions, specimen labeling and transport requirements. Technical embed endpoint checked 2026-12-19; no rehosting rights inferred.'
+  },
+  {
+    id: 'thatnursingprof-oral-medication-b051',
+    title: 'Medication Administration PO (Oral) — Skills Demonstration',
+    publisher: 'That nursing prof',
+    url: 'https://www.youtube.com/watch?v=8WEjKytxNxg',
+    embedUrl: 'https://www.youtube.com/embed/8WEjKytxNxg',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-051',
+    track: 'Basic',
+    population: 'Adult oral medication administration simulation',
+    status: 'editorial_review_required',
+    note: 'Public 4:13 practical demonstration, published 2020-12-18. Shows medication-record checks, patient identification, allergy questioning, explanation and oral administration. The demonstrated 3-check/5-rights terminology and workflow are not universal; compare every step with current Ghana/facility medication policy and the exact medicine formulation. Technical embed endpoint checked 2026-12-19; no rehosting rights inferred.'
+  },
+  {
+    id: 'registerednurserern-venipuncture-b057',
+    title: 'How to Draw Blood for Labs — Nursing Venipuncture Demonstration',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=ajGLoKddJSY',
+    embedUrl: 'https://www.youtube.com/embed/ajGLoKddJSY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-057',
+    track: 'Basic',
+    population: 'Adult nursing venipuncture and routine laboratory blood collection',
+    status: 'editorial_review_required',
+    note: 'Public 16:58 hands-on nursing demonstration, published 2026-04-07. Covers order verification, patient identification, assessment of allergies and site suitability, equipment, venipuncture, tube collection, sharps safety and dressing. Tube order, tube types, collection device and specimen handling must follow the receiving laboratory and local policy. Technical embed endpoint checked 2026-12-19; no rehosting rights inferred.'
   },
 ];
 
