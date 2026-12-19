@@ -696,6 +696,7 @@ export const advancedDraftProcedures = [
     conflict:{topic:'Different resuscitation-council algorithms and local role authorization',sourceIds:['aha-adult-als-guideline-2025','erc-adult-als-guideline-2025','rcuk-adult-als-guideline-2025'],resolution:'Do not synthesize AHA, ERC/RCUK or other algorithms. Select the current authority for the jurisdiction and keep medication, shock and airway details tied to that version.'},
     sections:['Algorithm and role selection','Team preparation and communication','Scenario-based adult simulation','Post-event care and debrief'],
     reviewer:'Resuscitation medical lead and instructor'
+    videos:['rcuk-casdemo-adult-als-a026'],
   }),
   makeDraft({
     id:'A-027',title:'Adult manual defibrillation',
