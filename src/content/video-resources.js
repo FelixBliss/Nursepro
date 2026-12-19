@@ -75,11 +75,14 @@ export const videoResourceCandidates = [
     title: 'Mastering Safe Soft Bandaging',
     publisher: 'Royal College of Nursing (RCN), United Kingdom',
     url: 'https://www.youtube.com/watch?v=-nOHDvlKKUY',
+    embedUrl: 'https://www.youtube.com/embed/-nOHDvlKKUY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
     procedureId: 'B-036',
     track: 'Basic',
     population: 'Nursing staff; lower-limb soft bandaging; adult applicability and local scope require confirmation',
     status: 'editorial_review_required',
-    note: 'Published 2026-03-17; 4:08. Step-by-step demonstration by Cathryn Smith, RCN Professional Lead for Adult Community Nursing. The RCN describes use for securing dressings when adhesive coverings cannot be used, with a lower-limb context. The transcript also mentions lower-leg oedema and temporary support while awaiting specialist review; these indications must not be interpreted as authority for compression therapy. The video explicitly distinguishes soft bandaging from two-layer/compression bandaging in the associated article. Review exact bandage product, patient assessment, contraindications, limb observations, local policy and adult scope. External link only; rights/captions require review.'
+    note: 'Published 2026-03-17; 4:08. Step-by-step demonstration by Cathryn Smith, RCN Professional Lead for Adult Community Nursing. The RCN describes use for securing dressings when adhesive coverings cannot be used, with a lower-limb context. The transcript also mentions lower-leg oedema and temporary support while awaiting specialist review; these indications must not be interpreted as authority for compression therapy. The video explicitly distinguishes soft bandaging from two-layer/compression bandaging in the associated article. Review exact bandage product, patient assessment, contraindications, limb observations, local policy and adult scope. Firecrawl confirmed the public embed endpoint (HTTP 200) and reviewed the English transcript on 2026-12-19. The resource distinguishes soft bandaging from compression; exclude oedema/compression use from B-036. Rights/captions and local product/policy equivalence still require review.'
   },
 
   {
@@ -788,11 +791,14 @@ export const videoResourceCandidates = [
     title: 'Moving and Handling Patients — Teaching Aid Video',
     publisher: 'Homerton Healthcare NHS Foundation Trust',
     url: 'https://www.youtube.com/watch?v=TyAAjLhw1u0',
+    embedUrl: 'https://www.youtube.com/embed/TyAAjLhw1u0',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
     procedureId: 'B-030',
     track: 'Basic',
     population: 'Adult patients requiring minimal to full assistance; NHS staff training',
     status: 'editorial_review_required',
-    note: '2025 NHS teaching aid covers standing/sitting assistance, slide-sheet repositioning in bed, turning, sling selection and hoist use. Publisher says it supplements face-to-face training and requests contact for training use; verify full content, access and permission before embedding or reuse. Equipment, staffing and competency remain local.'
+    note: '2025 NHS teaching aid covers standing/sitting assistance, slide-sheet repositioning in bed, turning, sling selection and hoist use. Publisher says it supplements face-to-face training and requests contact for training use; verify full content, access and permission before embedding or reuse. Firecrawl confirmed the public embed endpoint (HTTP 200) and reviewed the English transcript on 2026-12-19. It supplements, not replaces, face-to-face training. Equipment, staffing, competency and permission for training use remain local; technical embedding does not grant reuse rights.'
   },
   {
     id: 'enfermagem-total-repositioning-b030',
@@ -1708,5 +1714,8 @@ videoResourceCandidates.push(
     status: 'editorial_review_required',
     note: 'Instructor demonstration of adult nasogastric tube insertion. Review the complete video against current local scope, contraindications, insertion method and mandatory placement-verification policy. Never use auscultation/air insufflation alone to confirm tube position; follow the locally approved confirmation pathway.'
   }
+
+  { id: 'acm-academy-pefr-osce-b048', title: 'OSCE Training — Peak Expiratory Flow Rate (PEFR)', publisher: 'ACM Academy Newcastle UK', url: 'https://www.youtube.com/watch?v=g7ksMVCH6x8', embedUrl: 'https://www.youtube.com/embed/g7ksMVCH6x8', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-048', track: 'Basic', population: 'Adult nursing OSCE demonstration; simulated adult patient', status: 'editorial_review_required', note: 'Published 2024-06-16; 9:31. Firecrawl confirmed the public embed endpoint (HTTP 200) and reviewed the English transcript on 2026-12-19. The nurse-led OSCE demonstration includes patient identity/consent, hand hygiene, explanation, three peak-flow attempts and documentation. Review exact meter instructions, repeat method and local action-plan pathway; do not copy thresholds or universal reference values. Technical embedding does not grant reuse rights or establish clinical approval.' },
+  { id: 'american-lung-association-peak-flow-b048', title: 'How to Use a Peak Flow Meter', publisher: 'American Lung Association', url: 'https://www.youtube.com/watch?v=6NBeSbiqeOo', embedUrl: 'https://www.youtube.com/embed/6NBeSbiqeOo', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-048', track: 'Basic', population: 'Patient-facing adult peak-flow meter technique; supplementary patient teaching only', status: 'editorial_review_required', note: 'Published 2022-10-04; 1:31. Firecrawl confirmed the public embed endpoint (HTTP 200) and reviewed the English transcript on 2026-12-19. Clear patient-facing device technique and recording demonstration; use only as a supplementary teach-back aid, not as a complete nurse-performed assessment competency. Follow the exact meter IFU and individualized action plan; no universal thresholds. Technical embedding does not grant reuse rights.' },
 
 );
