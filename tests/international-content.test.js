@@ -17,7 +17,7 @@ test('unknown jurisdiction falls back to a visible selectable profile', () => {
   assert.equal(getJurisdictionProfile('not-a-country').id, jurisdictionProfiles[0].id);
 });
 
-test('video candidates are external editorial leads, never approved or embedded clinical content', () => {
+test('video candidates remain clinically unapproved; only explicitly verified players are embeddable', () => {
   assert.ok(videoResourceCandidates.length >= 1);
   for (const resource of videoResourceCandidates) {
     assert.ok(resource.title);
