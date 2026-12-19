@@ -647,7 +647,7 @@ test('B-017 maps professional capillary glucose POCT evidence and practical vide
 test('B-024 routine catheter maintenance keeps video candidates screened and remains locked', () => {
   const draft = getDraftProcedure('B-024');
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
-  assert.deepEqual(draft.videoCandidateIds, ['osmosis-indwelling-catheter-care']);
+  assert.deepEqual(draft.videoCandidateIds, ['osmosis-indwelling-catheter-care', 'wistech-openrn-catheter-care-b024']);
   assert.equal(draft.review.status, 'draft');
   assert.equal(draft.availability.status, 'unavailable');
   assert.equal(draft.availability.facilityRequired, true);
@@ -733,7 +733,7 @@ test('B-028 skin assessment video candidates are screened for diverse skin tones
 test('B-026 MSU video candidates distinguish patient instruction from lab-specific collection and remain locked', () => {
   const draft = getDraftProcedure('B-026');
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
-  assert.deepEqual(draft.videoCandidateIds, ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026']);
+  assert.deepEqual(draft.videoCandidateIds, ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026', 'lecturio-clean-catch-urine-b026']);
   assert.equal(draft.review.status, 'draft');
   assert.equal(draft.availability.status, 'unavailable');
   assert.equal(draft.availability.facilityRequired, true);
