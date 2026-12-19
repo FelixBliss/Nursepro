@@ -72,7 +72,7 @@ import { learningProcedures } from '../src/content/learning-content.js';
 
 test('new practical nursing videos are verified embeddable and linked to their procedures', () => {
   const expectedProcedureIds = [
-    'B-001', 'B-002', 'B-003', 'B-008', 'B-009', 'B-010', 'B-011',
+    'B-001', 'B-002', 'B-003', 'B-008', 'B-009', 'B-010', 'B-011', 'B-026', 'B-049', 'B-051', 'B-057',
     'B-012', 'B-017', 'B-024', 'B-032', 'B-035', 'B-055', 'B-056',
     'A-001', 'A-036'
   ];
