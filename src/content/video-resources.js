@@ -1,6 +1,6 @@
-// External learning-resource leads. These are links for editorial review, not approved
-// clinical demonstrations. They are intentionally not embedded or presented as procedure
-// instructions until clinical equivalence, rights, captions and local policy have been checked.
+// External learning-resource leads. Technical embed verification only confirms that a player endpoint is available;
+// it does not approve clinical equivalence, rights, captions or use as a procedure instruction.
+// Items without embedVerified remain external-only.
 export const videoResourceCandidates = [
   {
     id: 'registerednurserern-incentive-spirometry-b047',
