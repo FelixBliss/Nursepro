@@ -76,7 +76,9 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
 
 function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocation, approvedProceduresForLocation }) {
   const items = approvedVideosForLocation.filter(video => video.track === level);
-  const resourceCandidates = videoResourceCandidates.filter(resource => resource.track === level);
+  const resourceCandidates = videoResourceCandidates
+    .filter(resource => resource.track === level)
+    .flatMap(resource => (resource.procedureIds || [resource.procedureId]).map(procedureId => ({ ...resource, procedureId })));
   const [videoQuery, setVideoQuery] = useState('');
   const matchingCandidates = resourceCandidates.filter(resource => {
     const procedure = approvedProceduresForLocation.find(item => item.id === resource.procedureId);
