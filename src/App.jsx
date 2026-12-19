@@ -64,58 +64,62 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
 
 function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
   const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1] || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1] || '';
-  const thumbnail = videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '';
+  const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
   return <article className="external-video-card">
-    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Watch ' + procedure.title + ' on YouTube'}>
+    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Open external video for ' + procedure.title}>
       {thumbnail ? <img src={thumbnail} alt="" loading="lazy" onError={event => { event.currentTarget.style.visibility = 'hidden'; }}/> : <span className="external-thumb-fallback"><Play size={26}/></span>}
       <span className="external-play"><Play size={22} fill="currentColor"/></span>
     </a>
-    <div className="external-video-title"><a href={item.url} target="_blank" rel="noreferrer">{procedure.title}</a><button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={15}/><span>Procedure</span></button></div>
+    <div className="external-video-title"><div><strong>{procedure.title}</strong><small>{procedure.level} procedure</small></div><button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/></button></div>
   </article>;
 }
 
 function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLocation, approvedProceduresForLocation }) {
   const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
-  const external = videoResourceCandidates
-    .filter(resource => resource.track === level && /youtube\.com|youtu\.be/.test(resource.url) && !embedded.some(video => video.procedureId === resource.procedureId))
-    .reduce((items, resource) => {
-      const ids = resource.procedureIds || [resource.procedureId];
-      ids.forEach(procedureId => {
-        if (!procedureId || items.some(item => item.procedureId === procedureId)) return;
-        const procedure = approvedProceduresForLocation.find(candidate => candidate.id === procedureId);
-        if (procedure) items.push({ procedureId, procedure, resource });
-      });
-      return items;
-    }, []);
-  const [mode, setMode] = useState(embedded.length ? 'in-app' : 'external');
+  const external = videoResourceCandidates.reduce((items, resource) => {
+    if (!resource.url || resource.embedVerified === true) return items;
+    const ids = resource.procedureIds || [resource.procedureId];
+    ids.forEach(procedureId => {
+      if (!procedureId || items.some(item => item.procedureId === procedureId)) return;
+      const procedure = approvedProceduresForLocation.find(candidate => candidate.id === procedureId);
+      if (procedure) items.push({ procedureId, procedure, resource });
+    });
+    return items;
+  }, []);
+  const [mode, setMode] = useState('embedded');
   const [active, setActive] = useState(0);
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
   const touchStart = useRef(null);
-  useEffect(() => { setActive(0); setMode(embedded.length ? 'in-app' : 'external'); }, [level, embedded.length]);
+  useEffect(() => { setActive(0); setDescriptionOpen(false); }, [level, mode]);
   const move = direction => setActive(index => Math.max(0, Math.min(embedded.length - 1, index + direction)));
-  const handleTouchStart = event => { touchStart.current = event.touches?.[0]?.clientY ?? null; };
+  const handleTouchStart = event => { touchStart.current = event.touches?.[0]?.clientX ?? null; };
   const handleTouchEnd = event => {
     if (touchStart.current === null) return;
-    const delta = touchStart.current - (event.changedTouches?.[0]?.clientY ?? touchStart.current);
-    if (Math.abs(delta) > 45) move(delta > 0 ? 1 : -1);
+    const delta = touchStart.current - (event.changedTouches?.[0]?.clientX ?? touchStart.current);
+    if (Math.abs(delta) > 48) move(delta > 0 ? 1 : -1);
     touchStart.current = null;
   };
   const current = embedded[active];
+  const currentProcedure = current?.procedureId ? approvedProceduresForLocation.find(item => item.id === current.procedureId) : null;
+  const description = currentProcedure?.content ? flattenContentItems([currentProcedure.content.purpose, currentProcedure.content.indications]).map(formatContentItem).join(' ') : 'No procedure description is available.';
   return <div className="video-screen video-library">
-    <div className="video-library-controls">
-      <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
-      <div className="video-mode-tabs" role="tablist" aria-label="Video type">
-        <button role="tab" aria-selected={mode === 'in-app'} className={mode === 'in-app' ? 'active' : ''} onClick={() => { setMode('in-app'); setActive(0); }}>In-app</button>
-        <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setActive(0); }}>External</button>
-      </div>
+    <div className="video-library-controls" role="tablist" aria-label="Video categories">
+      <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setActive(0); }}>Basic</button>
+      <button role="tab" aria-selected={mode === 'embedded' && level === 'Advanced'} className={mode === 'embedded' && level === 'Advanced' ? 'active' : ''} onClick={() => { setLevel('Advanced'); setMode('embedded'); setActive(0); }}>Advanced</button>
+      <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setActive(0); }}>External</button>
     </div>
-    {mode === 'in-app' ? current ? <section className="embedded-video-feed" aria-label="In-app video feed">
+    {mode === 'embedded' ? current ? <section className="embedded-video-feed" aria-label={level + ' procedure videos'}>
       <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        <iframe key={current.id} src={current.embedUrl + (current.embedUrl.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&playsinline=1'} title={current.title || 'Nursing procedure video'} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
-        <div className="video-swipe-zone" aria-hidden="true" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}/>
+        <iframe key={current.id} src={current.embedUrl + (current.embedUrl.includes('?') ? '&' : '?') + 'autoplay=1&playsinline=1'} title={current.title || 'Nursing procedure video'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+        <div className="video-swipe-edge video-swipe-edge-left" aria-hidden="true" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}/>
+        <div className="video-swipe-edge video-swipe-edge-right" aria-hidden="true" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}/>
+        <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
       </div>
-      <div className="embedded-video-footer"><span>{current.title || approvedProceduresForLocation.find(item => item.id === current.procedureId)?.title}</span><div><button disabled={active === 0} onClick={() => move(-1)} aria-label="Previous video"><ArrowLeft size={18}/></button><button disabled={active === embedded.length - 1} onClick={() => move(1)} aria-label="Next video"><ArrowRight size={18}/></button></div></div>
-      {current.procedureId && <button className="procedure-shortcut" onClick={() => { const procedure = approvedProceduresForLocation.find(item => item.id === current.procedureId); if (procedure) onOpenProcedure(procedure); }}><BookOpen size={16}/> Procedure</button>}
-    </section> : <div className="video-empty-state">No in-app videos available</div> : <section className="external-video-grid" aria-label="External videos">
+      <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span>
+        {currentProcedure && <button className="procedure-shortcut" onClick={() => onOpenProcedure(currentProcedure)} aria-label="Open procedure guide"><BookOpen size={18}/></button>}
+      </div>
+      {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
+    </section> : <div className="video-empty-state">No verified Basic/Advanced in-app videos available</div> : <section className="external-video-grid" aria-label="External procedure videos">
       {external.map(({ procedure, resource }) => <ExternalVideoCard key={procedure.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure}/>)}
       {!external.length && <div className="video-empty-state">No external videos available</div>}
     </section>}
@@ -177,7 +181,7 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
   </div>;
 }
 
-function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange }) {
+function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange, theme, onThemeChange }) {
   const [expanded, setExpanded] = useState('about');
   const [aboutDetail, setAboutDetail] = useState('');
   const [reportType, setReportType] = useState('App error');
@@ -216,7 +220,7 @@ function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange })
         {aboutDetail === 'terms' && <p>{termsText}</p>}
       </div>
     </section>}
-    {expanded === 'settings' && <div className="settings-panel"><label className="setting-row"><span><strong>Large text</strong><small>Increase reading size across the app</small></span><input type="checkbox" checked={preferences.largeText} onChange={event => onPreferenceChange('largeText', event.target.checked)}/></label><label className="setting-row"><span><strong>Reduce motion</strong><small>Limit non-essential interface movement</small></span><input type="checkbox" checked={preferences.reduceMotion} onChange={event => onPreferenceChange('reduceMotion', event.target.checked)}/></label><label className="setting-row"><span><strong>High contrast</strong><small>Strengthen text and interface contrast</small></span><input type="checkbox" checked={preferences.highContrast} onChange={event => onPreferenceChange('highContrast', event.target.checked)}/></label></div>}
+    {expanded === 'settings' && <div className="settings-panel"><label className="setting-row"><span><strong>Theme</strong><small>Follow device, or choose light/dark mode</small></span><select value={theme} onChange={event => onThemeChange(event.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label className="setting-row"><span><strong>Large text</strong><small>Increase reading size across the app</small></span><input type="checkbox" checked={preferences.largeText} onChange={event => onPreferenceChange('largeText', event.target.checked)}/></label><label className="setting-row"><span><strong>Reduce motion</strong><small>Limit non-essential interface movement</small></span><input type="checkbox" checked={preferences.reduceMotion} onChange={event => onPreferenceChange('reduceMotion', event.target.checked)}/></label><label className="setting-row"><span><strong>High contrast</strong><small>Strengthen text and interface contrast</small></span><input type="checkbox" checked={preferences.highContrast} onChange={event => onPreferenceChange('highContrast', event.target.checked)}/></label></div>}
     {expanded === 'support' && <section className="support-panel">
       <div className="section-heading"><div><span className="eyebrow">BLISS INNOVATION</span><h2>Support & app reports</h2></div></div>
       <p>Report an app error, suggest an improvement or ask for help. Your email app will open with the report prepared; it is only sent when you press Send.</p>
@@ -257,21 +261,41 @@ export default function App() {
   const [detail, setDetail] = useState(null);
   const [saved, setSaved] = useState(() => normalizeSavedProcedures(readStorage('nursepro:saved', []), new Set(readCatalogue.map(item => item.id))));
   const [preferences, setPreferences] = useState(() => normalizePreferences(readStorage('nursepro:preferences', {}), defaults));
+  const [theme, setTheme] = useState(() => {
+    const stored = readStorage('nursepro:theme', 'system');
+    return ['system', 'light', 'dark'].includes(stored) ? stored : 'system';
+  });
+  const [splash, setSplash] = useState(true);
   const [assistant, setAssistant] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSplash(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, []);
   useEffect(() => writeStorage('nursepro:saved', saved), [saved]);
   useEffect(() => writeStorage('nursepro:preferences', preferences), [preferences]);
+  useEffect(() => writeStorage('nursepro:theme', theme), [theme]);
   const updatePreference = (key, value) => setPreferences(old => ({ ...old, [key]: value }));
   const toggleSave = id => setSaved(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]);
   const openProcedure = item => { if (item) setDetail(item); };
-  const changeTab = nextTab => { setTab(nextTab); setDetail(null); window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' }); };
-  return <div className={'app-shell ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>\n    <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className="topbar"><Brand/><div className="topbar-right"><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
-    <main className="main-layout"><aside className="side-rail">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><span>VERSION 0.1.0</span></div></aside>
-      <main className="content-area" id="main-content" tabIndex={-1}>{detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
-      <aside className="right-rail"><div className="right-card assistant-card"><h3>Learning search</h3><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Open search <ArrowRight size={15}/></button></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div></aside>
+  const changeTab = nextTab => {
+    setTab(nextTab);
+    setDetail(null);
+    window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' });
+  };
+  if (splash) return <div className="nursepro-splash" aria-label="Nursepro"><div className="splash-symbols"><Activity/><HeartPulse/><BookOpen/></div><div className="splash-wordmark">NURSEPRO</div></div>;
+  return <div className={'app-shell theme-' + theme + ' ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>
+    <a className="skip-link" href="#main-content">Skip to main content</a>
+    <main className="main-layout">
+      <main className="content-area" id="main-content" tabIndex={-1}>
+        {detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
+          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
+          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> :
+          tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
+          <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme}/>}
+      </main>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
-    <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>
+    {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>}
     {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }

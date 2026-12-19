@@ -53,18 +53,33 @@ test('More groups app information, settings, support and saved procedures into f
   assert.ok(!appSource.includes("id: 'terms'"), 'Terms must not be a top-level More section');
 });
 
-test('the Video section separates autoplaying embedded videos from minimal external YouTube cards', () => {
-  assert.ok(appSource.includes('aria-label="Video type"'));
-  assert.ok(appSource.includes('video.embedVerified === true && video.embedUrl'));
-  assert.ok(appSource.includes('embeddableVideosForLocation={embeddableVideosForLocation}'));
-  assert.ok(appSource.includes('autoplay=1&mute=1&playsinline=1'));
-  assert.ok(appSource.includes('onTouchStart={handleTouchStart}'));
-  assert.ok(appSource.includes('onTouchEnd={handleTouchEnd}'));
-  assert.ok(appSource.includes('https://i.ytimg.com/vi/'));
-  assert.ok(appSource.includes('ExternalVideoCard'));
-  assert.ok(appSource.includes('onOpenProcedure(procedure)'));
-  assert.ok(!appSource.includes('resource.note}</p>'));
+test('the Video screen has Basic, Advanced and External full-width tabs with swipeable unmuted playback', () => {
+  for (const expected of [
+    "onClick={() => { setLevel('Basic'); setMode('embedded'); setActive(0); }}>Basic",
+    "onClick={() => { setLevel('Advanced'); setMode('embedded'); setActive(0); }}>Advanced",
+    "onClick={() => { setMode('external'); setActive(0); }}>External",
+    'video.embedVerified === true',
+    'autoplay=1&playsinline=1',
+    'onTouchStart={handleTouchStart}',
+    'onTouchEnd={handleTouchEnd}',
+    'https://i.ytimg.com/vi/',
+    'video-description-dialog',
+    'procedure.level'
+  ]) assert.ok(appSource.includes(expected), 'Missing video behavior: ' + expected);
+  assert.ok(!appSource.includes('mute=1'), 'Embedded videos must not force mute');
+  assert.ok(!appSource.includes('Previous video'), 'Video navigation must not use arrow controls');
+  assert.ok(!appSource.includes('In-app</button>'), 'The video tabs must not expose an In-app category');
 });
+test('the app shell has no top header/menu and provides a timed Nursepro splash and theme settings', () => {
+  assert.ok(!appSource.includes('<header className="topbar">'));
+  assert.ok(!appSource.includes('header-avatar'));
+  assert.ok(appSource.includes('setTimeout(() => setSplash(false), 2400)'));
+  assert.ok(appSource.includes('NURSEPRO'));
+  assert.ok(appSource.includes('<option value="system">System</option>'));
+  assert.ok(appSource.includes('<option value="light">Light</option>'));
+  assert.ok(appSource.includes('<option value="dark">Dark</option>'));
+});
+
 test('location selector styling is absent from the learner app stylesheet', async () => {
   const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
   for (const forbidden of ['.jurisdiction-picker', '.jurisdiction-status-notice', '.jurisdiction-notice', '.facility-profile-status']) {
