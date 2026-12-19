@@ -4730,8 +4730,73 @@ export const draftProcedures = [
       "Publication lock retained until all release requirements are met"
     ]
   }
-];
 
-export function getDraftProcedure(id) {
+  {
+    id: 'B-061',
+    title: 'Adult nebulized medication administration using a small-volume nebulizer',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Verify the prescribed nebulized medicine, dose, route, device and patient-specific instructions.',
+      'Prepare and administer a prescribed treatment using the approved small-volume nebulizer system.',
+      'Assess and document the patient response and recognize treatment-related deterioration or adverse effects.'
+    ],
+    workingDraft: {
+      purpose: 'Administer a prescribed inhaled medication to an adult using a compatible small-volume nebulizer while monitoring respiratory response and medication-related effects.',
+      indications: [
+        'A valid prescription or locally authorized protocol specifies a medication for administration by small-volume nebulizer.',
+        'The patient requires the prescribed nebulized treatment and can use the selected mouthpiece, mask or other approved interface.',
+        'A supervised skills session is being conducted with a compatible nebulizer and simulated or appropriately consented patient.'
+      ],
+      equipment: [
+        'Current medication prescription or authorized protocol, medication administration record and patient identification method.',
+        'Prescribed nebulizer medication and any prescribed diluent, checked against the product instructions.',
+        'Compatible small-volume nebulizer chamber, tubing, mouthpiece or aerosol mask.',
+        'Prescribed compressed-gas source or approved nebulizer compressor and compatible flow control.',
+        'Pulse oximeter and other respiratory observation equipment required by the patient plan.',
+        'PPE, hand-hygiene supplies and approved equipment cleaning/disinfection materials.'
+      ],
+      steps: [
+        'Confirm patient identity, prescription, medicine, dose, route, time, allergies, expiry and any relevant contraindications or precautions.',
+        'Assess and record baseline respiratory status, work of breathing, respiratory rate, oxygen saturation where indicated, heart rate and other medicine-specific observations.',
+        'Explain the treatment, obtain consent and position the patient comfortably, usually upright when tolerated.',
+        'Perform hand hygiene and prepare the medication using the prescribed dose and exact product instructions; do not substitute or combine medicines without an authorized order.',
+        'Assemble the nebulizer chamber, tubing and prescribed mouthpiece or mask according to the exact device instructions and check that connections are secure.',
+        'Add the prescribed medication and diluent to the chamber using the required aseptic handling method and avoid contaminating the chamber or medication.',
+        'Connect the nebulizer to the prescribed gas source or compressor and use only the flow or operating setting specified for that exact device and treatment.',
+        'Apply the mouthpiece or mask correctly and coach the patient to breathe as instructed for the device; maintain observation throughout treatment.',
+        'Continue until the prescribed treatment is complete or the device indicates completion, and stop/escalate if the patient deteriorates or develops a concerning reaction.',
+        'Reassess respiratory status and relevant medication effects, document the medicine, dose, time, device, response and any adverse effects or escalation.',
+        'Dismantle, clean, disinfect, dry and store reusable components exactly as specified by the device manufacturer and local infection-prevention policy; perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'A video demonstration does not authorize medication administration; follow the prescription, local scope and medication policy.',
+        'Do not copy medication doses, diluent volumes or gas-flow settings from a video; these depend on the prescription, medicine and exact nebulizer model.',
+        'Do not mix medicines unless compatibility and the combined prescription are confirmed by an authorized source.',
+        'Use the prescribed oxygen or compressed-gas source; do not assume oxygen is the correct driving gas for every patient or device.',
+        'Monitor for worsening respiratory distress, hypoxaemia, paradoxical bronchospasm, tachycardia, tremor or other medicine-specific adverse effects and escalate promptly.',
+        'Do not share single-patient interfaces or reusable components without the required cleaning, disinfection or replacement process.'
+      ],
+      evidenceSourceIds: [],
+      videoCandidateIds: ['stlcc-small-volume-nebulizer-b061'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
+    evidenceClaims: [],
+    unresolvedConflicts: [],
+    proposedSections: ['Prescription and patient checks', 'Equipment preparation', 'Medication preparation', 'Nebulizer administration', 'Monitoring and documentation', 'Cleaning and storage'],
+    videoCandidateIds: ['stlcc-small-volume-nebulizer-b061'],
+    releaseRequirements: [
+      'Medication and nebulizer device instructions checked against the exact products used',
+      'Local oxygen/compressed-gas, medication and infection-prevention policies reconciled',
+      'Practical video reviewed for clinical accuracy, patient privacy, captions and rights',
+      'Direct-observation competency expectations defined for the intended learner group'
+    ]
+  },
+];
+\nexport function getDraftProcedure(id) {
   return draftProcedures.find(procedure => procedure.id === id) || null;
 }
