@@ -67,3 +67,27 @@ test('fall-prevention patient education video is mapped as an external supportin
   assert.equal(resource.embedVerified, undefined);
   assert.match(resource.note, /supplementary patient-education resource/);
 });
+
+import { learningProcedures } from '../src/content/learning-content.js';
+
+test('new practical nursing videos are verified embeddable and linked to their procedures', () => {
+  const expectedProcedureIds = [
+    'B-001', 'B-002', 'B-003', 'B-008', 'B-009', 'B-010', 'B-011',
+    'B-012', 'B-017', 'B-024', 'B-032', 'B-035', 'B-055', 'B-056',
+    'A-001', 'A-036'
+  ];
+  for (const procedureId of expectedProcedureIds) {
+    const resource = videoResourceCandidates.find(video =>
+      video.procedureId === procedureId &&
+      video.embedVerified === true &&
+      typeof video.embedUrl === 'string'
+    );
+    assert.ok(resource, `Expected verified embeddable video for ${procedureId}`);
+    const procedure = learningProcedures.find(item => item.id === procedureId);
+    assert.ok(procedure, `Expected learning procedure ${procedureId}`);
+    assert.ok(
+      procedure.videoResources.some(video => video.id === resource.id),
+      `Expected ${resource.id} to be linked from ${procedureId}`
+    );
+  }
+});
