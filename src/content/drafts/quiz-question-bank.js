@@ -61,7 +61,7 @@ const safetyFallbackClaims = procedure => [
 function factsFor(procedure) {
   const content = procedure.workingDraft || {};
   const groups = [
-    { type: 'purpose', values: [content.purpose].filter(Boolean) },
+    { type: 'purpose', values: [content.purpose, ...(procedure.learningOutcomes || [])].filter(Boolean) },
     { type: 'indication', values: content.indications || [] },
     { type: 'equipment', values: content.equipment || [] },
     { type: 'step', values: content.steps || [] },
