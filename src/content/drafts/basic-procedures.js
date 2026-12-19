@@ -117,11 +117,9 @@ export const draftProcedures = [
       'Documentation and audit where locally required',
       'Common errors and competency checklist'
     ],
-    videoCandidateIds: [
-      'who-handwashing-demonstration-b001',
+    videoCandidateIds: ['who-handwashing-demonstration-b001',
       'cdc-hand-hygiene-foundations-b001',
-      'who-five-moments-hand-hygiene-b001'
-    ],
+      'who-five-moments-hand-hygiene-b001', 'registerednurserern-hand-hygiene-b001'],
     releaseRequirements: [
       'Current jurisdiction-specific IPC policy verified',
       'Handwashing-duration conflict resolved for the relevant jurisdiction',
@@ -201,7 +199,7 @@ export const draftProcedures = [
       { id: 'B002-CONFLICT-01', topic: 'PPE selection matrices and donning sequence', sources: ['who-standard-precautions-2022', 'nhs-england-nipcm-chapter-1', 'phac-routine-practices-additional-precautions'], resolution: 'Maintain a separate current PPE matrix and sequence for each jurisdiction/facility and task. Do not create a global universal sequence.', blocksPublication: true }
     ],
     proposedSections: ['Risk assessment and precaution selection', 'PPE ensemble identification', 'Product checks and preparation', 'Local donning sequence', 'Respiratory protection and fit testing', 'Common errors and competency checklist'],
-    videoCandidateIds: ['paho-ppe-donning-covid-b002', 'dvids-ppe-donning-doffing-simulation-b002-b003'],
+    videoCandidateIds: ['paho-ppe-donning-covid-b002', 'dvids-ppe-donning-doffing-simulation-b002-b003', 'registerednurserern-ppe-donning-doffing-b002'],
     releaseRequirements: ['Current local PPE matrix verified', 'Exact PPE product IFUs reviewed', 'Respiratory protection/fit-testing requirements mapped', 'Practical video fully reviewed and rights cleared', 'Qualified IPC reviewer and competency assessor recorded', 'Governed facility profile active']
   },
   {
@@ -273,7 +271,7 @@ export const draftProcedures = [
       { id: 'B003-CONFLICT-01', topic: 'Doffing sequence and observer requirements', sources: ['who-standard-precautions-2022', 'nhs-england-nipcm-chapter-1', 'phac-routine-practices-additional-precautions'], resolution: 'Use the exact current local ensemble-specific sequence. Observer/buddy roles apply only where the local protocol requires them.', blocksPublication: true }
     ],
     proposedSections: ['Exact PPE ensemble and applicable policy', 'Doffing area preparation', 'Local doffing sequence and hand-hygiene points', 'Waste/reprocessing pathway', 'Exposure/contamination response', 'Common errors and observed competency checklist'],
-    videoCandidateIds: ['paho-ppe-doffing-covid-b003', 'dvids-ppe-donning-doffing-simulation-b002-b003'],
+    videoCandidateIds: ['paho-ppe-doffing-covid-b003', 'dvids-ppe-donning-doffing-simulation-b002-b003', 'registerednurserern-ppe-donning-doffing-b003'],
     releaseRequirements: ['Current local doffing policy verified', 'Exact PPE and reprocessing IFUs reviewed', 'Observer/contamination-zone requirements mapped', 'Practical video fully reviewed and rights cleared', 'Qualified IPC reviewer and competency assessor recorded', 'Governed facility profile active']
   },
 
@@ -625,7 +623,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B008-CONFLICT-01', topic: 'Approved route, device and route-specific interpretation', sources: ['openstax-vital-signs-2023', 'ncbi-temperature-documentation-ch7'], resolution: 'Select the exact local device/route policy; do not publish fixed route-conversion values or universal route preferences.', blocksPublication: true }],
     proposedSections: ['Measurement purpose and route selection', 'Device and probe-cover checks', 'Route-specific demonstration', 'Result recording', 'Measurement limitations and escalation'],
-    videoCandidateIds: ['leveluprn-temperature-measurement-b008'],
+    videoCandidateIds: ['leveluprn-temperature-measurement-b008', 'registerednurserern-vital-signs-b008'],
     releaseRequirements: ['Local temperature route/device policy verified', 'Exact thermometer IFU reviewed', 'Adult nursing reviewer recorded', 'Practical video matched to device and rights cleared', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -684,7 +682,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B009-CONFLICT-01', topic: 'Pulse strength grading and count method', sources: ['openstax-vital-signs-2023', 'torontomu-radial-pulse-oer-video'], resolution: 'Use the facility-approved terminology and counting policy; do not publish a universal grading scale or normal range.', blocksPublication: true }],
     proposedSections: ['Patient/context factors', 'Radial pulse palpation demonstration', 'Rate/rhythm/volume documentation', 'When to escalate or use another assessment', 'Common errors and competency checklist'],
-    videoCandidateIds: ['registerednurserern-radial-pulse-b009', 'torontomu-radial-pulse-b009'],
+    videoCandidateIds: ['registerednurserern-radial-pulse-b009', 'torontomu-radial-pulse-b009', 'registerednurserern-vital-signs-b009'],
     releaseRequirements: ['Current local observation chart and pulse terminology verified', 'Qualified adult nursing review recorded', 'Practical video checked against local technique', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -745,7 +743,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B010-CONFLICT-01', topic: 'Counting method and escalation score', sources: ['jocn-respiratory-rate-integrative-review-2022', 'rcp-news2-2017', 'nice-adult-acute-observations-cg50'], resolution: 'Use the local respiratory observation policy and locally adopted early-warning system. NEWS2 is UK-specific; do not export it as a global score.', blocksPublication: true }],
     proposedSections: ['Respiratory assessment components', 'Rate measurement demonstration', 'Work-of-breathing observations', 'Documentation and local escalation', 'Measurement pitfalls and competency checklist'],
-    videoCandidateIds: ['nurseminder-respiratory-rate-b010', 'uab-vital-signs-b010'],
+    videoCandidateIds: ['nurseminder-respiratory-rate-b010', 'uab-vital-signs-b010', 'registerednurserern-respiratory-rate-b010'],
     releaseRequirements: ['Current jurisdiction/facility observation policy verified', 'Local early-warning system identified', 'Qualified adult nursing/respiratory review recorded', 'Practical video fully reviewed', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -807,7 +805,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B011-CONFLICT-01', topic: 'Measurement standard, cuff selection and recording context', sources: ['nice-adult-acute-observations-cg50', 'bihs-auscultatory-bp-measurement-tutorials'], resolution: 'Use the current jurisdiction/facility BP measurement standard and exact validated cuff/device IFU. Do not publish universal BP targets or cuff rules.', blocksPublication: true }],
     proposedSections: ['Measurement method selection', 'Patient preparation and positioning', 'Cuff/device selection', 'Manual auscultatory demonstration', 'Documentation and common errors'],
-    videoCandidateIds: ['bihs-manual-bp-tutorials-b011', 'nottingham-manual-bp-video-b011'],
+    videoCandidateIds: ['bihs-manual-bp-tutorials-b011', 'nottingham-manual-bp-video-b011', 'registerednurserern-manual-bp-b011'],
     releaseRequirements: ['Current local BP measurement policy verified', 'Exact sphygmomanometer/cuff IFU reviewed', 'Qualified clinical measurement reviewer recorded', 'Practical video fully reviewed', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -868,7 +866,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B012-CONFLICT-01', topic: 'Device accuracy, sensor choice and target interpretation', sources: ['fda-pulse-oximeter-basics', 'fda-pulse-oximeter-draft-guidance-2025', 'bts-adult-oxygen-guideline'], resolution: 'Use exact device/sensor IFU and the prescribed patient-specific oxygen target under local policy; no global SpO2 target is published.', blocksPublication: true }],
     proposedSections: ['Device/sensor selection', 'Signal acquisition and quality', 'Accuracy limitations', 'Clinical interpretation boundary', 'Documentation and escalation'],
-    videoCandidateIds: ['who-pulse-oximeter-setup-b012'],
+    videoCandidateIds: ['who-pulse-oximeter-setup-b012', 'registerednurserern-vital-signs-b012'],
     releaseRequirements: ['Current local oxygen/observation policy verified', 'Exact oximeter/sensor IFU reviewed', 'Accuracy limitation review completed', 'Practical video matched to device', 'Qualified adult nursing/respiratory reviewer recorded', 'Governed facility profile active']
   },
   {
@@ -1679,7 +1677,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B024-CONFLICT-01', topic: 'Meatal hygiene, bag position terminology and system maintenance frequency', sources: ['cdc-cauti-summary-maintenance', 'nice-qs61-urinary-catheter-quality-standard', 'ghana-moh-ipc-catheter-policy-2015'], resolution: 'Use current local catheter-care policy and exact device IFU; keep insertion, removal, irrigation and troubleshooting outside this basic competency.', blocksPublication: true }],
     proposedSections: ['Existing catheter/device assessment', 'Closed drainage and unobstructed flow', 'Bag position and securement', 'Approved hygiene and comfort care', 'Complication recognition and escalation', 'Documentation'],
-    videoCandidateIds: ['osmosis-indwelling-catheter-care'],
+    videoCandidateIds: ['osmosis-indwelling-catheter-care', 'wistech-openrn-catheter-care-b024'],
     releaseRequirements: ['Current facility catheter maintenance bundle verified', 'Exact catheter/bag/securement IFUs reviewed', 'Hygiene and bag positioning policy resolved', 'Adult IPC/urology reviewer recorded', 'Practical video reviewed for adult/professional fit and rights', 'Governed facility profile active']
   },
   {
@@ -3578,7 +3576,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B056-C01', claim: 'Excludes vaccination-specific workflows, emergency medicines, depot preparations and independent prescribing.', sourceIds: ["cdc-safe-injection-practices-2026","who-medication-without-harm-2024","nmc-medication-proficiency-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B056-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["cdc-safe-injection-practices-2026","who-medication-without-harm-2024","nmc-medication-proficiency-2024"], resolution: 'Site, needle length/gauge, volume, skin preparation, aspiration and Z-track are product/population/jurisdiction-specific; vaccination and non-vaccine pathways remain distinct.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["doctor-education-im-injection-b056"],
+    videoCandidateIds: ["doctor-education-im-injection-b056", 'registerednurserern-im-injection-b056'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
   {
