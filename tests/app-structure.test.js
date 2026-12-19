@@ -55,9 +55,9 @@ test('More groups app information, settings, support and saved procedures into f
 
 test('the Video screen has Basic, Advanced and External full-width tabs with swipeable unmuted playback', () => {
   for (const expected of [
-    "onClick={() => { setLevel('Basic'); setMode('embedded'); setActive(0); }}>Basic",
-    "onClick={() => { setLevel('Advanced'); setMode('embedded'); setActive(0); }}>Advanced",
-    "onClick={() => { setMode('external'); setActive(0); }}>External",
+    "onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic",
+    "onClick={() => { setLevel('Advanced'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Advanced",
+    "onClick={() => { setMode('external'); setReplayVideoId(null); setActive(0); }}>External",
     'video.embedVerified === true',
     'autoplay=1&playsinline=1',
     'onTouchStart={handleTouchStart}',
