@@ -1760,4 +1760,34 @@ videoResourceCandidates.push(
   },
   { id: 'acm-academy-pefr-osce-b048', title: 'OSCE Training — Peak Expiratory Flow Rate (PEFR)', publisher: 'ACM Academy Newcastle UK', url: 'https://www.youtube.com/watch?v=g7ksMVCH6x8', embedUrl: 'https://www.youtube.com/embed/g7ksMVCH6x8', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-048', track: 'Basic', population: 'Adult nursing OSCE demonstration; simulated adult patient', status: 'editorial_review_required', note: 'Published 2024-06-16; 9:31. Firecrawl confirmed the public embed endpoint (HTTP 200) and reviewed the English transcript on 2026-12-19. The nurse-led OSCE demonstration includes patient identity/consent, hand hygiene, explanation, three peak-flow attempts and documentation. Review exact meter instructions, repeat method and local action-plan pathway; do not copy thresholds or universal reference values. Technical embedding does not grant reuse rights or establish clinical approval.' },
   { id: 'american-lung-association-peak-flow-b048', title: 'How to Use a Peak Flow Meter', publisher: 'American Lung Association', url: 'https://www.youtube.com/watch?v=6NBeSbiqeOo', embedUrl: 'https://www.youtube.com/embed/6NBeSbiqeOo', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-048', track: 'Basic', population: 'Patient-facing adult peak-flow meter technique; supplementary patient teaching only', status: 'editorial_review_required', note: 'Published 2022-10-04; 1:31. Firecrawl confirmed the public embed endpoint (HTTP 200) and reviewed the English transcript on 2026-12-19. Clear patient-facing device technique and recording demonstration; use only as a supplementary teach-back aid, not as a complete nurse-performed assessment competency. Follow the exact meter IFU and individualized action plan; no universal thresholds. Technical embedding does not grant reuse rights.' },
+videoResourceCandidates.push(
+  {
+    id: 'miris-sputum-specimen-b050',
+    title: 'Intermediate Nursing Skills: Collecting a Sputum Specimen',
+    publisher: 'MIRIS MedEd',
+    url: 'https://www.youtube.com/watch?v=-89duOApoZo',
+    embedUrl: 'https://www.youtube.com/embed/-89duOApoZo',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-050',
+    track: 'Basic',
+    population: 'Adult sputum specimen collection; nursing intermediate skills demonstration',
+    status: 'editorial_review_required',
+    note: 'Public 4:16 hands-on nursing skills demonstration uploaded 2026-11-28. Transcript covers patient preparation, positioning, deep-cough specimen collection, avoiding saliva contamination, labelling and transport. Confirm local laboratory container, volume, timing, infection-control precautions and transport requirements; TB/isolation precautions are patient- and jurisdiction-specific. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
+  },
+  {
+    id: 'nursingcom-colostomy-pouch-change-b062',
+    title: 'Stoma Care: Changing a Colostomy Bag Step by Step',
+    publisher: 'NURSING.com',
+    url: 'https://www.youtube.com/watch?v=_K4phsNsy5U',
+    embedUrl: 'https://www.youtube.com/embed/_K4phsNsy5U',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-062',
+    track: 'Basic',
+    population: 'Adult colostomy pouch change and stoma assessment; nursing skills demonstration',
+    status: 'editorial_review_required',
+    note: 'Public 3:22 hands-on nursing skills demonstration uploaded 2021-10-27. Video sections include stoma assessment, cleaning, inspection, measuring/cutting the barrier, applying/sealing the pouch and documentation. The video demonstrates a colostomy system only; do not generalize to ileostomy or urostomy. Its stated change interval is not universal: follow the patient-specific plan and exact pouch-system instructions. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
+  }
 );
+
