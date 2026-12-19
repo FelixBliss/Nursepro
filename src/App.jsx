@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
-import { filterProcedures, findProcedureMatch } from './catalogue';
+import { filterProcedures } from './catalogue';
+import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
 import { learningProcedures, learningQuestions } from './content/learning-content.js';
 import { getQuizTrackStats, normalizeQuizProgress, recordQuizLevelResult, resetQuizTrack } from './quiz-progress.js';
@@ -234,18 +235,15 @@ function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange })
 
 function Assistant({ onClose, onOpenProcedure, approvedProceduresForLocation }) {
   const [question, setQuestion] = useState('');
-  const [notice, setNotice] = useState('');
-  const [matchedProcedure, setMatchedProcedure] = useState(null);
+  const [answer, setAnswer] = useState(null);
   const submitQuestion = event => {
     event.preventDefault();
     const query = question.trim();
     if (!query) return;
-    const match = findProcedureMatch(approvedProceduresForLocation, query);
-    setMatchedProcedure(match || null);
-    setNotice(match ? 'I found a matching Nursepro procedure topic. Open it to review the available learning content.' : 'I could not find a matching procedure topic. I will not invent patient-specific clinical instructions.');
+    setAnswer(getLearningAnswer(approvedProceduresForLocation, query));
     setQuestion('');
   };
-  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={event => event.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Procedure learning support</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>How can I help you learn?</h3><p>Search Nursepro procedure topics and learning resources. The assistant does not replace clinical judgment or local policy.</p></div>{notice && <div className="grounding-note"><Info size={17}/><span>{notice}</span></div>}{matchedProcedure && <button className="assistant-result" onClick={() => { onOpenProcedure(matchedProcedure); onClose(); }}><span><strong>{matchedProcedure.title}</strong><small>{matchedProcedure.category} · Learning resource</small></span><ArrowRight size={16}/></button>}<div className="grounding-note"><ShieldCheck size={17}/><span>Use current local clinical guidance when applying educational content.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={event => setQuestion(event.target.value)} placeholder="Search procedure topics..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Search"><Send size={17}/></button></form></section></div>;
+  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={event => event.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Offline learning-content search</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>Ask about a nursing topic</h3><p>I search Nursepro’s procedure guides offline and show the matching source sections. No external AI service or model download is used.</p></div>{answer && <><div className="grounding-note"><Info size={17}/><span>{answer.message}</span></div>{answer.found && answer.results.map(result => <article className="assistant-result-card" key={result.procedure.id}><button className="assistant-result" onClick={() => { onOpenProcedure(result.procedure); onClose(); }}><span><strong>{result.procedure.title}</strong><small>{result.procedure.category} · {result.procedure.level}</small></span><ArrowRight size={16}/></button>{result.sections.map(section => <div className="assistant-extract" key={section.title}><strong>{section.title}</strong><p>{section.text}</p></div>)}</article>)}</>}<div className="grounding-note"><ShieldCheck size={17}/><span>Educational support only. Follow current local policy, professional scope and patient-specific orders. This assistant does not provide patient-specific diagnosis or treatment decisions.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={event => setQuestion(event.target.value)} placeholder="Ask about equipment, steps or safety..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Search Nursepro content"><Send size={17}/></button></form></section></div>;
 }
 
 export default function App() {
