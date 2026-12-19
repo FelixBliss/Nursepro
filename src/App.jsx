@@ -176,21 +176,47 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
 
 function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange }) {
   const [expanded, setExpanded] = useState('about');
-  const [page, setPage] = useState('');
+  const [reportType, setReportType] = useState('App error');
+  const [reportDetails, setReportDetails] = useState('');
+  const [reportEmail, setReportEmail] = useState('');
+  const [reportNotice, setReportNotice] = useState('');
   const rows = [
     { id: 'about', icon: Info, title: 'About Nursepro', detail: 'Nursepro is a practical nursing-procedure learning companion designed to support structured revision and skills development. It is an educational resource, not a substitute for supervised practice, clinical judgment or institutional policy.' },
-    { id: 'privacy', icon: ShieldCheck, title: 'Privacy & data', detail: 'The current preview stores bookmarks, accessibility preferences and quiz progress locally on this device. It does not require an account. Clearing app data may remove locally stored progress. A production privacy notice must be finalized before release.' },
-    { id: 'terms', icon: FileText, title: 'Terms of use', detail: 'Use Nursepro for education and revision only. Follow applicable local laws, nursing-regulator requirements, institutional policies and supervision arrangements. Do not use app content as the sole basis for patient care, diagnosis, prescribing or independent performance of a procedure. Nursepro is an educational reference. Always confirm current clinical guidance, local policy, patient-specific orders, device instructions and professional scope before practice.' },
+    { id: 'developer', icon: Activity, title: 'Developer', detail: 'Nursepro is developed by Bliss Innovation. The focus is on building practical, accessible digital learning tools that support nursing education and skills development.' },
+    { id: 'privacy', icon: ShieldCheck, title: 'Privacy & data', detail: 'The current preview stores bookmarks, accessibility preferences and quiz progress locally on this device. It does not require an account. Support reports are prepared in your email app; nothing is sent until you choose to send the message. Clearing app data may remove locally stored progress.' },
+    { id: 'terms', icon: FileText, title: 'Terms of use', detail: 'Use Nursepro for education and revision only. Follow applicable local laws, nursing-regulator requirements, institutional policies and supervision arrangements. Do not use app content as the sole basis for patient care, diagnosis, prescribing or independent performance of a procedure. Always confirm current clinical guidance, local policy, patient-specific orders, device instructions and professional scope before practice.' },
     { id: 'settings', icon: Settings, title: 'Settings', detail: 'Adjust reading and motion preferences for a more comfortable learning experience.' }
   ];
   const openInfo = id => setExpanded(current => current === id ? '' : id);
-  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>More</h1><p>Information, preferences and clinical governance.</p></div>
-    <div className="profile-card"><div className="profile-mark"><Activity size={24}/></div><div><strong>Nursepro</strong><span>Practical nursing skills</span><small>Version 0.1.0 · Preview</small></div><span className="preview-tag">PREVIEW</span></div>
+  const submitReport = event => {
+    event.preventDefault();
+    const details = reportDetails.trim();
+    if (!details) { setReportNotice('Please describe the issue or feedback before continuing.'); return; }
+    const subject = encodeURIComponent(`Nursepro ${reportType}`);
+    const body = encodeURIComponent(`Report type: ${reportType}\nReply email: ${reportEmail.trim() || 'Not provided'}\nApp version: 0.1.0 Preview\n\nDetails:\n${details}\n\nPlease do not include patient-identifiable or confidential clinical information.`);
+    window.location.href = `mailto:felixbliss1@gmail.com?subject=${subject}&body=${body}`;
+    setReportNotice('Your email app should open with the report prepared. Review it and press Send to submit it to Bliss Innovation.');
+  };
+  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>More</h1><p>About Nursepro, support and preferences.</p></div>
+    <div className="profile-card"><div className="profile-mark"><Activity size={24}/></div><div><strong>Nursepro</strong><span>Practical nursing skills</span><small>By Bliss Innovation · Version 0.1.0 Preview</small></div><span className="preview-tag">PREVIEW</span></div>
     <div className="more-list">{rows.map(row => { const Icon = row.icon; return <section className="more-row" key={row.id}><button onClick={() => openInfo(row.id)} aria-expanded={expanded === row.id}><span className="more-icon"><Icon size={19}/></span><strong>{row.title}</strong>{expanded === row.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</button>{expanded === row.id && <p>{row.detail}</p>}</section>; })}</div>
     {expanded === 'settings' && <div className="settings-panel"><label className="setting-row"><span><strong>Large text</strong><small>Increase reading size across the app</small></span><input type="checkbox" checked={preferences.largeText} onChange={event => onPreferenceChange('largeText', event.target.checked)}/></label><label className="setting-row"><span><strong>Reduce motion</strong><small>Limit non-essential interface movement</small></span><input type="checkbox" checked={preferences.reduceMotion} onChange={event => onPreferenceChange('reduceMotion', event.target.checked)}/></label><label className="setting-row"><span><strong>High contrast</strong><small>Strengthen text and interface contrast</small></span><input type="checkbox" checked={preferences.highContrast} onChange={event => onPreferenceChange('highContrast', event.target.checked)}/></label></div>}
+    <section className="support-panel">
+      <div className="section-heading"><div><span className="eyebrow">BLISS INNOVATION SUPPORT</span><h2>Support & app reports</h2></div><span className="muted">We welcome feedback</span></div>
+      <p>Report an app error, suggest an improvement or ask for help. Your email app will open with the report prepared; it is only sent when you press Send.</p>
+      <form className="support-form" onSubmit={submitReport}>
+        <label>What would you like to report?<select value={reportType} onChange={event => setReportType(event.target.value)}><option>App error</option><option>Content correction</option><option>Suggestion</option><option>General support</option></select></label>
+        <label>Your email (optional)<input type="email" value={reportEmail} onChange={event => setReportEmail(event.target.value)} placeholder="Where we can reply"/></label>
+        <label>Describe the issue or feedback<textarea value={reportDetails} onChange={event => { setReportDetails(event.target.value); setReportNotice(''); }} rows={4} required placeholder="Tell us what happened, what you expected, and the steps to reproduce it..."/></label>
+        <p className="support-privacy">Do not include patient names, hospital numbers, photographs or other confidential clinical information.</p>
+        <button className="primary-btn" type="submit"><Send size={15}/> Prepare email report</button>
+        {reportNotice && <p className="support-notice" role="status">{reportNotice}</p>}
+      </form>
+      <p className="support-email">Email: <a href="mailto:felixbliss1@gmail.com">felixbliss1@gmail.com</a></p>
+    </section>
     <section className="saved-library"><div className="section-heading"><div><span className="eyebrow">YOUR LIBRARY</span><h2>Saved procedures</h2></div><span className="muted">{saved.length} saved</span></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).map(item => <button key={item.id} onClick={() => onOpenProcedure(item)}>{item.title}<ChevronRight size={15}/></button>) : <p>Use the bookmark icon in Learning to keep procedures here for quick access.</p>}</section>
     <div className="governance-card"><ShieldCheck size={20}/><div><strong>Use current clinical guidance</strong><p>Nursepro supports structured learning. Confirm patient-specific orders, current local policy, device instructions and your professional scope before practice.</p></div></div>
-    <div className="footer-brand"><Brand/><span>Learn with purpose. Practise with confidence.</span></div>
+    <div className="footer-brand"><Brand/><span>Learn with purpose. Practise with confidence.</span><small>Developed by Bliss Innovation</small></div>
   </div>;
 }
 
