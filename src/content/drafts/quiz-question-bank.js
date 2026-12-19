@@ -26,7 +26,7 @@ const OPENRN_BASIC = {
   attribution: 'Adapted from Open Resources for Nursing (Open RN), Nursing Skills, 2nd edition (2023), CC BY 4.0.'
 };
 
-const sourceFor = id => sourceRegistry.find(source => source.id === id);
+const sourceFor = id => sourceRegistry.find(source => source?.id === id);
 const toSource = source => source && ({
   id: source.id,
   title: source.title,
@@ -35,8 +35,9 @@ const toSource = source => source && ({
   accessedAt: source.accessedAt
 });
 
-const basicProcedures = basicDraftProcedures;
+const basicProcedures = basicDraftProcedures.filter(procedure => procedure.id.startsWith('B-'));
 const advancedProcedures = [...advancedCoreProcedures, ...advancedDraftProcedures]
+  .filter(procedure => procedure.id.startsWith('A-'))
   .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 
 const safetyFallbackClaims = procedure => [
