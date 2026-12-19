@@ -158,7 +158,7 @@ body{font-size:16px;background:#f4f4f1}
 .eyebrow,.rail-label{font-size:12px;letter-spacing:.8px}
 .track-switch button{font-size:14px;padding:11px 24px}
 .track-switch button.active{color:#202929;box-shadow:none;background:#fff}
-.video-library{min-height:calc(100dvh - 145px);display:flex;flex-direction:column;overflow:hidden}
+.video-library{height:calc(100dvh - 190px);min-height:400px;display:flex;flex-direction:column;overflow:hidden}
 .video-library-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .video-library-controls .track-switch{margin:8px 0 14px}
 .video-mode-tabs{display:flex;gap:4px;border-bottom:1px solid #d8ded9}
@@ -229,7 +229,7 @@ body{font-size:16px;background:#f4f4f1}
 @media(max-width:700px){
  .main-layout{padding:18px 15px 95px}
  .page-top h1,.detail-hero h1{font-size:32px}
- .video-library{min-height:calc(100dvh - 160px)}
+ .video-library{height:calc(100dvh - 170px);min-height:420px}
  .video-library-controls{align-items:center}
  .external-video-grid{grid-template-columns:1fr;gap:12px}
  .embedded-video-stage{min-height:42vh}
