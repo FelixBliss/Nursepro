@@ -282,6 +282,7 @@ export const videoResourceCandidates = [
     publisher: 'Defense Visual Information Distribution Service (DVIDS)',
     url: 'https://www.dvidshub.net/video/743796/proper-doffing-ppe',
     procedureId: 'B-002',
+    procedureIds: ['B-002', 'B-003'],
     track: 'Basic',
     population: 'Simulated healthcare setting; COVID-19 response context',
     status: 'editorial_review_required',
