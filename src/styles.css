@@ -139,3 +139,20 @@
 .assistant-extract{padding:10px 2px 2px;border-top:1px solid var(--border-color,#e4eaf0);margin-top:8px}
 .assistant-extract strong{display:block;font-size:.82rem;color:var(--text-strong,#243449);margin-bottom:5px}
 .assistant-extract p{font-size:.88rem;line-height:1.55;color:var(--text-muted,#526174);margin:0;white-space:normal}
+
+/* Single-resource vertical swipe navigation for the practical video library. */
+.swipe-video-stage{min-width:0;outline:none;touch-action:pan-x;overscroll-behavior:contain}
+.swipe-video-card,.swipe-candidate-card{animation:video-swipe-in .22s ease both}
+.swipe-video-card.slide-down,.swipe-candidate-card.slide-down{animation-name:video-swipe-in-down}
+.swipe-candidate-card{min-height:310px;display:flex;align-items:flex-start;gap:16px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 25px #173b3010}
+.swipe-candidate-card .candidate-video-copy{flex:1;min-width:0}
+.swipe-candidate-card .candidate-video-copy h2{font:700 20px Manrope,sans-serif;color:var(--ink);line-height:1.35;margin:12px 0}
+.swipe-candidate-card .candidate-video-copy p{font-size:12px;line-height:1.65;color:var(--muted)}
+.swipe-candidate-card .candidate-video-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.swipe-candidate-card .candidate-video-actions a{display:inline-flex;align-items:center;gap:7px;color:var(--teal-dark);font-size:12px;font-weight:700}
+.swipe-hint{font-size:10px;color:#899793;letter-spacing:.7px}
+.feed-controls button:disabled{opacity:.35;cursor:not-allowed}
+@keyframes video-swipe-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes video-swipe-in-down{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.swipe-candidate-card{min-height:360px;padding:17px;gap:12px}.swipe-candidate-card .candidate-video-copy h2{font-size:17px}.swipe-candidate-card .candidate-video-copy p{max-height:35vh;overflow:auto}.feed-footer{flex-wrap:wrap;gap:10px}.swipe-hint{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.swipe-video-card,.swipe-candidate-card{animation:none}}
