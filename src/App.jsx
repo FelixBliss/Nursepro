@@ -4,6 +4,7 @@ import { filterProcedures, findProcedureMatch } from './catalogue';
 import { videoResourceCandidates } from './content/video-resources.js';
 import { learningProcedures, learningQuestions } from './content/learning-content.js';
 import { getQuizTrackStats, normalizeQuizProgress, recordQuizLevelResult, resetQuizTrack } from './quiz-progress.js';
+import { normalizePreferences, normalizeSavedProcedures } from './learner-storage.js';
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
@@ -215,8 +216,8 @@ export default function App() {
   const approvedQuestionsForLocation = approvedQuestions;
   const approvedVideosForLocation = approvedVideos;
   const [detail, setDetail] = useState(null);
-  const [saved, setSaved] = useState(() => readStorage('nursepro:saved', []));
-  const [preferences, setPreferences] = useState(() => ({ ...defaults, ...readStorage('nursepro:preferences', {}) }));
+  const [saved, setSaved] = useState(() => normalizeSavedProcedures(readStorage('nursepro:saved', []), new Set(readCatalogue.map(item => item.id))));
+  const [preferences, setPreferences] = useState(() => normalizePreferences(readStorage('nursepro:preferences', {}), defaults));
   const [assistant, setAssistant] = useState(false);
   useEffect(() => writeStorage('nursepro:saved', saved), [saved]);
   useEffect(() => writeStorage('nursepro:preferences', preferences), [preferences]);
