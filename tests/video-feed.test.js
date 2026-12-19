@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { videoResourceCandidates } from '../src/content/video-resources.js';
 
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const theme = await readFile(new URL('../src/theme-overrides.css', import.meta.url), 'utf8');
@@ -56,4 +57,13 @@ test('external tab lists every linked resource instead of only the first resourc
 
 test('embedded video title remains white in light, dark and system themes', () => {
   assert.ok(refresh.includes('.embedded-video-footer > span { color: #ffffff; }'));
+});
+
+test('fall-prevention patient education video is mapped as an external supporting resource', () => {
+  const resource = videoResourceCandidates.find(video => video.id === 'fortis-patient-fall-prevention-education-b043');
+  assert.ok(resource);
+  assert.equal(resource.procedureId, 'B-043');
+  assert.equal(resource.track, 'Basic');
+  assert.equal(resource.embedVerified, undefined);
+  assert.match(resource.note, /supplementary patient-education resource/);
 });
