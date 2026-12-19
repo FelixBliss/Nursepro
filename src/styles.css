@@ -243,3 +243,6 @@ body{font-size:16px;background:#f4f4f1}
  .mobile-nav button.active{color:#345751}
  .floating-assistant{bottom:82px}
 }
+
+.quiz-source-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#345751;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.external-video-title button{width:auto;padding:0 10px;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
