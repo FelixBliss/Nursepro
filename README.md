@@ -64,7 +64,7 @@ npm run dev
 npm run build
 ```
 
-**Latest verified CI:** GitHub Actions completed successfully on main commit `05c3531fb6b422eeb10b1572c5b07ca1ffab5294`. Dependency installation passed, all **294 automated tests passed**, and the production Vite build completed successfully. This confirms automated tests and compilation; it does not replace browser/device, accessibility or real-user workflow checks.
+**Latest verified CI:** GitHub Actions completed successfully on main commit `8a78059da2e14e4ef7b9e0e0ec952ba2a3d473fa`. Dependency installation passed, all **297 automated tests passed**, and the production Vite build completed successfully. This confirms automated tests and compilation; it does not replace browser/device, accessibility or real-user workflow checks.
 
 ## Remaining roadmap
 
