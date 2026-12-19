@@ -48,31 +48,31 @@ The populated content is available in the app for owner inspection and correctio
 
 ## Current app behavior and boundaries
 
-- The assistant currently searches the local procedure catalogue and opens matching topics. It is not connected to a live AI retrieval or answer-generation backend.
+- The assistant searches the local procedure catalogue, including procedure summaries and learning outcomes, and opens matching topics. It is not connected to a live AI retrieval or answer-generation backend.
 - The Video section currently presents external practical-resource candidates; it does not yet have an approved embedded video library.
 - Bookmarks, quiz progress and preferences use browser local storage. There is no account or cloud-sync layer.
 - Content remains educational material. Users must apply their own professional judgment, current local policy, patient-specific orders, device instructions and scope of practice.
 
 ## Development and verification
 
-Requirements: Node.js and npm.
+Requirements: Node.js 22 and npm.
 
 ```bash
-npm ci
+npm install
 npm test
 npm run dev
 npm run build
 ```
 
-The latest GitHub Actions attempts have failed before a runner was allocated, so automated test and production-build execution must be confirmed when a runner is available. Do not treat a committed test as a passing test.
+**Latest verified CI:** GitHub Actions completed successfully on main commit `05c3531fb6b422eeb10b1572c5b07ca1ffab5294`. Dependency installation passed, all **294 automated tests passed**, and the production Vite build completed successfully. This confirms automated tests and compilation; it does not replace browser/device, accessibility or real-user workflow checks.
 
 ## Remaining roadmap
 
-1. Complete functional and visual QA across the four learner sections and the Basic/Advanced tracks.
-2. Verify every procedure detail view renders all five sections cleanly and that its practical-video link opens the intended resource.
-3. Exercise all quiz levels, answer feedback, scoring, sequential unlocks and progress persistence.
+1. Complete functional and visual QA across Video, Learning, Quiz and More, including both learning tracks.
+2. Verify procedure detail rendering and that every external practical-video link opens the intended resource.
+3. Exercise quiz levels, answer feedback, scoring, sequential unlocks and progress persistence.
 4. Test search, category filters, bookmarks, settings, keyboard access, responsive layouts and reduced-motion behavior.
 5. Improve the Video experience and assistant behavior without adding new primary navigation sections.
-6. Run the complete automated test suite and production build, resolve all failures, then perform browser/device checks.
+6. Complete browser/device checks, resolve any issues found and record the results.
 
 Android packaging and release testing are intentionally outside the current development scope.
