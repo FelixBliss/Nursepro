@@ -66,14 +66,13 @@ function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
   const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1] || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1] || '';
   const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
   return <article className="external-video-card">
-    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Open external video for ' + procedure.title}>
+    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Open ' + (item.title || 'external video') + ' for ' + procedure.title}>
       {thumbnail ? <img src={thumbnail} alt="" loading="lazy" onError={event => { event.currentTarget.style.visibility = 'hidden'; }}/> : <span className="external-thumb-fallback"><Play size={26}/></span>}
       <span className="external-play"><Play size={22} fill="currentColor"/></span>
     </a>
-    <div className="external-video-title"><div><strong>{procedure.title}</strong><small>{procedure.level} procedure</small></div><button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/></button></div>
+    <div className="external-video-title"><div><strong>{item.title || procedure.title}</strong><small>{item.publisher ? item.publisher + ' · ' : ''}{procedure.level} · {procedure.title}</small></div><button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/></button></div>
   </article>;
 }
-
 function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
   const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
   const [mode, setMode] = useState('embedded');
@@ -161,16 +160,12 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVid
       try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ }
     };
   }, [current?.id]);
-  const external = videoResourceCandidates.reduce((items, resource) => {
-    if (!resource.url || resource.embedVerified === true) return items;
+  const external = videoResourceCandidates.flatMap(resource => {
+    if (!resource.url || resource.embedVerified === true) return [];
     const ids = resource.procedureIds || [resource.procedureId];
-    ids.forEach(procedureId => {
-      if (!procedureId || items.some(item => item.procedureId === procedureId)) return;
-      const procedure = approvedProceduresForLocation.find(candidate => candidate.id === procedureId);
-      if (procedure) items.push({ procedureId, procedure, resource });
-    });
-    return items;
-  }, []);
+    const procedure = ids.map(procedureId => approvedProceduresForLocation.find(candidate => candidate.id === procedureId)).find(Boolean);
+    return procedure ? [{ procedure, resource }] : [];
+  });
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
       <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic</button>

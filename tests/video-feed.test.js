@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const theme = await readFile(new URL('../src/theme-overrides.css', import.meta.url), 'utf8');
+const refresh = await readFile(new URL('../src/ui-refresh.css', import.meta.url), 'utf8');
 
 test('video player requests autoplay and enables the YouTube completion API', () => {
   assert.ok(app.includes('autoplay=1&playsinline=1&enablejsapi=1'));
@@ -44,4 +45,15 @@ test('light and dark system themes use the requested background and navigation c
   assert.ok(theme.includes('--app-bg:#ffffff'));
   assert.ok(theme.includes('--nav-active:#287a45'));
   assert.ok(theme.includes('@media (prefers-color-scheme:dark)'));
+});
+
+test('external tab lists every linked resource instead of only the first resource per procedure', () => {
+  assert.ok(app.includes('videoResourceCandidates.flatMap(resource =>'));
+  assert.ok(app.includes("return procedure ? [{ procedure, resource }] : [];"));
+  assert.ok(app.includes('{item.title || procedure.title}'));
+  assert.ok(app.includes("item.publisher ? item.publisher + ' · ' : ''"));
+});
+
+test('embedded video title remains white in light, dark and system themes', () => {
+  assert.ok(refresh.includes('.embedded-video-footer > span { color: #ffffff; }'));
 });

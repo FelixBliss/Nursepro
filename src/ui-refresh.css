@@ -587,6 +587,7 @@ body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
 .app-shell:is(.theme-light, .theme-dark, .theme-system) .video-description-close { color: var(--text); background: var(--surface-2); border: 0; border-radius: 10px; }
 
 .app-shell:is(.theme-light, .theme-dark, .theme-system) .embedded-video-footer { color: var(--text); }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .embedded-video-footer > span { color: #ffffff; }
 .app-shell:is(.theme-light, .theme-dark, .theme-system) .embedded-video-footer small { color: var(--muted); }
 
 /* ---------- Focus and touch targets ---------- */
