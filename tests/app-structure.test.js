@@ -55,9 +55,9 @@ test('More groups app information, settings, support and saved procedures into f
 
 test('the Video screen has Basic, Advanced and External full-width tabs with swipeable unmuted playback', () => {
   for (const expected of [
-    "onClick={() => { setLevel('Basic'); setMode('embedded'); setActive(0); }}>Basic",
-    "onClick={() => { setLevel('Advanced'); setMode('embedded'); setActive(0); }}>Advanced",
-    "onClick={() => { setMode('external'); setActive(0); }}>External",
+    "onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic",
+    "onClick={() => { setLevel('Advanced'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Advanced",
+    "onClick={() => { setMode('external'); setReplayVideoId(null); setActive(0); }}>External",
     'video.embedVerified === true',
     'autoplay=1&playsinline=1',
     'onTouchStart={handleTouchStart}',
@@ -90,7 +90,7 @@ test('location selector styling is absent from the learner app stylesheet', asyn
 test('keyboard users can skip navigation and identify the active destination', () => {
   assert.ok(appSource.includes('className="skip-link" href="#main-content"'));
   assert.ok(appSource.includes('id="main-content" tabIndex={-1}'));
-  assert.ok(appSource.includes("aria-current={tab === item.id ? 'page' : undefined}"));
+  assert.ok(appSource.includes("aria-current={tab === item.id && !videoSearch ? 'page' : undefined}"));
 });
 
 test('quiz progress and answer feedback expose accessible status semantics', () => {
