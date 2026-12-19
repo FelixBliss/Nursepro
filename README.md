@@ -64,13 +64,13 @@ npm run dev
 npm run build
 ```
 
-**Latest verified CI:** GitHub Actions completed successfully on main commit `8a78059da2e14e4ef7b9e0e0ec952ba2a3d473fa`. Dependency installation passed, all **297 automated tests passed**, and the production Vite build completed successfully. This confirms automated tests and compilation; it does not replace browser/device, accessibility or real-user workflow checks.
+**Latest verified CI:** GitHub Actions completed successfully on main commit `2667727ea27362ba170baa8b52dc02b5d34ad576`. Dependency installation passed, all **313 automated tests passed**, and the production Vite build completed successfully. Automated coverage now includes sequential quiz unlocking, score aggregation, per-track reset, malformed local storage, shared-video procedure routing and keyboard/assistive accessibility hooks. This confirms automated tests and compilation; it does not replace browser/device, visual, accessibility or real-user workflow checks.
 
 ## Remaining roadmap
 
 1. Complete functional and visual QA across Video, Learning, Quiz and More, including both learning tracks.
 2. Verify procedure detail rendering and that every external practical-video link opens the intended resource.
-3. Exercise quiz levels, answer feedback, scoring, sequential unlocks and progress persistence.
+3. Complete manual browser testing of quiz levels, answer feedback, scoring, sequential unlocks and saved progress; automated progression and storage tests are in place.
 4. Test search, category filters, bookmarks, settings, keyboard access, responsive layouts and reduced-motion behavior.
 5. Improve the Video experience and assistant behavior without adding new primary navigation sections.
 6. Complete browser/device checks, resolve any issues found and record the results.
