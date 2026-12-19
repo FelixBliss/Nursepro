@@ -117,11 +117,9 @@ export const draftProcedures = [
       'Documentation and audit where locally required',
       'Common errors and competency checklist'
     ],
-    videoCandidateIds: [
-      'who-handwashing-demonstration-b001',
+    videoCandidateIds: ['who-handwashing-demonstration-b001',
       'cdc-hand-hygiene-foundations-b001',
-      'who-five-moments-hand-hygiene-b001'
-    ],
+      'who-five-moments-hand-hygiene-b001', 'registerednurserern-hand-hygiene-b001'],
     releaseRequirements: [
       'Current jurisdiction-specific IPC policy verified',
       'Handwashing-duration conflict resolved for the relevant jurisdiction',
@@ -201,7 +199,7 @@ export const draftProcedures = [
       { id: 'B002-CONFLICT-01', topic: 'PPE selection matrices and donning sequence', sources: ['who-standard-precautions-2022', 'nhs-england-nipcm-chapter-1', 'phac-routine-practices-additional-precautions'], resolution: 'Maintain a separate current PPE matrix and sequence for each jurisdiction/facility and task. Do not create a global universal sequence.', blocksPublication: true }
     ],
     proposedSections: ['Risk assessment and precaution selection', 'PPE ensemble identification', 'Product checks and preparation', 'Local donning sequence', 'Respiratory protection and fit testing', 'Common errors and competency checklist'],
-    videoCandidateIds: ['paho-ppe-donning-covid-b002', 'dvids-ppe-donning-doffing-simulation-b002-b003'],
+    videoCandidateIds: ['paho-ppe-donning-covid-b002', 'dvids-ppe-donning-doffing-simulation-b002-b003', 'registerednurserern-ppe-donning-doffing-b002'],
     releaseRequirements: ['Current local PPE matrix verified', 'Exact PPE product IFUs reviewed', 'Respiratory protection/fit-testing requirements mapped', 'Practical video fully reviewed and rights cleared', 'Qualified IPC reviewer and competency assessor recorded', 'Governed facility profile active']
   },
   {
@@ -273,7 +271,7 @@ export const draftProcedures = [
       { id: 'B003-CONFLICT-01', topic: 'Doffing sequence and observer requirements', sources: ['who-standard-precautions-2022', 'nhs-england-nipcm-chapter-1', 'phac-routine-practices-additional-precautions'], resolution: 'Use the exact current local ensemble-specific sequence. Observer/buddy roles apply only where the local protocol requires them.', blocksPublication: true }
     ],
     proposedSections: ['Exact PPE ensemble and applicable policy', 'Doffing area preparation', 'Local doffing sequence and hand-hygiene points', 'Waste/reprocessing pathway', 'Exposure/contamination response', 'Common errors and observed competency checklist'],
-    videoCandidateIds: ['paho-ppe-doffing-covid-b003', 'dvids-ppe-donning-doffing-simulation-b002-b003'],
+    videoCandidateIds: ['paho-ppe-doffing-covid-b003', 'dvids-ppe-donning-doffing-simulation-b002-b003', 'registerednurserern-ppe-donning-doffing-b003'],
     releaseRequirements: ['Current local doffing policy verified', 'Exact PPE and reprocessing IFUs reviewed', 'Observer/contamination-zone requirements mapped', 'Practical video fully reviewed and rights cleared', 'Qualified IPC reviewer and competency assessor recorded', 'Governed facility profile active']
   },
 
@@ -625,7 +623,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B008-CONFLICT-01', topic: 'Approved route, device and route-specific interpretation', sources: ['openstax-vital-signs-2023', 'ncbi-temperature-documentation-ch7'], resolution: 'Select the exact local device/route policy; do not publish fixed route-conversion values or universal route preferences.', blocksPublication: true }],
     proposedSections: ['Measurement purpose and route selection', 'Device and probe-cover checks', 'Route-specific demonstration', 'Result recording', 'Measurement limitations and escalation'],
-    videoCandidateIds: ['leveluprn-temperature-measurement-b008'],
+    videoCandidateIds: ['leveluprn-temperature-measurement-b008', 'registerednurserern-vital-signs-b008'],
     releaseRequirements: ['Local temperature route/device policy verified', 'Exact thermometer IFU reviewed', 'Adult nursing reviewer recorded', 'Practical video matched to device and rights cleared', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -684,7 +682,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B009-CONFLICT-01', topic: 'Pulse strength grading and count method', sources: ['openstax-vital-signs-2023', 'torontomu-radial-pulse-oer-video'], resolution: 'Use the facility-approved terminology and counting policy; do not publish a universal grading scale or normal range.', blocksPublication: true }],
     proposedSections: ['Patient/context factors', 'Radial pulse palpation demonstration', 'Rate/rhythm/volume documentation', 'When to escalate or use another assessment', 'Common errors and competency checklist'],
-    videoCandidateIds: ['registerednurserern-radial-pulse-b009', 'torontomu-radial-pulse-b009'],
+    videoCandidateIds: ['registerednurserern-radial-pulse-b009', 'torontomu-radial-pulse-b009', 'registerednurserern-vital-signs-b009'],
     releaseRequirements: ['Current local observation chart and pulse terminology verified', 'Qualified adult nursing review recorded', 'Practical video checked against local technique', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -745,7 +743,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B010-CONFLICT-01', topic: 'Counting method and escalation score', sources: ['jocn-respiratory-rate-integrative-review-2022', 'rcp-news2-2017', 'nice-adult-acute-observations-cg50'], resolution: 'Use the local respiratory observation policy and locally adopted early-warning system. NEWS2 is UK-specific; do not export it as a global score.', blocksPublication: true }],
     proposedSections: ['Respiratory assessment components', 'Rate measurement demonstration', 'Work-of-breathing observations', 'Documentation and local escalation', 'Measurement pitfalls and competency checklist'],
-    videoCandidateIds: ['nurseminder-respiratory-rate-b010', 'uab-vital-signs-b010'],
+    videoCandidateIds: ['nurseminder-respiratory-rate-b010', 'uab-vital-signs-b010', 'registerednurserern-respiratory-rate-b010'],
     releaseRequirements: ['Current jurisdiction/facility observation policy verified', 'Local early-warning system identified', 'Qualified adult nursing/respiratory review recorded', 'Practical video fully reviewed', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -807,7 +805,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B011-CONFLICT-01', topic: 'Measurement standard, cuff selection and recording context', sources: ['nice-adult-acute-observations-cg50', 'bihs-auscultatory-bp-measurement-tutorials'], resolution: 'Use the current jurisdiction/facility BP measurement standard and exact validated cuff/device IFU. Do not publish universal BP targets or cuff rules.', blocksPublication: true }],
     proposedSections: ['Measurement method selection', 'Patient preparation and positioning', 'Cuff/device selection', 'Manual auscultatory demonstration', 'Documentation and common errors'],
-    videoCandidateIds: ['bihs-manual-bp-tutorials-b011', 'nottingham-manual-bp-video-b011'],
+    videoCandidateIds: ['bihs-manual-bp-tutorials-b011', 'nottingham-manual-bp-video-b011', 'registerednurserern-manual-bp-b011'],
     releaseRequirements: ['Current local BP measurement policy verified', 'Exact sphygmomanometer/cuff IFU reviewed', 'Qualified clinical measurement reviewer recorded', 'Practical video fully reviewed', 'Competency checklist approved', 'Governed facility profile active']
   },
   {
@@ -868,7 +866,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B012-CONFLICT-01', topic: 'Device accuracy, sensor choice and target interpretation', sources: ['fda-pulse-oximeter-basics', 'fda-pulse-oximeter-draft-guidance-2025', 'bts-adult-oxygen-guideline'], resolution: 'Use exact device/sensor IFU and the prescribed patient-specific oxygen target under local policy; no global SpO2 target is published.', blocksPublication: true }],
     proposedSections: ['Device/sensor selection', 'Signal acquisition and quality', 'Accuracy limitations', 'Clinical interpretation boundary', 'Documentation and escalation'],
-    videoCandidateIds: ['who-pulse-oximeter-setup-b012'],
+    videoCandidateIds: ['who-pulse-oximeter-setup-b012', 'registerednurserern-vital-signs-b012'],
     releaseRequirements: ['Current local oxygen/observation policy verified', 'Exact oximeter/sensor IFU reviewed', 'Accuracy limitation review completed', 'Practical video matched to device', 'Qualified adult nursing/respiratory reviewer recorded', 'Governed facility profile active']
   },
   {
@@ -1679,7 +1677,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B024-CONFLICT-01', topic: 'Meatal hygiene, bag position terminology and system maintenance frequency', sources: ['cdc-cauti-summary-maintenance', 'nice-qs61-urinary-catheter-quality-standard', 'ghana-moh-ipc-catheter-policy-2015'], resolution: 'Use current local catheter-care policy and exact device IFU; keep insertion, removal, irrigation and troubleshooting outside this basic competency.', blocksPublication: true }],
     proposedSections: ['Existing catheter/device assessment', 'Closed drainage and unobstructed flow', 'Bag position and securement', 'Approved hygiene and comfort care', 'Complication recognition and escalation', 'Documentation'],
-    videoCandidateIds: ['osmosis-indwelling-catheter-care'],
+    videoCandidateIds: ['osmosis-indwelling-catheter-care', 'wistech-openrn-catheter-care-b024'],
     releaseRequirements: ['Current facility catheter maintenance bundle verified', 'Exact catheter/bag/securement IFUs reviewed', 'Hygiene and bag positioning policy resolved', 'Adult IPC/urology reviewer recorded', 'Practical video reviewed for adult/professional fit and rights', 'Governed facility profile active']
   },
   {
@@ -1741,7 +1739,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B025-CONFLICT-01', topic: 'Emptying frequency, fill level, receptacle and disposal process', sources: ['apic-cauti-implementation-guide-2025', 'eaun-catheter-equipment-drainage-bags', 'ahrq-cauti-ltc-catheter-care'], resolution: 'Use local facility policy and exact bag/receptacle IFU; do not publish universal fill percentages or emptying schedules.', blocksPublication: true }],
     proposedSections: ['Patient/receptacle identification', 'Outlet contamination prevention', 'Emptying and measurement workflow', 'Receptacle disposal/reprocessing', 'Documentation and escalation'],
-    videoCandidateIds: ['openrn-emptying-drainage-bag-b025'],
+    videoCandidateIds: ['openrn-emptying-drainage-bag-b025', 'nveta-measuring-urine-output-b025'],
     releaseRequirements: ['Facility drainage-bag emptying policy verified', 'Exact bag/receptacle IFUs and cleaning process reviewed', 'Waste route approved', 'Practical video full review and CC BY 4.0 attribution verified', 'Adult IPC/nursing reviewer recorded', 'Governed facility profile active']
   },
 
@@ -1788,7 +1786,8 @@ export const draftProcedures = [
           ],
           "videoCandidateIds": [
                 "rcgp-target-msu-adult-b026",
-                "cuh-urine-collection-b026"
+                "cuh-urine-collection-b026",
+                "lecturio-clean-catch-urine-b026"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -1805,7 +1804,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B026-CONFLICT-01', topic: 'Cleansing sequence, container/preservative, specimen amount and transport conditions', sources: ['uksha-uti-urine-sampling-quick-reference', 'who-afro-ipc-guideline-urine-stool-collection-2023', 'ghana-moh-ipc-policy-2015'], resolution: 'Use the current receiving-laboratory specimen manual and local collection policy; do not publish a universal cleansing sequence, volume or transport window.', blocksPublication: true }],
     proposedSections: ['Test and container verification', 'Patient instruction and assistance', 'Male/female anatomy-specific collection support', 'Contamination prevention', 'Labeling, packaging and transport', 'Documentation'],
-    videoCandidateIds: ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026'],
+    videoCandidateIds: ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026', 'lecturio-clean-catch-urine-b026'],
     releaseRequirements: ['Receiving laboratory manual and exact container verified', 'Test-specific collection method approved', 'Male/female and assisted collection variants reviewed', 'IPC/laboratory reviewer recorded', 'Practical video matched to laboratory policy and rights cleared', 'Governed facility profile active']
   },
   {
@@ -2047,7 +2046,8 @@ export const draftProcedures = [
                 "enfermagem-total-repositioning-b030",
                 "rnao-western-nsw-repositioning-b030",
                 "ttsh-bed-mobility-b030",
-                "wounds-africa-repositioning-b030"
+                "wounds-africa-repositioning-b030",
+                "homerton-moving-handling-practical-b030"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -2851,7 +2851,7 @@ export const draftProcedures = [
       { id: 'B044-CONFLICT-03', topic: 'Pulse oximetry accuracy and escalation', sources: ['fda-pulse-oximeter-basics', 'bts-adult-oxygen-guideline'], resolution: 'Use clinical assessment, signal quality and local escalation criteria; do not rely on a single pulse-oximeter value.', blocksPublication: true }
     ],
     proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
-    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045'],
+    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045', 'harrogate-nhs-nasal-cannula-oxygen-b044'],
     releaseRequirements: ['Jurisdiction and adult oxygen guideline verified', 'Prescription, target range and authorized titration rules configured locally', 'Exact nasal cannula and oxygen-source IFU confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full with relevant nasal-cannula segment identified and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
@@ -3083,7 +3083,9 @@ export const draftProcedures = [
                 "nice-ng245-bts-nice-sign-asthma-2024"
           ],
           "videoCandidateIds": [
-                "euforea-peak-flow-b048"
+                "euforea-peak-flow-b048",
+                "acm-academy-pefr-osce-b048",
+                "american-lung-association-peak-flow-b048"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -3220,7 +3222,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B050-C01', claim: 'Excludes induced sputum, bronchoscopy, tracheal aspirate, specimen interpretation and antimicrobial decisions.', sourceIds: ["who-afro-ipc-guideline-sputum-2023","msf-tb-respiratory-specimen-guidance-2023","johns-hopkins-microbiology-specimen-manual-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B050-CONFLICT-01', topic: 'Prescription, device, laboratory and local escalation requirements', sources: ["who-afro-ipc-guideline-sputum-2023","msf-tb-respiratory-specimen-guidance-2023","johns-hopkins-microbiology-specimen-manual-2024"], resolution: 'Timing, quantity, number of samples, container, transport and respiratory isolation depend on assay and laboratory; no generic sputum schedule or volume is approved.', blocksPublication: true }],
     proposedSections: ['Order/prescription and patient verification', 'Device/specimen preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["cdc-npin-sputum-collection-b050"],
+    videoCandidateIds: ["cdc-npin-sputum-collection-b050", 'miris-sputum-specimen-b050'],
     releaseRequirements: ['Country/subnational policy and learner scope verified', 'Prescription or requested test requirements confirmed', 'Exact device IFU or laboratory manual matched', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
 
@@ -3265,7 +3267,8 @@ export const draftProcedures = [
                 "nmc-standards-proficiency-nurses-2024"
           ],
           "videoCandidateIds": [
-                "registerednurserern-medication-administration-b051"
+                "registerednurserern-medication-administration-b051",
+                "thatnursingprof-oral-medication-b051"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -3279,7 +3282,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B051-C01', claim: 'Excludes prescribing, unauthorized dose calculation, enteral-tube administration and high-alert/controlled medicine pathways outside scope.', sourceIds: ["nmc-medication-proficiency-2024","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B051-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["nmc-medication-proficiency-2024","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], resolution: 'Medication checks, timing, crushing/splitting, food interactions and omitted-dose escalation depend on local law, policy and exact product information; no generic medication rights replace these.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["registerednurserern-medication-administration-b051"],
+    videoCandidateIds: ["registerednurserern-medication-administration-b051", 'thatnursingprof-oral-medication-b051'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
   {
@@ -3578,7 +3581,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B056-C01', claim: 'Excludes vaccination-specific workflows, emergency medicines, depot preparations and independent prescribing.', sourceIds: ["cdc-safe-injection-practices-2026","who-medication-without-harm-2024","nmc-medication-proficiency-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B056-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["cdc-safe-injection-practices-2026","who-medication-without-harm-2024","nmc-medication-proficiency-2024"], resolution: 'Site, needle length/gauge, volume, skin preparation, aspiration and Z-track are product/population/jurisdiction-specific; vaccination and non-vaccine pathways remain distinct.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["doctor-education-im-injection-b056"],
+    videoCandidateIds: ["doctor-education-im-injection-b056", 'registerednurserern-im-injection-b056'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
   {
@@ -3625,7 +3628,8 @@ export const draftProcedures = [
                 "nmc-standards-proficiency-nurses-2024"
           ],
           "videoCandidateIds": [
-                "cec-adult-venepuncture-b057"
+                "cec-adult-venepuncture-b057",
+                "registerednurserern-venipuncture-b057"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -3639,7 +3643,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B057-C01', claim: 'Excludes blood cultures, arterial sampling, blood donation, therapeutic phlebotomy and central-line sampling.', sourceIds: ["clsi-pre02-venous-blood-collection-2025","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B057-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["clsi-pre02-venous-blood-collection-2025","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], resolution: 'Order of draw, tube types/fill, site restrictions, tourniquet practice and transport must come from current local and receiving-laboratory standards.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["cec-adult-venepuncture-b057"],
+    videoCandidateIds: ["cec-adult-venepuncture-b057", 'registerednurserern-venipuncture-b057'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
   {
@@ -4725,7 +4729,139 @@ export const draftProcedures = [
       "Practical video reviewed for clinical accuracy, captions, accessibility and rights",
       "Publication lock retained until all release requirements are met"
     ]
-  }
+  },
+
+  {
+    id: 'B-067',
+    title: 'Adult nebulized medication administration using a small-volume nebulizer',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Verify the prescribed nebulized medicine, dose, route, device and patient-specific instructions.',
+      'Prepare and administer a prescribed treatment using the approved small-volume nebulizer system.',
+      'Assess and document the patient response and recognize treatment-related deterioration or adverse effects.'
+    ],
+    workingDraft: {
+      purpose: 'Administer a prescribed inhaled medication to an adult using a compatible small-volume nebulizer while monitoring respiratory response and medication-related effects.',
+      indications: [
+        'A valid prescription or locally authorized protocol specifies a medication for administration by small-volume nebulizer.',
+        'The patient requires the prescribed nebulized treatment and can use the selected mouthpiece, mask or other approved interface.',
+        'A supervised skills session is being conducted with a compatible nebulizer and simulated or appropriately consented patient.'
+      ],
+      equipment: [
+        'Current medication prescription or authorized protocol, medication administration record and patient identification method.',
+        'Prescribed nebulizer medication and any prescribed diluent, checked against the product instructions.',
+        'Compatible small-volume nebulizer chamber, tubing, mouthpiece or aerosol mask.',
+        'Prescribed compressed-gas source or approved nebulizer compressor and compatible flow control.',
+        'Pulse oximeter and other respiratory observation equipment required by the patient plan.',
+        'PPE, hand-hygiene supplies and approved equipment cleaning/disinfection materials.'
+      ],
+      steps: [
+        'Confirm patient identity, prescription, medicine, dose, route, time, allergies, expiry and any relevant contraindications or precautions.',
+        'Assess and record baseline respiratory status, work of breathing, respiratory rate, oxygen saturation where indicated, heart rate and other medicine-specific observations.',
+        'Explain the treatment, obtain consent and position the patient comfortably, usually upright when tolerated.',
+        'Perform hand hygiene and prepare the medication using the prescribed dose and exact product instructions; do not substitute or combine medicines without an authorized order.',
+        'Assemble the nebulizer chamber, tubing and prescribed mouthpiece or mask according to the exact device instructions and check that connections are secure.',
+        'Add the prescribed medication and diluent to the chamber using the required aseptic handling method and avoid contaminating the chamber or medication.',
+        'Connect the nebulizer to the prescribed gas source or compressor and use only the flow or operating setting specified for that exact device and treatment.',
+        'Apply the mouthpiece or mask correctly and coach the patient to breathe as instructed for the device; maintain observation throughout treatment.',
+        'Continue until the prescribed treatment is complete or the device indicates completion, and stop/escalate if the patient deteriorates or develops a concerning reaction.',
+        'Reassess respiratory status and relevant medication effects, document the medicine, dose, time, device, response and any adverse effects or escalation.',
+        'Dismantle, clean, disinfect, dry and store reusable components exactly as specified by the device manufacturer and local infection-prevention policy; perform hand hygiene.'
+      ],
+      safetyPrecautions: [
+        'A video demonstration does not authorize medication administration; follow the prescription, local scope and medication policy.',
+        'Do not copy medication doses, diluent volumes or gas-flow settings from a video; these depend on the prescription, medicine and exact nebulizer model.',
+        'Do not mix medicines unless compatibility and the combined prescription are confirmed by an authorized source.',
+        'Use the prescribed oxygen or compressed-gas source; do not assume oxygen is the correct driving gas for every patient or device.',
+        'Monitor for worsening respiratory distress, hypoxaemia, paradoxical bronchospasm, tachycardia, tremor or other medicine-specific adverse effects and escalate promptly.',
+        'Do not share single-patient interfaces or reusable components without the required cleaning, disinfection or replacement process.'
+      ],
+      evidenceSourceIds: ['openstax-clinical-nursing-skills-inhaled-medications-2023', 'utoledo-nebulizer-policy-3364-125-23'],
+      videoCandidateIds: ['stlcc-small-volume-nebulizer-b067'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
+    evidenceClaims: [{ id: 'B067-C01', claim: 'Adult small-volume nebulizer medication administration requires a valid prescription, compatible device setup, patient monitoring and device-specific cleaning and processing.', sourceIds: ['openstax-clinical-nursing-skills-inhaled-medications-2023', 'utoledo-nebulizer-policy-3364-125-23'], status: 'evidence_mapped_local_review_required' }],
+    unresolvedConflicts: [],
+    proposedSections: ['Prescription and patient checks', 'Equipment preparation', 'Medication preparation', 'Nebulizer administration', 'Monitoring and documentation', 'Cleaning and storage'],
+    videoCandidateIds: ['stlcc-small-volume-nebulizer-b067'],
+    releaseRequirements: [
+      'Medication and nebulizer device instructions checked against the exact products used',
+      'Local oxygen/compressed-gas, medication and infection-prevention policies reconciled',
+      'Practical video reviewed for clinical accuracy, patient privacy, captions and rights',
+      'Direct-observation competency expectations defined for the intended learner group'
+    ]
+  },
+
+  {
+    id: 'B-068',
+    title: 'Adult colostomy pouch change and stoma care',
+    track: 'Basic',
+    population: 'Adults aged 18 years and over with an established colostomy',
+    contentStatus: 'draft',
+    review: { status: 'draft', reviewerRole: null, reviewerOrganization: null, approvedAt: null, nextReviewAt: null, version: '0.1-draft' },
+    availability: { status: 'unavailable', jurisdictions: [], subregions: [], facilityRequired: true, facilityIds: [] },
+    learningOutcomes: [
+      'Assess an established colostomy stoma, output and surrounding skin.',
+      'Remove and replace a compatible colostomy pouching system while protecting peristomal skin.',
+      'Recognize complications, document findings and escalate concerns.'
+    ],
+    workingDraft: {
+      purpose: 'Provide routine care of an established adult colostomy by assessing the stoma and peristomal skin and changing a compatible pouching system while maintaining comfort, dignity and skin integrity.',
+      indications: [
+        'An established colostomy pouch requires emptying or replacement because it is full, leaking, damaged or due for change under the patient-specific plan.',
+        'Peristomal skin and stoma assessment is required during routine pouch care.',
+        'A supervised skills session is being conducted using a compatible pouching system and simulated or appropriately consented patient.'
+      ],
+      equipment: [
+        'Patient-specific colostomy pouching system and compatible replacement accessories.',
+        'Clean gloves, apron and additional PPE according to anticipated exposure and local policy.',
+        'Warm water or approved skin-cleaning materials, soft wipes or gauze and a towel.',
+        'Stoma measuring guide, scissors if required by the product, and a template for the correct opening size.',
+        'Waste bag, disposal supplies and hand-hygiene materials.',
+        'Skin barrier or other accessories only when indicated by the patient plan and exact product instructions.'
+      ],
+      steps: [
+        'Confirm patient identity, explain the procedure, obtain consent, provide privacy and check the patient-specific stoma and pouching plan.',
+        'Assess pain, general condition, stoma output and the current pouch for leakage, wear, fit or damage; note any recent change in output.',
+        'Prepare the correct replacement system and accessories before removing the existing pouch. Perform hand hygiene and apply appropriate PPE.',
+        'If the pouch contains output, empty it into the designated receptacle using the approved method before removal.',
+        'Gently loosen the adhesive barrier while supporting the surrounding skin; use only an approved adhesive remover if required by the product and care plan.',
+        'Inspect the stoma and peristomal skin for colour, moisture, size, shape, bleeding, irritation, breakdown, leakage or other changes.',
+        'Clean the peristomal skin with the approved method, avoid unnecessary friction and dry the area thoroughly before applying the new barrier.',
+        'Measure the stoma when required and prepare the barrier opening according to the exact pouching-system instructions, allowing the correct fit without constricting the stoma or exposing excessive skin.',
+        'Apply the barrier and pouch in the correct position, smooth and secure the seal, and check that the outlet is closed and the system is comfortable.',
+        'Dispose of used materials safely, remove PPE and perform hand hygiene.',
+        'Document stoma appearance, peristomal skin condition, output characteristics when relevant, pouch system used, patient tolerance, education and any escalation.'
+      ],
+      safetyPrecautions: [
+        'Follow the patient-specific ostomy plan and exact manufacturer instructions; do not apply a universal pouch-change interval.',
+        'Do not forcefully remove an adhesive barrier or scrub fragile peristomal skin.',
+        'Do not use powders, creams, solvents or skin products unless they are approved for the patient and compatible with the pouching system.',
+        'A dusky, purple or black stoma, significant or persistent bleeding, severe pain, marked retraction or prolapse, obstruction symptoms, severe skin breakdown or sudden high output requires prompt clinical assessment and escalation.',
+        'Do not generalize a colostomy demonstration to ileostomy or urostomy care; output characteristics, hydration risks and product plans differ.',
+        'A video does not replace ostomy specialist instruction, supervised practice or patient-specific assessment.'
+      ],
+      evidenceSourceIds: ['openrn-wound-assessment-nursing-skills-2023'],
+      videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
+      reviewStatus: 'draft',
+      publicationStatus: 'locked_pending_specialist_review'
+    },
+    evidenceClaims: [{ id: 'B068-C01', claim: 'Adult colostomy pouch care requires stoma and peristomal skin assessment, a compatible pouching system and patient-specific product instructions.', sourceIds: ['openrn-wound-assessment-nursing-skills-2023'], status: 'evidence_mapped_local_review_required' }],
+    unresolvedConflicts: [],
+    proposedSections: ['Stoma and skin assessment', 'Pouch removal', 'Peristomal skin care', 'New pouch application', 'Documentation and escalation'],
+    videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
+    releaseRequirements: [
+      'Exact pouching system and accessories matched to the intended patient group',
+      'Local waste, skin-care and ostomy specialist escalation pathways reconciled',
+      'Practical video reviewed for clinical accuracy, captions and rights',
+      'Supervised competency expectations defined for the intended learner group'
+    ]
+  },
 ];
 
 export function getDraftProcedure(id) {

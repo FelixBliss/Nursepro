@@ -44,8 +44,8 @@ test('handles empty and stop-word-only queries safely', () => {
   assert.deepEqual(searchLearningContent(procedures, 'how can you do it'), []);
 });
 
-test('matches the real 110-guide corpus by exact procedure titles', () => {
-  assert.equal(learningProcedures.length, 110);
+test('matches the real 112-guide corpus by exact procedure titles', () => {
+  assert.equal(learningProcedures.length, 112);
   for (const procedure of learningProcedures) {
     const results = searchLearningContent(learningProcedures, procedure.title, 1);
     assert.equal(results[0]?.procedure.id, procedure.id, procedure.title);

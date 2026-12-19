@@ -861,7 +861,8 @@ test('B-044 draft satisfies the shared procedure content schema without approval
 
 test('B-044 maps to its existing external nasal-cannula candidate pending review', () => {
   const item = procedureDrafts.find(procedure => procedure.id === 'B-044');
-  const candidate = videoResourceCandidates.find(video => video.id === item.videoCandidateId);
+  const candidateIds = item.videoCandidateIds || [item.videoCandidateId];
+  const candidate = videoResourceCandidates.find(video => candidateIds.includes(video.id));
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-044');
   assert.match(candidate.url, /^https:\/\//);

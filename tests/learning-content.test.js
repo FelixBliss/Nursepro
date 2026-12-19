@@ -7,15 +7,15 @@ import {
   quizBankCoverage
 } from '../src/content/learning-content.js';
 
-test('the app content adapter exposes the complete 66 Basic and 44 Advanced catalogue', () => {
-  assert.equal(learningContentCoverage.procedureCount, 110);
-  assert.equal(learningContentCoverage.basicProcedureCount, 66);
+test('the app content adapter exposes the complete 68 Basic and 44 Advanced catalogue', () => {
+  assert.equal(learningContentCoverage.procedureCount, 112);
+  assert.equal(learningContentCoverage.basicProcedureCount, 68);
   assert.equal(learningContentCoverage.advancedProcedureCount, 44);
-  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 66);
+  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 68);
   assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 44);
-  assert.equal(learningContentCoverage.proceduresWithFullGuide, 110);
+  assert.equal(learningContentCoverage.proceduresWithFullGuide, 112);
   assert.deepEqual(learningContentCoverage.proceduresAwaitingStepContent, []);
-  assert.equal(new Set(learningProcedures.map(item => item.id)).size, 110);
+  assert.equal(new Set(learningProcedures.map(item => item.id)).size, 112);
 });
 
 test('all 200 questions are connected to an existing procedure and distributed by track', () => {
@@ -33,7 +33,7 @@ test('all 200 questions are connected to an existing procedure and distributed b
   }
 });
 
-test('all 110 procedure topics now have complete five-part structured guides', () => {
+test('all 112 procedure topics now have complete five-part structured guides', () => {
   assert.ok(learningProcedures.every(item => item.contentReady));
   for (const procedure of learningProcedures.filter(item => item.contentReady)) {
     assert.ok(procedure.content.purpose);
@@ -63,12 +63,12 @@ test('the basic catalogue excludes low-value height and weight measurement topic
 
 test('all Basic procedure topics now have the five structured guide sections', () => {
   const basic = learningProcedures.filter(item => item.level === 'Basic');
-  assert.equal(basic.length, 66);
+  assert.equal(basic.length, 68);
   assert.ok(basic.every(item => item.contentReady));
 });
 
 test('every Basic and Advanced procedure has at least one mapped practical-video resource', () => {
   const proceduresWithoutVideo = learningProcedures.filter(procedure => procedure.videoResources.length === 0);
   assert.deepEqual(proceduresWithoutVideo.map(procedure => procedure.id), []);
-  assert.equal(learningContentCoverage.videosLinked, 110);
+  assert.equal(learningContentCoverage.videosLinked, 112);
 });
