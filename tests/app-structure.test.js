@@ -35,15 +35,22 @@ test('clinical references remain internal and are not exposed as an app destinat
   }
 });
 
-test('More retains the agreed supporting app destinations', () => {
+test('More groups app information, settings, support and saved procedures into four sections', () => {
   for (const expected of [
     "id: 'about', icon: Info, title: 'About Nursepro'",
-    "id: 'privacy', icon: ShieldCheck, title: 'Privacy & data'",
-    "id: 'terms', icon: FileText, title: 'Terms of use'",
-    "id: 'settings', icon: Settings, title: 'Settings'"
+    "id: 'settings', icon: Settings, title: 'Settings'",
+    "id: 'support', icon: CircleHelp, title: 'Support & app reports'",
+    "id: 'saved', icon: Bookmark, title: 'Saved procedures'",
+    "Developer",
+    "Bliss Innovation",
+    "Privacy & data",
+    "Terms of use",
+    "felixbliss1@gmail.com"
   ]) {
-    assert.ok(appSource.includes(expected), 'Missing More destination: ' + expected);
+    assert.ok(appSource.includes(expected), 'Missing More section content: ' + expected);
   }
+  assert.ok(!appSource.includes("id: 'privacy'"), 'Privacy must not be a top-level More section');
+  assert.ok(!appSource.includes("id: 'terms'"), 'Terms must not be a top-level More section');
 });
 
 test('the Video section supports searching resources and opening their related procedure guides', () => {
