@@ -283,6 +283,7 @@ export default function App() {
   };
   if (splash) return <div className="nursepro-splash" aria-label="Nursepro"><div className="splash-symbols"><Activity/><HeartPulse/><BookOpen/></div><div className="splash-wordmark">NURSEPRO</div></div>;
   return <div className={'app-shell theme-' + theme + ' ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>
+    <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
         {detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
