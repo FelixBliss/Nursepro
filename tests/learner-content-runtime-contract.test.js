@@ -5,7 +5,7 @@ import { learningProcedures, learningQuestions } from '../src/content/learning-c
 const proceduresById = new Map(learningProcedures.map(procedure => [procedure.id, procedure]));
 
 test('every learner procedure has renderable guide sections and metadata', () => {
-  assert.equal(proceduresById.size, 110);
+  assert.equal(proceduresById.size, 112);
   for (const procedure of learningProcedures) {
     assert.ok(procedure.title?.trim(), procedure.id + ' title');
     assert.ok(['Basic', 'Advanced'].includes(procedure.level), procedure.id + ' track');
