@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
@@ -33,16 +33,14 @@ function TrackSwitch({ value, onChange, className = '' }) {
 function StatusPill({ children = 'Learning guide' }) { return <span className="status-pill"><span/>{children}</span>; }
 
 function ProcedureCard({ item, onOpen, saved, onSave }) {
-  const Icon = item.icon === 'syringe' ? Syringe : item.icon === 'heart' ? HeartPulse : item.icon === 'activity' ? Activity : item.icon === 'bandage' ? Bandage : FileText;
   return <article className="procedure-card">
-    <button className="card-main" onClick={() => onOpen(item)}><div className="procedure-icon"><Icon size={20}/></div><div className="card-copy"><span className="eyebrow">{item.category}</span><h3>{item.title}</h3><p>{item.summary}</p><div className="card-meta"><span><Clock3 size={13}/>{item.duration}</span><span>{item.level}</span></div></div><ChevronRight className="card-chevron" size={19}/></button>
+    <button className="card-main" onClick={() => onOpen(item)}><div className="card-copy"><h3>{item.title}</h3><div className="card-meta"><span>{item.category}</span><span>{item.level}</span></div></div><ChevronRight className="card-chevron" size={19}/></button>
     <button className={saved ? 'save-btn saved' : 'save-btn'} aria-label={saved ? 'Remove bookmark' : 'Bookmark procedure'} onClick={() => onSave(item.id)}><Bookmark size={17} fill={saved ? 'currentColor' : 'none'}/></button>
   </article>;
 }
 
-function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresForLocation, approvedVideosForLocation }) {
+function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation }) {
   const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id);
-  const relatedVideo = item.videoResources?.[0] || approvedVideosForLocation.find(video => video.procedureId === item.id);
   const content = approved?.content;
   const sections = content ? [
     ['Purpose and indications', [content.purpose, content.indications]],
@@ -51,81 +49,85 @@ function DetailView({ item, onBack, onVideo, saved, onSave, approvedProceduresFo
     ['Safety precautions', content.safetyPrecautions]
   ] : [];
   return <div className="detail-view">
-    <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Back to library</button>
-    <div className="detail-hero"><div className="detail-icon"><BookOpen size={25}/></div><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><p>{item.summary}</p><StatusPill>{approved?.contentReady ? 'Guide available' : 'Guide being populated'}</StatusPill><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save procedure'}</button></div>
-    {approved?.contentReady ? <>
-      {sections.map(([heading, values]) => {
-        const items = flattenContentItems(values);
-        const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
-        return <section className="content-panel detail-content-section" key={heading}>
-          <h2>{heading}</h2>
-          <List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List>
-        </section>;
-      })}
-      <section className="content-panel detail-content-section practical-video-section">
-        <h2>Practical video</h2>
-        {relatedVideo ? <>
-          <h3>{relatedVideo.title}</h3>
-          <p>{relatedVideo.note || relatedVideo.description}</p>
-          <a href={relatedVideo.url} target="_blank" rel="noreferrer">Open external practical video <ExternalLink size={13}/></a>
-        </> : <p>No linked practical video resource is recorded for this procedure yet.</p>}
-      </section>
-    </> : <section className="content-panel">
-      <div className="review-notice"><Info size={19}/><div><strong>Detailed procedure guide not yet populated</strong><p>This procedure is listed in the catalogue. Its purpose, equipment, step-by-step instructions and safety precautions are still being added.</p></div></div>
-      {approved?.learningOutcomes?.length > 0 && <><h2>Learning outcomes</h2><ul>{approved.learningOutcomes.map((outcome, index) => <li key={index}>{outcome}</li>)}</ul></>}
-    </section>}
+    <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Learning</button>
+    <div className="detail-hero"><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save'}</button></div>
+    {approved?.contentReady ? sections.map(([heading, values]) => {
+      const items = flattenContentItems(values);
+      const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
+      return <section className="content-panel detail-content-section" key={heading}>
+        <h2>{heading}</h2>
+        <List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List>
+      </section>;
+    }) : <section className="content-panel"><h2>Procedure guide unavailable</h2></section>}
   </div>;
+}
+
+function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
+  const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1] || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1] || '';
+  const thumbnail = videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '';
+  return <article className="external-video-card">
+    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Watch ' + procedure.title + ' on YouTube'}>
+      {thumbnail ? <img src={thumbnail} alt="" loading="lazy" onError={event => { event.currentTarget.style.visibility = 'hidden'; }}/> : <span className="external-thumb-fallback"><Play size={26}/></span>}
+      <span className="external-play"><Play size={22} fill="currentColor"/></span>
+    </a>
+    <div className="external-video-title"><a href={item.url} target="_blank" rel="noreferrer">{procedure.title}</a><button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={17}/></button></div>
+  </article>;
 }
 
 function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocation, approvedProceduresForLocation }) {
-  const items = approvedVideosForLocation.filter(video => video.track === level);
-  const resourceCandidates = videoResourceCandidates
-    .filter(resource => resource.track === level)
-    .flatMap(resource => (resource.procedureIds || [resource.procedureId]).map(procedureId => ({ ...resource, procedureId })));
-  const [videoQuery, setVideoQuery] = useState('');
-  const matchingCandidates = resourceCandidates.filter(resource => {
-    const procedure = approvedProceduresForLocation.find(item => item.id === resource.procedureId);
-    const searchableText = [resource.title, resource.publisher, resource.population, resource.note, procedure?.title, procedure?.category]
-      .filter(Boolean).join(' ').toLowerCase();
-    return searchableText.includes(videoQuery.trim().toLowerCase());
-  });
+  const embedded = approvedVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
+  const external = videoResourceCandidates
+    .filter(resource => resource.track === level && /youtube\.com|youtu\.be/.test(resource.url))
+    .reduce((items, resource) => {
+      const ids = resource.procedureIds || [resource.procedureId];
+      ids.forEach(procedureId => {
+        if (!procedureId || items.some(item => item.procedureId === procedureId)) return;
+        const procedure = approvedProceduresForLocation.find(candidate => candidate.id === procedureId);
+        if (procedure) items.push({ procedureId, procedure, resource });
+      });
+      return items;
+    }, []);
+  const [mode, setMode] = useState(embedded.length ? 'in-app' : 'external');
   const [active, setActive] = useState(0);
-  useEffect(() => setActive(0), [level]);
-  return <div className="video-screen">
-    <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Practical demonstrations and supplementary nursing skills resources.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
-    <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
-    {items.length ? <div className="video-feed" aria-label={level + ' procedure video feed'}>{items.map((item, index) => {
-      const procedure = approvedProceduresForLocation.find(p => p.id === item.procedureId);
-      return <article className="video-feed-card" key={item.id} onFocus={() => setActive(index)}>
-        <div className="video-player-wrap"><iframe src={item.embedUrl} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><span className="video-index">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></div>
-        <div className="video-feed-meta"><span className="category-chip">{item.category || procedure?.category}</span><h2>{item.title}</h2><p>{item.description}</p><button className="text-btn" onClick={() => procedure && onOpenProcedure(procedure)}>Read related procedure <ArrowRight size={15}/></button></div>
-      </article>;
-    })}</div> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>External practical resources</h2><p>Publisher video links are listed as supplementary learning resources. Open the original source and check that its technique matches current guidance, the relevant device and your local policy.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Source-linked</span><span><Play size={15}/> External video</span><span><Info size={15}/> Check local guidance</span></div></div></div>}
-    {items.length > 1 && <div className="feed-footer"><span>VIDEO {active + 1} OF {items.length}</span><div className="feed-controls"><button onClick={() => setActive(index => Math.max(0, index - 1))} aria-label="Previous video"><ArrowLeft size={16}/></button><button onClick={() => setActive(index => Math.min(items.length - 1, index + 1))} aria-label="Next video"><ArrowRight size={16}/></button></div></div>}
-    {!items.length && resourceCandidates.length > 0 && <section className="video-candidate-section" aria-labelledby="candidate-video-heading">
-      <div className="section-heading"><div><span className="eyebrow">PRACTICAL VIDEO LIBRARY</span><h2 id="candidate-video-heading">External practical videos</h2></div><span className="review-tag"><ExternalLink size={14}/> Publisher links</span></div>
-      <div className="search-field video-search-field"><Search size={18}/><input value={videoQuery} onChange={event => setVideoQuery(event.target.value)} placeholder="Search by procedure, video or publisher..." aria-label="Search practical videos"/>{videoQuery && <button onClick={() => setVideoQuery('')} aria-label="Clear video search"><X size={16}/></button>}</div>
-      <div className="results-heading"><strong>{matchingCandidates.length} practical resources</strong><span>{level} track</span></div>
-      <p className="candidate-intro">Open the original publisher resource for the demonstration. Use the related procedure guide to study the structured steps and safety precautions.</p>
-      {matchingCandidates.length ? matchingCandidates.map(resource => {
-        const procedure = approvedProceduresForLocation.find(item => item.id === resource.procedureId);
-        return <article className="candidate-video-card" key={resource.id}>
-          <div className="candidate-video-icon"><Video size={20}/></div><div className="candidate-video-copy"><span className="eyebrow">{resource.publisher} · {resource.population}</span><h3>{resource.title}</h3><p>{resource.note}</p><div className="candidate-video-actions"><a href={resource.url} target="_blank" rel="noreferrer">Open publisher resource <ExternalLink size={13}/></a>{procedure && <button className="text-btn" onClick={() => onOpenProcedure(procedure)}>Open procedure guide <ArrowRight size={14}/></button>}</div></div>
-          <span className="candidate-status">External resource</span>
-        </article>;
-      }) : <div className="empty-state"><Search size={22}/><h3>No matching videos</h3><p>Try a procedure name, publisher or another search term.</p><button className="text-btn" onClick={() => setVideoQuery('')}>Clear search</button></div>}
+  const touchStart = useRef(null);
+  useEffect(() => { setActive(0); setMode(embedded.length ? 'in-app' : 'external'); }, [level, embedded.length]);
+  const move = direction => setActive(index => Math.max(0, Math.min(embedded.length - 1, index + direction)));
+  const handleTouchStart = event => { touchStart.current = event.touches?.[0]?.clientY ?? null; };
+  const handleTouchEnd = event => {
+    if (touchStart.current === null) return;
+    const delta = touchStart.current - (event.changedTouches?.[0]?.clientY ?? touchStart.current);
+    if (Math.abs(delta) > 45) move(delta > 0 ? 1 : -1);
+    touchStart.current = null;
+  };
+  const current = embedded[active];
+  return <div className="video-screen video-library">
+    <div className="video-library-controls">
+      <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
+      <div className="video-mode-tabs" role="tablist" aria-label="Video type">
+        <button role="tab" aria-selected={mode === 'in-app'} className={mode === 'in-app' ? 'active' : ''} onClick={() => { setMode('in-app'); setActive(0); }}>In-app</button>
+        <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setActive(0); }}>External</button>
+      </div>
+    </div>
+    {mode === 'in-app' ? current ? <section className="embedded-video-feed" aria-label="In-app video feed">
+      <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+        <iframe key={current.id} src={current.embedUrl + (current.embedUrl.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&playsinline=1'} title={current.title || 'Nursing procedure video'} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+        <div className="video-swipe-zone" aria-hidden="true" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}/>
+      </div>
+      <div className="embedded-video-footer"><span>{current.title || approvedProceduresForLocation.find(item => item.id === current.procedureId)?.title}</span><div><button disabled={active === 0} onClick={() => move(-1)} aria-label="Previous video"><ArrowLeft size={18}/></button><button disabled={active === embedded.length - 1} onClick={() => move(1)} aria-label="Next video"><ArrowRight size={18}/></button></div></div>
+      {current.procedureId && <button className="procedure-shortcut" onClick={() => { const procedure = approvedProceduresForLocation.find(item => item.id === current.procedureId); if (procedure) onOpenProcedure(procedure); }}><BookOpen size={16}/> Procedure</button>}
+    </section> : <div className="video-empty-state">No in-app videos available</div> : <section className="external-video-grid" aria-label="External videos">
+      {external.map(({ procedure, resource }) => <ExternalVideoCard key={procedure.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure}/>)}
+      {!external.length && <div className="video-empty-state">No external videos available</div>}
     </section>}
-    <p className="video-governance"><Info size={15}/> External video links open the original publisher. Check the technique against current guidance, local policy and the exact device before applying it.</p>
   </div>;
 }
-
 function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const catalogue = readCatalogue.filter(item => item.level === level);
   const categories = ['All', ...new Set(catalogue.map(item => item.category))];
   const filtered = useMemo(() => filterProcedures(readCatalogue, { level, category, query }), [level, category, query]);
-  return <div><div className="page-top"><span className="eyebrow">PROCEDURE LIBRARY</span><h1>Learning</h1><p>Find structured learning guides for everyday nursing practice.</p></div>
+  return <div><div className="page-top"><h1>Learning</h1></div>
     <TrackSwitch value={level} onChange={value => { setLevel(value); setCategory('All'); }}/>
     <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures or topics..." aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
     <div className="category-strip">{categories.map(item => <button key={item} className={category === item ? 'chosen' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div>
@@ -168,10 +170,10 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
     } else { setSession(old => ({ ...old, index: old.index + 1 })); setSelected(null); setShowExplanation(false); }
   };
   const resetTrack = () => { const updated = resetQuizTrack(progress, level); setProgress(updated); writeStorage('nursepro:quiz-progress', updated); };
-  return <div><div className="page-top"><span className="eyebrow">TEST YOUR KNOWLEDGE</span><h1>Skills quiz</h1><p>Practical, procedure-focused knowledge checks with explanations.</p></div>
+  return <div><div className="page-top"><h1>Quiz</h1></div>
     <TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/>
-    <div className="quiz-summary"><div className="quiz-summary-icon"><Activity size={22}/></div><div><span className="eyebrow">{level.toUpperCase()} TRACK</span><h2>Your learning path</h2><p>10 levels · 10 questions per level</p></div><div className="progress-ring"><strong>{percent}%</strong></div></div>
-    {session ? <section className="quiz-session"><div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>LEVEL {session.level} · QUESTION {session.index + 1}/10</span></div><div className="quiz-progress-track" role="progressbar" aria-label="Quiz question progress" aria-valuemin={1} aria-valuemax={10} aria-valuenow={session.index + 1}><span style={{ width: ((session.index + 1) / 10 * 100) + '%' }}/></div><h2>{session.questions[session.index].stem}</h2><div className="quiz-options">{session.questions[session.index].options.map(option => { const correct = option.id === session.questions[session.index].correctOptionId; const chosen = selected === option.id; return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>; })}</div>{showExplanation && <div className="quiz-explanation" role="status" aria-live="polite"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p></div>}<button className="primary-btn" disabled={!selected} onClick={next}>{session.index === 9 ? 'Finish level' : 'Next question'} <ArrowRight size={16}/></button></section> : <><div className="section-heading level-heading"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Choose a level</h2></div><span className="muted">{completedCount} / 10 complete</span></div><div className="level-grid">{Array.from({ length: 10 }, (_, index) => { const number = index + 1; const result = completed[number]; const unlocked = number <= unlockedLevel; const hasQuestions = getLevelQuestions(number).length === 10; return <button key={number} className={'level-card ' + (result ? 'level-complete' : unlocked && hasQuestions ? 'level-open' : 'level-locked')} disabled={!unlocked || !hasQuestions} onClick={() => startLevel(number)}><span className="level-number">{String(number).padStart(2, '0')}</span><span className="level-name">Level {number}</span><span className="level-status">{result ? result.score + '/10 correct' : !unlocked ? 'Locked' : hasQuestions ? 'Ready to begin' : 'Questions not loaded'}</span>{result ? <Check size={16}/> : unlocked && hasQuestions ? <ArrowRight size={16}/> : <LockKeyhole size={15}/>}</button>; })}</div><div className="quiz-note"><ShieldCheck size={17}/><span>{approvedQuestions.length ? 'Question bank loaded. Use these items for learning and revision; confirm clinical decisions against current guidance, local policy and your scope of practice.' : 'Question bank is being populated.'}</span></div>{completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}</>}
+    <div className="quiz-summary"><div><h2>{level}</h2><p>{percent}% complete</p></div><div className="progress-ring"><strong>{percent}%</strong></div></div>
+    {session ? <section className="quiz-session"><div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>LEVEL {session.level} · QUESTION {session.index + 1}/10</span></div><div className="quiz-progress-track" role="progressbar" aria-label="Quiz question progress" aria-valuemin={1} aria-valuemax={10} aria-valuenow={session.index + 1}><span style={{ width: ((session.index + 1) / 10 * 100) + '%' }}/></div><h2>{session.questions[session.index].stem}</h2><div className="quiz-options">{session.questions[session.index].options.map(option => { const correct = option.id === session.questions[session.index].correctOptionId; const chosen = selected === option.id; return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>; })}</div>{showExplanation && <div className="quiz-explanation" role="status" aria-live="polite"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p></div>}<button className="primary-btn" disabled={!selected} onClick={next}>{session.index === 9 ? 'Finish level' : 'Next question'} <ArrowRight size={16}/></button></section> : <><div className="section-heading level-heading"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Choose a level</h2></div><span className="muted">{completedCount} / 10 complete</span></div><div className="level-grid">{Array.from({ length: 10 }, (_, index) => { const number = index + 1; const result = completed[number]; const unlocked = number <= unlockedLevel; const hasQuestions = getLevelQuestions(number).length === 10; return <button key={number} className={'level-card ' + (result ? 'level-complete' : unlocked && hasQuestions ? 'level-open' : 'level-locked')} disabled={!unlocked || !hasQuestions} onClick={() => startLevel(number)}><span className="level-number">{String(number).padStart(2, '0')}</span><span className="level-name">Level {number}</span><span className="level-status">{result ? result.score + '/10 correct' : !unlocked ? 'Locked' : hasQuestions ? 'Ready to begin' : 'Questions not loaded'}</span>{result ? <Check size={16}/> : unlocked && hasQuestions ? <ArrowRight size={16}/> : <LockKeyhole size={15}/>}</button>; })}</div>{completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}</>}
   </div>;
 }
 
@@ -229,7 +231,7 @@ function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange })
       <p className="support-email">Email: <a href="mailto:felixbliss1@gmail.com">felixbliss1@gmail.com</a></p>
     </section>}
     {expanded === 'saved' && <section className="saved-library"><div className="section-heading"><div><span className="eyebrow">YOUR LIBRARY</span><h2>Saved procedures</h2></div><span className="muted">{saved.length} saved</span></div>{savedItems.length ? savedItems.map(item => <button key={item.id} onClick={() => onOpenProcedure(item)}>{item.title}<ChevronRight size={15}/></button>) : <p>Use the bookmark icon in Learning to keep procedures here for quick access.</p>}</section>}
-    <div className="footer-brand"><Brand/><span>Learn with purpose. Practise with confidence.</span><small>Developed by Bliss Innovation</small></div>
+    <div className="footer-brand"><Brand/><small>Bliss Innovation</small></div>
   </div>;
 }
 
@@ -263,10 +265,10 @@ export default function App() {
   const openProcedure = item => { if (item) setDetail(item); };
   const changeTab = nextTab => { setTab(nextTab); setDetail(null); window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' }); };
   return <div className={'app-shell ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>\n    <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className="topbar"><Brand/><div className="topbar-right"><span className="online-indicator"><i/> Learning hub</span><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
-    <main className="main-layout"><aside className="side-rail"><div className="rail-label">LEARNING</div>{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><div className="rail-tip"><Sparkles size={18}/><strong>Keep learning</strong><p>Small steps build confident practice.</p></div><span>VERSION 0.1.0</span></div></aside>
+    <header className="topbar"><Brand/><div className="topbar-right"><button className="header-avatar" onClick={() => changeTab('more')} aria-label="Open more"><Menu size={19}/></button></div></header>
+    <main className="main-layout"><aside className="side-rail">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'rail-item active' : 'rail-item'} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={19}/><span>{item.label}</span></button>; })}<div className="rail-bottom"><span>VERSION 0.1.0</span></div></aside>
       <main className="content-area" id="main-content" tabIndex={-1}>{detail ? <DetailView item={detail} onBack={() => setDetail(null)} onVideo={() => changeTab('video')} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} approvedVideosForLocation={approvedVideosForLocation}/> : tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} approvedVideosForLocation={approvedVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> : <MoreScreen saved={saved} onOpenProcedure={openProcedure} preferences={preferences} onPreferenceChange={updatePreference}/>}</main>
-      <aside className="right-rail"><div className="right-card assistant-card"><div className="assistant-card-icon"><Sparkles size={19}/></div><span className="eyebrow">STUDY COMPANION</span><h3>Need a quick explanation?</h3><p>Search Nursepro learning topics.</p><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Ask assistant <ArrowRight size={15}/></button></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div><div className="right-quote"><span>“</span><p>Good practice begins with good preparation.</p><small>NURSEPRO LEARNING</small></div></aside>
+      <aside className="right-rail"><div className="right-card assistant-card"><h3>Learning search</h3><button className="primary-btn full-btn" onClick={() => setAssistant(true)}>Open search <ArrowRight size={15}/></button></div><div className="right-card saved-card"><div className="saved-head"><Bookmark size={17}/><strong>Saved procedures</strong></div>{saved.length ? readCatalogue.filter(item => saved.includes(item.id)).slice(0, 3).map(item => <button key={item.id} onClick={() => openProcedure(item)}>{item.title}<ChevronRight size={14}/></button>) : <p>Bookmark procedures to find them quickly later.</p>}</div></aside>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id ? 'active' : ''} aria-current={tab === item.id ? 'page' : undefined} onClick={() => changeTab(item.id)}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
     <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>
