@@ -22,11 +22,14 @@ export function splitProcedureSteps(values) {
     .flatMap(value => {
       let text = String(value).trim();
       abbreviations.forEach((abbreviation, index) => {
-        const escaped = abbreviation.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        text = text.replace(new RegExp(escaped, 'gi'), match => match.slice(0, -1) + String.fromCharCode(0xE000 + index));
+        const token = abbreviation.slice(0, -1) + String.fromCharCode(0xE000 + index);
+        text = text.replaceAll(abbreviation, token);
       });
-      const parts = text.split(/(?<=[.!?])\\s+(?=[A-Z0-9])/).map(part => part.trim()).filter(Boolean);
-      return parts.map(part => abbreviations.reduce((rest, abbreviation, index) => rest.replaceAll(String.fromCharCode(0xE000 + index), '.'), part));
+      const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(part => part.trim()).filter(Boolean);
+      return parts.map(part => abbreviations.reduce(
+        (rest, abbreviation, index) => rest.replaceAll(String.fromCharCode(0xE000 + index), '.'),
+        part
+      ));
     })
     .filter(Boolean);
 }
