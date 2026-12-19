@@ -1739,7 +1739,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B025-CONFLICT-01', topic: 'Emptying frequency, fill level, receptacle and disposal process', sources: ['apic-cauti-implementation-guide-2025', 'eaun-catheter-equipment-drainage-bags', 'ahrq-cauti-ltc-catheter-care'], resolution: 'Use local facility policy and exact bag/receptacle IFU; do not publish universal fill percentages or emptying schedules.', blocksPublication: true }],
     proposedSections: ['Patient/receptacle identification', 'Outlet contamination prevention', 'Emptying and measurement workflow', 'Receptacle disposal/reprocessing', 'Documentation and escalation'],
-    videoCandidateIds: ['openrn-emptying-drainage-bag-b025'],
+    videoCandidateIds: ['openrn-emptying-drainage-bag-b025', 'nveta-measuring-urine-output-b025'],
     releaseRequirements: ['Facility drainage-bag emptying policy verified', 'Exact bag/receptacle IFUs and cleaning process reviewed', 'Waste route approved', 'Practical video full review and CC BY 4.0 attribution verified', 'Adult IPC/nursing reviewer recorded', 'Governed facility profile active']
   },
 
@@ -2851,7 +2851,7 @@ export const draftProcedures = [
       { id: 'B044-CONFLICT-03', topic: 'Pulse oximetry accuracy and escalation', sources: ['fda-pulse-oximeter-basics', 'bts-adult-oxygen-guideline'], resolution: 'Use clinical assessment, signal quality and local escalation criteria; do not rely on a single pulse-oximeter value.', blocksPublication: true }
     ],
     proposedSections: ['Purpose and indications', 'Equipment required', 'Step-by-step procedure', 'Safety precautions', 'Practical video'],
-    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045'],
+    videoCandidateIds: ['doctor-aliya-oxygen-therapy-b044-b045', 'harrogate-nhs-nasal-cannula-oxygen-b044'],
     releaseRequirements: ['Jurisdiction and adult oxygen guideline verified', 'Prescription, target range and authorized titration rules configured locally', 'Exact nasal cannula and oxygen-source IFU confirmed', 'Qualified clinical reviewer recorded', 'Direct-observation competency checklist approved', 'Practical video reviewed in full with relevant nasal-cannula segment identified and rights/accessibility cleared', 'Governed facility profile active']
   },
   {
