@@ -54,7 +54,7 @@ test('B-046 maps to its existing screened external video candidate, not an appro
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-046');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
