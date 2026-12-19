@@ -85,7 +85,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
   const handlers = useRef({});
   handlers.current = { onVideoComplete, onVideoProgress };
   const feed = embedded.filter(video => !completedVideos[video.id] || video.id === replayVideoId);
-  useEffect(() => { setActive(0); setDescriptionOpen(false); }, [level]);
+  useEffect(() => { setActive(0); setDescriptionOpen(false); setReplayVideoId(null); }, [level]);
   useEffect(() => {
     if (!videoRequestId) return;
     const index = embedded.filter(video => !completedVideos[video.id] || video.id === videoRequestId).findIndex(video => video.id === videoRequestId);
