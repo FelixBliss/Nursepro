@@ -609,6 +609,7 @@ export const videoResourceCandidates = [
     publisher: 'Nursing UK',
     url: 'https://www.youtube.com/watch?v=lfy-vyFCcJA',
     procedureId: 'B-020',
+    procedureIds: ['B-020', 'B-023'],
     track: 'Basic',
     population: 'Adult nursing; UK charting context',
     status: 'editorial_review_required',
