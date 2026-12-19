@@ -1554,7 +1554,6 @@ videoResourceCandidates.push(
     status: 'editorial_review_required',
     note: 'Published 2026-06-09. Demonstrates patient-facing education on calling for assistance before getting up, keeping the call bell within reach, appropriate footwear, lighting, grab bars and wet-floor awareness. This is a supplementary patient-education resource, not a complete nursing demonstration of individualized falls assessment, intervention selection, care-plan documentation or reassessment. Review the full video against the patient-specific plan and local policy; verify captions, accessibility and reuse rights. External link only.'
   },
-,
   {
     id: 'registerednurserern-hand-hygiene-b001',
     title: 'Hand Hygiene for Healthcare Workers — Soap and Water Technique',
