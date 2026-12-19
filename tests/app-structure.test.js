@@ -56,6 +56,7 @@ test('More groups app information, settings, support and saved procedures into f
 test('the Video section separates autoplaying embedded videos from minimal external YouTube cards', () => {
   assert.ok(appSource.includes('aria-label="Video type"'));
   assert.ok(appSource.includes('video.embedVerified === true && video.embedUrl'));
+  assert.ok(appSource.includes('embeddableVideosForLocation={embeddableVideosForLocation}'));
   assert.ok(appSource.includes('autoplay=1&mute=1&playsinline=1'));
   assert.ok(appSource.includes('onTouchStart={handleTouchStart}'));
   assert.ok(appSource.includes('onTouchEnd={handleTouchEnd}'));
