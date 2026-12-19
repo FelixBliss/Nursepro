@@ -1786,7 +1786,8 @@ export const draftProcedures = [
           ],
           "videoCandidateIds": [
                 "rcgp-target-msu-adult-b026",
-                "cuh-urine-collection-b026"
+                "cuh-urine-collection-b026",
+                "lecturio-clean-catch-urine-b026"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -1803,7 +1804,7 @@ export const draftProcedures = [
     ],
     unresolvedConflicts: [{ id: 'B026-CONFLICT-01', topic: 'Cleansing sequence, container/preservative, specimen amount and transport conditions', sources: ['uksha-uti-urine-sampling-quick-reference', 'who-afro-ipc-guideline-urine-stool-collection-2023', 'ghana-moh-ipc-policy-2015'], resolution: 'Use the current receiving-laboratory specimen manual and local collection policy; do not publish a universal cleansing sequence, volume or transport window.', blocksPublication: true }],
     proposedSections: ['Test and container verification', 'Patient instruction and assistance', 'Male/female anatomy-specific collection support', 'Contamination prevention', 'Labeling, packaging and transport', 'Documentation'],
-    videoCandidateIds: ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026'],
+    videoCandidateIds: ['rcgp-target-msu-adult-b026', 'cuh-urine-collection-b026', 'lecturio-clean-catch-urine-b026'],
     releaseRequirements: ['Receiving laboratory manual and exact container verified', 'Test-specific collection method approved', 'Male/female and assisted collection variants reviewed', 'IPC/laboratory reviewer recorded', 'Practical video matched to laboratory policy and rights cleared', 'Governed facility profile active']
   },
   {
@@ -3263,7 +3264,8 @@ export const draftProcedures = [
                 "nmc-standards-proficiency-nurses-2024"
           ],
           "videoCandidateIds": [
-                "registerednurserern-medication-administration-b051"
+                "registerednurserern-medication-administration-b051",
+                "thatnursingprof-oral-medication-b051"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -3277,7 +3279,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B051-C01', claim: 'Excludes prescribing, unauthorized dose calculation, enteral-tube administration and high-alert/controlled medicine pathways outside scope.', sourceIds: ["nmc-medication-proficiency-2024","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B051-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["nmc-medication-proficiency-2024","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], resolution: 'Medication checks, timing, crushing/splitting, food interactions and omitted-dose escalation depend on local law, policy and exact product information; no generic medication rights replace these.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["registerednurserern-medication-administration-b051"],
+    videoCandidateIds: ["registerednurserern-medication-administration-b051", 'thatnursingprof-oral-medication-b051'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
   {
@@ -3623,7 +3625,8 @@ export const draftProcedures = [
                 "nmc-standards-proficiency-nurses-2024"
           ],
           "videoCandidateIds": [
-                "cec-adult-venepuncture-b057"
+                "cec-adult-venepuncture-b057",
+                "registerednurserern-venipuncture-b057"
           ],
           "reviewStatus": "draft",
           "publicationStatus": "locked_pending_specialist_review"
@@ -3637,7 +3640,7 @@ export const draftProcedures = [
     evidenceClaims: [{ id: 'B057-C01', claim: 'Excludes blood cultures, arterial sampling, blood donation, therapeutic phlebotomy and central-line sampling.', sourceIds: ["clsi-pre02-venous-blood-collection-2025","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [{ id: 'B057-CONFLICT-01', topic: 'Order, authorization, product/device and local governance requirements', sources: ["clsi-pre02-venous-blood-collection-2025","who-medication-without-harm-2024","nmc-standards-proficiency-nurses-2024"], resolution: 'Order of draw, tube types/fill, site restrictions, tourniquet practice and transport must come from current local and receiving-laboratory standards.', blocksPublication: true }],
     proposedSections: ['Authorization and patient verification', 'Product/device preparation', 'Locally approved technique', 'Monitoring and documentation', 'Stop criteria and escalation'],
-    videoCandidateIds: ["cec-adult-venepuncture-b057"],
+    videoCandidateIds: ["cec-adult-venepuncture-b057", 'registerednurserern-venipuncture-b057'],
     releaseRequirements: ['Jurisdictional law, scope and facility authorization verified', 'Exact product/device IFU or laboratory/resuscitation standard confirmed', 'Pharmacist/clinical specialist reviewer recorded where required', 'Direct-observation competency checklist approved', 'Practical video fully reviewed and rights/accessibility cleared']
   },
   {
