@@ -1116,7 +1116,7 @@ test('B-044 prescribed adult nasal-cannula oxygen draft is practical, prescripti
     assert.ok(claim.sourceIds.length > 0);
     for (const id of claim.sourceIds) assert.ok(sourceIds.has(id), `B-044 missing source: ${id}`);
   }
-  assert.deepEqual(draft.videoCandidateIds, ['doctor-aliya-oxygen-therapy-b044-b045']);
+  assert.deepEqual(draft.videoCandidateIds, ['doctor-aliya-oxygen-therapy-b044-b045', 'harrogate-nhs-nasal-cannula-oxygen-b044']);
   const video = candidates.get('doctor-aliya-oxygen-therapy-b044-b045');
   assert.ok(video);
   assert.equal(video.procedureId, 'B-044');
