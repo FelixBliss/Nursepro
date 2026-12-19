@@ -38,3 +38,9 @@ test('assistant catalogue lookup includes summaries and learning outcomes, not c
   assert.equal(findProcedureMatch(items, 'unknown procedure'), null);
   assert.equal(findProcedureMatch(items, '  '), null);
 });
+
+test('search safely handles records without optional summaries or learning outcomes', () => {
+  const minimal = [{ id: 'basic', title: 'Patient positioning', category: 'Comfort', level: 'Basic' }];
+  assert.deepEqual(filterProcedures(minimal, { query: 'positioning' }).map(x => x.id), ['basic']);
+  assert.equal(findProcedureMatch(minimal, 'comfort').id, 'basic');
+});
