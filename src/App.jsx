@@ -90,35 +90,52 @@ function VideoScreen({ level, setLevel, onOpenProcedure, approvedVideosForLocati
     return searchableText.includes(videoQuery.trim().toLowerCase());
   });
   const [active, setActive] = useState(0);
-  useEffect(() => setActive(0), [level]);
+  const [touchStart, setTouchStart] = useState(null);
+  const [slideDirection, setSlideDirection] = useState('up');
+  useEffect(() => setActive(0), [level, videoQuery]);
+  const move = direction => {
+    const total = items.length || matchingCandidates.length;
+    if (!total) return;
+    setSlideDirection(direction > 0 ? 'up' : 'down');
+    setActive(current => Math.max(0, Math.min(total - 1, current + direction)));
+  };
+  const onTouchEnd = event => {
+    if (touchStart === null) return;
+    const delta = touchStart - event.changedTouches[0].clientY;
+    if (Math.abs(delta) > 45) move(delta > 0 ? 1 : -1);
+    setTouchStart(null);
+  };
+  const currentCandidate = matchingCandidates[active];
+  const candidateProcedure = currentCandidate && approvedProceduresForLocation.find(item => item.id === currentCandidate.procedureId);
+  const currentVideo = items[active];
+  const videoProcedure = currentVideo && approvedProceduresForLocation.find(item => item.id === currentVideo.procedureId);
+  const total = items.length || matchingCandidates.length;
   return <div className="video-screen">
-    <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Practical demonstrations and supplementary nursing skills resources.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
-    <TrackSwitch value={level} onChange={setLevel} className="video-track-switch"/>
-    {items.length ? <div className="video-feed" aria-label={level + ' procedure video feed'}>{items.map((item, index) => {
-      const procedure = approvedProceduresForLocation.find(p => p.id === item.procedureId);
-      return <article className="video-feed-card" key={item.id} onFocus={() => setActive(index)}>
-        <div className="video-player-wrap"><iframe src={item.embedUrl} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><span className="video-index">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></div>
-        <div className="video-feed-meta"><span className="category-chip">{item.category || procedure?.category}</span><h2>{item.title}</h2><p>{item.description}</p><button className="text-btn" onClick={() => procedure && onOpenProcedure(procedure)}>Read related procedure <ArrowRight size={15}/></button></div>
-      </article>;
-    })}</div> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>External practical resources</h2><p>Publisher video links are listed as supplementary learning resources. Open the original source and check that its technique matches current guidance, the relevant device and your local policy.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Source-linked</span><span><Play size={15}/> External video</span><span><Info size={15}/> Check local guidance</span></div></div></div>}
-    {items.length > 1 && <div className="feed-footer"><span>VIDEO {active + 1} OF {items.length}</span><div className="feed-controls"><button onClick={() => setActive(index => Math.max(0, index - 1))} aria-label="Previous video"><ArrowLeft size={16}/></button><button onClick={() => setActive(index => Math.min(items.length - 1, index + 1))} aria-label="Next video"><ArrowRight size={16}/></button></div></div>}
-    {!items.length && resourceCandidates.length > 0 && <section className="video-candidate-section" aria-labelledby="candidate-video-heading">
-      <div className="section-heading"><div><span className="eyebrow">PRACTICAL VIDEO LIBRARY</span><h2 id="candidate-video-heading">External practical videos</h2></div><span className="review-tag"><ExternalLink size={14}/> Publisher links</span></div>
-      <div className="search-field video-search-field"><Search size={18}/><input value={videoQuery} onChange={event => setVideoQuery(event.target.value)} placeholder="Search by procedure, video or publisher..." aria-label="Search practical videos"/>{videoQuery && <button onClick={() => setVideoQuery('')} aria-label="Clear video search"><X size={16}/></button>}</div>
-      <div className="results-heading"><strong>{matchingCandidates.length} practical resources</strong><span>{level} track</span></div>
-      <p className="candidate-intro">Open the original publisher resource for the demonstration. Use the related procedure guide to study the structured steps and safety precautions.</p>
-      {matchingCandidates.length ? matchingCandidates.map(resource => {
-        const procedure = approvedProceduresForLocation.find(item => item.id === resource.procedureId);
-        return <article className="candidate-video-card" key={resource.id}>
-          <div className="candidate-video-icon"><Video size={20}/></div><div className="candidate-video-copy"><span className="eyebrow">{resource.publisher} · {resource.population}</span><h3>{resource.title}</h3><p>{resource.note}</p><div className="candidate-video-actions"><a href={resource.url} target="_blank" rel="noreferrer">Open publisher resource <ExternalLink size={13}/></a>{procedure && <button className="text-btn" onClick={() => onOpenProcedure(procedure)}>Open procedure guide <ArrowRight size={14}/></button>}</div></div>
-          <span className="candidate-status">External resource</span>
-        </article>;
-      }) : <div className="empty-state"><Search size={22}/><h3>No matching videos</h3><p>Try a procedure name, publisher or another search term.</p><button className="text-btn" onClick={() => setVideoQuery('')}>Clear search</button></div>}
-    </section>}
+    <div className="page-top video-top"><div><span className="eyebrow">WATCH & LEARN</span><h1>Procedure videos</h1><p>Swipe up for the next resource or down to go back.</p></div><div className="video-top-icon"><Video size={21}/></div></div>
+    <TrackSwitch value={level} onChange={value => { setLevel(value); setVideoQuery(''); setActive(0); }} className="video-track-switch"/>
+    <div className="search-field video-search-field"><Search size={18}/><input value={videoQuery} onChange={event => setVideoQuery(event.target.value)} placeholder="Search by procedure, video or publisher..." aria-label="Search practical videos"/>{videoQuery && <button onClick={() => setVideoQuery('')} aria-label="Clear video search"><X size={16}/></button>}</div>
+    {items.length > 0 ? <section className="swipe-video-stage" aria-label={level + ' video player'} tabIndex={0}
+      onTouchStart={event => setTouchStart(event.touches[0].clientY)} onTouchEnd={onTouchEnd}
+      onKeyDown={event => { if (event.key === 'ArrowUp') { event.preventDefault(); move(1); } if (event.key === 'ArrowDown') { event.preventDefault(); move(-1); } }}>
+      <article className={'video-feed-card swipe-video-card slide-' + slideDirection} key={currentVideo.id}>
+        <div className="video-player-wrap"><iframe src={currentVideo.embedUrl} title={currentVideo.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><span className="video-index">{String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
+        <div className="video-feed-meta"><span className="category-chip">{currentVideo.category || videoProcedure?.category}</span><h2>{currentVideo.title}</h2><p>{currentVideo.description}</p>{videoProcedure && <button className="text-btn" onClick={() => onOpenProcedure(videoProcedure)}>Read related procedure <ArrowRight size={15}/></button>}</div>
+      </article>
+    </section> : currentCandidate ? <section className="swipe-video-stage candidate-swipe-stage" aria-label={level + ' practical video resources'} tabIndex={0}
+      onTouchStart={event => setTouchStart(event.touches[0].clientY)} onTouchEnd={onTouchEnd}
+      onKeyDown={event => { if (event.key === 'ArrowUp') { event.preventDefault(); move(1); } if (event.key === 'ArrowDown') { event.preventDefault(); move(-1); } }}>
+      <article className={'candidate-video-card swipe-candidate-card slide-' + slideDirection} key={currentCandidate.id + currentCandidate.procedureId}>
+        <div className="candidate-video-icon"><Video size={22}/></div>
+        <div className="candidate-video-copy"><span className="eyebrow">{currentCandidate.publisher} · {currentCandidate.population}</span><h2>{currentCandidate.title}</h2><p>{currentCandidate.note}</p>
+          <div className="candidate-video-actions"><a href={currentCandidate.url} target="_blank" rel="noreferrer">Open original publisher video <ExternalLink size={13}/></a>{candidateProcedure && <button className="text-btn" onClick={() => onOpenProcedure(candidateProcedure)}>Open procedure guide <ArrowRight size={14}/></button>}</div>
+        </div><span className="candidate-status">External resource</span>
+      </article>
+      <p className="candidate-intro">This is a publisher link, not an embedded or approved Nursepro demonstration. Open the original source to watch it.</p>
+    </section> : <div className="video-empty"><div className="video-empty-art"><div className="video-empty-play"><Play size={30}/></div><span>YOUR PROCEDURE VIDEO FEED</span></div><div className="video-empty-copy"><span className="eyebrow">{level.toUpperCase()} VIDEO LIBRARY</span><h2>No matching resources</h2><p>Try another search term or switch learning track.</p><div className="video-empty-points"><span><ShieldCheck size={15}/> Source-linked</span><span><Play size={15}/> External video</span><span><Info size={15}/> Check local guidance</span></div></div></div>}
+    {total > 0 && <div className="feed-footer"><span>RESOURCE {active + 1} OF {total}</span><div className="feed-controls"><button onClick={() => move(-1)} disabled={active === 0} aria-label="Previous video"><ArrowLeft size={16}/></button><button onClick={() => move(1)} disabled={active >= total - 1} aria-label="Next video"><ArrowRight size={16}/></button></div><span className="swipe-hint">SWIPE UP / DOWN</span></div>}
     <p className="video-governance"><Info size={15}/> External video links open the original publisher. Check the technique against current guidance, local policy and the exact device before applying it.</p>
   </div>;
 }
-
 function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
