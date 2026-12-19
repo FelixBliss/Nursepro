@@ -4846,12 +4846,12 @@ export const draftProcedures = [
         'Do not generalize a colostomy demonstration to ileostomy or urostomy care; output characteristics, hydration risks and product plans differ.',
         'A video does not replace ostomy specialist instruction, supervised practice or patient-specific assessment.'
       ],
-      evidenceSourceIds: ['openrn-nursing-skills-2e-2023'],
+      evidenceSourceIds: ['openrn-wound-assessment-nursing-skills-2023'],
       videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
       reviewStatus: 'draft',
       publicationStatus: 'locked_pending_specialist_review'
     },
-    evidenceClaims: [{ id: 'B068-C01', claim: 'Adult colostomy pouch care requires stoma and peristomal skin assessment, a compatible pouching system and patient-specific product instructions.', sourceIds: ['openrn-nursing-skills-2e-2023'], status: 'evidence_mapped_local_review_required' }],
+    evidenceClaims: [{ id: 'B068-C01', claim: 'Adult colostomy pouch care requires stoma and peristomal skin assessment, a compatible pouching system and patient-specific product instructions.', sourceIds: ['openrn-wound-assessment-nursing-skills-2023'], status: 'evidence_mapped_local_review_required' }],
     unresolvedConflicts: [],
     proposedSections: ['Stoma and skin assessment', 'Pouch removal', 'Peristomal skin care', 'New pouch application', 'Documentation and escalation'],
     videoCandidateIds: ['nursingcom-colostomy-pouch-change-b068'],
