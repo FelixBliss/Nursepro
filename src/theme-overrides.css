@@ -15,7 +15,9 @@
 .app-shell.theme-light .mobile-nav,
 .app-shell.theme-system .mobile-nav { background:#fff; border-top-color:#e5e7eb; }
 .app-shell.theme-light .mobile-nav button,
-.app-shell.theme-system .mobile-nav button { color:#667085; }
+.app-shell.theme-system .mobile-nav button { color:#111827; }
+.app-shell.theme-light .mobile-nav button svg,
+.app-shell.theme-system .mobile-nav button svg { color:#287a45; }
 .app-shell.theme-light .mobile-nav button.active,
 .app-shell.theme-light .mobile-nav button.active svg,
 .app-shell.theme-light .mobile-nav .nav-search-button.active,
@@ -110,6 +112,16 @@
   .app-shell.theme-system .more-row>button,
   .app-shell.theme-system .setting-row,
   .app-shell.theme-system .saved-library button { color:#fff; }
+  .app-shell.theme-system .procedure-card,
+  .app-shell.theme-system .content-panel,
+  .app-shell.theme-system .detail-hero,
+  .app-shell.theme-system .quiz-summary,
+  .app-shell.theme-system .quiz-session,
+  .app-shell.theme-system .more-detail-panel,
+  .app-shell.theme-system .settings-panel,
+  .app-shell.theme-system .support-panel,
+  .app-shell.theme-system .saved-library,
+  .app-shell.theme-system .assistant-result-card { background:#111; color:#fff; border-color:#303030; }
   .app-shell.theme-system .search-field,
   .app-shell.theme-system .search-field input,
   .app-shell.theme-system .support-form input,
