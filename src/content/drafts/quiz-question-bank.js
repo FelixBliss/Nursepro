@@ -1,4 +1,4 @@
-// Source-mapped owner-review question bank. The learner content adapter connects these adapted educational items to the app's quiz interface.
+// Source-mapped owner-review question bank. The learner content adapter connects these adapted educational items to the app\'s quiz interface.
 // Questions do not authorize clinical practice or replace current local policy, patient-specific orders, device instructions or supervised competency.
 // until every item and its linked procedure have completed clinical and jurisdictional review.
 import { draftProcedures as basicDraftProcedures } from './basic-procedures.js';
@@ -26,7 +26,7 @@ const OPENRN_BASIC = {
   attribution: 'Adapted from Open Resources for Nursing (Open RN), Nursing Skills, 2nd edition (2023), CC BY 4.0.'
 };
 
-const sourceFor = id => sourceRegistry.find(source => source.id === id);
+const sourceFor = id => sourceRegistry.find(source => source?.id === id);
 const toSource = source => source && ({
   id: source.id,
   title: source.title,
@@ -35,8 +35,9 @@ const toSource = source => source && ({
   accessedAt: source.accessedAt
 });
 
-const basicProcedures = basicDraftProcedures;
+const basicProcedures = basicDraftProcedures.filter(procedure => procedure.id.startsWith('B-'));
 const advancedProcedures = [...advancedCoreProcedures, ...advancedDraftProcedures]
+  .filter(procedure => procedure.id.startsWith('A-'))
   .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 
 const safetyFallbackClaims = procedure => [
@@ -99,14 +100,14 @@ const distractorSets = [
       ['Proceed when the medication or component label does not fully match the patient and order.', 'Identity, prescription and product discrepancies must be resolved before administration.'],
       ['Use a remembered dilution or administration rate from another product.', 'Medication concentrations, compatibility and rates are product- and order-specific.'],
       ['Crush, split or mix a medicine without checking the formulation and pharmacist guidance.', 'Formulation changes can alter release, absorption or safety and require an approved check.'],
-      ['Document administration before confirming that the prescribed dose was delivered.', 'The record must reflect what was actually administered and the patient's response.']
+      ['Document administration before confirming that the prescribed dose was delivered.', 'The record must reflect what was actually administered and the patient\'s response.']
     ]
   },
   {
     match: /respiratory|oxygen|airway|ventilat|suction|nebul|spirom|peak flow|sputum/i,
     items: [
       ['Use one oxygen or ventilator setting for every adult patient.', 'Oxygen and ventilator parameters must follow the patient-specific prescription and device instructions.'],
-      ['Rely on a single monitor value without assessing the patient's work of breathing.', 'Clinical assessment and trends are necessary; a single displayed value can be misleading.'],
+      ['Rely on a single monitor value without assessing the patient\'s work of breathing.', 'Clinical assessment and trends are necessary; a single displayed value can be misleading.'],
       ['Silence a respiratory-device alarm before assessing the patient and circuit.', 'The patient must be assessed first and the alarm cause identified.'],
       ['Continue the procedure despite respiratory distress or reduced consciousness.', 'Deterioration requires stopping the unsafe action and escalating immediately.']
     ]
@@ -143,7 +144,7 @@ const distractorSets = [
     items: [
       ['Accept an implausible reading without checking signal quality or the patient.', 'Unexpected findings require reassessment of both the patient and measurement method.'],
       ['Disable or widen an alarm because it repeatedly activates.', 'Alarms must remain appropriately configured and unresolved causes escalated.'],
-      ['Use a single assessment score as a substitute for clinical judgment.', 'Tools support assessment but do not replace the patient's overall clinical picture.'],
+      ['Use a single assessment score as a substitute for clinical judgment.', 'Tools support assessment but do not replace the patient\'s overall clinical picture.'],
       ['Delay escalation until the next routine observation when the patient is deteriorating.', 'Clinical deterioration requires timely escalation rather than waiting for a scheduled check.']
     ]
   },

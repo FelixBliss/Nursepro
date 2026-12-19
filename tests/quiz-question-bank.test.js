@@ -26,6 +26,8 @@ test('each track covers every procedure and has ten questions in each of ten lev
     for (const procedureId of coverage.coveredProcedureIds) {
       assert.ok(bank.some(question => question.procedureId === procedureId), track + ' missing ' + procedureId);
     }
+    assert.ok(bank.every(question => question.track === track), track + ' questions must stay in their selected track');
+    assert.ok(bank.every(question => question.procedureId.startsWith(track === 'Basic' ? 'B-' : 'A-')), track + ' questions must reference only matching procedure IDs');
   }
 });
 
