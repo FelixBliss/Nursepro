@@ -101,7 +101,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
   };
   const current = embedded[active];
   const currentProcedure = current?.procedureId ? approvedProceduresForLocation.find(item => item.id === current.procedureId) : null;
-  const description = currentProcedure?.content ? [currentProcedure.content.purpose, currentProcedure.content.indications].filter(Boolean).flat().join(' ') : 'No procedure description is available.';
+  const description = currentProcedure?.content ? flattenContentItems([currentProcedure.content.purpose, currentProcedure.content.indications]).map(formatContentItem).join(' ') : 'No procedure description is available.';
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
       <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setActive(0); }}>Basic</button>
