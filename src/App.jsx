@@ -88,7 +88,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
   useEffect(() => { setActive(0); setDescriptionOpen(false); setReplayVideoId(null); }, [level, mode]);
   useEffect(() => {
     if (!videoRequestId) return;
-    const index = embedded.findIndex(video => video.id === videoRequestId);
+    const index = embedded.filter(video => !completedVideos[video.id] || video.id === videoRequestId).findIndex(video => video.id === videoRequestId);
     if (index >= 0) {
       setReplayVideoId(videoRequestId);
       setActive(index);
@@ -191,7 +191,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
       </div>
       <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span><small>{active + 1} of {feed.length}</small></div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
-    </section> : <div className="video-empty-state">You have completed all available videos in this track. Use Search or History to watch one again.</div> : <section className="external-video-grid" aria-label="External procedure videos">
+    </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos">
       {external.map(({ procedure, resource }) => <ExternalVideoCard key={procedure.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure}/>)} 
       {!external.length && <div className="video-empty-state">No external videos available</div>}
     </section>}
@@ -277,7 +277,7 @@ function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, 
   const [reportDetails, setReportDetails] = useState('');
   const [reportEmail, setReportEmail] = useState('');
   const [reportNotice, setReportNotice] = useState('');
-  const privacyText = 'The current preview stores bookmarks, accessibility preferences and quiz progress locally on this device. It does not require an account. Support reports are prepared in your email app; nothing is sent until you choose to send the message. Clearing app data may remove locally stored progress.';
+  const privacyText = 'The current preview stores bookmarks, accessibility preferences, quiz progress and video watch history locally on this device. It does not require an account. Support reports are prepared in your email app; nothing is sent until you choose to send the message. Clearing app data may remove locally stored progress.';
   const termsText = 'Use Nursepro for education and revision only. Follow applicable local laws, nursing-regulator requirements, institutional policies and supervision arrangements. Do not use app content as the sole basis for patient care, diagnosis, prescribing or independent performance of a procedure. Always confirm current clinical guidance, local policy, patient-specific orders, device instructions and professional scope before practice.';
   const sections = [
     { id: 'about', icon: Info, title: 'About Nursepro' },
