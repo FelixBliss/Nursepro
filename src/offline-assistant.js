@@ -1,7 +1,7 @@
 const STOP_WORDS = new Set(['the','and','for','with','from','that','this','what','how','when','where','does','can','you','are','is','to','of','in','on','a','an','my','me','i','do','about','please','explain','tell']);
 
 const normalize = value => String(value ?? '').toLocaleLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const tokens = value => normalize(value).split(/\\s+/).filter(token => token.length > 1 && !STOP_WORDS.has(token));
+const tokens = value => normalize(value).split(/\s+/).filter(token => token.length > 1 && !STOP_WORDS.has(token));
 
 function flatten(value) {
   if (typeof value === 'string') return [value];
