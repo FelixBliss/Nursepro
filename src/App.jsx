@@ -85,7 +85,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
   const handlers = useRef({});
   handlers.current = { onVideoComplete, onVideoProgress };
   const feed = embedded.filter(video => !completedVideos[video.id] || video.id === replayVideoId);
-  useEffect(() => { setActive(0); setDescriptionOpen(false); setReplayVideoId(null); }, [level, mode]);
+  useEffect(() => { setActive(0); setDescriptionOpen(false); }, [level]);
   useEffect(() => {
     if (!videoRequestId) return;
     const index = embedded.filter(video => !completedVideos[video.id] || video.id === videoRequestId).findIndex(video => video.id === videoRequestId);
@@ -173,9 +173,9 @@ function VideoScreen({ level, setLevel, onOpenProcedure, embeddableVideosForLoca
   }, []);
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
-      <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setActive(0); }}>Basic</button>
-      <button role="tab" aria-selected={mode === 'embedded' && level === 'Advanced'} className={mode === 'embedded' && level === 'Advanced' ? 'active' : ''} onClick={() => { setLevel('Advanced'); setMode('embedded'); setActive(0); }}>Advanced</button>
-      <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setActive(0); }}>External</button>
+      <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic</button>
+      <button role="tab" aria-selected={mode === 'embedded' && level === 'Advanced'} className={mode === 'embedded' && level === 'Advanced' ? 'active' : ''} onClick={() => { setLevel('Advanced'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Advanced</button>
+      <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setReplayVideoId(null); setActive(0); }}>External</button>
     </div>
     {mode === 'embedded' ? current ? <section className="embedded-video-feed" aria-label={level + ' procedure videos'}>
       <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
