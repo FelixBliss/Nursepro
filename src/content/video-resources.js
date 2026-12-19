@@ -1075,14 +1075,25 @@ export const videoResourceCandidates = [
   },
   {
     id: 'leveluprn-female-catheter-insertion-removal-a033-a034',
+    title: 'Indwelling Urinary Catheter Insertion and Removal (Female) — Insertion Segment',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
+    procedureId: 'A-033',
+    track: 'Advanced',
+    population: 'Adult female catheter insertion demonstration; removal segment is mapped separately under A-034',
+    status: 'editorial_review_required',
+    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. This mapping is for the insertion portion under A-033 only. The removal segment is mapped separately under A-034; do not treat the insertion portion as evidence for removal. Verify both segments, local policy, exact catheter IFU and permissions.'
+  },
+  {
+    id: 'leveluprn-female-catheter-removal-a034',
     title: 'Indwelling Urinary Catheter Removal (Female) — Practical Video Segment',
     publisher: 'Level Up RN',
     url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
     procedureId: 'A-034',
     track: 'Advanced',
-    population: 'Adult female catheter removal segment; insertion is covered separately under A-033',
+    population: 'Adult female catheter removal segment; insertion is mapped separately under A-033',
     status: 'editorial_review_required',
-    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. This mapping is specifically for the removal segment under A-034; do not use the insertion portion as evidence for removal. Verify the complete removal segment, local policy, exact catheter IFU and permissions.'
+    note: 'The source video includes a distinct catheter-removal segment. This separate mapping is for A-034 only; review the complete removal segment against the exact catheter IFU and local post-removal pathway. Do not infer that the insertion portion teaches removal. External link only; rights and full footage remain to be checked.'
   },
   {
     id: 'leveluprn-male-catheter-removal-a034',
