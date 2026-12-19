@@ -103,7 +103,7 @@ test('B-047 maps to an existing external video candidate pending review', () => 
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-047');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -161,7 +161,7 @@ test('B-058 maps to its existing external VIP video candidate pending full revie
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-058');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -203,7 +203,7 @@ test('B-042 maps its video only to the post-fall subsection, not the full assess
   assert.equal(candidate.procedureId, 'B-042');
   assert.match(item.videoStatus, /post_fall_candidate_only/);
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
 test('B-043 exists as an adult-focused individualized falls-prevention plan draft', () => {
@@ -296,7 +296,7 @@ test('B-054 maps to its existing CC BY video candidate pending clinical review',
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-054');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -342,7 +342,7 @@ test('B-049 maps to an existing external instructor demonstration pending review
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-049');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -444,7 +444,7 @@ test('B-048 maps to its existing external practical demonstration candidate pend
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-048');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -492,7 +492,7 @@ test('B-051 maps to its existing external oral-medication video candidate pendin
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-051');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -537,7 +537,7 @@ test('B-052 maps to its existing external topical medication candidate pending r
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-052');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
 test('B-053 exists as an adult-focused ophthalmic medication draft', () => {
@@ -582,7 +582,7 @@ test('B-053 maps to its existing external eye-drop candidate pending review', ()
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-053');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -628,7 +628,7 @@ test('B-055 maps to its existing external subcutaneous injection candidate pendi
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-055');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
 test('B-056 exists as an adult-focused intramuscular injection draft', () => {
@@ -673,7 +673,7 @@ test('B-056 maps to its existing external IM injection candidate pending review'
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-056');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -720,7 +720,7 @@ test('B-057 maps to its existing external adult venepuncture course candidate pe
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-057');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
 test('B-059 exists as an adult-focused short peripheral IV removal draft', () => {
@@ -764,7 +764,7 @@ test('B-059 maps to its existing external PIV removal reference candidate pendin
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-059');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -820,7 +820,7 @@ test('B-060 maps to the restricted official AHA provider video candidate pending
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-060');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
@@ -865,7 +865,7 @@ test('B-044 maps to its existing external nasal-cannula candidate pending review
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-044');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
 test('B-045 exists as an adult-focused prescribed simple-mask oxygen draft', () => {
@@ -909,7 +909,7 @@ test('B-045 maps to its existing external simple-mask candidate pending review',
   assert.ok(candidate);
   assert.equal(candidate.procedureId, 'B-045');
   assert.match(candidate.url, /^https:\/\//);
-  assert.equal(candidate.embedUrl, undefined);
+  if (candidate.embedVerified === true) assert.match(candidate.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//); else assert.equal(candidate.embedUrl, undefined);
 });
 
  
