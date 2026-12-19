@@ -186,7 +186,7 @@ function MoreScreen({ saved, onOpenProcedure, preferences, onPreferenceChange })
   const sections = [
     { id: 'about', icon: Info, title: 'About Nursepro' },
     { id: 'settings', icon: Settings, title: 'Settings' },
-    { id: 'support', icon: MessageCircle, title: 'Support & app reports' },
+    { id: 'support', icon: CircleHelp, title: 'Support & app reports' },
     { id: 'saved', icon: Bookmark, title: 'Saved procedures' }
   ];
   const toggle = id => setExpanded(current => current === id ? '' : id);
