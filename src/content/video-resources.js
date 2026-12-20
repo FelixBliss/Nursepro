@@ -1806,7 +1806,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-069",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1818,7 +1818,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-070",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1830,7 +1830,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-071",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1842,7 +1842,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-072",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1854,7 +1854,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-073",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1866,7 +1866,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-074",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1878,7 +1878,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-075",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1890,7 +1890,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-076",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1902,7 +1902,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-079",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1914,7 +1914,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-080",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1926,7 +1926,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-081",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1938,7 +1938,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-082",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1950,7 +1950,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-083",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1962,7 +1962,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-084",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1974,7 +1974,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-085",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1986,7 +1986,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-086",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -1998,7 +1998,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-087",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2010,7 +2010,7 @@ videoResourceCandidates.push(...[
     "procedureId": "A-045",
     "track": "Advanced",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2022,7 +2022,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-089",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2034,7 +2034,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-090",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2046,7 +2046,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-091",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2058,7 +2058,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-092",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2070,7 +2070,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-093",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2082,7 +2082,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-094",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2094,7 +2094,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-095",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2106,7 +2106,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-096",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2118,7 +2118,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-098",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2130,7 +2130,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-099",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2142,7 +2142,7 @@ videoResourceCandidates.push(...[
     "procedureId": "A-046",
     "track": "Advanced",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2154,7 +2154,7 @@ videoResourceCandidates.push(...[
     "procedureId": "A-047",
     "track": "Advanced",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
@@ -2166,7 +2166,7 @@ videoResourceCandidates.push(...[
     "procedureId": "B-100",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
-    "status": "external_reference",
+    "status": "editorial_review_required",
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   }
 ]);
