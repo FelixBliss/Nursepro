@@ -349,3 +349,10 @@ body{font-size:16px;background:#f4f4f1}
 .external-player-unavailable p{font-size:13px}
 @media(max-width:700px){.external-player-backdrop{padding-left:8px;padding-right:8px}.external-player-dialog{padding:11px}.external-player-dialog>iframe{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.external-player-dialog *{scroll-behavior:auto!important}}
+
+
+/* API 35+ edge-to-edge safe areas: keep controls clear of Android system bars. */
+@media(max-width:700px){
+  .app-shell:not(:has(.video-library)) .content-area{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+  .video-library{padding-top:env(safe-area-inset-top,0px)}
+}
