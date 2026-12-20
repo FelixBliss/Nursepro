@@ -30,7 +30,7 @@ test('video candidates remain clinically unapproved; verified and explicitly tri
       assert.match(resource.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//);
       assert.match(resource.embedCheckedAt, /^\d{4}-\d{2}-\d{2}$/);
     } else if (resource.embedAttempt === true) {
-      assert.match(resource.embedUrl, /^https:\/\/player\\.vimeo\\.com\/video\//);
+      assert.match(resource.embedUrl, /^https:\/\/player\.vimeo\.com\/video\//);
       assert.equal(resource.rightsStatus, 'platform_embed_only_no_rehosting');
       assert.equal(resource.embedVerified, undefined);
     } else {
