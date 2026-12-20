@@ -63,14 +63,23 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
 }
 
 function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
-  const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1] || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1] || '';
+  const [thumbnailFailed, setThumbnailFailed] = useState(false);
+  const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1]
+    || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1]
+    || item.url.match(/youtube\.com\/(?:embed|shorts)\/([^?&/]+)/)?.[1]
+    || '';
   const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
   return <article className="external-video-card">
-    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Open ' + (item.title || 'external video') + ' for ' + procedure.title}>
-      {thumbnail ? <img src={thumbnail} alt="" loading="lazy" onError={event => { event.currentTarget.style.visibility = 'hidden'; }}/> : <span className="external-thumb-fallback"><Play size={26}/></span>}
+    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Watch ' + (item.title || 'external video') + ' for ' + procedure.title}>
+      {thumbnail && !thumbnailFailed
+        ? <img src={thumbnail} alt="" loading="lazy" onError={() => setThumbnailFailed(true)}/>
+        : <span className="external-thumb-fallback"><Video size={30}/><small>Video preview unavailable</small></span>}
       <span className="external-play"><Play size={22} fill="currentColor"/></span>
     </a>
-    <div className="external-video-title"><div><strong>{item.title || procedure.title}</strong><small>{item.publisher ? item.publisher + ' · ' : ''}{procedure.level} · {procedure.title}</small></div><button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/></button></div>
+    <div className="external-video-title">
+      <div><strong>{item.title || procedure.title}</strong><small>{item.publisher ? item.publisher + ' · ' : ''}{procedure.level} · {procedure.title}</small></div>
+      <button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/><span>Guide</span></button>
+    </div>
   </article>;
 }
 function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
