@@ -74,16 +74,17 @@ test('the swipe-hint "Got it" button uses fixed, contrasting colours in both the
   assert.ok(contrast('#04201c', '#74d4c6') >= 4.5);
 });
 
-test('learning procedures are grouped into collapsible categories', () => {
-  assert.ok(app.includes('function CategoryGroup('));
-  assert.ok(app.includes('<details className="category-group"'));
-  assert.ok(app.includes('groupByCategory(filtered).map(([name, items])'));
-  assert.ok(app.includes('open={!!query.trim()}'));
+test('learning procedures render as a flat list without expandable category groups or category chips', () => {
+  assert.ok(app.includes('filtered.map(item => <ProcedureCard'));
+  assert.ok(!app.includes('function CategoryGroup('));
+  assert.ok(!app.includes('<details className="category-group"'));
+  assert.ok(!app.includes('category-strip'));
 });
 
-test('procedure guide sections are collapsible accordions with the first open by default', () => {
-  assert.ok(app.includes('<details className="detail-accordion detail-content-section" key={heading} open={sectionIndex === 0}>'));
-  assert.ok(app.includes('<summary><h2>{heading}</h2>'));
+test('procedure guide sections, including step-by-step instructions, remain visible without accordions', () => {
+  assert.ok(app.includes('<section className="detail-content-section"'));
+  assert.ok(app.includes("['Step-by-step procedure', content.steps]"));
+  assert.ok(!app.includes('<details className="detail-accordion detail-content-section"'));
 });
 
 test('the learner app still exposes the four primary navigation sections', () => {
