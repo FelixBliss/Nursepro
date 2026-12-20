@@ -2280,5 +2280,45 @@ videoResourceCandidates.push(...[
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. This is a manufacturer-specific bottle setup demonstration, not a complete chest-drain nursing-management guide. Follow the exact device instructions and local protocol. Embedding does not establish a reuse licence or clinical approval.'
-  }
+  },
+
+  {
+    id: 'vimeo-aseptic-urinary-catheter-insertion-a033',
+    title: 'Aseptic Techniques: Insertion of Urinary Catheter',
+    publisher: 'NHS Education for Scotland (NES)',
+    url: 'https://vimeo.com/434716317',
+    embedUrl: 'https://player.vimeo.com/video/434716317',
+    embedAttempt: true,
+    procedureId: 'A-033',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'NES demonstration of aseptic urinary catheter insertion. Vimeo metadata reports public viewing and public embedding; no reuse licence is declared. Use the official Vimeo player only; do not download, copy or re-host. Review the complete demonstration for adult patient context, catheter type, anatomy, aseptic field, local scope and policy before treating it as a learning reference.'
+  },
+  {
+    id: 'vimeo-iv-cannula-antt-a001',
+    title: 'Insertion of an IV Cannula: Aseptic Non-Touch Technique',
+    publisher: 'Videos Improving Care',
+    url: 'https://vimeo.com/188140164',
+    embedUrl: 'https://player.vimeo.com/video/188140164',
+    embedAttempt: true,
+    procedureId: 'A-001',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Two-scenario demonstration contrasting ANTT breaches with a correct IV cannulation technique. Vimeo metadata reports public embedding and a BY-NC-ND licence; do not modify, adapt, download or re-host. Use the official Vimeo player only. Review the complete second scenario, patient context, device, local ANTT policy and clinical currency before use.'
+  },
+  {
+    id: 'vimeo-iv-push-training-a011',
+    title: 'IV Push Method Training Video',
+    publisher: 'Amerita',
+    url: 'https://vimeo.com/727180396',
+    embedUrl: 'https://player.vimeo.com/video/727180396',
+    embedAttempt: true,
+    procedureId: 'A-011',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Focused home-infusion patient/caregiver demonstration of IV push using a prefilled medication syringe, not a complete hospital nursing IV medication-administration competency. Vimeo metadata reports public embedding; no reuse licence is declared. Use the official player only. Do not transfer its drug handling, timing, flush sequence or product-specific steps into general practice without checking the exact medication, device IFU and local policy.'
+  },
 ]);
