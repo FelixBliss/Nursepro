@@ -795,3 +795,133 @@ body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
     gap: 18px;
   }
 }
+
+
+/* Dedicated More sub-pages: each menu item opens its own screen. */
+.app-shell .more-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 600 14px DM Sans, sans-serif;
+}
+
+/* External library uses a horizontal, touch-swipe carousel rather than a
+   narrow grid that can collapse into text-like rows on small screens. */
+.app-shell .video-library .external-video-grid {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 12px;
+  touch-action: pan-x pan-y;
+  padding: 12px !important;
+  background: #090d0d;
+}
+.app-shell .video-library .external-video-grid > .external-video-card {
+  display: flex !important;
+  flex: 0 0 100% !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 620px;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  align-self: stretch;
+  position: relative !important;
+  transform: none !important;
+  overflow: hidden !important;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #151b1a !important;
+  border: 1px solid #35413d !important;
+  border-radius: 14px !important;
+}
+.app-shell .video-library .external-video-grid .external-video-thumb {
+  display: block !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  min-height: 190px !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+.app-shell .video-library .external-video-grid .external-video-thumb img {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px;
+  object-fit: cover !important;
+}
+.app-shell .video-library .external-video-grid .external-video-title {
+  display: flex !important;
+  position: relative !important;
+  flex: 1 0 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 82px !important;
+  padding: 14px !important;
+  white-space: normal !important;
+}
+.app-shell .video-library .external-video-grid .external-video-title > div {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+}
+.app-shell .video-library .external-video-grid .external-video-title strong,
+.app-shell .video-library .external-video-grid .external-video-title small {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+.app-shell .video-library .external-video-grid .external-video-title button {
+  display: inline-flex !important;
+  position: static !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+.app-shell .video-library .external-video-grid .external-thumb-fallback {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 190px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+@media (max-width: 600px) {
+  .app-shell .video-library .external-video-grid {
+    display: flex !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    padding: 10px !important;
+  }
+  .app-shell .video-library .external-video-grid > .external-video-card {
+    flex-basis: 100% !important;
+    max-width: none !important;
+  }
+  .app-shell .video-library .external-video-grid .external-video-thumb,
+  .app-shell .video-library .external-video-grid .external-video-thumb img,
+  .app-shell .video-library .external-video-grid .external-thumb-fallback {
+    min-height: 185px !important;
+  }
+}

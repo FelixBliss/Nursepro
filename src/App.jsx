@@ -54,10 +54,10 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
     {approved?.contentReady ? sections.map(([heading, values], sectionIndex) => {
       const items = heading === 'Step-by-step procedure' ? splitProcedureSteps(values) : flattenContentItems(values);
       const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
-      return <details className="detail-accordion detail-content-section" key={heading} open={sectionIndex === 0}>
-        <summary><h2>{heading}</h2><span className="category-group-count">{items.length}</span><ChevronDown className="category-group-chevron" size={18}/></summary>
+      return <section className="detail-content-section" key={heading}>
+        <div className="detail-section-heading"><h2>{heading}</h2><span className="category-group-count">{items.length}</span></div>
         <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
-      </details>;
+      </section>;
     }) : <section className="content-panel"><h2>Procedure guide unavailable</h2></section>}
   </div>;
 }
@@ -196,7 +196,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVid
       </div>
       <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span><small>{active + 1} of {feed.length}</small></div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
-    </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos">
+    </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos" aria-roledescription="carousel">
       {external.map(({ procedure, resource }) => <ExternalVideoCard key={procedure.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure}/>)} 
       {!external.length && <div className="video-empty-state">No external videos available</div>}
     </section>}
@@ -219,35 +219,15 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
     </div>}
   </section>;
 }
-function groupByCategory(items) {
-  const groups = new Map();
-  items.forEach(item => {
-    if (!groups.has(item.category)) groups.set(item.category, []);
-    groups.get(item.category).push(item);
-  });
-  return [...groups.entries()];
-}
-
-function CategoryGroup({ title, count, open, children }) {
-  return <details className="category-group" open={open}>
-    <summary><span className="category-group-title">{title}</span><span className="category-group-count">{count}</span><ChevronDown className="category-group-chevron" size={18}/></summary>
-    <div className="category-group-body">{children}</div>
-  </details>;
-}
-
 function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
-  const catalogue = readCatalogue.filter(item => item.level === level);
-  const categories = ['All', ...new Set(catalogue.map(item => item.category))];
-  const filtered = useMemo(() => filterProcedures(readCatalogue, { level, category, query }), [level, category, query]);
+  const filtered = useMemo(() => filterProcedures(readCatalogue, { level, query }), [level, query]);
   return <div><div className="page-top"><h1>Learning</h1></div>
-    <TrackSwitch value={level} onChange={value => { setLevel(value); setCategory('All'); }}/>
+    <TrackSwitch value={level} onChange={setLevel}/>
     <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures or topics..." aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
-    <div className="category-strip">{categories.map(item => <button key={item} className={category === item ? 'chosen' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div>
     <div className="results-heading"><strong>{filtered.length} learning resources</strong><span>Sorted by topic</span></div>
-    <div className="procedure-groups">{groupByCategory(filtered).map(([name, items]) => <CategoryGroup key={name + (query.trim() ? '-search' : '')} title={name} count={items.length} open={!!query.trim()}>{items.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</CategoryGroup>)}</div>
-    {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term or category.</p><button className="text-btn" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></div>}
+    <div className="procedure-groups">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
+    {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term.</p><button className="text-btn" onClick={() => setQuery('')}>Clear search</button></div>}
     <div className="content-availability"><Info size={17}/><span>All 110 procedure topics have structured guides and linked source/video resources. Review the material against current local policy, patient-specific orders, device instructions and professional scope.</span></div>
   </div>;
 }
@@ -292,7 +272,7 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
 }
 
 function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange }) {
-  const [expanded, setExpanded] = useState('about');
+  const [expanded, setExpanded] = useState('');
   const [aboutDetail, setAboutDetail] = useState('');
   const [reportType, setReportType] = useState('App error');
   const [reportDetails, setReportDetails] = useState('');
@@ -318,8 +298,9 @@ function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, 
     setReportNotice('Your email app should open with the report prepared. Review it and press Send to submit it to Bliss Innovation.');
   };
   const savedItems = readCatalogue.filter(item => saved.includes(item.id));
-  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>More</h1><p>App information, preferences and support.</p></div>
-    <div className="more-list">{sections.map(section => { const Icon = section.icon; return <section className="more-row" key={section.id}><button onClick={() => toggle(section.id)} aria-expanded={expanded === section.id}><span className="more-icon"><Icon size={19}/></span><strong>{section.title}</strong>{expanded === section.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</button></section>; })}</div>
+  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>{expanded ? (sections.find(section => section.id === expanded)?.title || "More") : "More"}</h1><p>{expanded ? "Manage this section." : "App information, preferences and support."}</p></div>
+    {expanded && <button className="more-back-button" onClick={() => { setExpanded(""); setAboutDetail(""); }}><ArrowLeft size={17}/> Back to More</button>}
+    {!expanded && <div className="more-list">{sections.map(section => { const Icon = section.icon; return <section className="more-row" key={section.id}><button onClick={() => toggle(section.id)} aria-expanded={expanded === section.id}><span className="more-icon"><Icon size={19}/></span><strong>{section.title}</strong>{expanded === section.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</button></section>; })}</div>}
     {expanded === 'about' && <section className="more-detail-panel about-panel">
       <p>Nursepro is a practical nursing-procedure learning companion designed to support structured revision and skills development. It is an educational resource, not a substitute for supervised practice, clinical judgment or institutional policy.</p>
       <div className="about-meta"><span>Developer</span><strong>Bliss Innovation</strong></div>

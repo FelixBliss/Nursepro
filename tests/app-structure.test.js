@@ -111,3 +111,18 @@ test('accessibility preferences include high contrast, large text and reduced mo
   assert.ok(styles.includes('.high-contrast'));
   assert.ok(styles.includes('.reduce-motion'));
 });
+
+
+test('Learning procedures are filtered into strict Basic and Advanced tracks without expandable groups or category chips', () => {
+  assert.ok(appSource.includes("filterProcedures(readCatalogue, { level, query })"));
+  assert.ok(!appSource.includes('category-strip'));
+  assert.ok(!appSource.includes('CategoryGroup'));
+  assert.ok(!appSource.includes('<details className="category-group"'));
+  assert.ok(appSource.includes('filtered.map(item => <ProcedureCard'));
+});
+
+test('procedure detail sections, including step-by-step instructions, are always visible', () => {
+  assert.ok(appSource.includes('<section className="detail-content-section"'));
+  assert.ok(!appSource.includes('<details className="detail-accordion detail-content-section"'));
+  assert.ok(appSource.includes("['Step-by-step procedure', content.steps]"));
+});
