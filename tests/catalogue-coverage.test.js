@@ -17,10 +17,10 @@ test('legacy catalogue preview IDs are complete, unique and stable', () => {
   for (let i = 1; i <= 40; i += 1) assert.ok(ids.has(`A-${String(i).padStart(3, '0')}`));
 });
 
-test('learner content adapter exposes the current 68 Basic and 44 Advanced guides', () => {
-  assert.equal(learningProcedures.length, 112);
-  assert.equal(learningProcedures.filter(item => item.level === 'Basic').length, 68);
-  assert.equal(learningProcedures.filter(item => item.level === 'Advanced').length, 44);
+test('learner content adapter exposes the expanded 114 Basic and 54 Advanced guides', () => {
+  assert.equal(learningProcedures.length, 168);
+  assert.equal(learningProcedures.filter(item => item.level === 'Basic').length, 114);
+  assert.equal(learningProcedures.filter(item => item.level === 'Advanced').length, 54);
   assert.ok(learningProcedures.every(item => item.contentReady));
 });
 
