@@ -2228,7 +2228,8 @@ export const rgnProcedureImports = [
       ],
       "indications": [
         "Soiled or wet bottom bed linen, or scheduled linen change, when the patient cannot safely leave the bed."
-      ]
+      ],
+      "purpose": "Safe replacement of soiled bottom bed linen while maintaining patient dignity, comfort, skin integrity and line/device safety."
     }
   }
 ];
