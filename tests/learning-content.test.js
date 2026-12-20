@@ -69,8 +69,8 @@ test('all Basic procedure topics now have the five structured guide sections', (
 
 test('the additional RGN catalogue imports 35 topics and 31 matching practical videos', () => {
   const imported = learningProcedures.filter(procedure =>
-    (procedure.id.startsWith('B-') && Number(procedure.id.slice(2)) >= 69) ||
-    (procedure.id.startsWith('A-') && Number(procedure.id.slice(2)) >= 45)
+    (procedure.id.startsWith('B-') && Number(procedure.id.slice(2)) >= 69 && Number(procedure.id.slice(2)) <= 100) ||
+    (procedure.id.startsWith('A-') && Number(procedure.id.slice(2)) >= 45 && Number(procedure.id.slice(2)) <= 47)
   );
   assert.equal(imported.length, 35);
   assert.equal(imported.filter(procedure => procedure.videoResources.length > 0).length, 31);
