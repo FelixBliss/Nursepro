@@ -337,9 +337,9 @@ function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, 
       <div className="about-meta"><span>App version</span><strong>0.1.0 · Preview</strong></div>
       <div className="about-legal-links">
         <button type="button" onClick={() => setAboutDetail(current => current === 'privacy' ? '' : 'privacy')} aria-expanded={aboutDetail === 'privacy'}>Privacy & data <ChevronRight size={15}/></button>
-        {aboutDetail === 'privacy' && <p>{privacyText} <a href="/privacy.html" target="_blank" rel="noreferrer">Read the full privacy policy</a>.</p>}
+        {aboutDetail === 'privacy' && <p>{privacyText} <a href="/privacy.html">Read the full privacy policy</a>.</p>}
         <button type="button" onClick={() => setAboutDetail(current => current === 'terms' ? '' : 'terms')} aria-expanded={aboutDetail === 'terms'}>Terms of use <ChevronRight size={15}/></button>
-        {aboutDetail === 'terms' && <p>{termsText} <a href="/terms.html" target="_blank" rel="noreferrer">Read the full terms of use</a>.</p>}
+        {aboutDetail === 'terms' && <p>{termsText} <a href="/terms.html">Read the full terms of use</a>.</p>}
       </div>
     </section>}
     {expanded === 'settings' && <div className="settings-panel"><label className="setting-row"><span><strong>Theme</strong><small>Follow device, or choose light/dark mode</small></span><select value={theme} onChange={event => onThemeChange(event.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label className="setting-row"><span><strong>Large text</strong><small>Increase reading size across the app</small></span><input type="checkbox" checked={preferences.largeText} onChange={event => onPreferenceChange('largeText', event.target.checked)}/></label><label className="setting-row"><span><strong>Reduce motion</strong><small>Limit non-essential interface movement</small></span><input type="checkbox" checked={preferences.reduceMotion} onChange={event => onPreferenceChange('reduceMotion', event.target.checked)}/></label><label className="setting-row"><span><strong>High contrast</strong><small>Strengthen text and interface contrast</small></span><input type="checkbox" checked={preferences.highContrast} onChange={event => onPreferenceChange('highContrast', event.target.checked)}/></label></div>}
