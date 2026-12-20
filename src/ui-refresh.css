@@ -925,3 +925,64 @@ body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
     min-height: 185px !important;
   }
 }
+
+
+/* Learning typography: clean, compact and legible on Android and desktop. */
+.app-shell .read-screen,
+.app-shell .detail-view,
+.app-shell .procedure-card,
+.app-shell .search-field,
+.app-shell .assistant-panel {
+  font-family: Inter, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+}
+.app-shell .read-screen h1,
+.app-shell .read-screen h2,
+.app-shell .read-screen h3,
+.app-shell .detail-view h1,
+.app-shell .detail-view h2,
+.app-shell .detail-view h3,
+.app-shell .procedure-card h3,
+.app-shell .assistant-panel h2,
+.app-shell .assistant-panel h3 {
+  font-family: Inter, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.015em;
+}
+.app-shell .read-screen p,
+.app-shell .detail-view li,
+.app-shell .detail-view p,
+.app-shell .procedure-card,
+.app-shell .search-field input,
+.app-shell .assistant-panel {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.app-shell .detail-content-section.detail-accordion {
+  overflow: hidden;
+}
+.app-shell .detail-content-section.detail-accordion > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  min-height: 56px;
+  padding: 14px 16px;
+}
+.app-shell .detail-content-section.detail-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+.app-shell .detail-content-section.detail-accordion > summary h2 {
+  flex: 1 1 auto;
+  margin: 0;
+}
+.app-shell .detail-content-section.detail-accordion[open] > summary .category-group-chevron {
+  transform: rotate(180deg);
+}
+.app-shell .detail-content-section.detail-accordion .category-group-chevron {
+  flex: 0 0 auto;
+  transition: transform .18s ease;
+}
+.app-shell .detail-steps-section .detail-accordion-body {
+  display: block;
+}
