@@ -2320,5 +2320,45 @@ videoResourceCandidates.push(...[
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Focused home-infusion patient/caregiver demonstration of IV push using a prefilled medication syringe, not a complete hospital nursing IV medication-administration competency. Vimeo metadata reports public embedding; no reuse licence is declared. Use the official player only. Do not transfer its drug handling, timing, flush sequence or product-specific steps into general practice without checking the exact medication, device IFU and local policy.'
+  },,
+
+  {
+    id: 'vimeo-12-lead-ecg-placement-b049',
+    title: '12-Lead ECG Placement Demonstration',
+    publisher: 'Lucas Grull',
+    url: 'https://vimeo.com/266672946',
+    embedUrl: 'https://player.vimeo.com/video/266672946',
+    embedAttempt: true,
+    procedureId: 'B-049',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Short practical 12-lead electrode-placement demonstration. Vimeo metadata reports public viewing and embedding, but no reuse licence or captions are declared. Use the official Vimeo player only. Review electrode landmarks, patient positioning, skin preparation, privacy, artefact checks and local ECG acquisition standards before use.'
+  },
+  {
+    id: 'vimeo-fukuda-12-lead-ecg-b049',
+    title: 'How to Perform a 12-Lead ECG on Fukuda DS-8007',
+    publisher: 'Fukuda Denshi USA',
+    url: 'https://vimeo.com/659744891',
+    embedUrl: 'https://player.vimeo.com/video/659744891',
+    embedAttempt: true,
+    procedureId: 'B-049',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Manufacturer demonstration for the Fukuda DS-8007 ECG system. Vimeo metadata reports public embedding and a CC BY licence; retain attribution and do not imply endorsement. The controls and workflow are model-specific, so use only as a supplementary example and follow the exact ECG machine IFU used at the facility.'
+  },
+  {
+    id: 'vimeo-gentac-transparent-wound-dressing-b035',
+    title: 'Gentac Transparent Wound Dressing Application',
+    publisher: 'Medline',
+    url: 'https://vimeo.com/479968118',
+    embedUrl: 'https://player.vimeo.com/video/479968118',
+    embedAttempt: true,
+    procedureId: 'B-035',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Medline product-specific demonstration for transparent film dressing on partial/full-thickness wounds with minimal drainage and skin tears. Captions are available. This is not a complete general wound dressing procedure; follow the exact dressing IFU, wound assessment and local policy. Vimeo metadata reports public embedding but no reuse licence. Use the official player only.'
   },
 ]);
