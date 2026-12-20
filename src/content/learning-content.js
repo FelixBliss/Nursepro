@@ -6,6 +6,7 @@ import { draftQuestionBank, quizBankCoverage } from './drafts/quiz-question-bank
 import { sourceRegistry } from './registry.js';
 import { videoResourceCandidates } from './video-resources.js';
 import { rgnProcedureImports } from './rgn-procedure-imports.js';
+import { referenceProcedureImports } from './reference-procedure-imports.js';
 
 const advancedCatalogue = advancedCoreProcedures;
 
@@ -13,7 +14,8 @@ const allProcedureRecords = [
   ...basicProcedures.filter(item => item.id.startsWith('B-')),
   ...advancedCatalogue,
   ...advancedDraftProcedures,
-  ...rgnProcedureImports
+  ...rgnProcedureImports,
+  ...referenceProcedureImports
 ].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 
 const sourceById = id => sourceRegistry.find(source => source.id === id);
