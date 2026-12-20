@@ -3,7 +3,7 @@
 export const rgnProcedureImports = [
   {
     "id": "B-069",
-    "title": "IMMEDIATE POST OPERATIVE CARE OF A PATIENT",
+    "title": "Immediate post-operative nursing care and monitoring",
     "track": "Basic",
     "population": "As specified by the procedure, patient-specific plan and local policy",
     "learningOutcomes": [
@@ -18,53 +18,25 @@ export const rgnProcedureImports = [
       "component-task-rgn-001"
     ],
     "workingDraft": {
-      "purpose": "This is the nursing management of a patient after a surgical procedure. The nurse/midwife has a role to ensure that the patient recovers fully from the effect of anaesthesia.",
-      "indications": [
-        "Patient returning from an operation.",
-        "Patient recovering from anaesthesia.",
-        "Patient requiring immediate post-operative monitoring."
-      ],
-      "equipment": [
-        "Operation bed with side rails",
-        "Post anaethestic tray e.g. vomit bowl, wound dressing set, padded spatula or tongue holding forceps, receiver for soiled swab, adhesive tape, sterile gauze etc",
-        "Oxygen apparatus",
-        "Suction machine",
-        "Vital signs tray",
-        "Medication tray",
-        "Infusion stand",
-        "Mouth care tray",
-        "Observation chart"
-      ],
+      "purpose": "Nursing reception, assessment, monitoring and ongoing care of a patient returning from anaesthesia or surgery.",
       "steps": [
-        "Assess patient level of consciousness by the use of stimulus e.g. pointed object or by calling patient by name",
-        "Remove hot water bottles and receive patient gently into bed",
-        "Place patient flat on bed with the head turned to one side or in the appropriate position according to the operation performed",
-        "Reassure patient if conscious",
-        "Provide side rails for safety if necessary",
-        "Read through the patient’s case notes for post-operative instructions",
-        "Observe operational site for bleeding and report for possible reinforcement",
-        "Monitor vital signs for 15minutes for first one hour, 30 minutes for the next hour, 1 hour for the next 4 hours and 4 hourly intervals as condition stabilizes",
-        "Ensure cannula is in situ, check the flow rate of the intravenous fluid and regulate as ordered",
-        "Check and ensure that all drainage tubes e.g. naso-gastric tube and catheter are in situ and are draining well",
-        "Record intake and output accurately",
-        "Assess for pain, administer prescribed analgesics and record",
-        "Check and administer all prescribed medication per the appropriate route",
-        "Maintain personal and oral hygiene",
-        "Observe any abnormality in the patient’s condition",
-        "Put patient in a desirable position or as ordered by surgeon when he/she is fully conscious",
-        "Follow nutritional orders as prescribed by the surgeon",
-        "Educate patient and relatives on post-operative restrictions if any",
-        "Document findings and nursing interventions in appropriate notes (manual or electronic)"
+        "Receive a structured handover covering the operation, anaesthetic, airway, blood loss, fluids, analgesia, drains, allergies, risks and post-operative orders.",
+        "Assess airway patency, breathing, circulation, consciousness and immediate threats; summon urgent help for compromise.",
+        "Position the patient according to airway protection, anaesthetic recovery and operation-specific instructions; do not impose a routine position that conflicts with the surgical plan.",
+        "Connect the prescribed monitoring and record observations at the frequency required by the recovery-unit protocol and the patient's condition.",
+        "Inspect the surgical site, dressings, drains and visible bleeding; report unexpected bleeding or rapidly increasing drainage promptly.",
+        "Check vascular access, prescribed infusions, pumps and medication orders; do not independently alter rates or treatment.",
+        "Assess pain, nausea, temperature, urine output and other post-operative needs; provide prescribed interventions and reassess response.",
+        "Maintain warmth using approved warming methods and monitor for hypothermia; avoid hot-water bottles or unregulated heat sources.",
+        "Continue observation for respiratory depression, haemodynamic instability, bleeding, altered consciousness and other complications.",
+        "Transfer from recovery only when the approved discharge criteria are met and handover is completed.",
+        "Document assessments, observations, interventions, response, escalation and transfer handover."
       ],
       "safetyPrecautions": [
-        "Maintain appropriate infection-prevention measures.",
-        "Do not leave an unstable patient unattended.",
-        "Report deterioration promptly.",
-        "Observe closely for bleeding, respiratory compromise and altered consciousness.",
-        "Follow institutional post-operative protocols."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Use the facility's post-anaesthesia care protocol and patient-specific orders; monitoring intervals must not be copied from a generic guide.",
+        "Prioritize airway, breathing and circulation; do not leave an unstable or deteriorating patient unattended.",
+        "Do not use hot-water bottles or unregulated heat sources because of burn risk in patients with altered sensation or consciousness.",
+        "Escalate airway obstruction, hypoventilation, reduced consciousness, shock, uncontrolled bleeding or unexpected deterioration immediately."
       ]
     }
   },
@@ -438,7 +410,7 @@ export const rgnProcedureImports = [
   },
   {
     "id": "B-076",
-    "title": "TEPID SPONGING",
+    "title": "Tepid sponging: use only when specifically supported by local protocol",
     "track": "Basic",
     "population": "As specified by the procedure, patient-specific plan and local policy",
     "learningOutcomes": [
@@ -453,64 +425,25 @@ export const rgnProcedureImports = [
       "component-task-rgn-022"
     ],
     "workingDraft": {
-      "purpose": "Tepid sponging is the application of lukewarm water on the skin surface when the body temperature is above 39℃. The temperature of the water used should be between 27-37℃. The procedure is based on the principle of conduction and evaporation of heat.",
+      "purpose": "A legacy external cooling technique. Tepid sponging is not routine fever treatment and should only be considered when a current local protocol specifically supports it and the patient finds it comfortable.",
       "indications": [
-        "When tepid sponging is indicated in the patient-specific plan."
-      ],
-      "equipment": [
-        "A trolley containing the following:",
-        "Top shelf:",
-        "Two bowls/basin",
-        "6-8 small towels",
-        "Vital signs tray",
-        "Bath thermometer (if available)",
-        "Bottom shelf:",
-        "Two jugs with hot and cold water respectively",
-        "Disposable gloves",
-        "Long mackintosh and bath blanket",
-        "Receptacle for soiled linen",
-        "Receptacle for used water",
-        "New linen and clothing",
-        "Bath towel"
+        "A documented local protocol or clinician instruction that specifically supports tepid sponging for the individual patient.",
+        "A patient who is comfortable with the measure and has no contraindication."
       ],
       "steps": [
-        "Establish rapport with patient and relatives (Refer to steps)",
-        "Explain procedure to patient and relatives (Refer to steps)",
-        "Provide privacy",
-        "Perform hand hygiene",
-        "Prepare trolley and send to the bedside",
-        "Check and record patient’s temperature",
-        "Arrange top bed/counterpane clothes leaving top sheet",
-        "Protect bottom sheet with a long mackintosh and bath blanket",
-        "Undress the patient leaving him/her covered with the top sheet",
-        "Prepare the tepid water in the bowel/basin, test the water with the bath thermometer or elbow",
-        "Place the pieces of towels into the basin with tepid water",
-        "Squeeze out excess water, place a wet towel in each axilla and groin",
-        "Change the wet towel frequently to keep them tepid",
-        "Sponge lower limbs, trunk, back and upper arms in strokes",
-        "Wash and dry the face of the patient to refresh him/her",
-        "Place the wet towel on the forehead of patient",
-        "Leave small drops of water on the skin",
-        "Change water as often as necessary",
-        "Leave patient for 15-20 minutes",
-        "Cover the patient with the top bedclothing",
-        "Recheck temperature and record",
-        "Repeat procedure till temperatures falls by 1℃",
-        "Remove long mackintosh and bath blanket",
-        "Assist patient to dress up and put him/her into a desirable position",
-        "Perform hand hygiene",
-        "Serve cold drink if patient can tolerate",
-        "Serve prescribed antipyretic",
-        "Document procedures, charts temperature and report findings to appropriate officer"
+        "Assess the patient, temperature, comfort, hydration and possible cause of fever; escalate clinical deterioration.",
+        "Check the current local protocol and confirm that tepid sponging is specifically indicated; do not use it as a substitute for assessment or prescribed treatment.",
+        "Explain the measure and obtain the patient's agreement.",
+        "If authorized, use comfortably lukewarm water and gentle application; avoid cold water, ice, alcohol rubs and vigorous cooling.",
+        "Maintain privacy and warmth, and observe comfort throughout.",
+        "Stop if the patient shivers, becomes distressed, develops discomfort or deteriorates.",
+        "Reassess comfort and temperature as directed by the clinical plan and document the response."
       ],
       "safetyPrecautions": [
-        "Use only within current professional scope and competency.",
-        "Confirm the patient-specific plan and authorization.",
-        "Apply standard infection-prevention measures and monitor patient response.",
-        "Stop and escalate unexpected deterioration or complications."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Tepid sponging is not recommended as routine fever management; it can cause shivering and distress.",
+        "Do not use ice, very cold water or alcohol rubs.",
+        "Investigate and escalate the cause of fever; follow the current local fever-management protocol.",
+        "Stop immediately if shivering, distress or deterioration occurs."
       ]
     }
   },
@@ -1300,7 +1233,7 @@ export const rgnProcedureImports = [
   },
   {
     "id": "A-045",
-    "title": "ADMINISTRATION OF INTRAVENOUS MEDICATION (AMPOULE/VIAL RECONSTITUTION)",
+    "title": "Reconstitution of prescribed intravenous medication (authorized role)",
     "track": "Advanced",
     "population": "As specified by the procedure, patient-specific plan and local policy",
     "learningOutcomes": [
@@ -1315,67 +1248,28 @@ export const rgnProcedureImports = [
       "component-task-rgn-043"
     ],
     "workingDraft": {
-      "purpose": "Parenteral route of medication administration entails the introduction of medications directly through the skin for gradual distribution into systemic circulation and body tissues. Routes: intravenous (vein), intramuscular (muscle), subcutaneous (under the skin), intradermal (dermis), intrathecal (spinal canal). These medications are delivered in the form of sterile ampoule, vial or volumes of fluid(s). During the procedure, the nurse is required to generally observe the patient and also observe strict aseptic technique to minimize the introduction of micro-organisms into the body.",
+      "purpose": "Safe preparation of a prescribed intravenous medication using the exact product instructions, compatibility information and approved aseptic technique.",
       "indications": [
-        "When administration of intravenous medication (ampoule/vial reconstitution) is indicated in the patient-specific plan."
-      ],
-      "equipment": [
-        "A trolley containing the following:",
-        "Top Shelf",
-        "A sterile field with two sterile gallipot with a lid",
-        "Bottom Shelf",
-        "Cannula (Different sizes)",
-        "Tourniquet",
-        "Medication (Infusion bag/bottle, ampoule or vial)",
-        "Syringe and needle",
-        "Sterile glove",
-        "Sterile cotton in a pack",
-        "Antimicrobial solution (Methylated spirit)",
-        "Sterile water",
-        "Receiver for used items",
-        "Sharps container",
-        "Adhesive strips/tape",
-        "Mackintosh and dressing towel",
-        "Timer"
+        "A valid prescription for an IV medicine supplied as a powder or concentrate requiring reconstitution.",
+        "Preparation by a nurse who is trained and authorized for the medication and route."
       ],
       "steps": [
-        "Check for the right patient, right medication, right time, right dose against doctor’s order and treatment chart (manual or electronic) as well as the expiry date",
-        "Check medication label and method of reconstitution as per manufacturer’s instructions",
-        "Establish rapport (Refer to steps)",
-        "Explain procedure to patient and ensure patient’s right to know/consent and to refuse",
-        "Perform hand hygiene",
-        "Prepare and sent trolley to the bed side",
-        "Ensure a cannula is in situ",
-        "Read the label on the ampoule/vial and compare with patient’s treatment chart (manual or electronic) for the dosage",
-        "Reconstitute as per manufacturers instruction where necessary/prescribers order",
-        "Examine reconstituted medication for cloudiness and sediments",
-        "Draw medication with syringe, expel air from the barrel and place the syringe into a receiver",
-        "Protect bed linen with a mackintosh and dressing towel",
-        "Put patient in a desirable position",
-        "Perform hand hygiene",
-        "Wear sterile glove",
-        "Clean entry port of cannula with antimicrobial solution and cotton wool swab",
-        "Fix syringe with the medication into the entry port of cannula",
-        "Pull gently on the plunger to check for blood return",
-        "Push medication slowly using the push-stop-push-stop technique till administration is completed",
-        "Observe patient throughout the administration for any reaction and swelling",
-        "Continue observing patient five (5) to ten (10) minutes later after injecting medication",
-        "Reposition patient appropriately in bed",
-        "Encourage patient to report any adverse reaction",
-        "Remove mackintosh and dressing towel",
-        "Document procedure on nurses’ notes and chart on the treatment chart (manual or electronic)",
-        "Dispose off used items and decontaminate trolley",
-        "Perform hand hygiene",
-        "Check on patient after thirty (30) minutes for therapeutic effect"
+        "Verify the prescription, patient identity, medicine, dose, route, diluent, final concentration, administration rate and expiry.",
+        "Check the manufacturer's instructions and an approved compatibility reference for the exact product; clarify any discrepancy before preparation.",
+        "Perform hand hygiene and prepare a clean medication-preparation area using aseptic non-touch technique.",
+        "Select the specified diluent, volume, syringe and transfer device; do not substitute diluents or concentrations.",
+        "Reconstitute using the product-specific instructions, gently mixing only as directed.",
+        "Inspect the solution for expected appearance, particles, discolouration or container damage.",
+        "Label the prepared syringe or container with medicine, concentration, diluent, preparation time, expiry and preparer details as required by policy.",
+        "Complete an independent double-check where required, then administer using the prescribed method and rate.",
+        "Monitor the patient and IV site for therapeutic response, incompatibility, extravasation or adverse reaction.",
+        "Document preparation, checks, administration and patient response."
       ],
       "safetyPrecautions": [
-        "Use only within current professional scope and competency.",
-        "Confirm the patient-specific plan and authorization.",
-        "Apply standard infection-prevention measures and monitor patient response.",
-        "Stop and escalate unexpected deterioration or complications."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Never infer a diluent, volume, final concentration, stability period or administration rate; use the exact product information and approved local reference.",
+        "Do not mix medicines in the same syringe or line unless compatibility is established and authorized.",
+        "Use aseptic non-touch technique and discard any preparation with uncertain identity, contamination or integrity.",
+        "High-alert medicines require the independent checks and monitoring specified by policy."
       ]
     }
   },
@@ -2131,7 +2025,7 @@ export const rgnProcedureImports = [
   },
   {
     "id": "B-099",
-    "title": "REMOVAL OF DRAINAGE TUBE",
+    "title": "Nursing assistance with surgical drain removal (authorized role)",
     "track": "Basic",
     "population": "As specified by the procedure, patient-specific plan and local policy",
     "learningOutcomes": [
@@ -2146,89 +2040,27 @@ export const rgnProcedureImports = [
       "component-task-rgn-073"
     ],
     "workingDraft": {
-      "purpose": "This is a process by which a nurse removes a drainage tube from a wound once the exudates has stopped or becomes less than about 25 ml/day. Drains can be 'shortened' by withdrawing them gradually every day until it is removed completely. Removal of a drain is usually ordered by a doctor or done according to hospital protocol.",
-      "indications": [
-        "A documented order or approved protocol",
-        "Reduced or ceased output and satisfactory clinical review",
-        "A planned staged withdrawal or complete drain removal"
-      ],
-      "equipment": [
-        "A trolley containing the following:",
-        "Top shelf (a Sterile field with the following sterile items)",
-        "Two (2) or three (3) gallipots for lotions",
-        "Two (2) kidney dish",
-        "Two (2) pairs of dressing forceps",
-        "Two (2) pairs of dissecting forceps",
-        "Sinus forceps",
-        "Probe",
-        "Stitch cutter or scissors",
-        "Bottom shelf with the following:",
-        "Dressing lotion",
-        "Sterile cotton and gauze swab in a drum/pack",
-        "Mackintosh and dressing towel",
-        "Adhesive tape/strip",
-        "Bandage",
-        "Scissors",
-        "Apron",
-        "Disposable gloves",
-        "Sterile gloves",
-        "Receiver for used dressings",
-        "Receiver",
-        "Measuring cup"
-      ],
+      "purpose": "Preparation, patient support and aftercare for removal of an established surgical drain by a clinician or a nurse specifically authorized and competent to perform the removal.",
       "steps": [
-        "Confirm order from doctor(s)’ notes",
-        "Establish rapport with patient",
-        "Explain procedure to the patient",
-        "Provide privacy",
-        "Perform hand hygiene",
-        "Prepare and send trolley to the bedside",
-        "Position patient",
-        "Protect bed with mackintosh and dressing towel",
-        "Wear disposable gloves and note the amount of drain in the bag",
-        "Remove dressing",
-        "Dispose off gloves and perform hand hygiene",
-        "Wear sterile gloves",
-        "Clean and dry the incision and drainage site with sterile dressing gauze",
-        "Carefully cut and remove the securing suture",
-        "While holding sterile gauze in non-dominant hand, stabilize skin",
-        "Ask patient to take a deep breath and remove the drainage",
-        "Firmly group the drainage tube close to the skin with dominant hand and steady motion withdraw the drain",
-        "Stop procedure and inform doctor if resistance occurs",
-        "Dress the wound with sterile dressing",
-        "Apply pressure with gauze and adhesive tape",
-        "Remove mackintosh and dressing towel",
-        "Remove gloves and perform hand hygiene",
-        "Dispose off used item, decontaminate trolley",
-        "Document appropriately in nurses notes, input and output chart (manually or electronically)",
-        "Report any findings to the appropriate officer"
+        "Confirm the removal order, drain type, insertion site, indication and role authorization.",
+        "Assess the patient, drain output and character, insertion site, pain and any signs of infection or complication.",
+        "Explain the planned care, provide privacy and prepare the prescribed dressing and equipment.",
+        "Perform hand hygiene and use PPE and aseptic technique according to the drain and wound-care policy.",
+        "Assist the authorized practitioner and maintain patient comfort; do not cut sutures, withdraw or manipulate the drain unless specifically authorized.",
+        "After removal by the authorized practitioner, apply the prescribed dressing and assess the site for bleeding or leakage.",
+        "Monitor the patient for pain, respiratory or haemodynamic change where relevant, and signs of retained material or complications.",
+        "Dispose of equipment safely and document the drain type, removal authorization, site findings, dressing and patient response."
       ],
       "safetyPrecautions": [
-        "Do not remove a drain without authorization or when output and clinical review do not support removal.",
-        "Never force a drain against resistance; stop and obtain urgent clinical review.",
-        "Use drain-specific instructions for breathing and occlusive dressings, particularly for thoracic drains.",
-        "Monitor for bleeding, fluid leakage, infection, respiratory compromise, and recurrent collection after removal."
-      ],
-      "preparation": [
-        "Provide analgesia as prescribed and ensure the patient can call for help after the procedure.",
-        "Review imaging, operative instructions, and the expected post-removal dressing and observation plan."
-      ],
-      "afterCare": [
-        "Keep the dressing clean and dry, monitor the site and vital signs, and support mobility safely.",
-        "Teach the patient to report fever, increasing pain, swelling, leakage, bleeding, or breathlessness."
-      ],
-      "documentation": [
-        "Record order, output, site condition, technique, drain integrity, dressing, observations, and patient tolerance.",
-        "Document specimens, clinician notification, complications, and follow-up instructions."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Drain removal is not within every nurse's scope; perform it only with documented authorization, competency and local policy.",
+        "Do not remove a drain against resistance or when the patient develops acute pain, bleeding or deterioration.",
+        "Escalate suspected retained fragments, significant bleeding, purulent drainage or unexpected leakage."
       ]
     }
   },
   {
     "id": "A-046",
-    "title": "PARENTERAL NUTRITION (PN)",
+    "title": "Parenteral nutrition administration and nursing monitoring",
     "track": "Advanced",
     "population": "As specified by the procedure, patient-specific plan and local policy",
     "learningOutcomes": [
@@ -2243,80 +2075,35 @@ export const rgnProcedureImports = [
       "component-task-rgn-074"
     ],
     "workingDraft": {
-      "purpose": "This is the administration of nutritional support such as proteins, carbohydrates, fats, vitamins, and minerals intravenously.",
+      "purpose": "Administration and monitoring of a prescribed parenteral nutrition solution through an appropriate existing vascular access device.",
       "indications": [
-        "A documented prescription for peripheral or total parenteral nutrition",
-        "Intestinal failure, severe malabsorption, bowel rest, or inability to meet needs enterally",
-        "A patient assessed by the nutrition and medical team as requiring PN"
-      ],
-      "equipment": [
-        "Central venous access devices",
-        "Volume control device",
-        "Filters (0.22 micron for TPN without fat emulsion and 3.2 micron filter for TNA or fat emulsion",
-        "Bag of Parenteral Nutrition",
-        "Administration tubing with luer-lock connections",
-        "Hypoallergic Tape",
-        "Sterile Gloves",
-        "Face Mask",
-        "Gown and cap",
-        "Vital Signs Tray"
+        "A documented nutrition-support plan requiring parenteral nutrition.",
+        "A patient unable to meet nutritional requirements by the prescribed oral or enteral route."
       ],
       "steps": [
-        "Perform nutritional assessment",
-        "Cross check physician’s order",
-        "Provide Privacy",
-        "Establish rapport with patient",
-        "Explain procedure to the patient and obtain consent",
-        "Perform hand hygiene",
-        "Collect needed items for the procedure",
-        "Review prescribers’ orders and compare to content label on PN solution bag(s) and for rate of infusion. Each component of the PN solution must be verified with the physician’s orders",
-        "Remove the bag of parenteral nutrition at least 1 hr. from the refrigerator if refrigerated",
-        "Inspect fluid for consistency(creamy, or any change in constitution)",
-        "Collect supplies, prepare PN solution, and prime IV tubing with filter as per hospital’s protocol",
-        "Perform hand hygiene, done gown, cap, mask and gloves",
-        "Compare the label on the PN bag to the patient’s wristband",
-        "Use aseptic technique to attach tubing with filter to TNA bag and purge out air",
-        "Close all clamps on new tubing and insert tubing in volume control infuses",
-        "Place patient in supine position and turn head away from venous access device insertion site",
-        "Clean insertion site with povidone iodine solution",
-        "Assist physician while inserting intravenous line",
-        "Connect tubing to hub of VAD after insertion using sterile technique and ensure all connections are locked with luer-connection",
-        "Complete all safety checks for central venous catheter as per hospital’s policy",
-        "Complete the flushing protocol as per hospital’s policy",
-        "Sanitize connections and change IV tubing as per agency policy when changing tubing",
-        "Insert new PN solution and IV tubing into electronic infusion device",
-        "Open all clamps and regulate flow using volume control infuser",
-        "Start PN infusion rate as ordered",
-        "Discard old supplies as per agency protocol, and perform hand hygiene",
-        "Monitor administration hourly; assessing for integrity of fluid, administration system, patient tolerance and other symptoms of complications related to PN",
-        "Document the procedure in the patient chart as per hospital policy"
+        "Verify the current PN prescription, patient identity, formulation, route, access device, infusion rate, duration and required independent checks.",
+        "Inspect the bag label, patient identifiers, expiry, integrity and appearance; do not administer a damaged, leaking or abnormal-looking solution.",
+        "Review required laboratory results, glucose, fluid balance and the nutrition-support plan; escalate missing or concerning results.",
+        "Confirm the prescribed vascular access and dedicated lumen according to local policy; do not insert or manipulate a central line unless separately authorized.",
+        "Prepare the administration set and any required in-line filter according to the exact product and device instructions.",
+        "Perform hand hygiene and connect using aseptic non-touch technique; disinfect the access point for the required contact and drying time.",
+        "Program the infusion pump exactly as prescribed and complete the independent check where required.",
+        "Start the infusion and verify the rate, line security, pump function and patient tolerance.",
+        "Monitor glucose, fluid balance, electrolytes, temperature, line site and signs of infection or metabolic complications according to the nutrition-support plan.",
+        "Manage interruptions or bag changes according to the approved PN protocol; do not independently stop, restart or alter the rate.",
+        "Document the bag details, access/lumen, filter, rate, checks, observations, intake-output and patient response."
       ],
       "safetyPrecautions": [
-        "PN is a high-alert therapy; use independent verification and never alter the bag or rate without authorization.",
-        "Maintain strict asepsis and a dedicated lumen; do not use the PN line for incompatible medicines or blood sampling unless policy permits.",
-        "Do not stop a continuous PN infusion abruptly without an approved alternative and monitoring plan.",
-        "Report fever, rigors, hyperglycaemia, hypoglycaemia, new dyspnoea, oedema, electrolyte symptoms, or catheter malfunction urgently."
-      ],
-      "preparation": [
-        "Review laboratory results and the nutrition plan, and ensure replacement PN and dextrose support are available if required by policy.",
-        "Confirm the patient and family understand the purpose, monitoring, mobility precautions, and symptoms to report."
-      ],
-      "afterCare": [
-        "Secure the line and pump, maintain the prescribed rate, and inspect the site and patient during and after bag changes.",
-        "Provide oral or enteral intake only if prescribed and continue mouth care even when oral feeding is restricted."
-      ],
-      "documentation": [
-        "Record prescription verification, bag details, route and lumen, rate, filter, start and finish times, glucose, observations, intake-output, and tolerance.",
-        "Document line-site assessment, bag or tubing changes, interruptions, complications, and notification of the clinical team."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Parenteral nutrition is high-risk therapy; use the prescribed independent checks and exact product instructions.",
+        "Do not add medicines to the PN bag or use a dedicated PN lumen for incompatible infusions.",
+        "Do not abruptly stop or change a continuous PN infusion without an authorized interruption and monitoring plan.",
+        "Escalate fever, rigors, line-site changes, glucose disturbance, fluid overload, electrolyte symptoms or pump malfunction."
       ]
     }
   },
   {
     "id": "A-047",
-    "title": "Preparation and nursing care before, during and after lumbar puncture",
+    "title": "Nursing preparation, assistance and aftercare for lumbar puncture",
     "track": "Advanced",
     "population": "As specified by the procedure, patient-specific plan and local policy",
     "learningOutcomes": [
@@ -2331,57 +2118,24 @@ export const rgnProcedureImports = [
       "component-task-rgn-078"
     ],
     "workingDraft": {
-      "purpose": "Preparation of the patient and required equipment before a clinician performs a lumbar puncture.",
-      "indications": [
-        "When preparation and nursing care before, during and after lumbar puncture is indicated in the patient-specific plan."
-      ],
-      "equipment": [
-        "Top shelf: Sterile fenestrated drape and sterile gallipot with sterile cotton wool swabs",
-        "Top shelf: Sterile gallipot containing an antiseptic cleaning agent",
-        "Top shelf: Sterile dressing pack",
-        "Top shelf: Sterile gloves packs for the doctor and nurse, plus a pack of examination gloves",
-        "Top shelf: Face mask",
-        "Top shelf: Receiver for soiled swabs and receiver for used instruments",
-        "Top shelf: 2ml syringe for local anaesthetic agent",
-        "Top shelf: 18G or 20G spinal needle with stylet",
-        "Top shelf: Three-way stopcock, manometer, and adhesive strapping",
-        "Top shelf: 3 labelled specimen collection tubes with stoppers",
-        "Bottom shelf/additional items: Laboratory request forms",
-        "Bottom shelf/additional items: Light source (touch light)",
-        "Bottom shelf/additional items: Counter scissors",
-        "Bottom shelf/additional items: Vital signs tray"
-      ],
+      "purpose": "Nursing preparation, patient support, specimen handling and monitoring for a clinician-performed lumbar puncture.",
       "steps": [
-        "Wash and dry hands, and prepare the trolley with the required items.",
-        "Explain the procedure to the patient, ensure cooperation, and provide privacy.",
-        "Bring the trolley to the bedside and maintain privacy.",
-        "Wash and dry hands, then open the top shelf of the trolley.",
-        "Assist the patient to lie on his/her side at the edge of the bed, assuming the knee-chest or fetal position.",
-        "Place one hand behind the patient's neck and the other behind the knees to assist the patient in maintaining the proper position.",
-        "Explains the procedure to the patient and reassures him/her to gain co-operation.",
-        "Ensures the consent form has been signed.",
-        "Provides privacy and instructs the patient to void before the procedure.",
-        "Washes and dries hands.",
-        "Opens the equipment tray, taking care not to contaminate it.",
-        "Provides adequate lighting at the puncture site.",
-        "Assists the patient into the required position, i.e. lying or sitting, and supports him/her.",
-        "Continues to support, observe and reassure the patient throughout the procedure.",
-        "Wears sterile gloves and applies a sterile dressing when the needle is withdrawn, securing it firmly with adhesive tape.",
-        "Allows the patient to lie flat on the back and makes him/her comfortable.",
-        "Observes the patient for the next 24 hours for leakage from the puncture site, headache and backache.",
-        "Checks and records vital signs.",
-        "Thanks the patient, then washes and dries hands.",
-        "Documents the procedure."
+        "Verify patient identity, procedure, consent status, allergies, relevant medication and anticoagulation history, and required pre-procedure checks.",
+        "Record baseline observations and neurological status as directed; report concerns before the procedure.",
+        "Explain the nursing role, provide privacy and help the patient adopt the position requested by the proceduralist without forcing neck or hip flexion.",
+        "Prepare the approved equipment and specimen labels while maintaining the sterile field boundaries.",
+        "Support and reassure the patient during the procedure; observe breathing, pain, consciousness and tolerance.",
+        "Receive and label specimens immediately at the bedside using the correct patient identifiers and sequence required by the laboratory.",
+        "Assist with the dressing and post-procedure positioning according to the proceduralist's instructions and local policy.",
+        "Monitor for headache, back pain, bleeding, fluid leakage, fever, neurological change or other complications.",
+        "Escalate severe or worsening headache, new neurological deficit, persistent leakage, bleeding or deterioration.",
+        "Document observations, assistance, specimen handling, post-procedure care and escalation."
       ],
       "safetyPrecautions": [
-        "Follow the responsible clinician's instructions and local policy for patient positioning.",
-        "Support the patient without forcing neck or hip flexion, and ensure the position does not compromise breathing.",
-        "Maintain privacy and use aseptic technique when handling the equipment and applying the dressing.",
-        "Support the patient in the required position and observe for puncture-site leakage, headache, backache and changes in vital signs.",
-        "Follow the responsible clinician's instructions and local policy for post-procedure positioning and monitoring."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Lumbar puncture and needle insertion are clinician-performed procedures unless a nurse is separately credentialed and authorized.",
+        "Do not force spinal flexion or position a patient in a way that compromises breathing.",
+        "Do not prescribe routine prolonged bed rest; follow the proceduralist's instructions and current local policy.",
+        "Maintain specimen identity and traceability; report any labelling uncertainty immediately."
       ]
     }
   },
@@ -2402,76 +2156,22 @@ export const rgnProcedureImports = [
       "component-task-rgn-004"
     ],
     "workingDraft": {
-      "purpose": "A procedure for changing a patient's bottom sheet from the top end of the bed to the bottom end while keeping the patient covered and supported.",
-      "indications": [
-        "When the bottom sheet needs changing while the patient remains in bed",
-        "When the top-to-bottom method is appropriate for the patient's condition and mobility"
-      ],
-      "equipment": [
-        "A trolley with clean bed linen",
-        "Clean bottom sheet",
-        "Mackintosh or waterproof bed mat, if required",
-        "Draw sheet",
-        "Top sheet",
-        "Counterpane",
-        "Pillows and pillowcases",
-        "Chair or heart table",
-        "Dirty linen container",
-        "Screen, if required",
-        "Gloves, if indicated by risk assessment or local policy"
-      ],
       "steps": [
-        "Explains procedure to patient and provides privacy",
-        "Collects and arrange necessary items on a trolley",
-        "Arranges sheet in order of use on a chair or heart table",
-        "Loosens sheet at the sides and foot end of the bed",
-        "Removes counterpane by folding it into 3 and places it on chairs",
-        "Leaves patient covered with the top sheet",
-        "Holds top sheet over patient's shoulder with hand nearest to the head of bed",
-        "Moves patient to foot end of bed with help of an assistant and lets him/her lean/rest on a heart table with a pillow",
-        "Removes pillows on the head end of the bed and places on chair",
-        "Rolls the soiled sheets down from the top end of the bed to the patients buttocks",
-        "Makes top half foundation bed with clean sheets and arranges pillows at top half of bed",
-        "Helps patient back to position keeping him/her covered",
-        "One nurse lifts the patient's legs while the other removes the soiled bottom sheets and places it in the dirty linen container",
-        "Pulls down the clean bottom sheet, mackintosh and draw sheets",
-        "Both nurses pull the bottom sheet tight and tucks in using enveloped corners",
-        "Finishes making bed using top sheet and makes patient comfortable",
-        "Clears items and removes screen",
-        "Washes and dries hands",
-        "Document findings",
-        "Explains procedure to patient and ensures privacy.",
-        "Collects and arranges items on trolley.",
-        "Arranges sheets in order of use on chairs or a heart table.",
-        "Removes any equipment attached to the bed e.g. drip stand, side rails etc.",
-        "Loosens sheets at the side of bed, leaves patient with only one pillow and covers him/her with top sheet.",
-        "Assists the patient to turn to the side away from the clean portion of the linen supported by another nurse.",
-        "Rolls dirty bottom sheet under patient.",
-        "Covers the bed with a clean rolled bottom sheet halfway in the middle of the bed.",
-        "Puts on draw mackintosh and draw sheet across bed tucking in greater part nearest to the door.",
-        "Removes dirty bottom sheet and places it in a receptacle.",
-        "Pulls the bottom sheet tightly and tucks in.",
-        "Covers patient with top sheet and counterpane, leaves him comfortable.",
-        "Clears items and removes screen.",
-        "Washes and dries hand.",
-        "Documents findings and reports."
+        "Assess the patient's mobility, pain, lines, drains, skin condition and ability to tolerate repositioning; obtain assistance appropriate to the risk.",
+        "Explain the procedure, provide privacy and gather clean linen and a designated laundry receptacle.",
+        "Lock the bed, adjust it to a safe working height and ensure required side rails and transfer aids are used appropriately.",
+        "Keep the patient covered and maintain warmth and dignity throughout.",
+        "Reposition the patient using the approved moving-and-handling technique and adequate assistance; protect lines, drains and devices.",
+        "Roll the soiled linen inward and away from the patient without shaking it; place it directly into the designated laundry receptacle.",
+        "Place clean linen using the approved top-to-bottom or side-to-side method, keeping it smooth and free of creases.",
+        "Reposition the patient safely, check comfort and alignment, and ensure the call bell and essential items are accessible.",
+        "Dispose of linen and waste according to infection-prevention policy, perform hand hygiene and document relevant skin or comfort findings."
       ],
       "safetyPrecautions": [
-        "Maintain the patient's privacy, dignity and warmth throughout the procedure",
-        "Assess the patient's condition and ability to tolerate repositioning before starting",
-        "Use an assistant and safe moving and handling techniques",
-        "Protect the patient's head, limbs and attached devices during movement",
-        "Avoid shaking soiled linen and place it directly in the dirty linen container",
-        "Keep the bed stable and apply brakes before repositioning",
-        "Report and document relevant findings or any change in the patient's condition",
-        "Maintain privacy, dignity and warmth throughout the procedure.",
-        "Assess the patient's ability to turn and use adequate assistance and safe moving-and-handling technique.",
-        "Check attached lines, drains and devices before moving the patient; do not disconnect essential equipment without an appropriate plan.",
-        "Keep the patient covered and avoid shaking soiled linen.",
-        "Perform hand hygiene and use personal protective equipment according to risk assessment and local policy."
-      ],
-      "evidenceSourceIds": [
-        "component-task-rgn-procedure-library"
+        "Do not disconnect essential lines or devices simply to change linen; obtain an appropriate plan if they restrict safe movement.",
+        "Use a slide sheet, hoist or additional staff when indicated by the moving-and-handling assessment.",
+        "Do not leave a patient unsupported at the edge of the bed or roll a patient beyond their ability to tolerate the position.",
+        "Avoid shaking soiled linen and follow isolation and laundry handling requirements."
       ]
     }
   }
