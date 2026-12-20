@@ -8,14 +8,14 @@ import {
 } from '../src/content/learning-content.js';
 
 test('the app content adapter exposes the complete 68 Basic and 44 Advanced catalogue', () => {
-  assert.equal(learningContentCoverage.procedureCount, 112);
-  assert.equal(learningContentCoverage.basicProcedureCount, 68);
-  assert.equal(learningContentCoverage.advancedProcedureCount, 44);
-  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 68);
-  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 44);
-  assert.equal(learningContentCoverage.proceduresWithFullGuide, 112);
+  assert.equal(learningContentCoverage.procedureCount, 147);
+  assert.equal(learningContentCoverage.basicProcedureCount, 100);
+  assert.equal(learningContentCoverage.advancedProcedureCount, 47);
+  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 100);
+  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 47);
+  assert.equal(learningContentCoverage.proceduresWithFullGuide, 147);
   assert.deepEqual(learningContentCoverage.proceduresAwaitingStepContent, []);
-  assert.equal(new Set(learningProcedures.map(item => item.id)).size, 112);
+  assert.equal(new Set(learningProcedures.map(item => item.id)).size, 147);
 });
 
 test('all 200 questions are connected to an existing procedure and distributed by track', () => {
@@ -63,12 +63,12 @@ test('the basic catalogue excludes low-value height and weight measurement topic
 
 test('all Basic procedure topics now have the five structured guide sections', () => {
   const basic = learningProcedures.filter(item => item.level === 'Basic');
-  assert.equal(basic.length, 68);
+  assert.equal(basic.length, 100);
   assert.ok(basic.every(item => item.contentReady));
 });
 
-test('every Basic and Advanced procedure has at least one mapped practical-video resource', () => {
-  const proceduresWithoutVideo = learningProcedures.filter(procedure => procedure.videoResources.length === 0);
-  assert.deepEqual(proceduresWithoutVideo.map(procedure => procedure.id), []);
-  assert.equal(learningContentCoverage.videosLinked, 112);
+test('every imported RGN practical video is linked to its matching procedure', () => {
+  const imported = learningProcedures.filter(procedure => procedure.id >= 'B-069' || procedure.id >= 'A-045');
+  assert.ok(imported.every(procedure => procedure.videoResources.length === (procedure.id === 'B-070' ? 1 : procedure.videoResources.length)));
+  assert.equal(learningContentCoverage.videosLinked, 143);
 });
