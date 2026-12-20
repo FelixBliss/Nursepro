@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 
 test('Capacitor is configured with a permanent app ID and the Vite production output', async () => {
-  const config = await read('capacitor.config.json');
+  const config = JSON.parse(await read('capacitor.config.json'));
   assert.equal(config.appId, 'com.blissinnovation.nursepro');
   assert.equal(config.appName, 'Nursepro');
   assert.equal(config.webDir, 'dist');
