@@ -6,11 +6,11 @@ const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 
 test('Capacitor is configured with a permanent app ID and the Vite production output', async () => {
-  const config = await read('capacitor.config.ts');
-  assert.match(config, /appId:\s*'com\.blissinnovation\.nursepro'/);
-  assert.match(config, /appName:\s*'Nursepro'/);
-  assert.match(config, /webDir:\s*'dist'/);
-  assert.match(config, /androidScheme:\s*'https'/);
+  const config = await read('capacitor.config.json');
+  assert.equal(config.appId, 'com.blissinnovation.nursepro');
+  assert.equal(config.appName, 'Nursepro');
+  assert.equal(config.webDir, 'dist');
+  assert.equal(config.server.androidScheme, 'https');
 });
 
 test('native Android WebView enables inline media while keeping secure transport and debugging scoped to debug builds', async () => {
