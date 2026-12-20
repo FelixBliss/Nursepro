@@ -54,10 +54,10 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
     {approved?.contentReady ? sections.map(([heading, values], sectionIndex) => {
       const items = heading === 'Step-by-step procedure' ? splitProcedureSteps(values) : flattenContentItems(values);
       const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
-      return <details className="detail-accordion detail-content-section" key={heading} open={sectionIndex === 0}>
-        <summary><h2>{heading}</h2><span className="category-group-count">{items.length}</span><ChevronDown className="category-group-chevron" size={18}/></summary>
+      return <section className="detail-content-section" key={heading}>
+        <div className="detail-section-heading"><h2>{heading}</h2><span className="category-group-count">{items.length}</span></div>
         <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
-      </details>;
+      </section>;
     }) : <section className="content-panel"><h2>Procedure guide unavailable</h2></section>}
   </div>;
 }
@@ -219,35 +219,15 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
     </div>}
   </section>;
 }
-function groupByCategory(items) {
-  const groups = new Map();
-  items.forEach(item => {
-    if (!groups.has(item.category)) groups.set(item.category, []);
-    groups.get(item.category).push(item);
-  });
-  return [...groups.entries()];
-}
-
-function CategoryGroup({ title, count, open, children }) {
-  return <details className="category-group" open={open}>
-    <summary><span className="category-group-title">{title}</span><span className="category-group-count">{count}</span><ChevronDown className="category-group-chevron" size={18}/></summary>
-    <div className="category-group-body">{children}</div>
-  </details>;
-}
-
 function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
-  const catalogue = readCatalogue.filter(item => item.level === level);
-  const categories = ['All', ...new Set(catalogue.map(item => item.category))];
-  const filtered = useMemo(() => filterProcedures(readCatalogue, { level, category, query }), [level, category, query]);
+  const filtered = useMemo(() => filterProcedures(readCatalogue, { level, query }), [level, query]);
   return <div><div className="page-top"><h1>Learning</h1></div>
-    <TrackSwitch value={level} onChange={value => { setLevel(value); setCategory('All'); }}/>
+    <TrackSwitch value={level} onChange={setLevel}/>
     <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures or topics..." aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
-    <div className="category-strip">{categories.map(item => <button key={item} className={category === item ? 'chosen' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div>
     <div className="results-heading"><strong>{filtered.length} learning resources</strong><span>Sorted by topic</span></div>
-    <div className="procedure-groups">{groupByCategory(filtered).map(([name, items]) => <CategoryGroup key={name + (query.trim() ? '-search' : '')} title={name} count={items.length} open={!!query.trim()}>{items.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</CategoryGroup>)}</div>
-    {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term or category.</p><button className="text-btn" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></div>}
+    <div className="procedure-groups">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
+    {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term.</p><button className="text-btn" onClick={() => setQuery('')}>Clear search</button></div>}
     <div className="content-availability"><Info size={17}/><span>All 110 procedure topics have structured guides and linked source/video resources. Review the material against current local policy, patient-specific orders, device instructions and professional scope.</span></div>
   </div>;
 }
