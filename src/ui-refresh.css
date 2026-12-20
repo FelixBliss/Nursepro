@@ -795,3 +795,75 @@ body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
     gap: 18px;
   }
 }
+
+
+/* More menu: each destination is its own clearly separated tile. */
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row + .more-row { margin-top: 0; }
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row > button {
+  min-height: 64px;
+  border: 0;
+  padding: 13px 15px;
+}
+.app-shell:is(.theme-light, .theme-dark, .theme-system) .more-row > button strong {
+  flex: 1;
+  min-width: 0;
+}
+
+/* External library fallback: one full preview card per swipe, never text-like rows. */
+.app-shell .video-library > .external-video-grid {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px 16px 22px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.app-shell .video-library > .external-video-grid > .external-video-card {
+  flex: 0 0 min(86vw, 390px);
+  width: min(86vw, 390px);
+  min-width: 0;
+  max-width: 390px;
+  height: auto;
+  align-self: stretch;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.app-shell .video-library .external-video-thumb {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+}
+.app-shell .video-library .external-thumb-fallback {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.app-shell .video-library .external-video-title {
+  align-items: flex-start;
+  min-height: 92px;
+}
+.app-shell .video-library .external-video-title strong {
+  overflow-wrap: anywhere;
+}
