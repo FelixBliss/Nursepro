@@ -1,4 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { App as NativeApp } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
+import { openExternalLink } from './platform/open-external-link.js';
+import { buildVideoPlayerUrl, getVideoEmbedUrl } from './platform/video-links.js';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
@@ -68,32 +72,50 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
   </div>;
 }
 
-function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
+function ExternalVideoCard({ item, procedure, onOpenProcedure, onPlay, onOpenExternal }) {
   const [thumbnailFailed, setThumbnailFailed] = useState(false);
   const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1]
     || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1]
     || item.url.match(/youtube\.com\/(?:embed|shorts)\/([^?&/]+)/)?.[1]
     || '';
   const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
+  const canEmbed = Boolean(getVideoEmbedUrl(item));
+  const watch = () => canEmbed ? onPlay(item) : onOpenExternal(item.url);
   return <article className="external-video-card">
-    <a className="external-video-thumb" href={item.url} target="_blank" rel="noreferrer" aria-label={'Watch ' + (item.title || 'external video') + ' for ' + procedure.title}>
+    <button type="button" className="external-video-thumb" onClick={watch} aria-label={'Watch ' + (item.title || 'external video') + ' for ' + procedure.title}>
       {thumbnail && !thumbnailFailed
         ? <img src={thumbnail} alt="" loading="lazy" onError={() => setThumbnailFailed(true)}/>
         : <span className="external-thumb-fallback"><Video size={30}/><small>Video preview unavailable</small></span>}
       <span className="external-play"><Play size={22} fill="currentColor"/></span>
-    </a>
+    </button>
     <div className="external-video-title">
       <div><strong>{item.title || procedure.title}</strong><small>{item.publisher ? item.publisher + ' · ' : ''}{procedure.level} · {procedure.title}</small></div>
       <button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/><span>Guide</span></button>
     </div>
+    <button type="button" className="external-video-watch" onClick={watch}><Play size={15}/>{canEmbed ? 'Watch in app' : 'Open video'}</button>
   </article>;
 }
-function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
+
+function ExternalVideoPlayer({ item, onClose, onOpenExternal }) {
+  const playerUrl = buildVideoPlayerUrl(item);
+  return <div className="external-player-backdrop" role="presentation" onClick={onClose}>
+    <section className="external-player-dialog" role="dialog" aria-modal="true" aria-label={item.title || 'External video'} onClick={event => event.stopPropagation()}>
+      <header><div><strong>{item.title || 'External video'}</strong><small>{item.publisher || 'Third-party video provider'}</small></div><button type="button" onClick={onClose} aria-label="Close video"><X size={20}/></button></header>
+      {playerUrl
+        ? <iframe src={playerUrl} title={item.title || 'External procedure video'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+        : <div className="external-player-unavailable"><Video size={30}/><p>This provider cannot be embedded here.</p></div>}
+      <p className="external-player-note">If playback is blocked by the publisher, provider, sign-in or network restrictions, open the original video instead.</p>
+      <button type="button" className="external-player-fallback" onClick={() => onOpenExternal(item.url)}><ExternalLink size={16}/> Open original video</button>
+    </section>
+  </div>;
+}
+function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
   const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && (video.embedVerified === true || video.embedAttempt === true));
   const [mode, setMode] = useState('embedded');
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [replayVideoId, setReplayVideoId] = useState(null);
+  const [externalPlayer, setExternalPlayer] = useState(null);
   const [showSwipeHint, setShowSwipeHint] = useState(() => !readStorage('nursepro:video-swipe-hint-seen', false));
   const touchStart = useRef(null);
   const handlers = useRef({});
@@ -194,6 +216,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVid
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedure && <button className="video-procedure-button" onClick={() => onOpenProcedure(currentProcedure)} aria-label="Open procedure guide"><BookOpen size={19}/></button>}
+          <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open video externally"><ExternalLink size={18}/></button>
         </div>
         {showSwipeHint && <div className="video-swipe-hint" role="status">
           <div><strong>Navigate nursing videos</strong><span>Swipe left for the next video</span><span>Swipe right for the previous video</span></div>
@@ -203,9 +226,10 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVid
       <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span><small>{active + 1} of {feed.length}</small></div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
     </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos" aria-roledescription="carousel">
-      {external.map(({ procedure, resource }) => <ExternalVideoCard key={procedure.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure}/>)} 
+      {external.map(({ procedure, resource }) => <ExternalVideoCard key={resource.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure} onPlay={setExternalPlayer} onOpenExternal={onOpenExternal}/>)} 
       {!external.length && <div className="video-empty-state">No external videos available</div>}
     </section>}
+    {externalPlayer && <ExternalVideoPlayer item={externalPlayer} onClose={() => setExternalPlayer(null)} onOpenExternal={onOpenExternal}/>}
   </div>;
 }
 
@@ -300,7 +324,7 @@ function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, 
     if (!details) { setReportNotice('Please describe the issue or feedback before continuing.'); return; }
     const subject = encodeURIComponent(`Nursepro ${reportType}`);
     const body = encodeURIComponent(`Report type: ${reportType}\nReply email: ${reportEmail.trim() || 'Not provided'}\nApp version: 0.1.0 Preview\n\nDetails:\n${details}\n\nPlease do not include patient-identifiable or confidential clinical information.`);
-    window.location.href = `mailto:felixbliss1@gmail.com?subject=${subject}&body=${body}`;
+    void openExternalLink(`mailto:felixbliss1@gmail.com?subject=${subject}&body=${body}`);
     setReportNotice('Your email app should open with the report prepared. Review it and press Send to submit it to Bliss Innovation.');
   };
   const savedItems = readCatalogue.filter(item => saved.includes(item.id));
@@ -313,9 +337,9 @@ function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, 
       <div className="about-meta"><span>App version</span><strong>0.1.0 · Preview</strong></div>
       <div className="about-legal-links">
         <button type="button" onClick={() => setAboutDetail(current => current === 'privacy' ? '' : 'privacy')} aria-expanded={aboutDetail === 'privacy'}>Privacy & data <ChevronRight size={15}/></button>
-        {aboutDetail === 'privacy' && <p>{privacyText}</p>}
+        {aboutDetail === 'privacy' && <p>{privacyText} <a href="/privacy.html">Read the full privacy policy</a>.</p>}
         <button type="button" onClick={() => setAboutDetail(current => current === 'terms' ? '' : 'terms')} aria-expanded={aboutDetail === 'terms'}>Terms of use <ChevronRight size={15}/></button>
-        {aboutDetail === 'terms' && <p>{termsText}</p>}
+        {aboutDetail === 'terms' && <p>{termsText} <a href="/terms.html">Read the full terms of use</a>.</p>}
       </div>
     </section>}
     {expanded === 'settings' && <div className="settings-panel"><label className="setting-row"><span><strong>Theme</strong><small>Follow device, or choose light/dark mode</small></span><select value={theme} onChange={event => onThemeChange(event.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label className="setting-row"><span><strong>Large text</strong><small>Increase reading size across the app</small></span><input type="checkbox" checked={preferences.largeText} onChange={event => onPreferenceChange('largeText', event.target.checked)}/></label><label className="setting-row"><span><strong>Reduce motion</strong><small>Limit non-essential interface movement</small></span><input type="checkbox" checked={preferences.reduceMotion} onChange={event => onPreferenceChange('reduceMotion', event.target.checked)}/></label><label className="setting-row"><span><strong>High contrast</strong><small>Strengthen text and interface contrast</small></span><input type="checkbox" checked={preferences.highContrast} onChange={event => onPreferenceChange('highContrast', event.target.checked)}/></label></div>}
@@ -395,6 +419,26 @@ export default function App() {
   };
   useEffect(() => writeStorage('nursepro:video-progress', videoProgress), [videoProgress]);
   useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let active = true;
+    let subscription;
+    NativeApp.addListener('backButton', ({ canGoBack }) => {
+      if (assistant) setAssistant(false);
+      else if (detail) setDetail(null);
+      else if (videoSearch) setVideoSearch(false);
+      else if (tab !== 'video') setTab('video');
+      else if (canGoBack) window.history.back();
+      else void NativeApp.exitApp();
+    }).then(handle => {
+      if (active) subscription = handle;
+      else handle.remove();
+    }).catch(() => { /* Native back handling remains platform-default if the listener cannot attach. */ });
+    return () => {
+      active = false;
+      subscription?.remove();
+    };
+  }, [assistant, detail, videoSearch, tab]);
+  useEffect(() => {
     const timer = window.setTimeout(() => setSplash(false), 2400);
     return () => window.clearTimeout(timer);
   }, []);
@@ -404,6 +448,7 @@ export default function App() {
   const updatePreference = (key, value) => setPreferences(old => ({ ...old, [key]: value }));
   const toggleSave = id => setSaved(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]);
   const openProcedure = item => { if (item) setDetail(item); };
+  const openExternal = url => { void openExternalLink(url); };
   const changeTab = nextTab => {
     setTab(nextTab);
     setDetail(null);
@@ -416,7 +461,7 @@ export default function App() {
       <main className="content-area" id="main-content" tabIndex={-1}>
         {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === video.procedureId) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
-          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
+          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> :
           tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme}/>}
