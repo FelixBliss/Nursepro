@@ -7,7 +7,7 @@ import {
   quizBankCoverage
 } from '../src/content/learning-content.js';
 
-test('the app content adapter exposes the complete 68 Basic and 44 Advanced catalogue', () => {
+test('the app content adapter exposes the complete expanded Basic and Advanced catalogue', () => {
   assert.equal(learningContentCoverage.procedureCount, 147);
   assert.equal(learningContentCoverage.basicProcedureCount, 100);
   assert.equal(learningContentCoverage.advancedProcedureCount, 47);
@@ -33,7 +33,7 @@ test('all 200 questions are connected to an existing procedure and distributed b
   }
 });
 
-test('all 112 procedure topics now have complete five-part structured guides', () => {
+test('all 147 procedure topics now have complete five-part structured guides', () => {
   assert.ok(learningProcedures.every(item => item.contentReady));
   for (const procedure of learningProcedures.filter(item => item.contentReady)) {
     assert.ok(procedure.content.purpose);
@@ -67,8 +67,13 @@ test('all Basic procedure topics now have the five structured guide sections', (
   assert.ok(basic.every(item => item.contentReady));
 });
 
-test('every imported RGN practical video is linked to its matching procedure', () => {
-  const imported = learningProcedures.filter(procedure => procedure.id >= 'B-069' || procedure.id >= 'A-045');
-  assert.ok(imported.every(procedure => procedure.videoResources.length === (procedure.id === 'B-070' ? 1 : procedure.videoResources.length)));
+test('the additional RGN catalogue imports 35 topics and 31 matching practical videos', () => {
+  const imported = learningProcedures.filter(procedure =>
+    (procedure.id.startsWith('B-') && Number(procedure.id.slice(2)) >= 69) ||
+    (procedure.id.startsWith('A-') && Number(procedure.id.slice(2)) >= 45)
+  );
+  assert.equal(imported.length, 35);
+  assert.equal(imported.filter(procedure => procedure.videoResources.length > 0).length, 31);
+  assert.ok(imported.every(procedure => procedure.videoResources.every(video => video.procedureId === procedure.id)));
   assert.equal(learningContentCoverage.videosLinked, 143);
 });
