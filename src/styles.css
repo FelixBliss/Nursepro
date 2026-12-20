@@ -329,3 +329,23 @@ body{font-size:16px;background:#f4f4f1}
  .embedded-video-footer{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.splash-symbols svg,.splash-wordmark{animation:none;opacity:1}}
+
+
+/* Android / Capacitor external video player and edge-to-edge support */
+.external-video-thumb{width:100%;border:0;padding:0;background:transparent;cursor:pointer;text-align:inherit}
+.external-video-watch{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 12px 12px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:700}
+.video-external-button{border:0;background:#101715b8;color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.external-player-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));background:#000d;overscroll-behavior:contain}
+.external-player-dialog{width:min(100%,760px);max-height:100%;overflow:auto;background:var(--surface,#fff);color:var(--ink,#17211d);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 18px 60px #0006}
+.external-player-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.external-player-dialog>header>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.external-player-dialog>header strong{font-size:14px;line-height:1.35}
+.external-player-dialog>header small{font-size:11px;color:var(--muted)}
+.external-player-dialog>header button{flex:none;border:0;background:transparent;color:inherit;padding:7px}
+.external-player-dialog>iframe{display:block;width:100%;aspect-ratio:16/9;min-height:190px;border:0;border-radius:9px;background:#000}
+.external-player-note{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0}
+.external-player-fallback{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:0;border-radius:9px;background:var(--teal,#176b55);color:#fff;font-size:13px;font-weight:700}
+.external-player-unavailable{display:grid;place-items:center;gap:8px;min-height:190px;background:#111;color:#fff;border-radius:9px}
+.external-player-unavailable p{font-size:13px}
+@media(max-width:700px){.external-player-backdrop{padding-left:8px;padding-right:8px}.external-player-dialog{padding:11px}.external-player-dialog>iframe{min-height:190px}}
+@media(prefers-reduced-motion:reduce){.external-player-dialog *{scroll-behavior:auto!important}}
