@@ -2170,3 +2170,115 @@ videoResourceCandidates.push(...[
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   }
 ]);
+
+ 
+// Vimeo resources added for an in-app embedding trial at the user's request.
+// Use Vimeo's official player only: do not download, copy, or re-host the videos.
+// embedAttempt enables the player trial but deliberately does NOT claim technical
+// verification, a reuse licence, clinical approval, or permission to bypass owner settings.
+videoResourceCandidates.push(...[
+  {
+    id: 'vimeo-catheter-care-b024',
+    title: 'Perineal and Indwelling Urinary Catheter Care',
+    publisher: 'Vimeo video publisher',
+    url: 'https://vimeo.com/802759372',
+    embedUrl: 'https://player.vimeo.com/video/802759372',
+    embedAttempt: true,
+    procedureId: 'B-024',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Embedding does not establish a licence to reproduce the video, clinical approval, or permission to bypass owner settings. Check the publisher attribution and video availability in Nursepro.'
+  },
+  {
+    id: 'vimeo-wound-assessment-b034',
+    title: 'Fundamentals of Wound Care',
+    publisher: 'Vimeo video publisher',
+    url: 'https://vimeo.com/1105532873',
+    embedUrl: 'https://player.vimeo.com/video/1105532873',
+    embedAttempt: true,
+    procedureId: 'B-034',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Embedding does not establish a licence to reproduce the video, clinical approval, or permission to bypass owner settings. Check the publisher attribution and video availability in Nursepro.'
+  },
+  {
+    id: 'vimeo-iv-cannulation-a001',
+    title: 'IV Catheter Insertion',
+    publisher: 'Vimeo video publisher',
+    url: 'https://vimeo.com/10504779',
+    embedUrl: 'https://player.vimeo.com/video/10504779',
+    embedAttempt: true,
+    procedureId: 'A-001',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Embedding does not establish a licence to reproduce the video, clinical approval, or permission to bypass owner settings. Check the publisher attribution and video availability in Nursepro.'
+  },
+  {
+    id: 'vimeo-arterial-line-setup-a006',
+    title: 'Preparing Arterial Line Tubing',
+    publisher: 'Nova Scotia Health',
+    url: 'https://vimeo.com/179453235',
+    embedUrl: 'https://player.vimeo.com/video/179453235',
+    embedAttempt: true,
+    procedureId: 'A-006',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. This is a focused setup resource, not a complete arterial-line nursing-management guide. Embedding does not establish a reuse licence or clinical approval.'
+  },
+  {
+    id: 'vimeo-arterial-line-zeroing-a006',
+    title: 'Arterial Line Zeroing and Calibration',
+    publisher: 'Nova Scotia Health',
+    url: 'https://vimeo.com/179453692',
+    embedUrl: 'https://player.vimeo.com/video/179453692',
+    embedAttempt: true,
+    procedureId: 'A-006',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. This is a focused zeroing/calibration resource, not a complete arterial-line nursing-management guide. Embedding does not establish a reuse licence or clinical approval.'
+  },
+  {
+    id: 'vimeo-tracheostomy-care-a021',
+    title: 'Basic Tracheostomy Site and Tube Care',
+    publisher: 'Spaulding Rehabilitation Hospital',
+    url: 'https://vimeo.com/89713197',
+    embedUrl: 'https://player.vimeo.com/video/89713197',
+    embedAttempt: true,
+    procedureId: 'A-021',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Confirm the full video scope, patient population, suctioning content, local protocol and publisher attribution. Embedding does not establish a reuse licence or clinical approval.'
+  },
+  {
+    id: 'vimeo-male-foley-insertion-a033',
+    title: 'Male Foley Catheter Insertion',
+    publisher: 'Vimeo video publisher',
+    url: 'https://vimeo.com/1030158966',
+    embedUrl: 'https://player.vimeo.com/video/1030158966',
+    embedAttempt: true,
+    procedureId: 'A-033',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Confirm the demonstration, patient/simulation context, aseptic technique, indications and local scope. Embedding does not establish a reuse licence or clinical approval.'
+  },
+  {
+    id: 'vimeo-chest-drain-bottle-setup-a041',
+    title: 'Rocket Medical Chest Drain Bottle Setup',
+    publisher: 'Rocket Medical',
+    url: 'https://vimeo.com/651932513',
+    embedUrl: 'https://player.vimeo.com/video/651932513',
+    embedAttempt: true,
+    procedureId: 'A-041',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'platform_embed_only_no_rehosting',
+    note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. This is a manufacturer-specific bottle setup demonstration, not a complete chest-drain nursing-management guide. Follow the exact device instructions and local protocol. Embedding does not establish a reuse licence or clinical approval.'
+  }
+]);
