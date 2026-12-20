@@ -1,12 +1,5 @@
-const searchableTextFor = procedure => [
-  procedure.title,
-  procedure.category,
-  procedure.summary,
-  ...(Array.isArray(procedure.learningOutcomes) ? procedure.learningOutcomes : [])
-]
-  .filter(value => typeof value === 'string' && value.trim())
-  .join(' ')
-  .toLocaleLowerCase();
+// The Learning-page search is a topic finder: it matches procedure titles only.
+const searchableTextFor = procedure => String(procedure.title ?? '').toLocaleLowerCase();
 
 export function filterProcedures(procedures, { level, category = 'All', query = '' }) {
   const term = query.trim().toLocaleLowerCase();
