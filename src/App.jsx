@@ -196,7 +196,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVid
       </div>
       <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span><small>{active + 1} of {feed.length}</small></div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
-    </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos">
+    </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos" aria-roledescription="carousel">
       {external.map(({ procedure, resource }) => <ExternalVideoCard key={procedure.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure}/>)} 
       {!external.length && <div className="video-empty-state">No external videos available</div>}
     </section>}
@@ -292,7 +292,7 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
 }
 
 function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange }) {
-  const [expanded, setExpanded] = useState('about');
+  const [expanded, setExpanded] = useState('');
   const [aboutDetail, setAboutDetail] = useState('');
   const [reportType, setReportType] = useState('App error');
   const [reportDetails, setReportDetails] = useState('');
@@ -318,8 +318,9 @@ function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, 
     setReportNotice('Your email app should open with the report prepared. Review it and press Send to submit it to Bliss Innovation.');
   };
   const savedItems = readCatalogue.filter(item => saved.includes(item.id));
-  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>More</h1><p>App information, preferences and support.</p></div>
-    <div className="more-list">{sections.map(section => { const Icon = section.icon; return <section className="more-row" key={section.id}><button onClick={() => toggle(section.id)} aria-expanded={expanded === section.id}><span className="more-icon"><Icon size={19}/></span><strong>{section.title}</strong>{expanded === section.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</button></section>; })}</div>
+  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>{expanded ? (sections.find(section => section.id === expanded)?.title || "More") : "More"}</h1><p>{expanded ? "Manage this section." : "App information, preferences and support."}</p></div>
+    {expanded && <button className="more-back-button" onClick={() => { setExpanded(""); setAboutDetail(""); }}><ArrowLeft size={17}/> Back to More</button>}
+    {!expanded && <div className="more-list">{sections.map(section => { const Icon = section.icon; return <section className="more-row" key={section.id}><button onClick={() => toggle(section.id)} aria-expanded={expanded === section.id}><span className="more-icon"><Icon size={19}/></span><strong>{section.title}</strong>{expanded === section.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</button></section>; })}</div>}
     {expanded === 'about' && <section className="more-detail-panel about-panel">
       <p>Nursepro is a practical nursing-procedure learning companion designed to support structured revision and skills development. It is an educational resource, not a substitute for supervised practice, clinical judgment or institutional policy.</p>
       <div className="about-meta"><span>Developer</span><strong>Bliss Innovation</strong></div>
