@@ -23,16 +23,17 @@ test('filters by category and case-insensitive search', () => {
   assert.deepEqual(filterProcedures(items, { level: 'Advanced', category: 'Cardiac assessment', query: 'ECG' }).map(x => x.id), ['ecg']);
 });
 
-test('search includes procedure summaries and learning outcomes', () => {
-  assert.deepEqual(filterProcedures(items, { query: 'microorganisms' }).map(x => x.id), ['hand']);
-  assert.deepEqual(filterProcedures(items, { query: 'decontamination' }).map(x => x.id), ['hand']);
+test('Learning search matches procedure titles, not guide content', () => {
+  assert.deepEqual(filterProcedures(items, { query: 'hand hygiene' }).map(x => x.id), ['hand']);
+  assert.deepEqual(filterProcedures(items, { query: 'microorganisms' }).map(x => x.id), []);
+  assert.deepEqual(filterProcedures(items, { query: 'decontamination' }).map(x => x.id), []);
 });
 
 test('returns an empty list when no procedure matches', () => {
   assert.deepEqual(filterProcedures(items, { level: 'Basic', query: 'catheter' }), []);
 });
 
-test('assistant catalogue lookup includes summaries and learning outcomes, not clinical advice', () => {
+test('topic lookup helper remains safe for optional content fields', () => {
   assert.equal(findProcedureMatch(items, 'vascular access').id, 'iv');
   assert.equal(findProcedureMatch(items, 'transfer of microorganisms').id, 'hand');
   assert.equal(findProcedureMatch(items, 'unknown procedure'), null);

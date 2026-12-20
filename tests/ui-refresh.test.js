@@ -81,10 +81,16 @@ test('learning procedures render as a flat list without expandable category grou
   assert.ok(!app.includes('category-strip'));
 });
 
-test('procedure guide sections, including step-by-step instructions, remain visible without accordions', () => {
-  assert.ok(app.includes('<section className="detail-content-section"'));
+test('procedure detail item sections are expandable while step-by-step stays visible', () => {
+  assert.ok(app.includes('<details className="detail-accordion detail-content-section"'));
+  assert.ok(app.includes('<section className="detail-content-section detail-steps-section"'));
   assert.ok(app.includes("['Step-by-step procedure', content.steps]"));
-  assert.ok(!app.includes('<details className="detail-accordion detail-content-section"'));
+});
+
+test('Ask control no longer advertises AI and learning typography uses a professional system stack', () => {
+  assert.ok(app.includes('<span>Ask</span>'));
+  assert.ok(!app.includes('<span>Ask AI</span>'));
+  assert.ok(refresh.includes('font-family: Inter, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;'));
 });
 
 test('the learner app still exposes the four primary navigation sections', () => {

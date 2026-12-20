@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -51,13 +51,19 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
   return <div className="detail-view">
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Learning</button>
     <div className="detail-hero"><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save'}</button></div>
-    {approved?.contentReady ? sections.map(([heading, values], sectionIndex) => {
-      const items = heading === 'Step-by-step procedure' ? splitProcedureSteps(values) : flattenContentItems(values);
-      const List = heading === 'Step-by-step procedure' ? 'ol' : 'ul';
-      return <section className="detail-content-section" key={heading}>
-        <div className="detail-section-heading"><h2>{heading}</h2><span className="category-group-count">{items.length}</span></div>
-        <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
-      </section>;
+    {approved?.contentReady ? sections.map(([heading, values]) => {
+      const isSteps = heading === 'Step-by-step procedure';
+      const items = isSteps ? splitProcedureSteps(values) : flattenContentItems(values);
+      const List = isSteps ? 'ol' : 'ul';
+      return isSteps
+        ? <section className="detail-content-section detail-steps-section" key={heading}>
+            <div className="detail-section-heading"><h2>{heading}</h2><span className="category-group-count">{items.length}</span></div>
+            <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
+          </section>
+        : <details className="detail-accordion detail-content-section" key={heading}>
+            <summary><h2>{heading}</h2><span className="category-group-count">{items.length}</span><ChevronDown className="category-group-chevron" size={18}/></summary>
+            <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
+          </details>;
     }) : <section className="content-panel"><h2>Procedure guide unavailable</h2></section>}
   </div>;
 }
@@ -222,10 +228,10 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
 function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   const [query, setQuery] = useState('');
   const filtered = useMemo(() => filterProcedures(readCatalogue, { level, query }), [level, query]);
-  return <div><div className="page-top"><h1>Learning</h1></div>
+  return <div className="read-screen"><div className="page-top"><h1>Learning</h1></div>
     <TrackSwitch value={level} onChange={setLevel}/>
-    <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures or topics..." aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
-    <div className="results-heading"><strong>{filtered.length} learning resources</strong><span>Sorted by topic</span></div>
+    <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedure topics..." aria-label="Search procedure topics"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
+    <div className="results-heading"><strong>{filtered.length} procedures</strong><span>Procedure topics</span></div>
     <div className="procedure-groups">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
     {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term.</p><button className="text-btn" onClick={() => setQuery('')}>Clear search</button></div>}
     <div className="content-availability"><Info size={17}/><span>All 110 procedure topics have structured guides and linked source/video resources. Review the material against current local policy, patient-specific orders, device instructions and professional scope.</span></div>
@@ -342,7 +348,7 @@ function Assistant({ onClose, onOpenProcedure, approvedProceduresForLocation }) 
     setAnswer(getLearningAnswer(approvedProceduresForLocation, query));
     setQuestion('');
   };
-  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={event => event.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><Sparkles size={18}/></div><div><strong>Nursepro assistant</strong><span>Offline learning-content search</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><Sparkles size={21}/><h3>Ask about a nursing topic</h3><p>I search Nursepro’s procedure guides offline and show the matching source sections. No external AI service or model download is used.</p></div>{answer && <><div className="grounding-note"><Info size={17}/><span>{answer.message}</span></div>{answer.found && answer.results.map(result => <article className="assistant-result-card" key={result.procedure.id}><button className="assistant-result" onClick={() => { onOpenProcedure(result.procedure); onClose(); }}><span><strong>{result.procedure.title}</strong><small>{result.procedure.category} · {result.procedure.level}</small></span><ArrowRight size={16}/></button>{result.sections.map(section => <div className="assistant-extract" key={section.title}><strong>{section.title}</strong><p>{section.text}</p></div>)}</article>)}</>}<div className="grounding-note"><ShieldCheck size={17}/><span>Educational support only. Follow current local policy, professional scope and patient-specific orders. This assistant does not provide patient-specific diagnosis or treatment decisions.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={event => setQuestion(event.target.value)} placeholder="Ask about equipment, steps or safety..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Search Nursepro content"><Send size={17}/></button></form></section></div>;
+  return <div className="assistant-backdrop" onClick={onClose}><section className="assistant-panel" onClick={event => event.stopPropagation()}><div className="assistant-head"><div className="assistant-avatar"><MessageCircle size={18}/></div><div><strong>Ask Nursepro</strong><span>Search the learning guides</span></div><button onClick={onClose} aria-label="Close assistant"><X size={19}/></button></div><div className="assistant-body"><div className="assistant-welcome"><MessageCircle size={21}/><h3>Ask about a nursing topic</h3><p>I search Nursepro’s procedure topics and full guide content, then show the relevant sections.</p></div>{answer && <><div className="grounding-note"><Info size={17}/><span>{answer.message}</span></div>{answer.found && answer.results.map(result => <article className="assistant-result-card" key={result.procedure.id}><button className="assistant-result" onClick={() => { onOpenProcedure(result.procedure); onClose(); }}><span><strong>{result.procedure.title}</strong><small>{result.procedure.category} · {result.procedure.level}</small></span><ArrowRight size={16}/></button>{result.sections.map(section => <div className="assistant-extract" key={section.title}><strong>{section.title}</strong><p>{section.text}</p></div>)}</article>)}</>}<div className="grounding-note"><ShieldCheck size={17}/><span>Educational support only. Follow current local policy, professional scope and patient-specific orders. This assistant does not provide patient-specific diagnosis or treatment decisions.</span></div></div><form className="assistant-input" onSubmit={submitQuestion}><input value={question} onChange={event => setQuestion(event.target.value)} placeholder="Ask about equipment, steps or safety..." aria-label="Ask Nursepro assistant"/><button disabled={!question.trim()} aria-label="Search Nursepro content"><Send size={17}/></button></form></section></div>;
 }
 
 export default function App() {
@@ -417,7 +423,7 @@ export default function App() {
       </main>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
-    {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Open AI learning assistant"><Sparkles size={20}/><span>Ask AI</span></button>}
+    {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Ask Nursepro"><MessageCircle size={20}/><span>Ask</span></button>}
     {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }

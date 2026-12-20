@@ -40,7 +40,7 @@ export function searchLearningContent(procedures, query, limit = 3) {
   return procedures.map(procedure => {
     const sections = sectionsFor(procedure);
     const titleScore = scoreText(procedure.title, queryTokens) * 5;
-    const exactTitleBonus = containsPhrase(procedure.title, phrase) ? 100 : 0;
+    const exactTitleBonus = normalize(procedure.title) === phrase ? 1000 : containsPhrase(procedure.title, phrase) ? 100 : 0;
     const categoryScore = scoreText(procedure.category, queryTokens) * 2;
     const rankedSections = sections.map(section => ({
       ...section,

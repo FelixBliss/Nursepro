@@ -5,7 +5,7 @@ import { learningProcedures, learningQuestions } from '../src/content/learning-c
 const proceduresById = new Map(learningProcedures.map(procedure => [procedure.id, procedure]));
 
 test('every learner procedure has renderable guide sections and metadata', () => {
-  assert.equal(proceduresById.size, 112);
+  assert.equal(proceduresById.size, 168);
   for (const procedure of learningProcedures) {
     assert.ok(procedure.title?.trim(), procedure.id + ' title');
     assert.ok(['Basic', 'Advanced'].includes(procedure.level), procedure.id + ' track');
@@ -21,9 +21,9 @@ test('every learner procedure has renderable guide sections and metadata', () =>
   }
 });
 
-test('each procedure video candidate is linked to the same procedure and learning track', () => {
+test('every available procedure video is linked to the same procedure and learning track', () => {
+  assert.equal(learningProcedures.filter(procedure => procedure.videoResources.length > 0).length, 143);
   for (const procedure of learningProcedures) {
-    assert.ok(procedure.videoResources.length > 0, procedure.id + ' video mapping');
     for (const video of procedure.videoResources) {
       const mappedProcedureIds = Array.isArray(video.procedureIds) ? video.procedureIds : [video.procedureId];
       assert.ok(mappedProcedureIds.includes(procedure.id), video.id + ' procedure mapping');

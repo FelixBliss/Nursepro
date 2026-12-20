@@ -1,3 +1,4 @@
+const topicTextFor = procedure => String(procedure.title ?? '').toLocaleLowerCase();
 const searchableTextFor = procedure => [
   procedure.title,
   procedure.category,
@@ -13,7 +14,7 @@ export function filterProcedures(procedures, { level, category = 'All', query = 
   return procedures.filter(procedure => {
     const matchesLevel = !level || procedure.level === level;
     const matchesCategory = category === 'All' || procedure.category === category;
-    return matchesLevel && matchesCategory && (!term || searchableTextFor(procedure).includes(term));
+    return matchesLevel && matchesCategory && (!term || topicTextFor(procedure).includes(term));
   });
 }
 
