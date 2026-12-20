@@ -21,7 +21,7 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.filter(video => video.embedVerified === true && video.embedUrl).map(video => ({ ...video, category: video.track }));
+const embeddableVideos = videoResourceCandidates.filter(video => (video.embedVerified === true || video.embedAttempt === true) && video.embedUrl).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 function Brand() {
@@ -89,7 +89,7 @@ function ExternalVideoCard({ item, procedure, onOpenProcedure }) {
   </article>;
 }
 function VideoScreen({ level, setLevel, onOpenProcedure, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
-  const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && video.embedVerified === true);
+  const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && (video.embedVerified === true || video.embedAttempt === true));
   const [mode, setMode] = useState('embedded');
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
