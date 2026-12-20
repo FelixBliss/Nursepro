@@ -23,7 +23,7 @@ test('filters by category and case-insensitive search', () => {
   assert.deepEqual(filterProcedures(items, { level: 'Advanced', category: 'Cardiac assessment', query: 'ECG' }).map(x => x.id), ['ecg']);
 });
 
-test('Learning search matches procedure topics, not guide content', () => {
+test('Learning search matches procedure titles, not guide content', () => {
   assert.deepEqual(filterProcedures(items, { query: 'hand hygiene' }).map(x => x.id), ['hand']);
   assert.deepEqual(filterProcedures(items, { query: 'microorganisms' }).map(x => x.id), []);
   assert.deepEqual(filterProcedures(items, { query: 'decontamination' }).map(x => x.id), []);
