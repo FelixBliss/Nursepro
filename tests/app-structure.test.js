@@ -121,8 +121,8 @@ test('Learning procedures are filtered into strict Basic and Advanced tracks wit
   assert.ok(appSource.includes('filtered.map(item => <ProcedureCard'));
 });
 
-test('procedure detail sections, including step-by-step instructions, are always visible', () => {
-  assert.ok(appSource.includes('<section className="detail-content-section"'));
-  assert.ok(!appSource.includes('<details className="detail-accordion detail-content-section"'));
+test('procedure detail item sections are expandable while step-by-step instructions stay visible', () => {
+  assert.ok(appSource.includes('<details className="detail-accordion detail-content-section"'));
+  assert.ok(appSource.includes('<section className="detail-content-section detail-steps-section"'));
   assert.ok(appSource.includes("['Step-by-step procedure', content.steps]"));
 });
