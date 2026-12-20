@@ -37,6 +37,16 @@ export const rgnProcedureImports = [
         "Prioritize airway, breathing and circulation; do not leave an unstable or deteriorating patient unattended.",
         "Do not use hot-water bottles or unregulated heat sources because of burn risk in patients with altered sensation or consciousness.",
         "Escalate airway obstruction, hypoventilation, reduced consciousness, shock, uncontrolled bleeding or unexpected deterioration immediately."
+      ],
+      "equipment": [
+        "Patient monitoring equipment",
+        "Prescribed post-operative medicines and infusion equipment",
+        "Wound, dressing and drain assessment supplies",
+        "Approved warming equipment if indicated",
+        "Documentation and handover chart"
+      ],
+      "indications": [
+        "Following surgery or anaesthesia when the patient is received into a post-anaesthesia or ward recovery area."
       ]
     }
   },
@@ -444,6 +454,12 @@ export const rgnProcedureImports = [
         "Do not use ice, very cold water or alcohol rubs.",
         "Investigate and escalate the cause of fever; follow the current local fever-management protocol.",
         "Stop immediately if shivering, distress or deterioration occurs."
+      ],
+      "equipment": [
+        "Clean basin and comfortably lukewarm water if specifically prescribed",
+        "Clean washcloths",
+        "Towels and patient comfort supplies",
+        "Vital-sign monitoring equipment"
       ]
     }
   },
@@ -1270,6 +1286,12 @@ export const rgnProcedureImports = [
         "Do not mix medicines in the same syringe or line unless compatibility is established and authorized.",
         "Use aseptic non-touch technique and discard any preparation with uncertain identity, contamination or integrity.",
         "High-alert medicines require the independent checks and monitoring specified by policy."
+      ],
+      "equipment": [
+        "Exact prescribed medicine and manufacturer-specified diluent",
+        "Compatible syringe and transfer device",
+        "Aseptic preparation supplies",
+        "Medication label and administration record"
       ]
     }
   },
@@ -2055,6 +2077,15 @@ export const rgnProcedureImports = [
         "Drain removal is not within every nurse's scope; perform it only with documented authorization, competency and local policy.",
         "Do not remove a drain against resistance or when the patient develops acute pain, bleeding or deterioration.",
         "Escalate suspected retained fragments, significant bleeding, purulent drainage or unexpected leakage."
+      ],
+      "equipment": [
+        "Drain-specific removal kit if required by local policy",
+        "PPE and aseptic wound-care supplies",
+        "Sterile dressing",
+        "Waste receptacle and documentation chart"
+      ],
+      "indications": [
+        "A clinician's order or an approved protocol authorizing removal of a specific established surgical drain."
       ]
     }
   },
@@ -2098,6 +2129,13 @@ export const rgnProcedureImports = [
         "Do not add medicines to the PN bag or use a dedicated PN lumen for incompatible infusions.",
         "Do not abruptly stop or change a continuous PN infusion without an authorized interruption and monitoring plan.",
         "Escalate fever, rigors, line-site changes, glucose disturbance, fluid overload, electrolyte symptoms or pump malfunction."
+      ],
+      "equipment": [
+        "Prescribed parenteral nutrition bag",
+        "Compatible infusion pump and administration set",
+        "In-line filter if required by product instructions",
+        "Approved vascular access and dedicated lumen",
+        "Glucose and laboratory monitoring equipment"
       ]
     }
   },
@@ -2136,6 +2174,15 @@ export const rgnProcedureImports = [
         "Do not force spinal flexion or position a patient in a way that compromises breathing.",
         "Do not prescribe routine prolonged bed rest; follow the proceduralist's instructions and current local policy.",
         "Maintain specimen identity and traceability; report any labelling uncertainty immediately."
+      ],
+      "equipment": [
+        "Lumbar puncture tray and sterile supplies as specified by the proceduralist",
+        "Specimen tubes and laboratory labels",
+        "Dressing supplies",
+        "Patient monitoring equipment"
+      ],
+      "indications": [
+        "A clinician's plan for diagnostic or therapeutic lumbar puncture and associated nursing care."
       ]
     }
   },
@@ -2172,6 +2219,15 @@ export const rgnProcedureImports = [
         "Use a slide sheet, hoist or additional staff when indicated by the moving-and-handling assessment.",
         "Do not leave a patient unsupported at the edge of the bed or roll a patient beyond their ability to tolerate the position.",
         "Avoid shaking soiled linen and follow isolation and laundry handling requirements."
+      ],
+      "equipment": [
+        "Clean bottom bed linen",
+        "Laundry receptacle",
+        "PPE appropriate to risk",
+        "Slide sheet or approved repositioning aid when indicated"
+      ],
+      "indications": [
+        "Soiled or wet bottom bed linen, or scheduled linen change, when the patient cannot safely leave the bed."
       ]
     }
   }
