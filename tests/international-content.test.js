@@ -17,7 +17,7 @@ test('unknown jurisdiction falls back to a visible selectable profile', () => {
   assert.equal(getJurisdictionProfile('not-a-country').id, jurisdictionProfiles[0].id);
 });
 
-test('video candidates remain clinically unapproved; only explicitly verified players are embeddable', () => {
+test('video candidates remain clinically unapproved; verified and explicitly trialled players are handled separately', () => {
   assert.ok(videoResourceCandidates.length >= 1);
   for (const resource of videoResourceCandidates) {
     assert.ok(resource.title);
@@ -29,6 +29,10 @@ test('video candidates remain clinically unapproved; only explicitly verified pl
     if (resource.embedVerified === true) {
       assert.match(resource.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//);
       assert.match(resource.embedCheckedAt, /^\d{4}-\d{2}-\d{2}$/);
+    } else if (resource.embedAttempt === true) {
+      assert.match(resource.embedUrl, /^https:\/\/player\.vimeo\.com\/video\//);
+      assert.equal(resource.rightsStatus, 'platform_embed_only_no_rehosting');
+      assert.equal(resource.embedVerified, undefined);
     } else {
       assert.equal('embedUrl' in resource, false);
     }
