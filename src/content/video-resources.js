@@ -2320,8 +2320,7 @@ videoResourceCandidates.push(...[
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Focused home-infusion patient/caregiver demonstration of IV push using a prefilled medication syringe, not a complete hospital nursing IV medication-administration competency. Vimeo metadata reports public embedding; no reuse licence is declared. Use the official player only. Do not transfer its drug handling, timing, flush sequence or product-specific steps into general practice without checking the exact medication, device IFU and local policy.'
-  },,
-
+  },
   {
     id: 'vimeo-12-lead-ecg-placement-b049',
     title: '12-Lead ECG Placement Demonstration',
