@@ -58,7 +58,7 @@ export const learningProcedures = allProcedureRecords.map(record => {
   return {
     id: record.id,
     title: record.title,
-    level: record.track || catalogueItem?.level || (record.id.startsWith('B-') ? 'Basic' : 'Advanced'),
+    level: record.id.startsWith('B-') ? 'Basic' : record.id.startsWith('A-') ? 'Advanced' : (record.track || catalogueItem?.level || 'Basic'),
     category: catalogueItem?.category || (record.id.startsWith('B-') ? 'Basic nursing procedures' : 'Advanced nursing procedures'),
     icon: catalogueItem?.icon || 'activity',
     duration: contentReady ? 'Structured guide' : 'Content being populated',
