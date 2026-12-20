@@ -1,12 +1,20 @@
-// The Learning-page search is a topic finder: it matches procedure titles only.
-const searchableTextFor = procedure => String(procedure.title ?? '').toLocaleLowerCase();
+const topicTextFor = procedure => String(procedure.title ?? '').toLocaleLowerCase();
+const searchableTextFor = procedure => [
+  procedure.title,
+  procedure.category,
+  procedure.summary,
+  ...(Array.isArray(procedure.learningOutcomes) ? procedure.learningOutcomes : [])
+]
+  .filter(value => typeof value === 'string' && value.trim())
+  .join(' ')
+  .toLocaleLowerCase();
 
 export function filterProcedures(procedures, { level, category = 'All', query = '' }) {
   const term = query.trim().toLocaleLowerCase();
   return procedures.filter(procedure => {
     const matchesLevel = !level || procedure.level === level;
     const matchesCategory = category === 'All' || procedure.category === category;
-    return matchesLevel && matchesCategory && (!term || searchableTextFor(procedure).includes(term));
+    return matchesLevel && matchesCategory && (!term || topicTextFor(procedure).includes(term));
   });
 }
 
