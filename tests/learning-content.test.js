@@ -33,7 +33,7 @@ test('all 200 questions are connected to an existing procedure and distributed b
   }
 });
 
-test('all 147 procedure topics now have complete five-part structured guides', () => {
+test('all 168 procedure topics now have complete five-part structured guides', () => {
   assert.ok(learningProcedures.every(item => item.contentReady));
   for (const procedure of learningProcedures.filter(item => item.contentReady)) {
     assert.ok(procedure.content.purpose);
