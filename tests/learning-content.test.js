@@ -8,14 +8,14 @@ import {
 } from '../src/content/learning-content.js';
 
 test('the app content adapter exposes the complete expanded Basic and Advanced catalogue', () => {
-  assert.equal(learningContentCoverage.procedureCount, 147);
-  assert.equal(learningContentCoverage.basicProcedureCount, 100);
-  assert.equal(learningContentCoverage.advancedProcedureCount, 47);
-  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 100);
-  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 47);
-  assert.equal(learningContentCoverage.proceduresWithFullGuide, 147);
+  assert.equal(learningContentCoverage.procedureCount, 168);
+  assert.equal(learningContentCoverage.basicProcedureCount, 114);
+  assert.equal(learningContentCoverage.advancedProcedureCount, 54);
+  assert.equal(learningContentCoverage.basicGuidesWithFullContent, 114);
+  assert.equal(learningContentCoverage.advancedGuidesWithFullContent, 54);
+  assert.equal(learningContentCoverage.proceduresWithFullGuide, 168);
   assert.deepEqual(learningContentCoverage.proceduresAwaitingStepContent, []);
-  assert.equal(new Set(learningProcedures.map(item => item.id)).size, 147);
+  assert.equal(new Set(learningProcedures.map(item => item.id)).size, 168);
 });
 
 test('all 200 questions are connected to an existing procedure and distributed by track', () => {
@@ -63,7 +63,7 @@ test('the basic catalogue excludes low-value height and weight measurement topic
 
 test('all Basic procedure topics now have the five structured guide sections', () => {
   const basic = learningProcedures.filter(item => item.level === 'Basic');
-  assert.equal(basic.length, 100);
+  assert.equal(basic.length, 114);
   assert.ok(basic.every(item => item.contentReady));
 });
 
@@ -76,4 +76,14 @@ test('the additional RGN catalogue imports 35 topics and 31 matching practical v
   assert.equal(imported.filter(procedure => procedure.videoResources.length > 0).length, 31);
   assert.ok(imported.every(procedure => procedure.videoResources.every(video => video.procedureId === procedure.id)));
   assert.equal(learningContentCoverage.videosLinked, 143);
+});
+
+
+test('the Lippincott, Skyscape Medpresso and MSD topic expansion is included as complete nursing guides', () => {
+  const referenceTopics = learningProcedures.filter(procedure =>
+    (procedure.id.startsWith('B-') && Number(procedure.id.slice(2)) >= 101) ||
+    (procedure.id.startsWith('A-') && Number(procedure.id.slice(2)) >= 48)
+  );
+  assert.equal(referenceTopics.length, 21);
+  assert.ok(referenceTopics.every(procedure => procedure.contentReady && procedure.sources.length > 0));
 });
