@@ -75,8 +75,8 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
 function ExternalVideoCard({ item, procedure, onOpenProcedure, onPlay, onOpenExternal }) {
   const [thumbnailFailed, setThumbnailFailed] = useState(false);
   const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1]
-    || item.url.match(/youtu\\.be\\/([^?&/]+)/)?.[1]
-    || item.url.match(/youtube\\.com\\/(?:embed|shorts)\\/([^?&/]+)/)?.[1]
+    || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1]
+    || item.url.match(/youtube\.com\/(?:embed|shorts)\/([^?&/]+)/)?.[1]
     || '';
   const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
   const canEmbed = Boolean(getVideoEmbedUrl(item));
