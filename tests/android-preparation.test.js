@@ -19,7 +19,8 @@ test('native Android WebView enables inline media while keeping secure transport
   assert.match(activity, /setDomStorageEnabled\(true\)/);
   assert.match(activity, /MIXED_CONTENT_NEVER_ALLOW/);
   assert.match(activity, /setSafeBrowsingEnabled\(true\)/);
-  assert.match(activity, /setWebContentsDebuggingEnabled\(BuildConfig\.DEBUG\)/);
+  assert.match(activity, /setWebContentsDebuggingEnabled\(isDebuggable\)/);
+  assert.match(activity, /ApplicationInfo\.FLAG_DEBUGGABLE/);
 });
 
 test('Android preparation enforces API 36 and minimum SDK 24 without committing signing keys', async () => {
