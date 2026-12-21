@@ -7,6 +7,7 @@ import { sourceRegistry } from './registry.js';
 import { videoResourceCandidates } from './video-resources.js';
 import { rgnProcedureImports } from './rgn-procedure-imports.js';
 import { referenceProcedureImports } from './reference-procedure-imports.js';
+import { practicalSkillAdditions } from './practical-skills-additions.js';
 
 const advancedCatalogue = advancedCoreProcedures;
 
@@ -15,8 +16,9 @@ const allProcedureRecords = [
   ...advancedCatalogue,
   ...advancedDraftProcedures,
   ...rgnProcedureImports,
-  ...referenceProcedureImports
-].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  ...referenceProcedureImports,
+  ...practicalSkillAdditions
+].filter(item => item.id !== 'B-073').sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 
 const sourceById = id => sourceRegistry.find(source => source.id === id);
 const asSourceLink = source => source && ({
