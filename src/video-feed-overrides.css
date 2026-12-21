@@ -107,3 +107,94 @@
   .video-vertical-nav {right:8px}
   .video-vertical-nav button {width:38px;height:38px}
 }
+
+
+/* Nursepro shared design tokens: applied across the entire app. */
+:root,
+[data-theme='light'],
+.theme-light,
+.app-shell.theme-light {
+  --np-bg:#f4f6fa;
+  --np-surface:#ffffff;
+  --np-surface-elevated:#eef2f8;
+  --np-header-bg:#1b366d;
+  --np-tab-bg:#ffffff;
+  --np-text:#0f172a;
+  --np-text-secondary:#334155;
+  --np-text-muted:#64748b;
+  --np-border:#e2e8f0;
+  --np-primary:#1e40af;
+  --np-primary-soft:rgba(30,64,175,.1);
+  --np-success:#16a34a;
+  --np-warning-bg:#fef3c7;
+  --np-warning-border:#f59e0b;
+  --np-danger:#dc2626;
+  --np-video-stage:#050a14;
+  --np-video-scrim:linear-gradient(180deg,rgba(5,10,20,.08) 0%,rgba(5,10,20,.72) 60%,rgba(5,10,20,.94) 100%);
+  --np-shadow:0 2px 10px rgba(15,23,42,.06);
+}
+[data-theme='dark'],
+.theme-dark,
+.dark,
+.app-shell.theme-dark {
+  --np-bg:#050e1f;
+  --np-surface:#0b172e;
+  --np-surface-elevated:#132444;
+  --np-header-bg:#081838;
+  --np-tab-bg:#0f172a;
+  --np-text:#f8fafc;
+  --np-text-secondary:#cbd5e1;
+  --np-text-muted:#94a3b8;
+  --np-border:rgba(148,163,184,.18);
+  --np-primary:#3b82f6;
+  --np-primary-soft:rgba(59,130,246,.18);
+  --np-success:#80ed99;
+  --np-warning-bg:rgba(245,158,11,.14);
+  --np-warning-border:rgba(245,158,11,.35);
+  --np-danger:#f87171;
+  --np-video-stage:#040a16;
+  --np-video-scrim:linear-gradient(180deg,rgba(4,10,22,.12) 0%,rgba(4,10,22,.78) 58%,rgba(3,8,18,.96) 100%);
+  --np-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.np-app-shell {min-height:100dvh;background:var(--np-bg);color:var(--np-text)}
+.np-top-header {background:var(--np-header-bg);color:#fff}
+.np-card,.np-list-row,.np-settings-group {background:var(--np-surface);border:1px solid var(--np-border);box-shadow:var(--np-shadow);color:var(--np-text)}
+.np-pill,.np-search-input {background:var(--np-surface-elevated);border:1px solid var(--np-border);color:var(--np-text)}
+.np-pill.is-active,.np-btn-primary {background:var(--np-primary);border-color:var(--np-primary);color:#fff}
+.np-precaution-banner {background:var(--np-warning-bg);border:1px solid var(--np-warning-border);color:var(--np-text)}
+.np-bottom-nav {background:var(--np-tab-bg);border-top:1px solid var(--np-border)}
+
+/* Keep the feed visually continuous: no separate swipe-description card. */
+.video-vertical-stage {
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:var(--np-video-stage,#040a16)!important;
+  touch-action:pan-y;
+}
+.video-swipe-description {display:none!important}
+.video-vertical-nav {
+  right:auto!important;
+  left:10px!important;
+  top:auto!important;
+  bottom:18px!important;
+  transform:none!important;
+  flex-direction:row!important;
+  gap:8px!important;
+  z-index:8!important;
+}
+.video-vertical-nav button {
+  width:36px!important;height:36px!important;
+  border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  background:rgba(4,10,22,.82)!important;
+  color:#fff!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+.video-vertical-stage .video-action-rail {right:10px;z-index:7}
+.video-library-controls {background:var(--np-header-bg);color:#fff}
+.video-library-controls button {background:var(--np-surface-elevated);color:var(--np-text-secondary);border-color:var(--np-border)}
+.video-library-controls button.active {background:var(--np-primary);border-color:var(--np-primary);color:#fff}
+.video-screen.video-library {background:var(--np-bg);color:var(--np-text)}
+.external-video-card {background:var(--np-surface);border-color:var(--np-border);color:var(--np-text)}
+.external-video-procedure-links button {background:var(--np-surface-elevated);border-color:var(--np-border);color:var(--np-text)}
