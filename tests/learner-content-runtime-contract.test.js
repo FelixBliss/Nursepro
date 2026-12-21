@@ -25,6 +25,7 @@ test('all learner procedures have unique IDs, renderable metadata and valid trac
 test('each linked procedure video resolves to exactly the learner procedure and track currently displaying it', () => {
   for (const procedure of learningProcedures) {
     for (const video of procedure.videoResources) {
+      assert.notEqual(video.status, 'editorial_review_required', video.id + ' must not publish an unreviewed video');
       assert.equal(video.procedureId, procedure.id, video.id + ' procedure mapping');
       assert.deepEqual(video.procedureIds, [procedure.id], video.id + ' mapping must not retain stale IDs');
       assert.equal(video.track, procedure.level, video.id + ' learning track');
