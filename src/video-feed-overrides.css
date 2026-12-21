@@ -667,14 +667,14 @@
 @media(prefers-color-scheme:dark){.app-shell.theme-system .video-vertical-stage{background:#050505;border-color:#303030}}
 
 
-/* Keep vertical swipes available to Nursepro while allowing horizontal page gestures. */
+/* Capture vertical feed gestures from narrow side gutters without blocking player controls. */
 .video-vertical-stage { touch-action: pan-x !important; }
-.video-vertical-stage .video-swipe-edge-top,
-.video-vertical-stage .video-swipe-edge-bottom {
-  position:absolute; left:0; right:0; height:14%; z-index:4;
+.video-vertical-stage .video-swipe-edge-left,
+.video-vertical-stage .video-swipe-edge-right {
+  position:absolute; top:0; bottom:0; width:12%; z-index:4;
   background:transparent; touch-action:pan-x; pointer-events:auto;
 }
-.video-vertical-stage .video-swipe-edge-top { top:0; }
-.video-vertical-stage .video-swipe-edge-bottom { bottom:0; }
+.video-vertical-stage .video-swipe-edge-left { left:0; }
+.video-vertical-stage .video-swipe-edge-right { right:0; }
 .video-vertical-stage .video-action-rail { z-index:6; }
 .video-vertical-stage .video-vertical-nav { z-index:7; }
