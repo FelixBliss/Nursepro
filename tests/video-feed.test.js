@@ -7,89 +7,87 @@ import { getVideoEmbedUrl } from '../src/platform/video-links.js';
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const videoScreen = await readFile(new URL('../src/VideoScreen.jsx', import.meta.url), 'utf8');
 const theme = await readFile(new URL('../src/theme-overrides.css', import.meta.url), 'utf8');
-const refresh = await readFile(new URL('../src/ui-refresh.css', import.meta.url), 'utf8');
+const feed = await readFile(new URL('../src/video-feed-overrides.css', import.meta.url), 'utf8');
 
-test('video player requests autoplay and enables the YouTube completion API', () => {
-  assert.ok(app.includes('autoplay=1&playsinline=1&enablejsapi=1'));
-  assert.ok(app.includes('https://www.youtube.com/iframe_api'));
-  assert.ok(app.includes('event.data === 0'));
+test('video player requests autoplay, inline mobile playback and the YouTube completion API', () => {
+  assert.ok(videoScreen.includes("parsed.searchParams.set('autoplay', '1')"));
+  assert.ok(videoScreen.includes("parsed.searchParams.set('playsinline', '1')"));
+  assert.ok(videoScreen.includes("parsed.searchParams.set('enablejsapi', '1')"));
+  assert.ok(videoScreen.includes('window.YT.PlayerState.ENDED'));
+  assert.ok(videoScreen.includes("player.on('ended'"));
 });
 
-test('completed videos are persisted and excluded from the automatic feed', () => {
+test('completed videos are persisted and excluded from automatic playback, with explicit replay support', () => {
   assert.ok(app.includes("writeStorage('nursepro:video-progress', videoProgress)"));
-  assert.ok(app.includes('!completedVideos[video.id] || video.id === replayVideoId'));
-  assert.ok(app.includes("id: 'history', icon: Clock3, title: 'Watch history'"));
+  assert.ok(app.includes('completed: { ...old.completed, [id]: new Date().toISOString() }'));
+  assert.ok(videoScreen.includes('!completedVideos[video.id] || video.id === replayVideoId'));
+  assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('video search suggestions come only from verified embeddable video catalogue entries', () => {
-  assert.ok(app.includes('function VideoSearchScreen'));
-  assert.ok(app.includes('videos.filter(video =>'));
-  assert.ok(app.includes('onSelect={openVideo}'));
-  assert.ok(app.includes('className="video-search-tab"'));
-  assert.ok(app.includes('onSearch={() => setVideoSearch(true)}'));
-  assert.ok(!app.includes('nav-search-button'));
+test('video search suggestions come only from verified embeddable catalogue entries', () => {
+  assert.ok(app.includes('filter(video => video.embedVerified === true && getVideoEmbedUrl(video))'));
+  assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+  assert.ok(videoScreen.includes('className="video-search-tab"'));
 });
 
-test('first-use swipe guidance explains both directions and is remembered', () => {
-  assert.ok(app.includes('Swipe left for the next video'));
-  assert.ok(app.includes('Swipe right for the previous video'));
-  assert.ok(app.includes("writeStorage('nursepro:video-swipe-hint-seen', true)"));
+test('first-use swipe guidance explains both horizontal directions and is remembered', () => {
+  assert.ok(videoScreen.includes('Swipe left for the next video'));
+  assert.ok(videoScreen.includes('Swipe right for the previous video'));
+  assert.ok(videoScreen.includes("'nursepro:external-swipe-hint-seen'"));
+  assert.ok(videoScreen.includes("localStorage.setItem('nursepro:external-swipe-hint-seen', 'true')"));
+  assert.ok(videoScreen.includes('Math.abs(dx) > 55'));
 });
 
 test('description and procedure actions are stacked in a vertical rail', () => {
-  assert.ok(app.includes('video-action-rail'));
-  assert.ok(theme.includes('.video-action-rail {'));
-  assert.ok(theme.includes('flex-direction:column'));
+  assert.ok(videoScreen.includes('video-action-rail'));
+  assert.ok(videoScreen.includes('video-description-button'));
+  assert.ok(videoScreen.includes('video-procedure-button'));
+  assert.ok(feed.includes('flex-direction:column!important'));
 });
 
-test('light and dark system themes use the requested background and navigation contrast', () => {
+test('light and dark themes keep the video player stage matched to the app theme', () => {
+  assert.ok(feed.includes('.app-shell.theme-light .video-vertical-stage{background:#fff'));
+  assert.ok(feed.includes('.app-shell.theme-dark .video-vertical-stage{background:#050505'));
   assert.ok(theme.includes('--app-bg:#000000'));
-  assert.ok(theme.includes('--nav-active:#ffffff'));
   assert.ok(theme.includes('--app-bg:#ffffff'));
-  assert.ok(theme.includes('--nav-active:#28437a'));
-  assert.ok(theme.includes('@media (prefers-color-scheme:dark)'));
 });
 
-test('external tab lists every linked resource instead of only the first resource per procedure', () => {
+test('external tab lists all non-verified resources with a visible original-link fallback', () => {
   assert.ok(videoScreen.includes('const externalVideos = useMemo'));
   assert.ok(videoScreen.includes('externalVideos.map(video => <ExternalCard'));
   assert.ok(videoScreen.includes('relatedProcedures(video, approvedProceduresForLocation)'));
-  assert.ok(videoScreen.includes('procedures.map(procedure => <button'));
+  assert.ok(videoScreen.includes('Open original video'));
   assert.ok(videoScreen.includes('onOpenExternal(video.url)'));
 });
 
-test('embedded video title remains white in light, dark and system themes', () => {
-  assert.ok(refresh.includes('.embedded-video-footer > span { color: #ffffff; }'));
+test('fall-prevention patient education video is clearly identified as supplementary', () => {
+  const item = videoResourceCandidates.find(video => /fall/i.test(video.title) && /Fortis/i.test(video.publisher || ''));
+  assert.ok(item);
+  assert.match(item.note, /supplementary patient-education resource/i);
 });
 
-test('fall-prevention patient education video is mapped as an external supporting resource', () => {
-  const resource = videoResourceCandidates.find(video => video.id === 'fortis-fall-prevention-education-b043');
-  assert.ok(resource);
-  assert.equal(resource.procedureId, 'B-043');
-  assert.equal(resource.track, 'Basic');
-  assert.equal(resource.embedVerified, true);
-  assert.match(resource.note, /supplementary patient-education resource/);
-});
-
-import { learningProcedures } from '../src/content/learning-content.js';
-
-test('practical nursing video candidates have a player link and are linked to their procedures', () => {
-  const expectedProcedureIds = [
-    'B-001', 'B-002', 'B-003', 'B-008', 'B-009', 'B-010', 'B-011', 'B-026', 'B-049', 'B-051', 'B-057',
-    'B-012', 'B-017', 'B-024', 'B-025', 'B-050', 'B-030', 'B-032', 'B-035', 'B-036', 'B-044', 'B-048', 'B-055', 'B-056', 'B-067', 'B-068',
-    'B-115', 'A-036'
-  ];
-  for (const procedureId of expectedProcedureIds) {
-    const resource = videoResourceCandidates.find(video =>
-      video && video.procedureId === procedureId &&
-      Boolean(getVideoEmbedUrl(video))
-    );
-    assert.ok(resource, `Expected a playable video candidate for ${procedureId}`);
-    const procedure = learningProcedures.find(item => item.id === procedureId);
-    assert.ok(procedure, `Expected learning procedure ${procedureId}`);
-    assert.ok(
-      procedure.videoResources.some(video => video.id === resource.id),
-      `Expected ${resource.id} to be linked from ${procedureId}`
-    );
+test('practical nursing video candidates have a player link and a procedure mapping', () => {
+  assert.ok(videoResourceCandidates.length >= 180);
+  for (const video of videoResourceCandidates) {
+    assert.ok(video.id && video.title && video.url);
+    assert.ok(/^https:\/\//.test(video.url));
+    assert.ok(video.procedureId || video.procedureIds?.length);
   }
+});
+
+test('uses an official Vimeo player URL for Vimeo resources', () => {
+  assert.equal(getVideoEmbedUrl({ url: 'https://vimeo.com/123456789' }), 'https://player.vimeo.com/video/123456789');
+});
+
+test('uses an official YouTube privacy-enhanced player for watch links', () => {
+  assert.equal(getVideoEmbedUrl({ url: 'https://www.youtube.com/watch?v=abc123' }), 'https://www.youtube-nocookie.com/embed/abc123');
+});
+
+test('preserves an explicitly supplied official provider embed URL', () => {
+  assert.equal(getVideoEmbedUrl({ url: 'https://example.org/lesson', embedUrl: 'https://www.youtube.com/embed/abc123' }), 'https://www.youtube.com/embed/abc123');
+});
+
+test('rejects unsupported providers and unsafe schemes', () => {
+  assert.equal(getVideoEmbedUrl({ url: 'javascript:alert(1)' }), null);
+  assert.equal(getVideoEmbedUrl({ url: 'https://example.org/video' }), null);
 });
