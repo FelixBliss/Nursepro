@@ -504,3 +504,131 @@
   .app-shell.theme-system a svg[class*="chevron"],
   .app-shell.theme-system .video-search-heading button svg { color:#3b82f6!important; }
 }
+
+
+/* Final requested icon and Ask-panel refinements. */
+.app-shell.theme-light .video-search-page .video-search-heading > button,
+.app-shell.theme-light .video-search-page .video-search-input > svg,
+.app-shell.theme-light .video-search-page .video-search-input > button,
+.app-shell.theme-light .video-search-page .video-search-result-icon,
+.app-shell.theme-light .video-search-page .video-search-results > button > svg {
+  color:#1e40af!important;
+}
+.app-shell.theme-light .video-search-page .video-search-result-icon {
+  background:rgba(30,64,175,.10)!important;
+}
+.app-shell.theme-light .external-video-card .external-play,
+.app-shell.theme-light .external-video-card .external-play svg,
+.app-shell.theme-light .external-video-card .external-thumb-fallback svg,
+.app-shell.theme-light .external-video-card .external-video-watch svg,
+.app-shell.theme-light .external-video-card .external-video-procedure-links svg {
+  color:#fff!important;
+}
+.app-shell.theme-light .support-panel .support-form button[type="submit"],
+.app-shell.theme-light .support-panel .support-form button[type="submit"] svg {
+  color:#fff!important;
+}
+.app-shell.theme-dark .assistant-backdrop .assistant-panel {
+  background:#080808!important;
+  color:#fff!important;
+  border-color:#303030!important;
+}
+.app-shell.theme-dark .assistant-panel :is(.assistant-head,.assistant-body,.assistant-welcome,.assistant-input) {
+  background:#080808!important;
+  color:#fff!important;
+  border-color:#303030!important;
+}
+.app-shell.theme-dark .assistant-panel :is(h1,h2,h3,h4,p,strong,span,small,label) {
+  color:#fff!important;
+}
+.app-shell.theme-dark .assistant-panel svg,
+.app-shell.theme-dark .assistant-panel button svg {
+  color:#3b82f6!important;
+}
+.app-shell.theme-dark .assistant-panel input {
+  background:#151515!important;
+  color:#fff!important;
+  border-color:#3a3a3a!important;
+}
+.app-shell.theme-dark .assistant-panel input::placeholder { color:#b8b8b8!important; }
+.app-shell.theme-dark .assistant-panel .assistant-result-card {
+  background:#111!important;
+  color:#fff!important;
+  border-color:#303030!important;
+}
+.app-shell.theme-dark .assistant-panel .assistant-input button {
+  background:#1e40af!important;
+  color:#fff!important;
+}
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-search-page .video-search-heading > button,
+  .app-shell.theme-system .video-search-page .video-search-input > svg,
+  .app-shell.theme-system .video-search-page .video-search-input > button,
+  .app-shell.theme-system .video-search-page .video-search-result-icon,
+  .app-shell.theme-system .video-search-page .video-search-results > button > svg {
+    color:#3b82f6!important;
+  }
+  .app-shell.theme-system .video-search-page .video-search-result-icon {
+    background:rgba(59,130,246,.16)!important;
+  }
+  .app-shell.theme-system .external-video-card .external-play,
+  .app-shell.theme-system .external-video-card .external-play svg,
+  .app-shell.theme-system .external-video-card .external-thumb-fallback svg,
+  .app-shell.theme-system .external-video-card .external-video-watch svg,
+  .app-shell.theme-system .external-video-card .external-video-procedure-links svg {
+    color:#fff!important;
+  }
+  .app-shell.theme-system .support-panel .support-form button[type="submit"],
+  .app-shell.theme-system .support-panel .support-form button[type="submit"] svg {
+    color:#fff!important;
+  }
+  .app-shell.theme-system .assistant-backdrop .assistant-panel,
+  .app-shell.theme-system .assistant-panel :is(.assistant-head,.assistant-body,.assistant-welcome,.assistant-input) {
+    background:#080808!important;
+    color:#fff!important;
+    border-color:#303030!important;
+  }
+  .app-shell.theme-system .assistant-panel :is(h1,h2,h3,h4,p,strong,span,small,label) {
+    color:#fff!important;
+  }
+  .app-shell.theme-system .assistant-panel svg,
+  .app-shell.theme-system .assistant-panel button svg { color:#3b82f6!important; }
+  .app-shell.theme-system .assistant-panel input {
+    background:#151515!important;
+    color:#fff!important;
+    border-color:#3a3a3a!important;
+  }
+  .app-shell.theme-system .assistant-panel input::placeholder { color:#b8b8b8!important; }
+  .app-shell.theme-system .assistant-panel .assistant-result-card {
+    background:#111!important;
+    color:#fff!important;
+    border-color:#303030!important;
+  }
+  .app-shell.theme-system .assistant-panel .assistant-input button {
+    background:#1e40af!important;
+    color:#fff!important;
+  }
+}
+@media(prefers-color-scheme:light) {
+  .app-shell.theme-system .video-search-page .video-search-heading > button,
+  .app-shell.theme-system .video-search-page .video-search-input > svg,
+  .app-shell.theme-system .video-search-page .video-search-input > button,
+  .app-shell.theme-system .video-search-page .video-search-result-icon,
+  .app-shell.theme-system .video-search-page .video-search-results > button > svg {
+    color:#1e40af!important;
+  }
+  .app-shell.theme-system .video-search-page .video-search-result-icon {
+    background:rgba(30,64,175,.10)!important;
+  }
+  .app-shell.theme-system .external-video-card .external-play,
+  .app-shell.theme-system .external-video-card .external-play svg,
+  .app-shell.theme-system .external-video-card .external-thumb-fallback svg,
+  .app-shell.theme-system .external-video-card .external-video-watch svg,
+  .app-shell.theme-system .external-video-card .external-video-procedure-links svg {
+    color:#fff!important;
+  }
+  .app-shell.theme-system .support-panel .support-form button[type="submit"],
+  .app-shell.theme-system .support-panel .support-form button[type="submit"] svg {
+    color:#fff!important;
+  }
+}
