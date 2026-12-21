@@ -1794,8 +1794,8 @@ videoResourceCandidates.push(...[
     url: 'https://vimeo.com/10504779',
     embedUrl: 'https://player.vimeo.com/video/10504779',
     embedAttempt: true,
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Embedding does not establish a licence to reproduce the video, clinical approval, or permission to bypass owner settings. Check the publisher attribution and video availability in Nursepro.'
