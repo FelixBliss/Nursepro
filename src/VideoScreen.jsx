@@ -110,7 +110,8 @@ export default function VideoScreen({
             onStateChange: event => {
               if (event.data === window.YT.PlayerState.PAUSED) {
                 const seconds = event.target?.getCurrentTime?.() || 0;
-                handlers.current.onVideoProgress?.(current.id, seconds);
+                const duration = event.target?.getDuration?.() || 0;
+                handlers.current.onVideoProgress?.(current.id, seconds, duration);
               } else if (event.data === window.YT.PlayerState.ENDED) {
                 handlers.current.onVideoComplete?.(current.id);
               }
@@ -120,7 +121,7 @@ export default function VideoScreen({
         });
       } else if (window.Vimeo?.Player && new URL(playerUrl).hostname === 'player.vimeo.com') {
         player = new window.Vimeo.Player(playerRef.current);
-        player.on('pause', data => handlers.current.onVideoProgress?.(current.id, data?.seconds || 0));
+        player.on('pause', data => handlers.current.onVideoProgress?.(current.id, data?.seconds || 0, data?.duration || 0));
         player.on('ended', () => handlers.current.onVideoComplete?.(current.id));
         player.on('error', markFailed);
       }
