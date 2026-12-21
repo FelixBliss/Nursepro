@@ -1,0 +1,255 @@
+/* Gemini-inspired Nursepro visual system.
+   Adapted for the existing Vite/React web app; no React Native runtime is introduced. */
+.app-shell {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #1e40af;
+  --accent-strong: #1b366d;
+  --accent-soft: rgba(30, 64, 175, .10);
+  --on-accent: #ffffff;
+  --green: #16a34a;
+  --cyan: #0284c7;
+  --danger: #dc2626;
+  --warning-bg: #fef3c7;
+  --warning-border: #f59e0b;
+  --nav-bg: #ffffff;
+  --nav-border: #e2e8f0;
+  --nav-muted: #64748b;
+  --nav-active: #16a34a;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell.theme-dark {
+  --bg: #050e1f;
+  --surface: #0b172e;
+  --surface-2: #132444;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: rgba(148, 163, 184, .18);
+  --accent: #3b82f6;
+  --accent-strong: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, .18);
+  --on-accent: #ffffff;
+  --green: #80ed99;
+  --cyan: #4cc9f0;
+  --danger: #f87171;
+  --warning-bg: rgba(245, 158, 11, .14);
+  --warning-border: rgba(245, 158, 11, .35);
+  --nav-bg: #0f172a;
+  --nav-border: rgba(148, 163, 184, .18);
+  --nav-muted: #cbd5e1;
+  --nav-active: #80ed99;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .app-shell.theme-system {
+    --bg: #050e1f;
+    --surface: #0b172e;
+    --surface-2: #132444;
+    --text: #f8fafc;
+    --text-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, .18);
+    --accent: #3b82f6;
+    --accent-strong: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, .18);
+    --on-accent: #ffffff;
+    --green: #80ed99;
+    --cyan: #4cc9f0;
+    --danger: #f87171;
+    --warning-bg: rgba(245, 158, 11, .14);
+    --warning-border: rgba(245, 158, 11, .35);
+    --nav-bg: #0f172a;
+    --nav-border: rgba(148, 163, 184, .18);
+    --nav-muted: #cbd5e1;
+    --nav-active: #80ed99;
+    color-scheme: dark;
+  }
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) {
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .content-area,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .main-layout {
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .page-top h1,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-hero h1,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .section-heading h2,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .card-copy h3,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-content-section h2 {
+  color: var(--text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .page-top p,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .muted,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .card-meta,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-content-section li,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-content-section p {
+  color: var(--muted);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .procedure-card,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .content-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-hero,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-summary,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-session,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-list,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-detail-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .settings-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .support-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .saved-library,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .assistant-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .assistant-result-card {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .search-field,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-search-input,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .setting-row select,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .support-form input,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .support-form select,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .support-form textarea,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .assistant-input input {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--line);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .search-field input,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-search-input input,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .support-form label,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .setting-row strong,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-row > button,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .saved-library button {
+  color: var(--text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .track-switch button,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .category-strip button,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-options button,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .level-card {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .track-switch button.active,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .category-strip button.chosen,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .level-card.level-open {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .mobile-nav {
+  background: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .mobile-nav button {
+  color: var(--nav-muted);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .mobile-nav button svg {
+  color: inherit;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .mobile-nav button.active,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .mobile-nav button.active svg {
+  color: var(--nav-active);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .brand-accent,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .eyebrow,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .results-heading strong,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .back-link,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-back-button {
+  color: var(--accent);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .brand-mark,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-icon,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .assistant-avatar {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .primary-btn,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .floating-assistant,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .assistant-input button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .primary-btn svg,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .floating-assistant svg {
+  color: var(--on-accent);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-summary {
+  background: var(--surface-elevated, var(--surface-2));
+  border: 1px solid var(--line);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-summary .eyebrow,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-summary p {
+  color: var(--text-2);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-options button.correct {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .quiz-options button.incorrect {
+  background: var(--warning-bg);
+  color: var(--danger);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-accordion,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-steps-section {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .detail-accordion summary {
+  color: var(--text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .setting-row,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-row > button,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .saved-library button {
+  border-color: var(--line);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-search-page {
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {
+  color: var(--muted);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-empty-state {
+  background: var(--surface);
+  color: var(--text-2);
+  border-color: var(--line);
+}
+/* Keep actual video imagery and controls legible regardless of app theme. */
+.app-shell .embedded-video-stage,
+.app-shell .embedded-video-stage iframe,
+.app-shell .external-player-dialog,
+.app-shell .external-video-grid {
+  background: #000;
+}
+.app-shell .embedded-video-footer {
+  color: var(--text);
+}
+.app-shell .video-swipe-hint {
+  background: rgba(5, 14, 31, .94);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, .28);
+}
+.app-shell .video-swipe-hint strong { color: #f8fafc; }
+.app-shell .video-swipe-hint span { color: #cbd5e1; }
+.app-shell .video-swipe-hint button {
+  background: #3b82f6;
+  color: #fff;
+}
+body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
+@media (prefers-color-scheme: dark) {
+  body:has(> #root > .app-shell.theme-system) { background: #050e1f; }
+}
