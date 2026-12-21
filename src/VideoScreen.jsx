@@ -41,6 +41,14 @@ export default function VideoScreen({
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [failures, setFailures] = useState(() => new Set(readFailures()));
+  const [showExternalSwipeHint, setShowExternalSwipeHint] = useState(() => {
+    try { return localStorage.getItem('nursepro:external-swipe-hint-seen') !== 'true'; }
+    catch { return true; }
+  });
+  const dismissExternalSwipeHint = () => {
+    setShowExternalSwipeHint(false);
+    try { localStorage.setItem('nursepro:external-swipe-hint-seen', 'true'); } catch { /* Storage may be unavailable. */ }
+  };
   const [apiReady, setApiReady] = useState(Boolean(typeof window !== 'undefined' && window.YT?.Player));
   const touchStart = useRef(null);
   const playerRef = useRef(null);
@@ -219,6 +227,13 @@ export default function VideoScreen({
       </div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedures[0]?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
     </section> : <div className="video-empty-state">No playable videos in this category yet. Check External for videos that require the original link.</div>
-    : <section className="external-video-grid" aria-label="External procedure videos">{externalVideos.map(video => <ExternalCard key={video.id} video={video} procedures={relatedProcedures(video, approvedProceduresForLocation)} onOpenProcedure={onOpenProcedure} onOpenExternal={onOpenExternal}/>)}{!externalVideos.length && <div className="video-empty-state">No external videos available.</div>}</section>}
+    : <section className="external-video-page" aria-label="External procedure videos">
+      {showExternalSwipeHint && externalVideos.length > 1 && <div className="external-swipe-first-use" role="note">
+        <span aria-hidden="true">←</span><strong>Swipe left for previous</strong>
+        <strong>Swipe right for next</strong><span aria-hidden="true">→</span>
+        <button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button>
+      </div>}
+      <div className="external-video-grid">{externalVideos.map(video => <ExternalCard key={video.id} video={video} procedures={relatedProcedures(video, approvedProceduresForLocation)} onOpenProcedure={onOpenProcedure} onOpenExternal={onOpenExternal}/>)}{!externalVideos.length && <div className="video-empty-state">No external videos available.</div>}</div>
+    </section>}
   </div>;
 }
