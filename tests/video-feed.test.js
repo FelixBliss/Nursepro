@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { videoResourceCandidates } from '../src/content/video-resources.js';
+import { getVideoEmbedUrl } from '../src/platform/video-links.js';
 
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
+const videoScreen = await readFile(new URL('../src/VideoScreen.jsx', import.meta.url), 'utf8');
 const theme = await readFile(new URL('../src/theme-overrides.css', import.meta.url), 'utf8');
 const refresh = await readFile(new URL('../src/ui-refresh.css', import.meta.url), 'utf8');
 
@@ -49,10 +51,11 @@ test('light and dark system themes use the requested background and navigation c
 });
 
 test('external tab lists every linked resource instead of only the first resource per procedure', () => {
-  assert.ok(app.includes('videoResourceCandidates.flatMap(resource =>'));
-  assert.ok(app.includes("return procedure ? [{ procedure, resource }] : [];"));
-  assert.ok(app.includes('{item.title || procedure.title}'));
-  assert.ok(app.includes("item.publisher ? item.publisher + ' · ' : ''"));
+  assert.ok(videoScreen.includes('const externalVideos = useMemo'));
+  assert.ok(videoScreen.includes('externalVideos.map(video => <ExternalCard'));
+  assert.ok(videoScreen.includes('relatedProcedures(video, approvedProceduresForLocation)'));
+  assert.ok(videoScreen.includes('procedures.map(procedure => <button'));
+  assert.ok(videoScreen.includes('onOpenExternal(video.url)'));
 });
 
 test('embedded video title remains white in light, dark and system themes', () => {
@@ -60,7 +63,7 @@ test('embedded video title remains white in light, dark and system themes', () =
 });
 
 test('fall-prevention patient education video is mapped as an external supporting resource', () => {
-  const resource = videoResourceCandidates.find(video => video.id === 'fortis-patient-fall-prevention-education-b043');
+  const resource = videoResourceCandidates.find(video => video.id === 'fortis-fall-prevention-education-b043');
   assert.ok(resource);
   assert.equal(resource.procedureId, 'B-043');
   assert.equal(resource.track, 'Basic');
@@ -79,10 +82,9 @@ test('practical nursing video candidates have a player link and are linked to th
   for (const procedureId of expectedProcedureIds) {
     const resource = videoResourceCandidates.find(video =>
       video && video.procedureId === procedureId &&
-      (video.embedVerified === true || video.embedAttempt === true) &&
-      typeof video.embedUrl === 'string'
+      Boolean(getVideoEmbedUrl(video))
     );
-    assert.ok(resource, `Expected verified embeddable video for ${procedureId}`);
+    assert.ok(resource, `Expected a playable video candidate for ${procedureId}`);
     const procedure = learningProcedures.find(item => item.id === procedureId);
     assert.ok(procedure, `Expected learning procedure ${procedureId}`);
     assert.ok(
