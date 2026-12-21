@@ -122,7 +122,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   const playProcedureVideo = video => {
     if (!video) return;
     const url = video.url || video.externalUrl || video.link;
-    if (getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (video.embedVerified === true && getVideoEmbedUrl(video)) onOpenVideo(video);
     else if (url) onOpenExternal(url);
   };
   return <div className="procedures-screen">
