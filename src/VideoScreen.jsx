@@ -248,7 +248,6 @@ export default function VideoScreen({
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedures.map(procedure => <button key={procedure.id} className="video-procedure-button" onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={19}/></button>)}
-          <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open original video externally"><ExternalLink size={18}/></button>
           <div className="video-vertical-nav" aria-label="Video navigation">
             <button type="button" onClick={() => move(-1)} disabled={active <= 0} aria-label="Previous video"><ChevronUp size={21}/></button>
             <button type="button" onClick={() => move(1)} disabled={active >= visibleVideos.length - 1} aria-label="Next video"><ChevronDown size={21}/></button>
