@@ -36,21 +36,30 @@
 }
 
 .app-shell.theme-dark {
-  --bg: #0d1412;
-  --surface: #152019;
-  --surface-2: #1e2c27;
-  --text: #eef5f2;
-  --text-2: #cfdcd7;
-  --muted: #a7b9b3;
-  --line: #2c3d37;
-  --accent: #74d4c6;
-  --accent-strong: #a6ebe0;
-  --accent-soft: #1b3a35;
-  --on-accent: #04201c;
-  --ok-bg: #16372a;
-  --ok-text: #a4e6c2;
-  --bad-bg: #3b1c1a;
-  --bad-text: #ffb8ae;
+  --bg: #050e1f;
+  --surface: #0b172e;
+  --surface-2: #132444;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: rgba(148,163,184,.18);
+  --accent: #3b82f6;
+  --accent-strong: #3b82f6;
+  --accent-soft: rgba(59,130,246,.18);
+  --on-accent: #ffffff;
+  --ok-bg: rgba(22,163,74,.16);
+  --ok-text: #80ed99;
+  --bad-bg: rgba(248,113,113,.14);
+  --bad-text: #f87171;
+  --np-header-bg: #081838;
+  --np-tab-bg: #0f172a;
+  --np-primary: #3b82f6;
+  --np-success: #80ed99;
+  --np-warning-bg: rgba(245,158,11,.14);
+  --np-warning-border: rgba(245,158,11,.35);
+  --np-danger: #f87171;
+  --np-video-stage: #040a16;
+  --np-shadow: 0 6px 18px rgba(0,0,0,.35);
   color-scheme: dark;
 }
 
@@ -87,9 +96,9 @@
 /* Higher contrast: secondary text and dividers pick up the primary text colour. */
 .app-shell.high-contrast { --muted: var(--text-2); --line: var(--muted); }
 
-body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
+body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
 @media (prefers-color-scheme: dark) {
-  body:has(> #root > .app-shell.theme-system) { background: #0d1412; }
+  body:has(> #root > .app-shell.theme-system) { background: #050e1f; }
 }
 
 /* ---------- Base ---------- */
