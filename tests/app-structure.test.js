@@ -36,14 +36,14 @@ test('More groups app information, settings, support and saved procedures into f
   assert.ok(!appSource.includes("id: 'terms'"));
 });
 
-test('Video has four controls: search, Basic, Advanced and External, with verified in-app playback', () => {
+test('Video has four controls and preserves legacy provider-supported in-app playback', () => {
   for (const expected of [
     'className="video-search-tab"',
     'aria-label="Search videos"',
     "setCategoryAndTrack('Basic')",
     "setCategoryAndTrack('Advanced')",
     "setCategoryAndTrack('External')",
-    'video.embedVerified === true',
+    'video.embedVerified !== false',
     "parsed.searchParams.set('autoplay', '1')",
     "parsed.searchParams.set('playsinline', '1')",
     "parsed.searchParams.set('enablejsapi', '1')",
@@ -54,7 +54,8 @@ test('Video has four controls: search, Basic, Advanced and External, with verifi
     'procedure.level'
   ]) assert.ok(videoSource.includes(expected), 'Missing video behavior: ' + expected);
   assert.ok(!videoSource.includes('mute=1'), 'Embedded videos must not force mute');
-  assert.ok(!videoSource.includes('Previous video'), 'Video navigation must not use arrow controls');
+  assert.ok(videoSource.includes('aria-label="Previous video"'), 'Video feed must retain up/down navigation controls');
+  assert.ok(videoSource.includes('aria-label="Next video"'));
 });
 
 test('the app shell has no top header/menu and uses the branded animated Nursepro splash', async () => {
