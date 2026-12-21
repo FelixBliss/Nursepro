@@ -1322,6 +1322,55 @@ export const videoResourceCandidates = [
     note: 'Step-by-step shoulder passive range-of-motion demonstration. Use only when consistent with the individualized rehabilitation plan and restrictions; stop for pain or resistance. External link only; rights and captions not cleared.'
   }
 
+
+  ,
+  {
+    id: 'tru-oropharyngeal-suctioning-a057',
+    title: 'Performing Oropharyngeal Suctioning',
+    publisher: 'Thompson Rivers University — Open Learning',
+    url: 'https://www.youtube.com/watch?v=SwoLb3z25fc',
+    procedureId: 'A-057',
+    track: 'Advanced',
+    population: 'Adult nursing skills demonstration; oropharyngeal suctioning',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Referenced by the Registered Nurses’ Association of Ontario and the Thompson Rivers University Clinical Procedures for Safer Patient Care resources. Review the full demonstration against current local airway policy, suction equipment IFU, patient risk and competency requirements. External link only; verify attribution and licence before reuse.'
+  },
+  {
+    id: 'weberstate-cvad-blood-draw-a058',
+    title: 'How To Central Line Blood Draw',
+    publisher: 'Weber State University',
+    url: 'https://www.youtube.com/watch?v=Qf-4OuXltfU',
+    procedureId: 'A-058',
+    track: 'Advanced',
+    population: 'Nursing education; blood sampling from a central venous access device',
+    status: 'editorial_review_required',
+    note: 'University nursing-program demonstration of blood sampling from a central line. Review the full method against the exact CVAD, connector, laboratory requirements and local sampling protocol; discard and flush volumes must not be generalized. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'midyorkspicc-removal-a059',
+    title: 'Removal of a PICC Line',
+    publisher: 'Mid Yorkshire Hospitals NHS Trust — Medical Education & Simulation Hub',
+    url: 'https://www.youtube.com/watch?v=gakXznKrQVE',
+    procedureId: 'A-059',
+    track: 'Advanced',
+    population: 'PICC removal skills demonstration by an NHS hospital education team',
+    status: 'editorial_review_required',
+    note: 'Part of a four-video PICC-care series jointly created by Interventional Radiology, Fluoroscopy, Cardiology and the Medical Education & Simulation Hub. Confirm the current PICC and securement-device IFU, operator competency, bleeding risk and local air-embolism prevention pathway before learner use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'tru-wound-irrigation-packing-a060',
+    title: 'Wound Irrigation and Wound Packing',
+    publisher: 'Thompson Rivers University — Open Learning',
+    url: 'https://barabus.tru.ca/nursing/wound_irrigation_packing.html',
+    procedureId: 'A-060',
+    track: 'Advanced',
+    population: 'Adult wound-care education; irrigation and cavity packing',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_video_player_page_cc_by_4_0_book',
+    note: 'Dedicated video page linked from the openly licensed Clinical Procedures for Safer Patient Care textbook (CC BY 4.0 except where otherwise noted). The page is not a direct YouTube URL; open in the in-app browser if the embedded player is not supported. Review the exact wound plan, packing product, irrigation method and local policy. Do not treat the page licence as a blanket licence for the embedded video.'
+  }
+
 ];
 
 videoResourceCandidates.push(
