@@ -180,4 +180,63 @@ export const practicalSkillAdditions = [
     }
   }
 
+
+  ,
+  {
+    id: 'A-057',
+    title: 'Adult oropharyngeal suctioning',
+    track: 'Advanced',
+    population: 'Adult patients unable to clear oral/pharyngeal secretions effectively; trained and authorized staff',
+    learningOutcomes: ['Recognize clinical indications and contraindications for oropharyngeal suctioning.','Prepare suction equipment and perform the authorized technique while monitoring oxygenation.','Recognize complications and document patient response.'],
+    workingDraft: {
+      purpose: 'To remove obstructive oral and oropharyngeal secretions when the patient cannot clear them effectively, supporting airway patency and comfort.',
+      indications: ['Visible or audible secretions that the patient cannot clear with effective coughing or oral care.','A clinical assessment and local airway-care protocol indicate suctioning is required.'],
+      equipment: ['Functional suction source with regulator and collection canister.','Appropriate Yankauer or approved oropharyngeal suction catheter.','Connecting tubing and approved water/solution for clearing the equipment after use.','PPE including eye/face protection where splash risk exists.','Pulse oximeter and oxygen equipment as clinically indicated.'],
+      steps: ['Assess airway patency, respiratory effort, oxygenation, consciousness, cough effectiveness and the nature of secretions. Confirm suctioning is indicated.','Explain the procedure if possible, obtain consent and call for assistance if the patient is unstable or airway risk is high.','Position the patient upright or laterally as appropriate to consciousness and aspiration risk.','Perform hand hygiene, apply PPE and prepare the suction unit and correct catheter. Check function using the approved method.','Set suction according to the exact equipment IFU and local adult protocol; do not apply a universal pressure setting.','Apply the locally required clean or sterile technique for the depth and catheter used. Introduce the catheter gently without applying suction during insertion.','Apply suction only while withdrawing and only for the duration permitted by local policy; avoid prolonged or repeated passes.','Reoxygenate and allow recovery between passes when indicated. Reassess airway sounds, work of breathing, oxygenation and patient tolerance.','Stop if the patient deteriorates, develops significant desaturation, bleeding, dysrhythmia or severe distress; summon urgent help.','Dispose of single-use equipment, clean reusable items according to policy and document assessment, technique, secretions, response and escalation.'],
+      safetyPrecautions: ['Oropharyngeal suctioning is not routine oral hygiene and should be performed only when clinically indicated.','Use the correct catheter and technique; do not apply suction to oral mucosa or force the catheter.','Monitor for hypoxia, trauma, bleeding, vagal response, dysrhythmia and raised intracranial pressure risk.','Do not perform blindly in patients with significant facial/oral trauma or suspected skull-base injury without specialist direction.','Follow current local airway policy and device IFU; competence and authorization are required.']
+    }
+  },
+  {
+    id: 'A-058',
+    title: 'Blood sampling from a central venous access device (CVAD)',
+    track: 'Advanced',
+    population: 'Adult patients with an established CVAD; nurses trained and authorized for the exact device',
+    learningOutcomes: ['Confirm that CVAD sampling is appropriate and permitted for the requested tests.','Obtain a blood sample using the approved device-specific aseptic method.','Maintain line function and document sampling and any complications.'],
+    workingDraft: {
+      purpose: 'To obtain a prescribed blood specimen from an established central venous access device when peripheral sampling is unsuitable or the local protocol permits CVAD sampling.',
+      indications: ['A valid laboratory request exists and CVAD sampling is appropriate under local policy.','The nurse is trained for the specific CVAD, connector, lumen and sampling method.'],
+      equipment: ['Patient identification and laboratory request details.','PPE and hand-hygiene supplies.','Approved antiseptic hub disinfectant and sterile/closed sampling components as specified by policy.','Appropriate blood collection tubes or closed blood-sampling device.','Approved flush/lock solution and syringes compatible with the device and order.','Labels and documentation materials.'],
+      steps: ['Verify patient identity, laboratory request, specimen requirements, CVAD type, lumen selection, contraindications and local sampling protocol.','Assess the insertion site, external catheter length, dressing, connectors and line function; do not use a compromised device.','Explain the procedure and obtain consent where possible. Perform hand hygiene and apply PPE.','Prepare supplies and maintain aseptic non-touch technique throughout.','Disinfect the needleless connector using the approved product and full contact/drying time.','Access the selected lumen using the exact connector and device instructions. Apply the locally specified discard or closed-system sampling method; do not invent a discard volume.','Collect the required tubes in the correct order for the local laboratory and sampling device.','Flush and lock the lumen only as prescribed and specified by the exact CVAD/connector IFU. Do not force against resistance.','Label specimens at the bedside, complete the laboratory request and transport within required time/temperature conditions.','Reassess line function and patient condition; document lumen, method, specimen collection, flush/lock, tolerance and any difficulty.'],
+      safetyPrecautions: ['Do not sample from a lumen infusing incompatible medication, blood products, parenteral nutrition or other restricted therapy unless the local protocol specifically permits it.','Do not use a CVAD with suspected infection, damage, displacement, leakage or resistance.','Never force flushing or use an unapproved syringe/device.','Discard volumes, flush volumes, lock solutions and blood-culture methods are device- and protocol-specific; do not copy universal numbers.','Follow the exact CVAD IFU, laboratory requirements and local infection-prevention policy.']
+    }
+  },
+  {
+    id: 'A-059',
+    title: 'Removal of a peripherally inserted central catheter (PICC) in an authorized role',
+    track: 'Advanced',
+    population: 'Adult patients with an established PICC; nurses specifically trained and authorized for PICC removal',
+    learningOutcomes: ['Confirm the removal order, patient risk and operator competency.','Remove the PICC using an aseptic technique and appropriate positioning.','Verify catheter integrity, achieve hemostasis and monitor for complications.'],
+    workingDraft: {
+      purpose: 'To remove an established PICC when a valid clinical decision has been made, minimizing infection, bleeding, catheter damage and air-entry risk.',
+      indications: ['A documented clinical decision indicates that the PICC is no longer required or must be removed.','The operator is trained and authorized for the exact PICC and securement system.'],
+      equipment: ['Removal order and PICC documentation, including insertion length where available.','PPE, hand-hygiene supplies and aseptic dressing supplies.','Approved antiseptic, sterile gauze and occlusive dressing.','Manufacturer instructions for the securement device, including SecurAcath if present.','Waste container and documentation chart.'],
+      steps: ['Confirm patient identity, removal order, indication, allergies, insertion history, catheter type and operator competency.','Review bleeding risk, anticoagulation, coagulation results where required, catheter complications and any specialist instructions.','Explain the procedure, obtain consent and position the patient according to local policy to reduce air-entry risk.','Perform hand hygiene, apply PPE and prepare the equipment using aseptic technique.','Remove the dressing and securement device carefully, following the exact manufacturer instructions; do not cut or damage the catheter.','Clean the exit site using the approved antiseptic and allow it to dry.','Withdraw the PICC slowly and steadily in accordance with the local competency pathway; stop if resistance occurs. Never force or pull against resistance.','Apply pressure with sterile gauze until hemostasis is achieved, then apply an appropriate occlusive dressing for the required period.','Inspect the removed catheter and compare its length/integrity with the documented insertion details; escalate any suspected retained fragment.','Monitor the patient for bleeding, pain, swelling, respiratory symptoms or other complications and document removal, integrity, dressing and response.'],
+      safetyPrecautions: ['PICC removal is restricted to staff with specific competency and local authorization.','Do not remove against resistance or cut the catheter; stop and seek specialist review if resistance or suspected adherence occurs.','Use patient-specific bleeding-risk assessment and the local air-embolism prevention pathway.','Follow the exact PICC and securement-device IFU, including SecurAcath removal instructions.','Escalate catheter fracture, retained fragment, significant bleeding, chest pain, dyspnoea or neurological change immediately.']
+    }
+  },
+  {
+    id: 'A-060',
+    title: 'Advanced wound irrigation and wound packing',
+    track: 'Advanced',
+    population: 'Adult patients with wounds requiring prescribed irrigation or cavity packing; trained and authorized wound-care staff',
+    learningOutcomes: ['Assess the wound and confirm the prescribed irrigation/packing plan.','Prepare the correct solution, dressing and aseptic field.','Irrigate and pack only as directed while preventing retained material and tissue injury.'],
+    workingDraft: {
+      purpose: 'To cleanse a wound and manage an appropriate wound cavity using the prescribed irrigation and packing materials, supporting drainage and healing.',
+      indications: ['A wound-care plan specifically prescribes irrigation and/or cavity packing.','The wound type, depth, tissue condition and patient factors have been assessed by an appropriately qualified clinician.'],
+      equipment: ['Wound-care plan and prescribed irrigation solution.','Appropriate irrigation device and splash protection.','Dressing pack, PPE and aseptic supplies as specified by the wound and local policy.','Prescribed packing material and secondary dressing.','Waste receptacle and wound assessment/documentation chart.'],
+      steps: ['Confirm patient identity, wound-care prescription, allergies, pain plan, wound type and any restrictions.','Assess wound location, dimensions, depth, undermining/tunnelling, tissue, exudate, bleeding, periwound skin and signs of infection.','Explain the procedure, obtain consent and provide analgesia as prescribed.','Perform hand hygiene, apply PPE and prepare the clean/sterile field according to the wound-care plan.','Remove the existing dressing carefully and assess the wound; stop and seek review for unexpected bleeding, deterioration or suspected deep structure involvement.','Prepare the prescribed solution and irrigation equipment; protect the patient and staff from splash exposure.','Irrigate using the prescribed method and pressure appropriate to the wound and local protocol; do not use high-pressure irrigation indiscriminately.','Reassess the wound and remove loose debris only within the authorized plan.','If packing is prescribed, use the specified material and technique; loosely fill the indicated cavity without overpacking or leaving unrecorded material behind.','Apply the prescribed secondary dressing, dispose of waste and perform hand hygiene.','Document wound assessment, solution, packing product and amount, dressing, patient response and follow-up plan.'],
+      safetyPrecautions: ['Complex wound irrigation and packing require wound-specific training, prescription and local authorization.','Do not pack wounds that should remain open for drainage or where packing is contraindicated; follow the exact wound plan.','Do not overpack, force material into tunnels, or leave retained packing undocumented.','Use appropriate splash protection and avoid high-pressure irrigation where it may damage tissue or drive contaminants deeper.','Escalate uncontrolled bleeding, exposed deep structures, severe pain, necrosis, infection signs or unexpected wound deterioration.']
+    }
+  }
+
 ];
