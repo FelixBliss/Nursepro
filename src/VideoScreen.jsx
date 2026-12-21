@@ -75,7 +75,6 @@ export default function VideoScreen({
     return parsed.toString();
   })() : '';
 
-  useEffect(() => { setActive(0); setDescriptionOpen(false); }, [category]);
   useEffect(() => {
     if (!videoRequestId) return;
     const requested = playableCandidates.find(video => video.id === videoRequestId);
@@ -193,6 +192,7 @@ export default function VideoScreen({
     setCategory(value);
     if (value === 'Basic' || value === 'Advanced') setLevel(value);
     setActive(0);
+    setDescriptionOpen(false);
   };
   const failCurrent = () => {
     if (!current) return;
