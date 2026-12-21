@@ -42,9 +42,6 @@ export default function VideoScreen({
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [failures, setFailures] = useState(() => new Set(readFailures()));
   const [apiReady, setApiReady] = useState(Boolean(typeof window !== 'undefined' && window.YT?.Player));
-  const [showSwipeHint, setShowSwipeHint] = useState(() => {
-    try { return !JSON.parse(localStorage.getItem('nursepro:video-swipe-hint-seen') || 'false'); } catch { return true; }
-  });
   const touchStart = useRef(null);
   const playerRef = useRef(null);
   const gestureLock = useRef(false);
@@ -157,10 +154,6 @@ export default function VideoScreen({
   }, [current?.id]);
 
   useEffect(() => { if (window.YT?.Player) setApiReady(true); }, []);
-  const dismissHint = () => {
-    setShowSwipeHint(false);
-    try { localStorage.setItem('nursepro:video-swipe-hint-seen', 'true'); } catch { /* Ignore storage errors. */ }
-  };
   const move = direction => {
     setActive(index => Math.max(0, Math.min(visibleVideos.length - 1, index + direction)));
     setDescriptionOpen(false);
@@ -178,7 +171,6 @@ export default function VideoScreen({
     const dy = point.clientY - touchStart.current.y;
     touchStart.current = null;
     if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.2) {
-      dismissHint();
       move(dy < 0 ? 1 : -1);
     }
   };
@@ -212,7 +204,7 @@ export default function VideoScreen({
       <button type="button" role="tab" aria-selected={category === 'External'} className={category === 'External' ? 'active' : ''} onClick={() => setCategoryAndTrack('External')}><ExternalLink size={16}/><span>External</span></button>
     </div>
     {category !== 'External' ? current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
-      <div className="embedded-video-stage video-vertical-stage">
+      <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
         {playerUrl ? <iframe key={current.id} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player. <button onClick={() => { failCurrent(); onOpenExternal(current.url); }}>Open original video</button></div>}
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
@@ -223,11 +215,6 @@ export default function VideoScreen({
           <button type="button" onClick={() => move(-1)} disabled={active <= 0} aria-label="Previous video"><ChevronUp size={21}/></button>
           <button type="button" onClick={() => move(1)} disabled={active >= visibleVideos.length - 1} aria-label="Next video"><ChevronDown size={21}/></button>
         </div>
-        {showSwipeHint && <div className="video-swipe-hint" role="status"><div><strong>Navigate nursing videos</strong><span>Swipe up for the next video</span><span>Swipe down for the previous video</span></div><button onClick={dismissHint}>Got it</button></div>}
-      </div>
-      <div className="embedded-video-footer video-swipe-description" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel} onMouseDown={event => { touchStart.current = { x: event.clientX, y: event.clientY }; }} onMouseUp={event => { if (!touchStart.current) return; const dy = event.clientY - touchStart.current.y; const dx = event.clientX - touchStart.current.x; touchStart.current = null; if (Math.abs(dy) > 35 && Math.abs(dy) > Math.abs(dx) * 1.2) { dismissHint(); move(dy < 0 ? 1 : -1); } }}>
-        <div className="video-swipe-description-copy"><strong>{currentProcedures[0]?.title || current.title || 'Nursing procedure'}</strong><p>{description === 'No procedure description is available.' ? 'Swipe up for the next video or down for the previous video.' : description}</p></div>
-        <div className="video-swipe-description-meta"><small>{active + 1} of {visibleVideos.length}{completedVideos[current.id] ? ' · Watched' : ''}</small><span><ChevronUp size={14}/> Swipe up / down <ChevronDown size={14}/></span></div>
       </div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedures[0]?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
     </section> : <div className="video-empty-state">No playable videos in this category yet. Check External for videos that require the original link.</div>
