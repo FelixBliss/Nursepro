@@ -517,12 +517,13 @@
 .app-shell.theme-light .video-search-page .video-search-result-icon {
   background:rgba(30,64,175,.10)!important;
 }
-.app-shell.theme-light .external-video-card .external-play,
 .app-shell.theme-light .external-video-card .external-play svg,
 .app-shell.theme-light .external-video-card .external-thumb-fallback svg,
-.app-shell.theme-light .external-video-card .external-video-watch svg,
 .app-shell.theme-light .external-video-card .external-video-procedure-links svg {
-  color:#fff!important;
+  color:#93c5fd!important;
+}
+.app-shell.theme-light .external-video-card .external-video-watch svg {
+  color:#1e40af!important;
 }
 .app-shell.theme-light .support-panel .support-form button[type="submit"],
 .app-shell.theme-light .support-panel .support-form button[type="submit"] svg {
@@ -571,12 +572,13 @@
   .app-shell.theme-system .video-search-page .video-search-result-icon {
     background:rgba(59,130,246,.16)!important;
   }
-  .app-shell.theme-system .external-video-card .external-play,
   .app-shell.theme-system .external-video-card .external-play svg,
   .app-shell.theme-system .external-video-card .external-thumb-fallback svg,
-  .app-shell.theme-system .external-video-card .external-video-watch svg,
   .app-shell.theme-system .external-video-card .external-video-procedure-links svg {
-    color:#fff!important;
+    color:#93c5fd!important;
+  }
+  .app-shell.theme-system .external-video-card .external-video-watch svg {
+    color:#1e40af!important;
   }
   .app-shell.theme-system .support-panel .support-form button[type="submit"],
   .app-shell.theme-system .support-panel .support-form button[type="submit"] svg {
@@ -620,12 +622,13 @@
   .app-shell.theme-system .video-search-page .video-search-result-icon {
     background:rgba(30,64,175,.10)!important;
   }
-  .app-shell.theme-system .external-video-card .external-play,
   .app-shell.theme-system .external-video-card .external-play svg,
   .app-shell.theme-system .external-video-card .external-thumb-fallback svg,
-  .app-shell.theme-system .external-video-card .external-video-watch svg,
   .app-shell.theme-system .external-video-card .external-video-procedure-links svg {
-    color:#fff!important;
+    color:#93c5fd!important;
+  }
+  .app-shell.theme-system .external-video-card .external-video-watch svg {
+    color:#1e40af!important;
   }
   .app-shell.theme-system .support-panel .support-form button[type="submit"],
   .app-shell.theme-system .support-panel .support-form button[type="submit"] svg {
