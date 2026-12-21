@@ -10,7 +10,7 @@ test('remaining A-014 through A-040 advanced drafts are structured and evidence-
   const sourceIds = new Set(sourceRegistry.map(source => source.id));
   const videoIds = new Set(videoResourceCandidates.map(video => video.id));
   for (let number = 14; number <= 40; number += 1) {
-    if (number === 33 || number === 34) continue; // Reclassified as Basic B-122/B-123.
+    if ([33, 34, 38, 39].includes(number)) continue; // Reclassified as Basic B-122 through B-125.
     const id = `A-${String(number).padStart(3, '0')}`;
     const draft = getAdvancedDraftProcedure(id);
     assert.ok(draft, `Missing advanced draft ${id}`);
