@@ -2361,3 +2361,119 @@ videoResourceCandidates.push(...[
     note: 'Medline product-specific demonstration for transparent film dressing on partial/full-thickness wounds with minimal drainage and skin tears. Captions are available. This is not a complete general wound dressing procedure; follow the exact dressing IFU, wound assessment and local policy. Vimeo metadata reports public embedding but no reuse licence. Use the official player only.'
   },
 ]);
+
+ 
+// External-only video leads found during the December 2026 procedure catalogue audit.
+// These links open at their original publisher; they are not copied, re-hosted or
+// represented as clinically approved. Use the publisher's current instructions and
+// local policy when reviewing any demonstration.
+videoResourceCandidates.push(...[
+  {
+    id: 'stanford-abi-b101',
+    title: 'Ankle Brachial Index (ABI) Test: How to Perform',
+    publisher: 'Stanford Medicine 25',
+    url: 'https://www.youtube.com/watch?v=KnJDrmfIXGw',
+    embedVerified: false,
+    procedureId: 'B-101',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Bedside ABI demonstration using a handheld Doppler and blood pressure cuff. Open the original Stanford Medicine 25 video; clinical use requires local assessment standards.'
+  },
+  {
+    id: 'doctor-odonovan-ear-washout-b103',
+    title: 'How to Perform an Ear Washout (Irrigation)',
+    publisher: 'Doctor O’Donovan',
+    url: 'https://www.youtube.com/watch?v=4NDW8lLYFpQ',
+    embedVerified: false,
+    procedureId: 'B-103',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'ENT skills demonstration. Review contraindications, patient selection and local ear-irrigation policy before practice.'
+  },
+  {
+    id: 'leveluprn-enema-b104',
+    title: 'Clinical Skills: Enema Administration',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/16-enema-administration',
+    embedVerified: false,
+    procedureId: 'B-104',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Publisher page contains the enema administration video and supporting explanation. Access and playback may depend on publisher availability.'
+  },
+  {
+    id: 'singhealth-mdi-b106',
+    title: 'Metered Dose Inhaler Administration',
+    publisher: 'SingHealth / Singapore National Asthma Programme',
+    url: 'https://youtu.be/0lJUu0Wn7Ak',
+    embedVerified: false,
+    procedureId: 'B-106',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Patient education video from the Singapore National Asthma Programme. Use the correct device instructions and patient-specific teaching plan.'
+  },
+  {
+    id: 'ucsd-nasal-rinse-b107',
+    title: 'Saline Nasal Rinse How To',
+    publisher: 'UC San Diego Health',
+    url: 'https://www.youtube.com/watch?v=dpPAfbPjjc0',
+    embedVerified: false,
+    procedureId: 'B-107',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Nurse practitioner-led patient education demonstration of saline nasal irrigation. Confirm appropriate solution preparation and safe-water guidance.'
+  },
+  {
+    id: 'osmosis-pca-a048',
+    title: 'Clinical Skills: Patient-Controlled Analgesia',
+    publisher: 'Osmosis / Elsevier',
+    url: 'https://www.osmosis.org/learn/Clinical_skills:_Patient_controlled_analgesia',
+    embedVerified: false,
+    procedureId: 'A-048',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'PCA pump setup and monitoring learning video with transcript. Publisher access may be restricted; follow the exact pump instructions, medication order and local double-check policy.'
+  },
+  {
+    id: 'nhc-shift-handover-b097',
+    title: 'Shift Clinical Handover',
+    publisher: 'National Healthcare Communication Programme',
+    url: 'https://www.nhcprogramme.ie/skills-demos/i/77291063/module-4-skills-demonstration-shift-clinical-handover',
+    embedVerified: false,
+    procedureId: 'B-097',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Acute-care shift handover scenario demonstrating structured communication and read-back. Review against local handover policy.'
+  },
+  {
+    id: 'osmosis-scd-b110',
+    title: 'Applying Antiembolic Stockings and Sequential Compression Devices',
+    publisher: 'Osmosis',
+    url: 'https://www.osmosis.org/learn/Cardiovascular%3A_Applying_antiembolic_stockings_and_sequential_compression_devices',
+    embedVerified: false,
+    procedureId: 'B-110',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Video covers application, monitoring and removal of sequential compression devices. Check device-specific instructions and patient contraindications.'
+  },
+  {
+    id: 'registerednurserern-ztrack-b113',
+    title: 'Intramuscular Injection in Deltoid Muscle with Z-Track Technique',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=DBHnd3N-5Ns',
+    embedVerified: false,
+    procedureId: 'B-113',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Practical Z-track intramuscular injection demonstration. Verify medication-specific instructions and current injection policy.'
+  }
+]);
