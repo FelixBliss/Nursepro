@@ -276,7 +276,7 @@ export default function App() {
   const [videoRequestId, setVideoRequestId] = useState(null);
   const [videoProgress, setVideoProgress] = useState(() => {
     const stored = readStorage('nursepro:video-progress', {});
-    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {} };
+    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {}, durations: stored?.durations && typeof stored.durations === 'object' ? stored.durations : {} };
   });
   const completedVideoItems = useMemo(() => embeddableVideosForLocation.filter(video => videoProgress.completed[video.id]).map(video => ({
     ...video,
@@ -285,7 +285,8 @@ export default function App() {
   const completeVideo = id => setVideoProgress(old => {
     const positions = { ...old.positions };
     delete positions[id];
-    return { completed: { ...old.completed, [id]: new Date().toISOString() }, positions };
+    const durations = { ...(old.durations || {}) }; delete durations[id];
+    return { durations, completed: { ...old.completed, [id]: new Date().toISOString() }, positions };
   });
   const saveVideoPosition = (id, seconds, duration) => setVideoProgress(old => {
     if (old.completed[id] || !Number.isFinite(seconds) || seconds < 1) return old;
@@ -346,7 +347,7 @@ export default function App() {
           <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/>}
       </main>
     </main>
-    <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
+    <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); setAboutOpen(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
     {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }
