@@ -356,3 +356,15 @@ body{font-size:16px;background:#f4f4f1}
   .app-shell:not(:has(.video-library)) .content-area{padding-top:calc(20px + env(safe-area-inset-top,0px))}
   .video-library{padding-top:env(safe-area-inset-top,0px)}
 }
+
+/* Video surfaces and provider controls follow the active application appearance. */
+.theme-light{--app-bg:#f4f4f1;--app-text:#202929;--surface:#fff;--line:#e5e7ec;--muted:#71817f;--nav-bg:#fff;--nav-border:#e5e7ec;--nav-muted:#71817f;--nav-active:#1e40af}
+.video-library{background:var(--app-bg,#111317)!important;color:var(--app-text,#edeff2)}
+.video-library-controls{background:var(--app-bg,#111317)!important;border-color:var(--line,transparent)!important}
+.video-library-controls button{color:var(--muted,#9ca8a4)!important}
+.video-library-controls button.active{color:var(--app-text,#fff)!important}
+.video-library-controls button.active:after{background:var(--nav-active,#60a5fa)!important}
+.embedded-video-stage{background:var(--app-bg,#111317)!important}
+.embedded-video-stage iframe{background:var(--app-bg,#111317)!important}
+.theme-dark .embedded-video-stage,.theme-system .embedded-video-stage{background:#111317!important}
+.theme-light .embedded-video-stage{background:#f4f4f1!important}
