@@ -38,6 +38,7 @@ test('every populated guide has purpose, indications, equipment, steps and safet
 test('video candidates are mapped to the matching learner procedure and secure player destination', () => {
   for (const procedure of learningProcedures) {
     for (const video of procedure.videoResources) {
+      assert.notEqual(video.status, 'editorial_review_required');
       assert.equal(video.procedureId, procedure.id);
       assert.deepEqual(video.procedureIds, [procedure.id]);
       assert.equal(video.track, procedure.level);
