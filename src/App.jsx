@@ -36,7 +36,7 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => getVideoEmbedUrl(video)) || videos.find(video => video.embedVerified) || videos[0] || null; };
+const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => video.embedVerified === true && getVideoEmbedUrl(video)) || videos[0] || null; };
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
@@ -358,7 +358,7 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => video.embedVerified === true && getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} onOpenExternal={openExternal} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
