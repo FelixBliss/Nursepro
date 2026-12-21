@@ -1103,8 +1103,6 @@ export const videoResourceCandidates = [
     rightsStatus: 'external_link_only',
     note: 'NTSP tracheostomy dressing and securing-ties demonstration. Check the exact tube/tie system, patient-specific plan and local competency requirements before clinical use.'
   },
-
-  ,
   {
     id: 'leveluprn-intermittent-catheter-female-b120',
     title: 'Straight Catheter Insertion on Female — Clinical Nursing Skills',
