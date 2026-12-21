@@ -143,7 +143,7 @@ export default function VideoScreen({
       }
     } catch { /* Keep the original-provider fallback available. */ }
     return () => { try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ } };
-  }, [current?.id, apiReady]);
+  }, [current?.id, apiReady, playerTheme]);
 
   useEffect(() => {
     if (!current) return undefined;
@@ -240,9 +240,9 @@ export default function VideoScreen({
     {category !== 'External' ? current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
       {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe up for the next video</strong><strong>Swipe down for the previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
       <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
-        <div className="video-swipe-edge video-swipe-edge-top" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
-        <div className="video-swipe-edge video-swipe-edge-bottom" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
-        {playerUrl ? <iframe key={current.id} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player. <button onClick={() => { failCurrent(); onOpenExternal(current.url); }}>Open original video</button></div>}
+        <div className="video-swipe-edge video-swipe-edge-left" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
+        <div className="video-swipe-edge video-swipe-edge-right" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
+        {playerUrl ? <iframe key={current.id + ':' + playerTheme} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player. <button onClick={() => { failCurrent(); onOpenExternal(current.url); }}>Open original video</button></div>}
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedures.map(procedure => <button key={procedure.id} className="video-procedure-button" onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={19}/></button>)}
