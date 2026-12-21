@@ -28,7 +28,7 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.map(video => ({ ...video, category: video.track }));
+const embeddableVideos = videoResourceCandidates.filter(Boolean).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 const sentenceCaseProcedureTitle = value => {
