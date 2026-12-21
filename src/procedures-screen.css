@@ -45,3 +45,31 @@
 
 /* The procedure catalogue has no extra gray/white parent surface. */
 .procedures-screen,.procedures-list-section,.procedures-card-list{background:transparent!important}
+
+
+/* Dark-mode procedure search: dark field, white search icon and white input text. */
+.app-shell.theme-dark .procedures-search,
+.app-shell.theme-system .procedures-search,
+.theme-dark .procedures-search {
+  background:#111!important;
+  border:1px solid #383838!important;
+  color:#fff!important;
+}
+.app-shell.theme-dark .procedures-search svg,
+.app-shell.theme-system .procedures-search svg,
+.theme-dark .procedures-search svg { color:#fff!important; }
+.app-shell.theme-dark .procedures-search input,
+.app-shell.theme-system .procedures-search input,
+.theme-dark .procedures-search input { color:#fff!important; caret-color:#fff; }
+.app-shell.theme-dark .procedures-search input::placeholder,
+.app-shell.theme-system .procedures-search input::placeholder,
+.theme-dark .procedures-search input::placeholder { color:#cbd5e1!important; opacity:1; }
+.app-shell.theme-dark .procedures-search>button,
+.app-shell.theme-system .procedures-search>button,
+.theme-dark .procedures-search>button { color:#fff!important; }
+@media(prefers-color-scheme:light) {
+  .app-shell.theme-system .procedures-search { background:#fff!important; color:#1e40af!important; }
+  .app-shell.theme-system .procedures-search svg { color:#1e40af!important; }
+  .app-shell.theme-system .procedures-search input { color:#172033!important; }
+  .app-shell.theme-system .procedures-search input::placeholder { color:#64748b!important; }
+}
