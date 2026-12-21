@@ -2936,7 +2936,7 @@ videoResourceCandidates.push(...[
     track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
-    note: 'Direct Fortis Hospital patient-education video covering call-bell access, asking for assistance, footwear, lighting, grab bars and wet-floor awareness. Supplementary patient education only; it is not a complete nursing falls-risk assessment, individualized intervention, documentation or reassessment demonstration.'
+    note: 'Direct Fortis Hospital patient-education video covering call-bell access, asking for assistance, footwear, lighting, grab bars and wet-floor awareness. This is a supplementary patient-education resource only; it is not a complete nursing falls-risk assessment, individualized intervention, documentation or reassessment demonstration.'
   },
   {
     id: 'stryker-lifepak15-cardioversion-a028-direct',
