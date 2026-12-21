@@ -4,14 +4,17 @@ export function getVideoEmbedUrl(item) {
   if (!item?.url) return null;
   let source;
   try { source = new URL(item.url); } catch { return null; }
-  if (!['https:', 'http:'].includes(source.protocol) || !EMBED_HOSTS.has(source.hostname.toLowerCase())) return null;
 
+  // Some trusted publishers host their lesson page while embedding the actual YouTube/Vimeo player.
+  // Prefer that verified player URL before deciding that the publisher page is external-only.
   if (item.embedUrl) {
     try {
       const embed = new URL(item.embedUrl);
       if (embed.protocol === 'https:' && ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com', 'player.vimeo.com'].includes(embed.hostname.toLowerCase())) return embed.toString();
     } catch { /* Fall through to a provider-derived official embed URL. */ }
   }
+
+  if (!['https:', 'http:'].includes(source.protocol) || !EMBED_HOSTS.has(source.hostname.toLowerCase())) return null;
 
   const host = source.hostname.toLowerCase();
   if (host.includes('youtube.com') || host.includes('youtu.be')) {
