@@ -50,7 +50,7 @@ function videoResourcesFor(record, content) {
   return [...ids]
     .map(id => videoResourceCandidates.find(video => video && video.id === id))
     .filter(Boolean)
-    .map(video => ({ ...video, procedureId: record.id }));
+    .map(video => ({ ...video, procedureId: record.id, procedureIds: [record.id], track: record.id.startsWith('B-') ? 'Basic' : 'Advanced' }));
 }
 
 export const learningProcedures = allProcedureRecords.map(record => {
