@@ -36,7 +36,7 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => video.embedVerified) || videos[0] || null; };
+const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => getVideoEmbedUrl(video)) || videos.find(video => video.embedVerified) || videos[0] || null; };
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
@@ -119,12 +119,12 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
       const matchesQuery = !normalized || [item.title, item.category, item.level, item.id].join(' ').toLowerCase().includes(normalized);
       const matchesSaved = !showSavedOnly || saved.includes(item.id);
       return matchesTrack && matchesQuery && matchesSaved;
-    });
+    }).sort((a, b) => Number(Boolean(procedureVideoFor(b))) - Number(Boolean(procedureVideoFor(a))));
   }, [track, query, showSavedOnly, saved]);
   const playProcedureVideo = video => {
     if (!video) return;
     const url = video.url || video.externalUrl || video.link;
-    if (video.embedVerified && getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (getVideoEmbedUrl(video)) onOpenVideo(video);
     else if (url) onOpenExternal(url);
   };
   return <div className="procedures-screen">
