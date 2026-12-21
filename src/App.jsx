@@ -111,16 +111,14 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
 function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExternal, saved, onSave, onOpenAsk }) {
   const [query, setQuery] = useState('');
   const [track, setTrack] = useState('All');
-  const [showSavedOnly, setShowSavedOnly] = useState(false);
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return readCatalogue.filter(item => {
       const matchesTrack = track === 'All' || item.level === track;
       const matchesQuery = !normalized || [item.title, item.category, item.level, item.id].join(' ').toLowerCase().includes(normalized);
-      const matchesSaved = !showSavedOnly || saved.includes(item.id);
-      return matchesTrack && matchesQuery && matchesSaved;
+      return matchesTrack && matchesQuery;
     }).sort((a, b) => Number(Boolean(procedureVideoFor(b))) - Number(Boolean(procedureVideoFor(a))));
-  }, [track, query, showSavedOnly, saved]);
+  }, [track, query]);
   const playProcedureVideo = video => {
     if (!video) return;
     const url = video.url || video.externalUrl || video.link;
@@ -129,14 +127,10 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   };
   return <div className="procedures-screen">
     <header className="procedures-hero">
-      <div className="procedures-greeting"><span>Welcome to</span><h1>NursePro</h1></div>
-      <button className="procedures-header-icon" aria-label="Ask Nursepro" onClick={onOpenAsk}><MessageCircle size={19}/></button>
+      <div className="procedures-hero-top"><div className="procedures-greeting"><span>Welcome to</span><h1>NursePro</h1></div>
+      <button className="procedures-header-icon" aria-label="Ask Nursepro" onClick={onOpenAsk}><MessageCircle size={19}/></button></div>
+      <label className="procedures-search"><Search size={19}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures" aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label>
     </header>
-    <section className="procedures-catalogue-card">
-      <div className="procedures-search-row">
-        <label className="procedures-search"><Search size={19}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures" aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label>
-        <button className={'procedures-filter-toggle ' + (showSavedOnly ? 'active' : '')} aria-label={showSavedOnly ? 'Show all procedures' : 'Show saved procedures'} aria-pressed={showSavedOnly} onClick={() => setShowSavedOnly(value => !value)}><SlidersHorizontal size={19}/></button>
-      </div>
       <div className="procedures-list-section">
         <div className="procedures-section-heading"><div><h2>Procedures</h2></div><small>{filtered.length} topics</small></div>
         <div className="procedures-filter-pills" role="tablist" aria-label="Procedure category">
@@ -165,7 +159,6 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
         </div>
         {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try another search or change the filters.</p><button className="text-btn" onClick={() => { setQuery(''); setTrack('All'); setShowSavedOnly(false); }}>Clear filters</button></div>}
       </div>
-    </section>
   </div>;
 }
 function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
