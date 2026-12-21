@@ -91,12 +91,11 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
     </div>}
   </section>;
 }
-function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
+function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, saved, onSave, videoProgress, onOpenAsk, onOpenAbout }) {
   const [query, setQuery] = useState('');
   const [track, setTrack] = useState('All');
   const [showSavedOnly, setShowSavedOnly] = useState(false);
-  const [noticeOpen, setNoticeOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
+  const progressFor = item => { const video = (item.videoResources || []).find(candidate => getVideoEmbedUrl(candidate)); if (!video) return { video: null, percent: 0 }; const state = videoProgress?.[video.id] || {}; return { video, percent: state.completed ? 100 : Math.max(0, Math.min(99, Math.round((state.positions || 0) / Math.max(video.durationSeconds || 600, 1) * 100))) }; };
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return readCatalogue.filter(item => {
@@ -108,13 +107,11 @@ function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   }, [track, query, showSavedOnly, saved]);
   return <div className="procedures-screen">
     <header className="procedures-hero">
-      <div className="procedures-greeting"><span>YOUR LEARNING SPACE</span><h1>Hello, Alex <span aria-hidden="true">👋</span></h1></div>
+      <div className="procedures-greeting"><span>YOUR LEARNING SPACE</span><h1>Welcome to NursePro</h1></div>
       <div className="procedures-header-actions">
-        <button className="procedures-header-icon" aria-label="Notifications" aria-expanded={noticeOpen} onClick={() => { setNoticeOpen(value => !value); setProfileOpen(false); }}><Bell size={19}/><i/></button>
-        <button className="procedures-avatar" aria-label="Profile" aria-expanded={profileOpen} onClick={() => { setProfileOpen(value => !value); setNoticeOpen(false); }}>A</button>
+        <button className="procedures-header-icon" aria-label="Ask Nursepro" onClick={onOpenAsk}><MessageCircle size={19}/></button>
+        <button className="procedures-avatar" aria-label="About Nursepro" onClick={onOpenAbout}>N</button>
       </div>
-      {noticeOpen && <div className="procedures-popover"><strong>You're all caught up</strong><span>No new notifications.</span></div>}
-      {profileOpen && <div className="procedures-popover profile-popover"><strong>Alex</strong><span>Nursepro learner profile</span></div>}
     </header>
     <div className="procedures-search-row">
       <label className="procedures-search"><Search size={19}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures" aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label>
@@ -128,12 +125,12 @@ function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
       <div className="procedures-card-list">
         {filtered.map((item, index) => <article className="procedure-list-card" key={item.id}>
           <button className="procedure-list-main" onClick={() => onOpenProcedure(item)} aria-label={'Open ' + item.title}>
-            <span className="procedure-video-thumb"><Play size={15} fill="currentColor"/></span>
+            {(() => { const { video } = progressFor(item); const id = video?.url?.match(/[?&]v=([^&]+)/)?.[1] || video?.url?.match(/youtu\\.be\\/([^?&]+)/)?.[1]; const src = video?.thumbnailUrl || video?.thumbnail || (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : ""); return <button className="procedure-video-thumb-button" disabled={!video} onClick={event => { event.stopPropagation(); if (video) onOpenVideo(video); }} aria-label={video ? "Play video for " + item.title : "No video available"}>{src ? <img src={src} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }}/> : <span className="procedure-video-thumb"><Activity size={22}/></span>}{video && <span className="procedure-thumb-play"><Play size={14} fill="currentColor"/></span>}</button>; })()}
             <span className="procedure-list-copy">
               <strong><span className="procedure-number">{String(index + 1).padStart(2, '0')}.</span> {item.title}</strong>
               <span className="procedure-list-meta">{item.level} <i/> {item.category}</span>
-              <span className="procedure-progress-track"><i className={item.contentReady ? 'ready' : ''}/></span>
-              <span className="procedure-status">{item.contentReady ? 'Guide available' : 'Guide in progress'}</span>
+              <span className="procedure-progress-track"><i className={progressFor(item).percent >= 100 ? 'ready' : '' } style={{width: progressFor(item).percent + '%'}}/></span>
+              <span className="procedure-status">{progressFor(item).percent >= 100 ? 'Completed' : progressFor(item).percent > 0 ? 'In Progress' : 'Not Started'}{progressFor(item).percent > 0 ? ' · ' + progressFor(item).percent + '%' : ''}</span>
             </span>
             <span className="procedure-list-state" aria-label={item.contentReady ? 'Guide available' : 'Bookmark procedure'}>{item.contentReady ? <CheckCircle2 size={18}/> : <Bookmark size={18}/>}</span>
             <ChevronRight className="procedure-list-chevron" size={19}/>
@@ -184,8 +181,9 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
   </div>;
 }
 
-function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange }) {
-  const [expanded, setExpanded] = useState('');
+function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange, initialSection = '' }) {
+  const [expanded, setExpanded] = useState(initialSection);
+  useEffect(() => { if (initialSection) setExpanded(initialSection); }, [initialSection]);
   const [aboutDetail, setAboutDetail] = useState('');
   const [reportType, setReportType] = useState('App error');
   const [reportDetails, setReportDetails] = useState('');
@@ -273,6 +271,7 @@ export default function App() {
   });
   const [splash, setSplash] = useState(true);
   const [assistant, setAssistant] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [videoSearch, setVideoSearch] = useState(false);
   const [videoRequestId, setVideoRequestId] = useState(null);
   const [videoProgress, setVideoProgress] = useState(() => {
@@ -342,13 +341,12 @@ export default function App() {
         {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
-          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> :
+          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} saved={saved} onSave={toggleSave} videoProgress={videoProgress} onOpenAsk={() => setAssistant(true)} onOpenAbout={() => { setAboutOpen(true); changeTab('more'); }}/>
           tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
-          <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme}/>}
+          <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/>}
       </main>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
-    {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Ask Nursepro"><MessageCircle size={20}/><span>Ask</span></button>}
     {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }
