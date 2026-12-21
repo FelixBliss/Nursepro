@@ -1013,3 +1013,70 @@ body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
 .app-shell .detail-steps-section .detail-accordion-body {
   display: block;
 }
+
+
+/* Supplied Nursepro palette: final app-wide component mapping. */
+.app-shell:is(.theme-light,.theme-system) {
+  background:var(--bg);color:var(--text);
+}
+.app-shell:is(.theme-light,.theme-system) .topbar,
+.app-shell:is(.theme-light,.theme-system) .mobile-nav,
+.app-shell:is(.theme-light,.theme-system) .more-list,
+.app-shell:is(.theme-light,.theme-system) .profile-card,
+.app-shell:is(.theme-light,.theme-system) .procedure-card,
+.app-shell:is(.theme-light,.theme-system) .content-panel,
+.app-shell:is(.theme-light,.theme-system) .level-card,
+.app-shell:is(.theme-light,.theme-system) .search-field {
+  background:var(--surface);color:var(--text);border-color:var(--line);
+}
+.app-shell:is(.theme-light,.theme-system) .topbar {background:#1b366d;color:#fff}
+.app-shell:is(.theme-light,.theme-system) .topbar .brand,
+.app-shell:is(.theme-light,.theme-system) .topbar .brand-accent,
+.app-shell:is(.theme-light,.theme-system) .topbar .online-indicator {color:#fff}
+.app-shell:is(.theme-light,.theme-system) .mobile-nav button {color:var(--text)}
+.app-shell:is(.theme-light,.theme-system) .mobile-nav button svg {color:#16a34a}
+.app-shell:is(.theme-light,.theme-system) .primary-btn,
+.app-shell:is(.theme-light,.theme-system) .track-switch button.active,
+.app-shell:is(.theme-light,.theme-system) .category-strip button.chosen {background:var(--accent);color:#fff;border-color:var(--accent)}
+.app-shell.theme-dark {
+  background:var(--bg);color:var(--text);
+}
+.app-shell.theme-dark .topbar,
+.app-shell.theme-dark .mobile-nav,
+.app-shell.theme-dark .more-list,
+.app-shell.theme-dark .profile-card,
+.app-shell.theme-dark .procedure-card,
+.app-shell.theme-dark .content-panel,
+.app-shell.theme-dark .level-card,
+.app-shell.theme-dark .search-field {
+  background:var(--surface);color:var(--text);border-color:var(--line);
+}
+.app-shell.theme-dark .topbar {background:#081838;color:#fff}
+.app-shell.theme-dark .topbar .brand,
+.app-shell.theme-dark .topbar .brand-accent,
+.app-shell.theme-dark .topbar .online-indicator {color:#fff}
+.app-shell.theme-dark .mobile-nav button,
+.app-shell.theme-dark .mobile-nav button svg {color:#fff}
+.app-shell.theme-dark .primary-btn,
+.app-shell.theme-dark .track-switch button.active,
+.app-shell.theme-dark .category-strip button.chosen {background:var(--accent);color:#fff;border-color:var(--accent)}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls {
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:stretch;
+  padding:9px 10px;margin:0 0 12px;border:1px solid var(--line);
+  border-radius:17px;background:var(--np-header-bg);backdrop-filter:blur(18px);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {
+  display:inline-flex;flex:1 1 auto;flex-direction:row;align-items:center;justify-content:center;
+  gap:7px;min-width:max-content;min-height:39px;padding:0 13px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface-elevated,var(--surface-2));
+  color:var(--text-2);font:600 13px/1 inherit;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active {
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active::after {display:none}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab {background:var(--surface-2);color:var(--text)}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab svg {color:var(--accent)}
+@media(max-width:520px) {
+  .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {flex:1 1 calc(33.333% - 6px);min-height:37px;padding:0 10px;font-size:12px}
+}
