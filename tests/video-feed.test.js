@@ -35,8 +35,8 @@ test('video candidates retain legacy in-app playback unless explicitly marked ex
   assert.ok(videoScreen.includes('<span>All</span>'));
 });
 
-test('video search includes all candidates and routes external-only resources to their original link', () => {
-  assert.ok(app.includes('videos={embeddableVideosForLocation.map(video => ({ ...video, procedure:'));
+test('video search includes only actual video resources and routes external-only resources to their player URL', () => {
+  assert.ok(app.includes('videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure:'));
   assert.ok(app.includes('video.embedVerified !== false && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)'));
   assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
