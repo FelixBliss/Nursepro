@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import SplashScreen from './SplashScreen.jsx';
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
@@ -438,10 +439,7 @@ export default function App() {
       subscription?.remove();
     };
   }, [assistant, detail, videoSearch, tab]);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSplash(false), 2400);
-    return () => window.clearTimeout(timer);
-  }, []);
+
   useEffect(() => writeStorage('nursepro:saved', saved), [saved]);
   useEffect(() => writeStorage('nursepro:preferences', preferences), [preferences]);
   useEffect(() => writeStorage('nursepro:theme', theme), [theme]);
@@ -454,7 +452,7 @@ export default function App() {
     setDetail(null);
     window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' });
   };
-  if (splash) return <div className="nursepro-splash" aria-label="Nursepro"><div className="splash-symbols"><Activity/><HeartPulse/><BookOpen/></div><div className="splash-wordmark">NURSEPRO</div></div>;
+  if (splash) return <SplashScreen onFinish={() => setSplash(false)} durationMs={2600}/>;
   return <div className={'app-shell theme-' + theme + ' ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">

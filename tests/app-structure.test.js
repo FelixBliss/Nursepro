@@ -70,11 +70,20 @@ test('the Video screen has Basic, Advanced and External full-width tabs with swi
   assert.ok(!appSource.includes('Previous video'), 'Video navigation must not use arrow controls');
   assert.ok(!appSource.includes('In-app</button>'), 'The video tabs must not expose an In-app category');
 });
-test('the app shell has no top header/menu and provides a timed Nursepro splash and theme settings', () => {
+test('the app shell has no top header/menu and uses the branded animated Nursepro splash', async () => {
   assert.ok(!appSource.includes('<header className="topbar">'));
   assert.ok(!appSource.includes('header-avatar'));
-  assert.ok(appSource.includes('setTimeout(() => setSplash(false), 2400)'));
-  assert.ok(appSource.includes('NURSEPRO'));
+  assert.ok(appSource.includes('<SplashScreen onFinish={() => setSplash(false)} durationMs={2600}/>'));
+  const splash = await readFile(new URL('../src/SplashScreen.jsx', import.meta.url), 'utf8');
+  const splashStyles = await readFile(new URL('../src/splash-screen.css', import.meta.url), 'utf8');
+  assert.ok(splash.includes("import logoSource from './file_00000000ebd48243b0dc27ffa160eb81.png'"));
+  assert.ok(splash.includes('MASTER CLINICAL PROCEDURES &amp; QUIZZES'));
+  assert.ok(splash.includes('Powered by'));
+  assert.ok(splash.includes('bliss Innovation'));
+  assert.ok(splash.includes('nursepro-wave-glow'));
+  assert.ok(splashStyles.includes('#081838'));
+  assert.ok(splashStyles.includes('splash-v2-spin'));
+  assert.ok(splashStyles.includes('prefers-reduced-motion'));
   assert.ok(appSource.includes('<option value="system">System</option>'));
   assert.ok(appSource.includes('<option value="light">Light</option>'));
   assert.ok(appSource.includes('<option value="dark">Dark</option>'));
