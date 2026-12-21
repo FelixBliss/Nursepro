@@ -203,3 +203,49 @@
 .video-swipe-edge-left {left:0}
 .video-vertical-stage .video-action-rail {z-index:7}
 .video-vertical-nav {z-index:8!important}
+
+
+/* Final feed controls: all actions share one right-side vertical rail. */
+.video-vertical-stage .video-action-rail {
+  position:absolute!important;
+  top:14px!important;
+  right:14px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:9!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:44px!important;
+  height:auto!important;
+}
+.video-vertical-stage .video-action-rail > button {
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+}
+.video-vertical-stage .video-action-rail .video-vertical-nav {
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:40px!important;
+  height:auto!important;
+  margin:0!important;
+  z-index:auto!important;
+}
+.video-vertical-stage .video-action-rail .video-vertical-nav button {
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  border-radius:50%!important;
+}
