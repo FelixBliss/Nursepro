@@ -46,7 +46,7 @@ test('light and dark system themes use the requested background and navigation c
   assert.ok(theme.includes('--app-bg:#000000'));
   assert.ok(theme.includes('--nav-active:#ffffff'));
   assert.ok(theme.includes('--app-bg:#ffffff'));
-  assert.ok(theme.includes('--nav-active:#287a45'));
+  assert.ok(theme.includes('--nav-active:#28437a'));
   assert.ok(theme.includes('@media (prefers-color-scheme:dark)'));
 });
 
@@ -67,7 +67,7 @@ test('fall-prevention patient education video is mapped as an external supportin
   assert.ok(resource);
   assert.equal(resource.procedureId, 'B-043');
   assert.equal(resource.track, 'Basic');
-  assert.equal(resource.embedVerified, undefined);
+  assert.equal(resource.embedVerified, true);
   assert.match(resource.note, /supplementary patient-education resource/);
 });
 
