@@ -1263,6 +1263,65 @@ export const videoResourceCandidates = [
     note: 'Cited by the Open RN Nursing Skills IV-therapy chapter as an instructor demonstration of peripheral IV removal and identified there as CC BY 4.0. Review the complete demonstration and current local policy, including post-removal bleeding control, catheter integrity and documentation. Verify attribution and licence conditions before any reuse beyond linking.'
   }
 
+
+  ,
+  {
+    id: 'zorgwijs-suprapubic-catheter-care-b126',
+    title: 'Suprapubic Catheter Care — Urological Nursing',
+    publisher: 'Zorg-Wijs',
+    url: 'https://www.youtube.com/watch?v=P9_RgvrQi4Q',
+    procedureId: 'B-126',
+    track: 'Basic',
+    population: 'Professional nursing education; suprapubic catheter site and device care',
+    status: 'editorial_review_required',
+    note: 'Practical video covers fixation, site cleaning, dressing and device-specific maintenance. It also demonstrates catheter rotation and balloon checks; those actions are not universal and must not be copied unless the exact device IFU and an authorized plan require them. Use only the relevant routine site-care segment. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'uab-condom-catheter-application-b127',
+    title: 'Male Condom Catheter Application Demonstration',
+    publisher: 'University of Alabama at Birmingham Spinal Cord Injury Model System',
+    url: 'https://www.youtube.com/watch?v=VzlNeIvSW08',
+    embedUrl: 'https://www.youtube.com/embed/VzlNeIvSW08',
+    procedureId: 'B-127',
+    track: 'Basic',
+    population: 'Adult male external urinary catheter application; spinal cord injury model-system education',
+    status: 'editorial_review_required',
+    note: 'Official UAB Spinal Cord Injury Model System page embeds this practical application demonstration. Review fit, skin assessment, securement and drainage against the selected product IFU and local policy. External player link; reuse rights not inferred.'
+  },
+  {
+    id: 'cna-antiembolism-stocking-application-b128',
+    title: 'How to Apply Anti-Embolism Stockings',
+    publisher: 'CNA Classes',
+    url: 'https://www.youtube.com/watch?v=W2LqyAh5GEw',
+    procedureId: 'B-128',
+    track: 'Basic',
+    population: 'Nursing assistant skill demonstration; anti-embolism stocking application',
+    status: 'editorial_review_required',
+    note: 'Demonstration of applying anti-embolism/TED stockings. The associated source is older; review sizing, contraindication screening, vascular assessment, skin checks and current stocking IFU/local VTE policy before use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'chippewa-valley-rom-hip-knee-b129',
+    title: 'Range of Motion Exercises for the Hip and Knee',
+    publisher: 'Chippewa Valley Technical College / Open RN',
+    url: 'https://www.youtube.com/watch?v=ynmFa68Rv7w',
+    procedureId: 'B-129',
+    track: 'Basic',
+    population: 'Nursing skills demonstration; hip and knee range-of-motion exercises',
+    status: 'editorial_review_required',
+    note: 'Referenced in the Open RN Nursing Skills chapter on mobility as a demonstration of hip and knee range-of-motion exercises. Review the prescribed movement limits and patient-specific restrictions before use. External link only; source reference identifies CC BY 4.0, verify attribution conditions before reuse.'
+  },
+  {
+    id: 'tx-cna-rom-shoulder-b129',
+    title: 'Passive Range of Motion Exercises to One Shoulder',
+    publisher: 'TX CNA Skills',
+    url: 'https://www.youtube.com/watch?v=YiM0_Va9AMM',
+    procedureId: 'B-129',
+    track: 'Basic',
+    population: 'Nursing assistant skills demonstration; shoulder passive range-of-motion exercises',
+    status: 'editorial_review_required',
+    note: 'Step-by-step shoulder passive range-of-motion demonstration. Use only when consistent with the individualized rehabilitation plan and restrictions; stop for pain or resistance. External link only; rights and captions not cleared.'
+  }
+
 ];
 
 videoResourceCandidates.push(
