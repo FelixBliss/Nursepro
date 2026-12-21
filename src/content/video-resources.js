@@ -2477,3 +2477,78 @@ videoResourceCandidates.push(...[
     note: 'Practical Z-track intramuscular injection demonstration. Verify medication-specific instructions and current injection policy.'
   }
 ]);
+
+videoResourceCandidates.push(...[
+  {
+    id: 'appskep-pressure-dressing-b109',
+    title: 'Nursing Practice Video: Pressure Dressing Application',
+    publisher: 'APPSKEP',
+    url: 'https://www.youtube.com/watch?v=3IZbIs48FcU',
+    embedVerified: false,
+    procedureId: 'B-109',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Practical pressure-dressing demonstration. Check wound type, bleeding control priorities and local emergency wound-care protocol.'
+  },
+  {
+    id: 'elsevier-wound-irrigation-b111',
+    title: 'Performing Wound Irrigation',
+    publisher: 'Elsevier: Perry, Potter, Ostendorf Clinical Nursing Skills',
+    url: 'https://booksite.elsevier.com/Perry-Potter/Clinicalskills10e/video45.php',
+    embedVerified: false,
+    procedureId: 'B-111',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Publisher-hosted nursing skills video page. Access may require institutional or textbook credentials; use current wound-care policy.'
+  },
+  {
+    id: 'nursing-com-thoracentesis-a051',
+    title: 'Nursing Care Plan: Thoracentesis Procedure',
+    publisher: 'NURSING.com',
+    url: 'https://academy.nursing.com/lesson/nursing-care-plan-ncp-for-thoracentesis-procedure/',
+    embedVerified: false,
+    procedureId: 'A-051',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Thoracentesis lesson page includes a procedure video preview and nursing care context. Full access may require an account; this is not a substitute for supervised procedural training.'
+  },
+  {
+    id: 'vumc-paracentesis-a052',
+    title: 'Paracentesis Procedure Video Guide',
+    publisher: 'Vanderbilt University Medical Center',
+    url: 'https://www.youtube.com/watch?v=pQSsb9705LE&t=160s',
+    embedVerified: false,
+    procedureId: 'A-052',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'VUMC Procedure Service video referenced by its residency handbook. The linked material demonstrates the procedure; nursing preparation, monitoring and post-procedure care remain governed by local policy.'
+  },
+  {
+    id: 'ebmt-bone-marrow-aspiration-a053',
+    title: 'How to Bone Marrow Aspirate and Trephine',
+    publisher: 'European Society for Blood and Marrow Transplantation Nurses Group',
+    url: 'https://www.ebmt.org/ebmt-nurses-practical-skills-videos',
+    embedVerified: false,
+    procedureId: 'A-053',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Expert-led practical video page covering bone marrow aspiration and trephine biopsy, including patient preparation, pain management, sample handling and post-procedure care.'
+  },
+  {
+    id: 'chest-tube-insertion-a054',
+    title: 'Chest Tube Insertion Demonstration',
+    publisher: 'Nursing skills laboratory teaching resource',
+    url: 'https://youtu.be/ctLwNIeWWnI',
+    embedVerified: false,
+    procedureId: 'A-054',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'External chest-tube insertion teaching video referenced by a nursing skills laboratory manual. Use as a supplementary visual only; insertion is performed by an appropriately credentialed clinician.'
+  }
+]);
