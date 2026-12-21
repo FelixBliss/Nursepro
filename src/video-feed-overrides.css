@@ -635,3 +635,26 @@
     color:#fff!important;
   }
 }
+
+
+/* System mode bottom navigation must follow the device appearance. */
+@media (prefers-color-scheme: dark) {
+  .app-shell.theme-system .mobile-nav {
+    background:#050505!important;
+    border-top:1px solid #252525!important;
+  }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#fff!important; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#3b82f6!important; }
+}
+@media (prefers-color-scheme: light) {
+  .app-shell.theme-system .mobile-nav {
+    background:#fff!important;
+    border-top:1px solid #e2e8f0!important;
+  }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#17212b!important; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#1e40af!important; }
+}
