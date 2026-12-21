@@ -1,4 +1,4 @@
-.procedures-screen{min-height:100%;padding:0 0 104px;background:var(--page-bg,#f4f6fa);color:var(--text,#172033)}
+.procedures-screen{min-height:100%;padding:0 0 104px;background:transparent;color:var(--app-text,var(--text,#172033))}
 .procedures-hero{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:17px;margin:0 -16px 18px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 22px;background:linear-gradient(125deg,#0b1d43 0%,#102b62 54%,#183d7d 100%);color:#fff;min-height:178px}
 .procedures-hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .procedures-greeting>span{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;color:rgba(255,255,255,.82)}
@@ -42,3 +42,6 @@
 .app-shell .content-area:has(.procedures-screen){padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
 .app-shell .procedures-screen{margin-top:0!important}
 .app-shell .procedures-hero{margin-top:0!important}
+
+/* The procedure catalogue has no extra gray/white parent surface. */
+.procedures-screen,.procedures-list-section,.procedures-card-list{background:transparent!important}
