@@ -49,7 +49,7 @@ function videoResourcesFor(record, content) {
   ]);
   return [...ids]
     .map(id => videoResourceCandidates.find(video => video && video.id === id))
-    .filter(Boolean)
+    .filter(video => video && video.status !== 'editorial_review_required')
     .map(video => ({ ...video, procedureId: record.id, procedureIds: [record.id], track: record.id.startsWith('B-') ? 'Basic' : 'Advanced' }));
 }
 
