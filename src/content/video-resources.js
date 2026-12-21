@@ -2236,3 +2236,134 @@ videoResourceCandidates.push(...[
     note: 'Direct Level Up RN nursing assessment video explaining how to assess and document pitting edema, including the 1+ to 4+ grading scale. This is a short focused teaching clip, not a complete lower-limb vascular assessment; use the facility\'s documentation standard.'
   }
 ]);
+
+
+// Direct YouTube resources found for discharge and practical component-task procedures.
+videoResourceCandidates.push(...[
+  {
+    id: 'nursing-hospital-discharge-b074',
+    title: 'Hospital Admission and Discharge Procedure: Nursing Responsibilities',
+    publisher: 'SUBODH: Infinite Education',
+    url: 'https://www.youtube.com/watch?v=pHyvzxyhoKo',
+    embedUrl: 'https://www.youtube.com/embed/pHyvzxyhoKo',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-074',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube nursing-foundation lesson covering discharge types, nurse responsibilities, discharge procedure and documentation. It is a teaching lecture rather than a bedside role-play; compare details with current facility discharge policy and local Ghanaian workflow.'
+  },
+  {
+    id: 'hanmak-patient-discharge-hmis-b074',
+    title: 'How to Discharge a Patient: Seamless Transition',
+    publisher: 'Hanmak Technologies',
+    url: 'https://www.youtube.com/watch?v=W8PzNWedJj8',
+    embedUrl: 'https://www.youtube.com/embed/W8PzNWedJj8',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-074',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube walkthrough of patient discharge documentation in the MedicentreV3 hospital information system, including discharge instructions, follow-up, medications and discharge summary. Software-specific supplementary demonstration, not a substitute for bedside nursing discharge steps.'
+  },
+  {
+    id: 'pragueicu-cvc-sterile-trolley-b101',
+    title: 'Scrub Up and Setting Up a Sterile Trolley for CVC Insertion',
+    publisher: 'Michal Pazderník / Prague ICU',
+    url: 'https://www.youtube.com/watch?v=Ib5CPcjr62I',
+    embedUrl: 'https://www.youtube.com/embed/Ib5CPcjr62I',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-101',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube video specifically demonstrating scrub-up and sterile trolley setup for CVC insertion. Nursing role is preparation and assistance only unless separately credentialed; check the current local central-line bundle and exact catheter IFU.'
+  },
+  {
+    id: 'kinetec-skin-traction-thomas-splint-a048',
+    title: 'Applying Skin Traction for Thomas Splint',
+    publisher: 'Kinetec Official with Oxford University Hospitals NHS Foundation Trust educator',
+    url: 'https://www.youtube.com/watch?v=MkmH07CY_5c',
+    embedUrl: 'https://www.youtube.com/embed/MkmH07CY_5c',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-048',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Kinetec YouTube demonstration of skin traction application for a Thomas splint, presented with an Oxford University Hospitals educator. Application is restricted to staff trained and authorized for the device; follow the prescribed traction plan, IFU and neurovascular monitoring policy.'
+  },
+  {
+    id: 'kinetec-thomas-splint-skin-traction-a048',
+    title: 'Kinetec Thomas Splint and Skin Traction Application',
+    publisher: 'Kinetec Official with Oxford University Hospitals NHS Foundation Trust educator',
+    url: 'https://www.youtube.com/watch?v=7BEZTVqUBe0',
+    embedUrl: 'https://www.youtube.com/embed/7BEZTVqUBe0',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-048',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Kinetec YouTube demonstration covering Thomas splint sizing/assembly and skin traction application. Device-specific teaching; use only with the prescribed plan and trained/authorized staff. Reassess distal neurovascular status and skin according to local protocol.'
+  },
+  {
+    id: 'sam-medical-splinting-b102',
+    title: 'SAM Splint Training: Arm Splint Demonstration',
+    publisher: 'SAM Medical',
+    url: 'https://www.youtube.com/watch?v=DPjiuDalBEI',
+    embedUrl: 'https://www.youtube.com/embed/DPjiuDalBEI',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-102',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct video linked from SAM Medical\\'s official splint-training page. Demonstrates SAM splint use; device-specific and not a universal plaster/backslab technique. Follow the SAM IFU, injury pathway and pre/post neurovascular checks.'
+  },
+  {
+    id: 'bappi-mondol-dressing-trolley-b103',
+    title: 'What\\'s in a Surgery Ward Dressing Trolley? Dressing Trolley Items',
+    publisher: 'Bappi Mondol',
+    url: 'https://www.youtube.com/watch?v=g3bFmHDEVAk',
+    embedUrl: 'https://www.youtube.com/embed/g3bFmHDEVAk',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-103',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube demonstration of dressing trolley contents and their purpose, including sterile/non-sterile supplies and preparation. Check all items against the prescribed wound plan and local infection-prevention policy.'
+  },
+  {
+    id: 'registerednurserern-foley-kit-setup-b105',
+    title: 'How to Prepare a Foley Catheter Kit: Set-up a Foley for Insertion',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=P29UJm33GKE',
+    embedUrl: 'https://www.youtube.com/embed/P29UJm33GKE',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-105',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube demonstration of urinary catheter kit contents and sterile-field setup. Published 2014 and includes outdated balloon pre-testing advice; it must not be followed for that step. Keep as a review-only reference and follow current catheter IFU/local policy; do not use it as an unqualified procedural instruction.'
+  },
+  {
+    id: 'leveluprn-intradermal-injection-b089',
+    title: 'Intradermal, Subcutaneous, and Intramuscular Injections: Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=mHeETNVXeoY',
+    embedUrl: 'https://www.youtube.com/embed/mHeETNVXeoY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-089',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Level Up RN video demonstrating intradermal, subcutaneous and intramuscular injection techniques. For B-089, use only the intradermal section; medication, indication, dose, site, needle and local immunization/TB policy must be checked independently.'
+  }
+]);
