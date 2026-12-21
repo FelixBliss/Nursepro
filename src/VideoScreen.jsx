@@ -41,6 +41,7 @@ export default function VideoScreen({
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [failures, setFailures] = useState(() => new Set(readFailures()));
+  const [apiReady, setApiReady] = useState(Boolean(typeof window !== 'undefined' && window.YT?.Player));
   const [showSwipeHint, setShowSwipeHint] = useState(() => {
     try { return !JSON.parse(localStorage.getItem('nursepro:video-swipe-hint-seen') || 'false'); } catch { return true; }
   });
@@ -142,7 +143,6 @@ export default function VideoScreen({
     return () => { cancelled = true; };
   }, [current?.id]);
 
-  const [apiReady, setApiReady] = useState(Boolean(typeof window !== 'undefined' && window.YT?.Player));
   useEffect(() => { if (window.YT?.Player) setApiReady(true); }, []);
   const dismissHint = () => {
     setShowSwipeHint(false);
