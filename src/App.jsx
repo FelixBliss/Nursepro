@@ -42,7 +42,7 @@ const procedureVideoThumbnail = video => {
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
   try {
     const parsed = new URL(video.embedUrl || video.url || video.externalUrl || video.link);
-    const youtubeId = parsed.searchParams.get('v') || (parsed.hostname.includes('youtu.be') ? parsed.pathname.split('/').filter(Boolean)[0] : '');
+    const youtubeId = parsed.searchParams.get('v') || parsed.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] || (parsed.hostname.includes('youtu.be') ? parsed.pathname.split('/').filter(Boolean)[0] : '');
     return youtubeId ? 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg' : '';
   } catch { return ''; }
 };
