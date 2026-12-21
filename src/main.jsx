@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './styles.css';
 import './theme-overrides.css';
 import './ui-refresh.css';
+import './gemini-theme.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode><App /></React.StrictMode>
