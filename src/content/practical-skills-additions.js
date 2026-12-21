@@ -104,4 +104,21 @@ export const practicalSkillAdditions = [
     }
   }
 
+
+  ,
+  {
+    id: 'B-121',
+    title: 'Priming IV administration tubing and changing an IV solution set',
+    track: 'Basic',
+    population: 'Adult patients receiving prescribed peripheral IV fluids; nurses trained and authorized for IV therapy',
+    learningOutcomes: ['Prepare and prime a compatible IV administration set without contaminating key parts.','Change an IV solution container or administration set according to the order, product instructions and local policy.','Trace the line, verify the infusion and assess the vascular access site after reconnection.'],
+    workingDraft: {
+      purpose: 'To prepare a sterile IV administration set and safely replace an IV solution container or tubing when required by the prescribed infusion plan and local policy.',
+      indications: ['A prescribed IV infusion is being initiated or a solution container/administration set requires replacement.','The nurse is trained and authorized for the infusion device and vascular-access system in use.'],
+      equipment: ['Prescribed IV solution and medication administration record/order.','Compatible sterile primary administration set, extension components and infusion device where prescribed.','Approved antiseptic hub disinfectant, gloves and hand-hygiene supplies.','Tubing labels, pump instructions and documentation chart.'],
+      steps: ['Verify the prescription, patient, solution, additives, route, rate, duration, allergies and compatibility.','Check the solution for correct label, expiry, integrity, clarity and any visible particulate matter.','Perform hand hygiene, identify the patient and explain the procedure.','Prepare the new administration set using its exact IFU; maintain sterility of the spike, distal connector and all key parts.','Prime the tubing completely using the manufacturer instructions and approved method, removing air from the line before connection.','Trace the existing line from patient to source and identify each connection before disconnecting anything.','Disinfect the needleless connector for the locally specified contact and drying time; connect using aseptic non-touch technique.','Load and program the infusion device only according to the prescription, pump IFU and local independent-check requirements; for gravity infusion, use the approved rate calculation and local method.','Start the infusion and verify the correct solution, line route, pump settings or flow, connections and patient access site.','Label the set as required and document the solution, rate, tubing change, site assessment and patient response.'],
+      safetyPrecautions: ['This is a medication/infusion procedure: follow the current prescription, compatibility references, product IFU and local medication policy.','Never connect unprimed tubing or intentionally introduce air into a vascular line.','Do not use a solution with damaged packaging, abnormal appearance, wrong label or expired date.','Do not rely on a universal tubing-change interval; follow current infection-prevention guidance and facility policy for the solution type and administration set.','Trace every line before connection or reconnection and use required independent checks for high-risk infusions.','Escalate pain, swelling, leakage, erythema, resistance, suspected air entry, pump alarm or patient deterioration.']
+    }
+  }
+
 ];
