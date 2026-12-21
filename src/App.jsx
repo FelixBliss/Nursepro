@@ -95,7 +95,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, saved, onSa
   const [query, setQuery] = useState('');
   const [track, setTrack] = useState('All');
   const [showSavedOnly, setShowSavedOnly] = useState(false);
-  const progressFor = item => { const video = (item.videoResources || []).find(candidate => getVideoEmbedUrl(candidate)); if (!video) return { video: null, percent: 0 }; const state = videoProgress?.[video.id] || {}; return { video, percent: state.completed ? 100 : Math.max(0, Math.min(99, Math.round((state.positions || 0) / Math.max(video.durationSeconds || 600, 1) * 100))) }; };
+  const progressFor = item => { const video = (item.videoResources || []).find(candidate => getVideoEmbedUrl(candidate)); if (!video) return { video: null, percent: 0 }; const state = videoProgress?.[video.id] || {}; return { video, percent: state.completed ? 100 : Math.max(0, Math.min(99, Math.round((state.positions || 0) / Math.max(state.duration || video.durationSeconds || 600, 1) * 100))) }; };
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return readCatalogue.filter(item => {
@@ -287,9 +287,9 @@ export default function App() {
     delete positions[id];
     return { completed: { ...old.completed, [id]: new Date().toISOString() }, positions };
   });
-  const saveVideoPosition = (id, seconds) => setVideoProgress(old => {
+  const saveVideoPosition = (id, seconds, duration) => setVideoProgress(old => {
     if (old.completed[id] || !Number.isFinite(seconds) || seconds < 1) return old;
-    return { ...old, positions: { ...old.positions, [id]: seconds } };
+    return { ...old, positions: { ...old.positions, [id]: seconds }, durations: { ...(old.durations || {}), ...(Number.isFinite(duration) && duration > 0 ? { [id]: duration } : {}) } };
   });
   const openVideo = video => {
     if (!video) return;
@@ -341,7 +341,7 @@ export default function App() {
         {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
-          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} saved={saved} onSave={toggleSave} videoProgress={videoProgress} onOpenAsk={() => setAssistant(true)} onOpenAbout={() => { setAboutOpen(true); changeTab('more'); }}/>
+          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} saved={saved} onSave={toggleSave} videoProgress={Object.fromEntries(embeddableVideosForLocation.map(video => [video.id, { positions: videoProgress.positions[video.id], duration: videoProgress.durations?.[video.id], completed: videoProgress.completed[video.id] }]))} onOpenAsk={() => setAssistant(true)} onOpenAbout={() => { setAboutOpen(true); changeTab('more'); }}/>
           tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/>}
       </main>
