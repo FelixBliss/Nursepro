@@ -76,7 +76,7 @@ test('external tab lists all non-verified resources with a visible original-link
   assert.ok(videoScreen.includes('Open video'));
   assert.ok(!videoScreen.includes('Open original video'));
   assert.ok(!videoScreen.includes('video.url && (video.embedVerified === false || !getVideoEmbedUrl(video)'));
-  assert.ok(videoScreen.includes('onOpenExternal(video.url)'));
+  assert.ok(videoScreen.includes('onOpenExternal(videoUrl)'));
 });
 
 test('fall-prevention patient education video is clearly identified as supplementary', () => {
