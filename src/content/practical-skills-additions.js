@@ -3,7 +3,7 @@
 // authorized practitioner. All techniques must be reconciled with the exact device IFU and local policy.
 export const practicalSkillAdditions = [
   {
-    id: 'B-101',
+    id: 'B-116',
     title: 'Preparation of a sterile trolley for central venous catheter insertion',
     track: 'Basic',
     population: 'Nurses assisting an authorized central venous catheter inserter; adult setting',
@@ -17,7 +17,7 @@ export const practicalSkillAdditions = [
     }
   },
   {
-    id: 'A-048',
+    id: 'A-055',
     title: 'Assistance with prescribed skin traction and Thomas splint application',
     track: 'Advanced',
     population: 'Adult patients with an assessed injury and an explicit traction/splint prescription; trained and authorized emergency/orthopaedic team',
@@ -31,7 +31,7 @@ export const practicalSkillAdditions = [
     }
   },
   {
-    id: 'B-102',
+    id: 'B-117',
     title: 'Application of a temporary limb splint and neurovascular reassessment',
     track: 'Basic',
     population: 'Adult patients with suspected limb injury; trained staff working within local emergency/first-aid scope',
@@ -45,7 +45,7 @@ export const practicalSkillAdditions = [
     }
   },
   {
-    id: 'B-103',
+    id: 'B-118',
     title: 'Preparation of a wound dressing trolley and sterile field',
     track: 'Basic',
     population: 'Nursing staff preparing for a prescribed wound dressing procedure',
@@ -59,7 +59,7 @@ export const practicalSkillAdditions = [
     }
   },
   {
-    id: 'B-104',
+    id: 'B-119',
     title: 'Preparation of a urinary catheterization trolley and sterile field',
     track: 'Basic',
     population: 'Nursing staff preparing equipment for an authorized urinary catheter insertion',
@@ -70,6 +70,37 @@ export const practicalSkillAdditions = [
       equipment: ['Cleanable trolley and approved disinfectant.','Appropriate catheterization pack or dressing pack according to local policy.','Correct catheter type, size, material and drainage system as prescribed.','Sterile gloves, sterile drape, cleansing solution and sterile lubricant compatible with the catheter.','Sterile water/syringe only where specified by the exact catheter IFU and prescribed device.','Securement device, drainage bag, labels and waste receptacles.','PPE and documentation materials.'],
       steps: ['Confirm patient identity, indication, allergies, relevant history, catheter type/size/material and the authorized inserter.','Check that catheterization is indicated and that alternatives and review/removal plan have been considered.','Perform hand hygiene and clean/disinfect the trolley using the approved product and contact time; allow it to dry.','Check the catheter and drainage-system packaging, expiry, integrity and compatibility with the patient-specific plan.','Gather the catheterization pack, cleansing supplies, sterile lubricant, gloves, drape and securement materials.','Arrange clean items on the trolley and open sterile supplies using the approved aseptic non-touch technique when the inserter is ready.','Keep the catheter, sterile lubricant, key sterile components and drainage connection protected from contamination.','Confirm the correct drainage system and securement device are available and compatible with the catheter.','Check that waste disposal, lighting, privacy and assistance are ready before moving to the bedside.','Hand over the prepared trolley and report any missing, damaged or incompatible item; document preparation as required.'],
       safetyPrecautions: ['Preparation does not authorize the nurse to insert a catheter unless separately trained and credentialed.','Do not select catheter type or size independently; follow the order, indication, patient anatomy and local policy.','Do not inflate or pre-test a catheter balloon before insertion unless the exact current manufacturer IFU explicitly requires it.','Never use expired, damaged or contaminated sterile supplies.','Maintain aseptic technique and do not connect or open the drainage system unnecessarily.','Use the exact catheter IFU and current local CAUTI-prevention policy.']
+    }
+  }
+
+
+  ,
+  {
+    id: 'B-120',
+    title: 'Intermittent urinary catheterization (straight catheterization)',
+    track: 'Basic',
+    population: 'Adult patients requiring intermittent bladder drainage; trained and authorized nursing staff',
+    learningOutcomes: ['Identify indications and alternatives for intermittent catheterization.','Prepare and perform aseptic intermittent catheterization using the approved catheter system.','Measure and document output, patient response and any difficulty or complication.'],
+    workingDraft: {
+      purpose: 'To drain the bladder intermittently when clinically indicated, using an appropriate catheter and aseptic technique while minimizing urethral trauma and infection risk.',
+      indications: ['A documented plan requires intermittent bladder drainage, such as acute retention or scheduled bladder emptying.','A bladder scan or clinical assessment supports the need according to the local pathway.'],
+      equipment: ['Patient-specific intermittent catheter of the correct type and size.','Single-use sterile catheterization pack or approved clean/aseptic supplies for the selected system.','Appropriate lubricant or pre-lubricated catheter system.','Gloves, apron and other task-appropriate PPE.','Approved cleansing supplies, receiver or urinal, measuring container and documentation chart.'],
+      steps: ['Confirm identity, indication, prescription or approved bladder-management plan, allergies, relevant urological history and consent.','Review bladder-scan findings and the timing/volume history where available; check for contraindications or need for specialist review.','Explain the procedure, provide privacy and position the patient safely.','Perform hand hygiene, apply PPE and prepare the catheter and supplies without contaminating key parts.','Clean the genital area using the locally approved method and establish the required aseptic field.','Insert the catheter gently using the device instructions and validated technique; never force against resistance.','Allow urine to drain into the receiver. Observe the character and measure the volume when required by the care plan.','When drainage is complete, remove the catheter gently according to the device instructions and dispose of it safely if single-use.','Provide hygiene and comfort, reassess symptoms and document the indication, catheter type, output, tolerance and any difficulty.','Escalate inability to pass the catheter, significant pain, bleeding, unexpected findings or persistent retention.'],
+      safetyPrecautions: ['Use the exact catheter IFU and local urinary-catheter policy; clean versus sterile technique depends on setting and approved system.','Never force insertion or repeatedly attempt against resistance; stop and seek review.','Use a new single-use catheter when required by the product and policy; do not reuse disposable devices.','Consider urethral trauma, stricture, false passage, recent urological surgery and other patient-specific risks.','Record drained volumes and follow the bladder-management plan; do not infer a universal frequency or target volume.']
+    }
+  },
+  {
+    id: 'A-056',
+    title: 'Removal of a nasogastric tube',
+    track: 'Advanced',
+    population: 'Adult patients with an established nasogastric tube; trained and authorized nursing staff',
+    learningOutcomes: ['Confirm the clinical decision and readiness for NG-tube removal.','Remove the tube safely while minimizing aspiration and discomfort risk.','Assess the patient and document removal and subsequent plan.'],
+    workingDraft: {
+      purpose: 'To remove an established nasogastric tube when the clinical team has confirmed that it is no longer required or removal is otherwise indicated.',
+      indications: ['A documented clinical decision or authorized protocol indicates NG-tube removal.','The patient has been assessed for ongoing need for decompression, feeding or medication access.'],
+      equipment: ['Clean gloves and task-appropriate PPE.','Tissues, towel or protective pad and waste receptacle.','Oral hygiene supplies and suction if clinically indicated and available.','Documentation chart and replacement equipment only if a new tube is planned.'],
+      steps: ['Confirm patient identity, removal decision, indication, tube type and any specific instructions from the treating team.','Assess respiratory status, consciousness, swallowing/aspiration risk, nausea, abdominal symptoms and ongoing need for the tube.','Explain the procedure, obtain consent where possible, provide privacy and position the patient upright or as clinically appropriate.','Perform hand hygiene, apply PPE and protect the patient’s clothing and bed.','Stop feeds or suction and disconnect the tube from connected equipment according to the device and local policy.','Remove fixation carefully while stabilizing the tube and protecting the skin.','Ask the patient to follow the locally taught breathing/swallowing instruction; withdraw the tube smoothly and continuously without force.','Inspect the removed tube for integrity and dispose of it according to clinical waste policy.','Provide oral and nasal hygiene, reassess comfort, breathing, nausea and abdominal symptoms, and implement the documented nutrition/decompression plan.','Document date/time, reason, tube integrity, patient tolerance, assessment and follow-up plan.'],
+      safetyPrecautions: ['Removal requires a valid clinical decision and must not interrupt essential decompression, feeding or medication access without an alternative plan.','Do not force removal if resistance, entanglement, suspected displacement or device damage occurs; stop and seek senior review.','Use additional precautions for altered consciousness, aspiration risk, recent upper gastrointestinal surgery or complex tubes.','Follow the exact tube IFU and local policy; do not generalize breathing instructions across all patient groups.','Escalate respiratory distress, bleeding, severe pain, vomiting or deterioration.']
     }
   }
 
