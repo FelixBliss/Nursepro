@@ -79,6 +79,7 @@ export default function VideoScreen({
     parsed.searchParams.set('enablejsapi', '1');
     parsed.searchParams.set('origin', window.location.origin);
     parsed.searchParams.set('autoplay', '1');
+    parsed.searchParams.set('playsinline', '1');
     const isLight = theme === 'light';
     if (parsed.hostname.includes('youtube')) {
       parsed.searchParams.set('theme', isLight ? 'light' : 'dark');
@@ -226,7 +227,7 @@ export default function VideoScreen({
       <button type="button" role="tab" aria-selected={category === 'External'} className={category === 'External' ? 'active' : ''} onClick={() => setCategoryAndTrack('External')}><ExternalLink size={16}/><span>External</span></button>
     </div>
     {category !== 'External' ? current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
-      {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe left for next video</strong><strong>Swipe right for previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
+      {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe left for the next video</strong><strong>Swipe right for the previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
       <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
         <div className="video-swipe-edge video-swipe-edge-left" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
         <div className="video-swipe-edge video-swipe-edge-right" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
