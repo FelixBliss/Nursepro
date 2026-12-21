@@ -1,0 +1,28 @@
+/* Nursepro video feed: vertical navigation and multi-procedure external cards */
+.video-vertical-stage { position: relative; touch-action: pan-x; }
+.video-vertical-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-vertical-nav {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  z-index: 5; display: flex; flex-direction: column; gap: 10px;
+}
+.video-vertical-nav button {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid rgba(255,255,255,.28); border-radius: 50%;
+  background: rgba(10,15,20,.68); color: #fff; backdrop-filter: blur(10px);
+}
+.video-vertical-nav button:disabled { opacity: .35; }
+.video-vertical-stage .video-action-rail { z-index: 6; }
+.video-vertical-stage .video-swipe-hint { z-index: 7; }
+.external-video-procedure-links {
+  display: flex; flex-wrap: wrap; gap: 7px; padding: 0 12px 10px;
+}
+.external-video-procedure-links button {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 7px 10px; border: 1px solid var(--line, rgba(128,128,128,.25));
+  border-radius: 999px; background: var(--surface-2, transparent);
+  color: var(--text, inherit); font: 600 12px/1.3 inherit; text-align: left;
+}
+@media (max-width: 520px) {
+  .video-vertical-nav { right: 8px; }
+  .video-vertical-nav button { width: 38px; height: 38px; }
+}
