@@ -296,7 +296,7 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === video.procedureId) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => video.embedUrl || video.url).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> :
