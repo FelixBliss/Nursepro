@@ -73,7 +73,7 @@ test('the Video screen has Basic, Advanced and External full-width tabs with swi
 test('the app shell has no top header/menu and uses the branded animated Nursepro splash', async () => {
   assert.ok(!appSource.includes('<header className="topbar">'));
   assert.ok(!appSource.includes('header-avatar'));
-  assert.ok(appSource.includes('<SplashScreen onFinish={() => setSplash(false)} durationMs={2600}/>'));
+  assert.ok(appSource.includes('<SplashScreen onFinish={() => setSplash(false)} durationMs={4000}/>'));
   const splash = await readFile(new URL('../src/SplashScreen.jsx', import.meta.url), 'utf8');
   const splashStyles = await readFile(new URL('../src/splash-screen.css', import.meta.url), 'utf8');
   assert.ok(splash.includes("import logoSource from './file_00000000ebd48243b0dc27ffa160eb81.png'"));
