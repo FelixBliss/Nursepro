@@ -4,7 +4,7 @@ import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
 import { buildVideoPlayerUrl, getVideoEmbedUrl } from './platform/video-links.js';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Share2 } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -118,6 +118,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearc
   const [replayVideoId, setReplayVideoId] = useState(null);
   const [externalPlayer, setExternalPlayer] = useState(null);
   const [showSwipeHint, setShowSwipeHint] = useState(() => !readStorage('nursepro:video-swipe-hint-seen', false));
+  const [savedVideoIds, setSavedVideoIds] = useState(() => readStorage('nursepro:saved-videos', []));
   const touchStart = useRef(null);
   const handlers = useRef({});
   handlers.current = { onVideoComplete, onVideoProgress };
@@ -158,6 +159,21 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearc
       move(deltaY > 0 ? 1 : -1);
     }
     touchStart.current = null;
+  };
+  const toggleVideoSave = id => setSavedVideoIds(previous => {
+    const next = previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id];
+    writeStorage('nursepro:saved-videos', next);
+    return next;
+  });
+  const shareVideo = async video => {
+    const shareData = { title: video.title || 'Nursepro nursing video', text: video.title || 'Nursing learning video', url: video.url };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(video.url);
+      else onOpenExternal(video.url);
+    } catch (error) {
+      if (error?.name !== 'AbortError') onOpenExternal(video.url);
+    }
   };
   const current = feed[active];
   const currentProcedure = current?.procedureId ? approvedProceduresForLocation.find(item => item.id === current.procedureId) : null;
@@ -222,9 +238,16 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearc
     {mode === 'embedded' ? current ? <section className="embedded-video-feed" aria-label={level + ' procedure videos'}>
       <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
         <iframe id="nursepro-youtube-player" key={current.id} src={current.embedUrl + (current.embedUrl.includes('?') ? '&' : '?') + 'autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin) + (resumePositions[current.id] ? '&start=' + Math.floor(resumePositions[current.id]) : '')} title={current.title || 'Nursing procedure video'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+        <div className="video-content-overlay">
+          <strong>{currentProcedure?.title || current.title || 'Nursing procedure video'}</strong>
+          <span>{current.publisher ? 'Published by ' + current.publisher : 'Nursepro learning video'}</span>
+          <small>{current.track || level} · {active + 1} of {feed.length}</small>
+        </div>
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedure && <button className="video-procedure-button" onClick={() => onOpenProcedure(currentProcedure)} aria-label="Open procedure guide"><BookOpen size={19}/></button>}
+          <button className="video-save-button" onClick={() => toggleVideoSave(current.id)} aria-label={savedVideoIds.includes(current.id) ? 'Remove saved video' : 'Save video'}><Bookmark size={19} fill={savedVideoIds.includes(current.id) ? 'currentColor' : 'none'}/></button>
+          <button className="video-share-button" onClick={() => shareVideo(current)} aria-label="Share video"><Share2 size={18}/></button>
           <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open video externally"><ExternalLink size={18}/></button>
         </div>
         {showSwipeHint && <div className="video-swipe-hint" role="status">
@@ -232,7 +255,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearc
           <button onClick={dismissSwipeHint}>Got it</button>
         </div>}
       </div>
-      <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span><small>{active + 1} of {feed.length}</small></div>
+      <div className="embedded-video-footer"><span>{savedVideoIds.includes(current.id) ? 'Saved to your videos' : 'Swipe up for next lesson'}</span><small>{active + 1} of {feed.length}</small></div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
     </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos" aria-roledescription="carousel">
       {external.map(({ procedure, resource }) => <ExternalVideoCard key={resource.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure} onPlay={setExternalPlayer} onOpenExternal={onOpenExternal}/>)} 
