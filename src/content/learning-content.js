@@ -48,7 +48,7 @@ function videoResourcesFor(record, content) {
     ...directlyLinked
   ]);
   return [...ids]
-    .map(id => videoResourceCandidates.find(video => video.id === id))
+    .map(id => videoResourceCandidates.find(video => video && video.id === id))
     .filter(Boolean)
     .map(video => ({ ...video, procedureId: record.id }));
 }
