@@ -75,6 +75,13 @@ export default function VideoScreen({
     parsed.searchParams.set('enablejsapi', '1');
     parsed.searchParams.set('origin', window.location.origin);
     parsed.searchParams.set('autoplay', '1');
+    const isLight = document.documentElement.dataset.theme === 'light' || document.querySelector('.app-shell.theme-light');
+    if (parsed.hostname.includes('youtube')) {
+      parsed.searchParams.set('theme', isLight ? 'light' : 'dark');
+      parsed.searchParams.set('color', isLight ? 'white' : 'white');
+    } else if (parsed.hostname === 'player.vimeo.com') {
+      parsed.searchParams.set('color', isLight ? '1e40af' : '60a5fa');
+    }
     const resume = resumePositions[current.id];
     if (resume > 0) parsed.searchParams.set('start', String(Math.floor(resume)));
     return parsed.toString();
