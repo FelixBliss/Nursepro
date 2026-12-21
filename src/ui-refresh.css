@@ -8,60 +8,87 @@
 
 /* ---------- Tokens ---------- */
 .app-shell {
-  --bg: #f4f7f6;
+  --bg: #f4f6fa;
   --surface: #ffffff;
-  --surface-2: #edf3f1;
-  --text: #14201e;
-  --text-2: #3c4f4b;
-  --muted: #56696b;
-  --line: #d5e1dd;
-  --accent: #0a6b64;
-  --accent-strong: #075650;
-  --accent-soft: #e1f2ee;
+  --surface-2: #eef2f8;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #1e40af;
+  --accent-strong: #1e40af;
+  --accent-soft: rgba(30,64,175,.1);
   --on-accent: #ffffff;
   --ok-bg: #e2f4ea;
-  --ok-text: #135c35;
-  --bad-bg: #fbe8e6;
-  --bad-text: #9a2b1e;
+  --ok-text: #16a34a;
+  --bad-bg: #fef2f2;
+  --bad-text: #dc2626;
+  --np-header-bg: #1b366d;
+  --np-tab-bg: #ffffff;
+  --np-primary: #1e40af;
+  --np-success: #16a34a;
+  --np-warning-bg: #fef3c7;
+  --np-warning-border: #f59e0b;
+  --np-danger: #dc2626;
+  --np-video-stage: #050a14;
+  --np-shadow: 0 2px 10px rgba(15,23,42,.06);
   color-scheme: light;
 }
 
 .app-shell.theme-dark {
-  --bg: #0d1412;
-  --surface: #152019;
-  --surface-2: #1e2c27;
-  --text: #eef5f2;
-  --text-2: #cfdcd7;
-  --muted: #a7b9b3;
-  --line: #2c3d37;
-  --accent: #74d4c6;
-  --accent-strong: #a6ebe0;
-  --accent-soft: #1b3a35;
-  --on-accent: #04201c;
-  --ok-bg: #16372a;
-  --ok-text: #a4e6c2;
-  --bad-bg: #3b1c1a;
-  --bad-text: #ffb8ae;
+  --bg: #050e1f;
+  --surface: #0b172e;
+  --surface-2: #132444;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: rgba(148,163,184,.18);
+  --accent: #3b82f6;
+  --accent-strong: #3b82f6;
+  --accent-soft: rgba(59,130,246,.18);
+  --on-accent: #ffffff;
+  --ok-bg: rgba(22,163,74,.16);
+  --ok-text: #80ed99;
+  --bad-bg: rgba(248,113,113,.14);
+  --bad-text: #f87171;
+  --np-header-bg: #081838;
+  --np-tab-bg: #0f172a;
+  --np-primary: #3b82f6;
+  --np-success: #80ed99;
+  --np-warning-bg: rgba(245,158,11,.14);
+  --np-warning-border: rgba(245,158,11,.35);
+  --np-danger: #f87171;
+  --np-video-stage: #040a16;
+  --np-shadow: 0 6px 18px rgba(0,0,0,.35);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   .app-shell.theme-system {
-    --bg: #0d1412;
-    --surface: #152019;
-    --surface-2: #1e2c27;
-    --text: #eef5f2;
-    --text-2: #cfdcd7;
-    --muted: #a7b9b3;
-    --line: #2c3d37;
-    --accent: #74d4c6;
-    --accent-strong: #a6ebe0;
-    --accent-soft: #1b3a35;
-    --on-accent: #04201c;
-    --ok-bg: #16372a;
-    --ok-text: #a4e6c2;
-    --bad-bg: #3b1c1a;
-    --bad-text: #ffb8ae;
+    --bg: #050e1f;
+    --surface: #0b172e;
+    --surface-2: #132444;
+    --text: #f8fafc;
+    --text-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: rgba(148,163,184,.18);
+    --accent: #3b82f6;
+    --accent-strong: #3b82f6;
+    --accent-soft: rgba(59,130,246,.18);
+    --on-accent: #ffffff;
+    --ok-bg: rgba(22,163,74,.16);
+    --ok-text: #80ed99;
+    --bad-bg: rgba(248,113,113,.14);
+    --bad-text: #f87171;
+    --np-header-bg: #081838;
+    --np-tab-bg: #0f172a;
+    --np-primary: #3b82f6;
+    --np-success: #80ed99;
+    --np-warning-bg: rgba(245,158,11,.14);
+    --np-warning-border: rgba(245,158,11,.35);
+    --np-danger: #f87171;
+    --np-video-stage: #040a16;
+    --np-shadow: 0 6px 18px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
@@ -69,9 +96,9 @@
 /* Higher contrast: secondary text and dividers pick up the primary text colour. */
 .app-shell.high-contrast { --muted: var(--text-2); --line: var(--muted); }
 
-body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
+body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
 @media (prefers-color-scheme: dark) {
-  body:has(> #root > .app-shell.theme-system) { background: #0d1412; }
+  body:has(> #root > .app-shell.theme-system) { background: #050e1f; }
 }
 
 /* ---------- Base ---------- */
@@ -986,3 +1013,193 @@ body:has(> #root > .app-shell.theme-dark) { background: #0d1412; }
 .app-shell .detail-steps-section .detail-accordion-body {
   display: block;
 }
+
+
+/* Supplied Nursepro palette: final app-wide component mapping. */
+.app-shell:is(.theme-light,.theme-system) {
+  background:var(--bg);color:var(--text);
+}
+.app-shell:is(.theme-light,.theme-system) .topbar,
+.app-shell:is(.theme-light,.theme-system) .mobile-nav,
+.app-shell:is(.theme-light,.theme-system) .more-list,
+.app-shell:is(.theme-light,.theme-system) .profile-card,
+.app-shell:is(.theme-light,.theme-system) .procedure-card,
+.app-shell:is(.theme-light,.theme-system) .content-panel,
+.app-shell:is(.theme-light,.theme-system) .level-card,
+.app-shell:is(.theme-light,.theme-system) .search-field {
+  background:var(--surface);color:var(--text);border-color:var(--line);
+}
+.app-shell:is(.theme-light,.theme-system) .topbar {background:#1b366d;color:#fff}
+.app-shell:is(.theme-light,.theme-system) .topbar .brand,
+.app-shell:is(.theme-light,.theme-system) .topbar .brand-accent,
+.app-shell:is(.theme-light,.theme-system) .topbar .online-indicator {color:#fff}
+.app-shell:is(.theme-light,.theme-system) .mobile-nav button {color:var(--text)}
+.app-shell:is(.theme-light,.theme-system) .mobile-nav button svg {color:#16a34a}
+.app-shell:is(.theme-light,.theme-system) .primary-btn,
+.app-shell:is(.theme-light,.theme-system) .track-switch button.active,
+.app-shell:is(.theme-light,.theme-system) .category-strip button.chosen {background:var(--accent);color:#fff;border-color:var(--accent)}
+.app-shell.theme-dark {
+  background:var(--bg);color:var(--text);
+}
+.app-shell.theme-dark .topbar,
+.app-shell.theme-dark .mobile-nav,
+.app-shell.theme-dark .more-list,
+.app-shell.theme-dark .profile-card,
+.app-shell.theme-dark .procedure-card,
+.app-shell.theme-dark .content-panel,
+.app-shell.theme-dark .level-card,
+.app-shell.theme-dark .search-field {
+  background:var(--surface);color:var(--text);border-color:var(--line);
+}
+.app-shell.theme-dark .topbar {background:#081838;color:#fff}
+.app-shell.theme-dark .topbar .brand,
+.app-shell.theme-dark .topbar .brand-accent,
+.app-shell.theme-dark .topbar .online-indicator {color:#fff}
+.app-shell.theme-dark .mobile-nav button,
+.app-shell.theme-dark .mobile-nav button svg {color:#fff}
+.app-shell.theme-dark .primary-btn,
+.app-shell.theme-dark .track-switch button.active,
+.app-shell.theme-dark .category-strip button.chosen {background:var(--accent);color:#fff;border-color:var(--accent)}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls {
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:stretch;
+  padding:9px 10px;margin:0 0 12px;border:1px solid var(--line);
+  border-radius:17px;background:var(--np-header-bg);backdrop-filter:blur(18px);
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {
+  display:inline-flex;flex:1 1 auto;flex-direction:row;align-items:center;justify-content:center;
+  gap:7px;min-width:max-content;min-height:39px;padding:0 13px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface-elevated,var(--surface-2));
+  color:var(--text-2);font:600 13px/1 inherit;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active {
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active::after {display:none}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab {background:var(--surface-2);color:var(--text)}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab svg {color:var(--accent)}
+@media(max-width:520px) {
+  .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {flex:1 1 calc(33.333% - 6px);min-height:37px;padding:0 10px;font-size:12px}
+}
+
+
+/* Final blue-only interaction accents and compact, content-sized video tabs. */
+.app-shell {
+  --ok-text: var(--accent);
+  --np-success: var(--accent);
+}
+.app-shell.theme-dark { --ok-text:#3b82f6; --np-success:#3b82f6; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system { --ok-text:#3b82f6; --np-success:#3b82f6; }
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .mobile-nav button svg {
+  color:var(--accent)!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:6px 7px!important;
+  margin:0 0 12px!important;
+  overflow:visible!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:36px!important;
+  height:36px!important;
+  padding:0 8px!important;
+  border:1px solid var(--line)!important;
+  border-radius:10px!important;
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  font:600 11px/1 inherit!important;
+  white-space:nowrap!important;
+  box-shadow:none!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button svg {
+  flex:0 0 auto!important;
+  width:15px!important;
+  height:15px!important;
+  color:currentColor!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active {
+  background:var(--accent-soft)!important;
+  border-color:var(--accent)!important;
+  color:var(--accent)!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button.active svg {
+  color:var(--accent)!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab {
+  flex:0 0 36px!important;
+  width:36px!important;
+  min-width:36px!important;
+  max-width:36px!important;
+  padding:0!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab svg {
+  color:currentColor!important;
+}
+@media(max-width:420px) {
+  .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls {gap:3px!important;padding:5px!important}
+  .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {gap:4px!important;padding:0 6px!important;font-size:10px!important}
+  .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab {flex-basis:33px!important;width:33px!important;min-width:33px!important;max-width:33px!important}
+}
+
+
+/* Remove legacy teal/green accents across the app in favour of the blue theme. */
+.app-shell {
+  --teal:var(--accent);
+  --teal-dark:var(--accent);
+  --mint:var(--accent-soft);
+  --nav-active:var(--accent);
+  --ok-bg:var(--accent-soft);
+  --ok-text:var(--accent);
+  --np-success:var(--accent);
+}
+.app-shell.theme-light { --np-success:#1e40af; --ok-text:#1e40af; }
+.app-shell.theme-dark { --np-success:#3b82f6; --ok-text:#3b82f6; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system { --np-success:#3b82f6; --ok-text:#3b82f6; }
+}
+.app-shell :is(.brand-mark,.video-top-icon,.mini-play,.procedure-icon,.detail-icon,.profile-mark,.more-icon,.assistant-card-icon,.assistant-avatar,.video-search-result-icon) {
+  background:var(--accent-soft)!important;
+  color:var(--accent)!important;
+}
+.app-shell :is(.brand-accent,.text-btn,.back-link,.category-chip,.level-open .level-number,.level-open svg,.saved-head,.assistant-welcome,.quiz-note svg,.grounded-caption svg,.grounding-note svg) {
+  color:var(--accent)!important;
+}
+.app-shell :is(.primary-btn,.floating-assistant,.assistant-input button) {
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  color:var(--on-accent)!important;
+}
+.app-shell :is(.rail-item.active,.category-strip button.chosen,.level-open,.review-notice,.quiz-note,.governance-card,.grounding-note) {
+  background:var(--accent-soft)!important;
+  border-color:var(--accent)!important;
+  color:var(--text)!important;
+}
+.app-shell :is(.mobile-nav button.active,.mobile-nav button.active svg,.mobile-nav button svg) {
+  color:var(--accent)!important;
+}
+.app-shell .quiz-summary {
+  background:var(--surface-2)!important;
+  border:1px solid var(--line)!important;
+  color:var(--text)!important;
+}
+.app-shell .quiz-summary :is(.eyebrow,p) { color:var(--text-2)!important; }
+.app-shell .video-library-controls button,
+.app-shell .video-library-controls button svg { color:var(--text)!important; }
+.app-shell .video-library-controls button.active,
+.app-shell .video-library-controls button.active svg { color:var(--accent)!important; }

@@ -1,0 +1,660 @@
+/* Nursepro video feed: vertical navigation and multi-procedure external cards */
+.video-vertical-stage { position: relative; touch-action: pan-x; }
+.video-vertical-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-vertical-nav {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  z-index: 5; display: flex; flex-direction: column; gap: 10px;
+}
+.video-vertical-nav button {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid rgba(255,255,255,.28); border-radius: 50%;
+  background: rgba(10,15,20,.68); color: #fff; backdrop-filter: blur(10px);
+}
+.video-vertical-nav button:disabled { opacity: .35; }
+.video-vertical-stage .video-action-rail { z-index: 6; }
+.video-vertical-stage .video-swipe-hint { z-index: 7; }
+.external-video-procedure-links {
+  display: flex; flex-wrap: wrap; gap: 7px; padding: 0 12px 10px;
+}
+.external-video-procedure-links button {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 7px 10px; border: 1px solid var(--line, rgba(128,128,128,.25));
+  border-radius: 999px; background: var(--surface-2, transparent);
+  color: var(--text, inherit); font: 600 12px/1.3 inherit; text-align: left;
+}
+@media (max-width: 520px) {
+  .video-vertical-nav { right: 8px; }
+  .video-vertical-nav button { width: 38px; height: 38px; }
+}
+
+
+/* Gemini-inspired Nursepro blue video experience */
+.video-screen.video-library {
+  --np-bg:#050E1F; --np-surface:#0B172E; --np-elevated:#132444;
+  --np-header:#081838; --np-blue:#3B82F6; --np-active:#2563EB;
+  --np-cyan:#4CC9F0; --np-text:#F8FAFC; --np-muted:#CBD5E1; --np-subtle:#94A3B8;
+  color:var(--np-text);
+}
+.app-shell.theme-light .video-screen.video-library {
+  --np-bg:#F4F6FA; --np-surface:#FFFFFF; --np-elevated:#E8EEF8;
+  --np-header:#1B366D; --np-blue:#1E40AF; --np-active:#2563EB;
+  --np-cyan:#4CC9F0; --np-text:#10203A; --np-muted:#334155; --np-subtle:#64748B;
+}
+.video-library-controls {
+  display:flex; align-items:center; justify-content:stretch; flex-wrap:wrap;
+  gap:7px; width:100%; padding:9px 10px; margin:0 0 12px;
+  overflow:visible; background:rgba(8,24,56,.82);
+  border:1px solid rgba(148,163,184,.14); border-radius:17px;
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+.video-library-controls button {
+  display:inline-flex; flex-direction:row; align-items:center; justify-content:center;
+  gap:7px; flex:1 1 auto; min-width:max-content; min-height:39px; padding:0 13px; border:1px solid rgba(148,163,184,.13);
+  border-radius:12px; background:rgba(30,41,59,.85); color:#CBD5E1;
+  font:600 13px/1 inherit; white-space:nowrap;
+}
+.video-library-controls button.active {
+  color:#fff; background:#2563EB; border-color:rgba(96,165,250,.8);
+  box-shadow:0 5px 18px rgba(37,99,235,.28);
+}
+.video-library-controls .video-search-tab {color:#E2E8F0}
+.video-vertical-stage {
+  position:relative; touch-action:pan-y; overflow:hidden; background:#050E1F;
+  border:1px solid rgba(96,165,250,.18); border-radius:18px;
+  box-shadow:0 14px 36px rgba(2,8,23,.28);
+}
+.video-vertical-stage iframe {width:100%;height:100%;border:0;display:block}
+.video-vertical-nav {
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  z-index:5;display:flex;flex-direction:column;gap:10px;
+}
+.video-vertical-nav button {
+  display:grid;place-items:center;width:42px;height:42px;
+  border:1px solid rgba(191,219,254,.35);border-radius:14px;
+  background:rgba(5,14,31,.78);color:#F8FAFC;backdrop-filter:blur(12px);
+}
+.video-vertical-nav button:disabled {opacity:.35}
+.video-vertical-stage .video-action-rail {z-index:6}
+.video-vertical-stage .video-swipe-hint {z-index:7}
+.video-swipe-description {
+  display:flex;flex-direction:column;gap:9px;margin:10px 0 16px;padding:13px 15px;
+  border:1px solid rgba(96,165,250,.2);border-radius:16px;
+  background:linear-gradient(135deg,rgba(11,23,46,.98),rgba(19,36,68,.94));
+  color:#F8FAFC;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;
+}
+.video-swipe-description-copy strong {display:block;font-size:14px;color:#F8FAFC}
+.video-swipe-description-copy p {
+  margin:6px 0 0;color:#CBD5E1;font-size:12px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.video-swipe-description-meta {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;color:#94A3B8;font-size:11px;
+}
+.video-swipe-description-meta span {display:inline-flex;align-items:center;gap:2px;color:#93C5FD}
+.external-video-card {
+  overflow:hidden;border:1px solid rgba(96,165,250,.2);border-radius:17px;
+  background:linear-gradient(145deg,#0B172E,#132444);color:#F8FAFC;
+}
+.external-video-procedure-links {display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 10px}
+.external-video-procedure-links button {
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 10px;
+  border:1px solid rgba(148,163,184,.22);border-radius:999px;
+  background:rgba(30,41,59,.85);color:#E2E8F0;font:600 12px/1.3 inherit;text-align:left;
+}
+@media(max-width:520px) {
+  .video-library-controls {gap:6px;padding:8px}
+  .video-library-controls button {flex:1 1 calc(33.333% - 6px); min-height:37px;padding:0 10px;font-size:12px}
+  .video-vertical-nav {right:8px}
+  .video-vertical-nav button {width:38px;height:38px}
+}
+
+
+/* Nursepro shared design tokens: applied across the entire app. */
+:root,
+[data-theme='light'],
+.theme-light,
+.app-shell.theme-light {
+  --np-bg:#f4f6fa;
+  --np-surface:#ffffff;
+  --np-surface-elevated:#eef2f8;
+  --np-header-bg:#1b366d;
+  --np-tab-bg:#ffffff;
+  --np-text:#0f172a;
+  --np-text-secondary:#334155;
+  --np-text-muted:#64748b;
+  --np-border:#e2e8f0;
+  --np-primary:#1e40af;
+  --np-primary-soft:rgba(30,64,175,.1);
+  --np-success:#16a34a;
+  --np-warning-bg:#fef3c7;
+  --np-warning-border:#f59e0b;
+  --np-danger:#dc2626;
+  --np-video-stage:#050a14;
+  --np-video-scrim:linear-gradient(180deg,rgba(5,10,20,.08) 0%,rgba(5,10,20,.72) 60%,rgba(5,10,20,.94) 100%);
+  --np-shadow:0 2px 10px rgba(15,23,42,.06);
+}
+[data-theme='dark'],
+.theme-dark,
+.dark,
+.app-shell.theme-dark {
+  --np-bg:#050e1f;
+  --np-surface:#0b172e;
+  --np-surface-elevated:#132444;
+  --np-header-bg:#081838;
+  --np-tab-bg:#0f172a;
+  --np-text:#f8fafc;
+  --np-text-secondary:#cbd5e1;
+  --np-text-muted:#94a3b8;
+  --np-border:rgba(148,163,184,.18);
+  --np-primary:#3b82f6;
+  --np-primary-soft:rgba(59,130,246,.18);
+  --np-success:#80ed99;
+  --np-warning-bg:rgba(245,158,11,.14);
+  --np-warning-border:rgba(245,158,11,.35);
+  --np-danger:#f87171;
+  --np-video-stage:#040a16;
+  --np-video-scrim:linear-gradient(180deg,rgba(4,10,22,.12) 0%,rgba(4,10,22,.78) 58%,rgba(3,8,18,.96) 100%);
+  --np-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.np-app-shell {min-height:100dvh;background:var(--np-bg);color:var(--np-text)}
+.np-top-header {background:var(--np-header-bg);color:#fff}
+.np-card,.np-list-row,.np-settings-group {background:var(--np-surface);border:1px solid var(--np-border);box-shadow:var(--np-shadow);color:var(--np-text)}
+.np-pill,.np-search-input {background:var(--np-surface-elevated);border:1px solid var(--np-border);color:var(--np-text)}
+.np-pill.is-active,.np-btn-primary {background:var(--np-primary);border-color:var(--np-primary);color:#fff}
+.np-precaution-banner {background:var(--np-warning-bg);border:1px solid var(--np-warning-border);color:var(--np-text)}
+.np-bottom-nav {background:var(--np-tab-bg);border-top:1px solid var(--np-border)}
+
+/* Keep the feed visually continuous: no separate swipe-description card. */
+.video-vertical-stage {
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:var(--np-video-stage,#040a16)!important;
+  touch-action:pan-y;
+}
+.video-swipe-description {display:none!important}
+.video-vertical-nav {
+  right:auto!important;
+  left:10px!important;
+  top:auto!important;
+  bottom:18px!important;
+  transform:none!important;
+  flex-direction:row!important;
+  gap:8px!important;
+  z-index:8!important;
+}
+.video-vertical-nav button {
+  width:36px!important;height:36px!important;
+  border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  background:rgba(4,10,22,.82)!important;
+  color:#fff!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+.video-vertical-stage .video-action-rail {right:10px;z-index:7}
+.video-library-controls {background:var(--np-header-bg);color:#fff}
+.video-library-controls button {background:var(--np-surface-elevated);color:var(--np-text-secondary);border-color:var(--np-border)}
+.video-library-controls button.active {background:var(--np-primary);border-color:var(--np-primary);color:#fff}
+.video-screen.video-library {background:var(--np-bg);color:var(--np-text)}
+.external-video-card {background:var(--np-surface);border-color:var(--np-border);color:var(--np-text)}
+.external-video-procedure-links button {background:var(--np-surface-elevated);border-color:var(--np-border);color:var(--np-text)}
+
+.video-swipe-edge {position:absolute;top:0;bottom:0;width:14%;z-index:4;background:transparent;touch-action:pan-y}
+.video-swipe-edge-left {left:0}
+.video-vertical-stage .video-action-rail {z-index:7}
+.video-vertical-nav {z-index:8!important}
+
+
+/* Final feed controls: all actions share one right-side vertical rail. */
+.video-vertical-stage .video-action-rail {
+  position:absolute!important;
+  top:14px!important;
+  right:14px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:9!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:44px!important;
+  height:auto!important;
+}
+.video-vertical-stage .video-action-rail > button {
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+}
+.video-vertical-stage .video-action-rail .video-vertical-nav {
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:40px!important;
+  height:auto!important;
+  margin:0!important;
+  z-index:auto!important;
+}
+.video-vertical-stage .video-action-rail .video-vertical-nav button {
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  border-radius:50%!important;
+}
+
+
+/* Requested theme refinements: flat category bar, black navigation surfaces,
+   blue selected states, and consistent blue learning/search icons. */
+.app-shell.theme-dark,
+.app-shell.theme-system {
+  --np-primary:#3b82f6;
+  --np-primary-soft:rgba(59,130,246,.16);
+}
+.app-shell.theme-light {
+  --np-primary:#1e40af;
+  --np-primary-soft:rgba(30,64,175,.10);
+}
+
+/* Video category bar: keep the bar dark in dark mode but remove its rounded
+   container/panel treatment. Category buttons never change their background. */
+.app-shell .video-library-controls {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:5px 2px!important;
+  margin:0 0 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.app-shell.theme-dark .video-library-controls,
+.app-shell.theme-system .video-library-controls {
+  background:#050505!important;
+}
+.app-shell.theme-light .video-library-controls {
+  background:#fff!important;
+}
+.app-shell .video-library-controls > button,
+.app-shell .video-library-controls > button.active,
+.app-shell .video-library-controls .video-search-tab {
+  flex:0 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:38px!important;
+  min-height:38px!important;
+  padding:0 8px!important;
+  border:0!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  font-size:11px!important;
+  white-space:nowrap!important;
+}
+.app-shell.theme-light .video-library-controls > button { color:#17212b!important; }
+.app-shell.theme-light .video-library-controls > button svg { color:#17212b!important; }
+.app-shell.theme-light .video-library-controls > button.active,
+.app-shell.theme-light .video-library-controls > button.active svg,
+.app-shell.theme-light .video-library-controls .video-search-tab svg { color:#1e40af!important; }
+.app-shell.theme-dark .video-library-controls > button,
+.app-shell.theme-dark .video-library-controls > button svg { color:#fff!important; }
+.app-shell.theme-dark .video-library-controls > button.active,
+.app-shell.theme-dark .video-library-controls > button.active svg,
+.app-shell.theme-dark .video-library-controls .video-search-tab svg { color:#3b82f6!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-library-controls > button,
+  .app-shell.theme-system .video-library-controls > button svg { color:#fff!important; }
+  .app-shell.theme-system .video-library-controls > button.active,
+  .app-shell.theme-system .video-library-controls > button.active svg,
+  .app-shell.theme-system .video-library-controls .video-search-tab svg { color:#3b82f6!important; }
+}
+@media(max-width:420px) {
+  .app-shell .video-library-controls { gap:2px!important; padding-inline:0!important; }
+  .app-shell .video-library-controls > button { gap:3px!important; padding-inline:5px!important; font-size:10px!important; }
+  .app-shell .video-library-controls .video-search-tab { flex:0 0 32px!important; width:32px!important; padding:0!important; }
+}
+
+/* Bottom navigation uses true black in dark mode, with white idle items and
+   blue active items. Light mode uses dark idle items and blue active items. */
+.app-shell .mobile-nav {
+  background:#fff!important;
+  border-top:1px solid #e2e8f0!important;
+}
+.app-shell.theme-light .mobile-nav button,
+.app-shell.theme-light .mobile-nav button svg { color:#17212b!important; }
+.app-shell.theme-light .mobile-nav button.active,
+.app-shell.theme-light .mobile-nav button.active svg { color:#1e40af!important; }
+.app-shell.theme-dark .mobile-nav {
+  background:#050505!important;
+  border-top:1px solid #252525!important;
+}
+.app-shell.theme-dark .mobile-nav button,
+.app-shell.theme-dark .mobile-nav button svg { color:#fff!important; }
+.app-shell.theme-dark .mobile-nav button.active,
+.app-shell.theme-dark .mobile-nav button.active svg { color:#3b82f6!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .mobile-nav {
+    background:#050505!important;
+    border-top:1px solid #252525!important;
+  }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#fff!important; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#3b82f6!important; }
+}
+
+/* Learning and More: blue iconography. */
+.app-shell .read-screen svg,
+.app-shell .more-list svg,
+.app-shell .more-icon svg,
+.app-shell .more-back-button svg,
+.app-shell .settings-panel svg,
+.app-shell .saved-library svg { color:#1e40af!important; }
+.app-shell.theme-dark .read-screen svg,
+.app-shell.theme-dark .more-list svg,
+.app-shell.theme-dark .more-icon svg,
+.app-shell.theme-dark .more-back-button svg,
+.app-shell.theme-dark .settings-panel svg,
+.app-shell.theme-dark .saved-library svg { color:#3b82f6!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .read-screen svg,
+  .app-shell.theme-system .more-list svg,
+  .app-shell.theme-system .more-icon svg,
+  .app-shell.theme-system .more-back-button svg,
+  .app-shell.theme-system .settings-panel svg,
+  .app-shell.theme-system .saved-library svg { color:#3b82f6!important; }
+}
+
+/* All navigation/chevron arrows use blue in light theme. */
+.app-shell.theme-light button svg[class*="arrow"],
+.app-shell.theme-light button svg[class*="chevron"],
+.app-shell.theme-light a svg[class*="arrow"],
+.app-shell.theme-light a svg[class*="chevron"],
+.app-shell.theme-light .video-search-heading button svg { color:#1e40af!important; }
+
+/* Quiz answer labels A/B/C/D are blue, independently of answer correctness. */
+.app-shell .quiz-options button > span {
+  color:#1e40af!important;
+  background:rgba(30,64,175,.10)!important;
+}
+.app-shell.theme-dark .quiz-options button > span {
+  color:#3b82f6!important;
+  background:rgba(59,130,246,.16)!important;
+}
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .quiz-options button > span {
+    color:#3b82f6!important;
+    background:rgba(59,130,246,.16)!important;
+  }
+}
+
+/* External resources use blue cards with high-contrast white copy. */
+.app-shell .external-video-card {
+  background:#1e40af!important;
+  border:1px solid #3b82f6!important;
+  color:#fff!important;
+}
+.app-shell .external-video-card :is(strong,small,p,span,button) { color:#fff!important; }
+.app-shell .external-video-card .external-video-thumb { background:#102d70!important; }
+.app-shell .external-video-card .external-video-watch {
+  background:#fff!important;
+  color:#1e40af!important;
+  border:0!important;
+}
+.app-shell .external-video-card .external-video-watch svg { color:#1e40af!important; }
+.app-shell .external-video-card .external-video-procedure-links button {
+  background:#16357f!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.28)!important;
+}
+.app-shell .external-video-card .external-video-procedure-links button svg { color:#fff!important; }
+
+/* First-use guidance belongs only to the External page, never the feed. */
+.external-swipe-first-use {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  position:relative;
+  padding:11px 34px 11px 12px;
+  margin:0 0 12px;
+  border:1px solid rgba(59,130,246,.35);
+  border-radius:12px;
+  background:#eaf1ff;
+  color:#163b85;
+  font-size:11px;
+  line-height:1.3;
+  text-align:center;
+}
+.external-swipe-first-use > span {
+  color:#1e40af;
+  font-size:19px;
+  font-weight:800;
+}
+.external-swipe-first-use > strong { font-weight:700; }
+.external-swipe-first-use > button {
+  position:absolute;
+  top:4px;
+  right:7px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-size:20px;
+  line-height:1;
+}
+.app-shell.theme-dark .external-swipe-first-use {
+  background:#102d70;
+  border-color:#3b82f6;
+  color:#fff;
+}
+.app-shell.theme-dark .external-swipe-first-use > span { color:#93c5fd; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .external-swipe-first-use {
+    background:#102d70;
+    border-color:#3b82f6;
+    color:#fff;
+  }
+  .app-shell.theme-system .external-swipe-first-use > span { color:#93c5fd; }
+}
+
+
+/* System theme follows the light palette unless the device requests dark mode. */
+.app-shell.theme-system .video-library-controls { background:#fff!important; }
+.app-shell.theme-system .video-library-controls > button,
+.app-shell.theme-system .video-library-controls > button svg { color:#17212b!important; }
+.app-shell.theme-system .video-library-controls > button.active,
+.app-shell.theme-system .video-library-controls > button.active svg,
+.app-shell.theme-system .video-library-controls .video-search-tab svg { color:#1e40af!important; }
+.app-shell.theme-system .mobile-nav {
+  background:#fff!important;
+  border-top:1px solid #e2e8f0!important;
+}
+.app-shell.theme-system .mobile-nav button,
+.app-shell.theme-system .mobile-nav button svg { color:#17212b!important; }
+.app-shell.theme-system .mobile-nav button.active,
+.app-shell.theme-system .mobile-nav button.active svg { color:#1e40af!important; }
+.app-shell.theme-system button svg[class*="arrow"],
+.app-shell.theme-system button svg[class*="chevron"],
+.app-shell.theme-system a svg[class*="arrow"],
+.app-shell.theme-system a svg[class*="chevron"],
+.app-shell.theme-system .video-search-heading button svg { color:#1e40af!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-library-controls { background:#050505!important; }
+  .app-shell.theme-system .video-library-controls > button,
+  .app-shell.theme-system .video-library-controls > button svg { color:#fff!important; }
+  .app-shell.theme-system .video-library-controls > button.active,
+  .app-shell.theme-system .video-library-controls > button.active svg,
+  .app-shell.theme-system .video-library-controls .video-search-tab svg { color:#3b82f6!important; }
+  .app-shell.theme-system button svg[class*="arrow"],
+  .app-shell.theme-system button svg[class*="chevron"],
+  .app-shell.theme-system a svg[class*="arrow"],
+  .app-shell.theme-system a svg[class*="chevron"],
+  .app-shell.theme-system .video-search-heading button svg { color:#3b82f6!important; }
+}
+
+
+/* Final requested icon and Ask-panel refinements. */
+.app-shell.theme-light .video-search-page .video-search-heading > button,
+.app-shell.theme-light .video-search-page .video-search-input > svg,
+.app-shell.theme-light .video-search-page .video-search-input > button,
+.app-shell.theme-light .video-search-page .video-search-result-icon,
+.app-shell.theme-light .video-search-page .video-search-results > button > svg {
+  color:#1e40af!important;
+}
+.app-shell.theme-light .video-search-page .video-search-result-icon {
+  background:rgba(30,64,175,.10)!important;
+}
+.app-shell.theme-light .external-video-card .external-play svg,
+.app-shell.theme-light .external-video-card .external-thumb-fallback svg,
+.app-shell.theme-light .external-video-card .external-video-procedure-links svg {
+  color:#93c5fd!important;
+}
+.app-shell.theme-light .external-video-card .external-video-watch svg {
+  color:#1e40af!important;
+}
+.app-shell.theme-light .support-panel .support-form button[type="submit"],
+.app-shell.theme-light .support-panel .support-form button[type="submit"] svg {
+  color:#fff!important;
+}
+.app-shell.theme-dark .assistant-backdrop .assistant-panel {
+  background:#080808!important;
+  color:#fff!important;
+  border-color:#303030!important;
+}
+.app-shell.theme-dark .assistant-panel :is(.assistant-head,.assistant-body,.assistant-welcome,.assistant-input) {
+  background:#080808!important;
+  color:#fff!important;
+  border-color:#303030!important;
+}
+.app-shell.theme-dark .assistant-panel :is(h1,h2,h3,h4,p,strong,span,small,label) {
+  color:#fff!important;
+}
+.app-shell.theme-dark .assistant-panel svg,
+.app-shell.theme-dark .assistant-panel button svg {
+  color:#3b82f6!important;
+}
+.app-shell.theme-dark .assistant-panel input {
+  background:#151515!important;
+  color:#fff!important;
+  border-color:#3a3a3a!important;
+}
+.app-shell.theme-dark .assistant-panel input::placeholder { color:#b8b8b8!important; }
+.app-shell.theme-dark .assistant-panel .assistant-result-card {
+  background:#111!important;
+  color:#fff!important;
+  border-color:#303030!important;
+}
+.app-shell.theme-dark .assistant-panel .assistant-input button {
+  background:#1e40af!important;
+  color:#fff!important;
+}
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-search-page .video-search-heading > button,
+  .app-shell.theme-system .video-search-page .video-search-input > svg,
+  .app-shell.theme-system .video-search-page .video-search-input > button,
+  .app-shell.theme-system .video-search-page .video-search-result-icon,
+  .app-shell.theme-system .video-search-page .video-search-results > button > svg {
+    color:#3b82f6!important;
+  }
+  .app-shell.theme-system .video-search-page .video-search-result-icon {
+    background:rgba(59,130,246,.16)!important;
+  }
+  .app-shell.theme-system .external-video-card .external-play svg,
+  .app-shell.theme-system .external-video-card .external-thumb-fallback svg,
+  .app-shell.theme-system .external-video-card .external-video-procedure-links svg {
+    color:#93c5fd!important;
+  }
+  .app-shell.theme-system .external-video-card .external-video-watch svg {
+    color:#1e40af!important;
+  }
+  .app-shell.theme-system .support-panel .support-form button[type="submit"],
+  .app-shell.theme-system .support-panel .support-form button[type="submit"] svg {
+    color:#fff!important;
+  }
+  .app-shell.theme-system .assistant-backdrop .assistant-panel,
+  .app-shell.theme-system .assistant-panel :is(.assistant-head,.assistant-body,.assistant-welcome,.assistant-input) {
+    background:#080808!important;
+    color:#fff!important;
+    border-color:#303030!important;
+  }
+  .app-shell.theme-system .assistant-panel :is(h1,h2,h3,h4,p,strong,span,small,label) {
+    color:#fff!important;
+  }
+  .app-shell.theme-system .assistant-panel svg,
+  .app-shell.theme-system .assistant-panel button svg { color:#3b82f6!important; }
+  .app-shell.theme-system .assistant-panel input {
+    background:#151515!important;
+    color:#fff!important;
+    border-color:#3a3a3a!important;
+  }
+  .app-shell.theme-system .assistant-panel input::placeholder { color:#b8b8b8!important; }
+  .app-shell.theme-system .assistant-panel .assistant-result-card {
+    background:#111!important;
+    color:#fff!important;
+    border-color:#303030!important;
+  }
+  .app-shell.theme-system .assistant-panel .assistant-input button {
+    background:#1e40af!important;
+    color:#fff!important;
+  }
+}
+@media(prefers-color-scheme:light) {
+  .app-shell.theme-system .video-search-page .video-search-heading > button,
+  .app-shell.theme-system .video-search-page .video-search-input > svg,
+  .app-shell.theme-system .video-search-page .video-search-input > button,
+  .app-shell.theme-system .video-search-page .video-search-result-icon,
+  .app-shell.theme-system .video-search-page .video-search-results > button > svg {
+    color:#1e40af!important;
+  }
+  .app-shell.theme-system .video-search-page .video-search-result-icon {
+    background:rgba(30,64,175,.10)!important;
+  }
+  .app-shell.theme-system .external-video-card .external-play svg,
+  .app-shell.theme-system .external-video-card .external-thumb-fallback svg,
+  .app-shell.theme-system .external-video-card .external-video-procedure-links svg {
+    color:#93c5fd!important;
+  }
+  .app-shell.theme-system .external-video-card .external-video-watch svg {
+    color:#1e40af!important;
+  }
+  .app-shell.theme-system .support-panel .support-form button[type="submit"],
+  .app-shell.theme-system .support-panel .support-form button[type="submit"] svg {
+    color:#fff!important;
+  }
+}
+
+
+/* System mode bottom navigation must follow the device appearance. */
+@media (prefers-color-scheme: dark) {
+  .app-shell.theme-system .mobile-nav {
+    background:#050505!important;
+    border-top:1px solid #252525!important;
+  }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#fff!important; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#3b82f6!important; }
+}
+@media (prefers-color-scheme: light) {
+  .app-shell.theme-system .mobile-nav {
+    background:#fff!important;
+    border-top:1px solid #e2e8f0!important;
+  }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#17212b!important; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#1e40af!important; }
+}

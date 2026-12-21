@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import './procedures-screen.css';
 import SplashScreen from './SplashScreen.jsx';
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
-import { buildVideoPlayerUrl, getVideoEmbedUrl } from './platform/video-links.js';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { getVideoEmbedUrl } from './platform/video-links.js';
+import VideoScreen from './VideoScreen.jsx';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -15,7 +17,7 @@ import { flattenContentItems, formatContentItem, splitProcedureSteps } from './p
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
-  { id: 'read', label: 'Learning', icon: BookOpen },
+  { id: 'read', label: 'Procedures', icon: BookOpen },
   { id: 'quiz', label: 'Quiz', icon: CircleHelp },
   { id: 'more', label: 'More', icon: Menu }
 ];
@@ -26,7 +28,7 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.filter(video => (video.embedVerified === true || video.embedAttempt === true) && video.embedUrl).map(video => ({ ...video, category: video.track }));
+const embeddableVideos = videoResourceCandidates.map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 function Brand() {
@@ -73,167 +75,6 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
   </div>;
 }
 
-function ExternalVideoCard({ item, procedure, onOpenProcedure, onPlay, onOpenExternal }) {
-  const [thumbnailFailed, setThumbnailFailed] = useState(false);
-  const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1]
-    || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1]
-    || item.url.match(/youtube\.com\/(?:embed|shorts)\/([^?&/]+)/)?.[1]
-    || '';
-  const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
-  const canEmbed = Boolean(getVideoEmbedUrl(item));
-  const watch = () => canEmbed ? onPlay(item) : onOpenExternal(item.url);
-  return <article className="external-video-card">
-    <button type="button" className="external-video-thumb" onClick={watch} aria-label={'Watch ' + (item.title || 'external video') + ' for ' + procedure.title}>
-      {thumbnail && !thumbnailFailed
-        ? <img src={thumbnail} alt="" loading="lazy" onError={() => setThumbnailFailed(true)}/>
-        : <span className="external-thumb-fallback"><Video size={30}/><small>Video preview unavailable</small></span>}
-      <span className="external-play"><Play size={22} fill="currentColor"/></span>
-    </button>
-    <div className="external-video-title">
-      <div><strong>{item.title || procedure.title}</strong><small>{item.publisher ? item.publisher + ' · ' : ''}{procedure.level} · {procedure.title}</small></div>
-      <button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/><span>Guide</span></button>
-    </div>
-    <button type="button" className="external-video-watch" onClick={watch}><Play size={15}/>{canEmbed ? 'Watch in app' : 'Open video'}</button>
-  </article>;
-}
-
-function ExternalVideoPlayer({ item, onClose, onOpenExternal }) {
-  const playerUrl = buildVideoPlayerUrl(item);
-  return <div className="external-player-backdrop" role="presentation" onClick={onClose}>
-    <section className="external-player-dialog" role="dialog" aria-modal="true" aria-label={item.title || 'External video'} onClick={event => event.stopPropagation()}>
-      <header><div><strong>{item.title || 'External video'}</strong><small>{item.publisher || 'Third-party video provider'}</small></div><button type="button" onClick={onClose} aria-label="Close video"><X size={20}/></button></header>
-      {playerUrl
-        ? <iframe src={playerUrl} title={item.title || 'External procedure video'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
-        : <div className="external-player-unavailable"><Video size={30}/><p>This provider cannot be embedded here.</p></div>}
-      <p className="external-player-note">If playback is blocked by the publisher, provider, sign-in or network restrictions, open the original video instead.</p>
-      <button type="button" className="external-player-fallback" onClick={() => onOpenExternal(item.url)}><ExternalLink size={16}/> Open original video</button>
-    </section>
-  </div>;
-}
-function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearch, embeddableVideosForLocation, approvedProceduresForLocation, completedVideos, onVideoComplete, onVideoProgress, videoRequestId, onVideoRequestConsumed, resumePositions }) {
-  const embedded = embeddableVideosForLocation.filter(video => video.track === level && video.embedUrl && (video.embedVerified === true || video.embedAttempt === true));
-  const [mode, setMode] = useState('embedded');
-  const [active, setActive] = useState(0);
-  const [descriptionOpen, setDescriptionOpen] = useState(false);
-  const [replayVideoId, setReplayVideoId] = useState(null);
-  const [externalPlayer, setExternalPlayer] = useState(null);
-  const [showSwipeHint, setShowSwipeHint] = useState(() => !readStorage('nursepro:video-swipe-hint-seen', false));
-  const touchStart = useRef(null);
-  const handlers = useRef({});
-  handlers.current = { onVideoComplete, onVideoProgress };
-  const feed = embedded.filter(video => !completedVideos[video.id] || video.id === replayVideoId);
-  useEffect(() => { setActive(0); setDescriptionOpen(false); setReplayVideoId(null); }, [level]);
-  useEffect(() => {
-    if (!videoRequestId) return;
-    const index = embedded.filter(video => !completedVideos[video.id] || video.id === videoRequestId).findIndex(video => video.id === videoRequestId);
-    if (index >= 0) {
-      setReplayVideoId(videoRequestId);
-      setActive(index);
-      setMode('embedded');
-    }
-    onVideoRequestConsumed?.();
-  }, [videoRequestId, level]);
-  const dismissSwipeHint = () => {
-    setShowSwipeHint(false);
-    writeStorage('nursepro:video-swipe-hint-seen', true);
-  };
-  const move = direction => {
-    setReplayVideoId(null);
-    setActive(index => Math.max(0, Math.min(feed.length - 1, index + direction)));
-  };
-  const handleTouchStart = event => { touchStart.current = event.touches?.[0]?.clientX ?? null; };
-  const handleTouchEnd = event => {
-    if (touchStart.current === null) return;
-    const delta = touchStart.current - (event.changedTouches?.[0]?.clientX ?? touchStart.current);
-    if (Math.abs(delta) > 48) {
-      dismissSwipeHint();
-      move(delta > 0 ? 1 : -1);
-    }
-    touchStart.current = null;
-  };
-  const current = feed[active];
-  const currentProcedure = current?.procedureId ? approvedProceduresForLocation.find(item => item.id === current.procedureId) : null;
-  const description = currentProcedure?.content ? flattenContentItems([currentProcedure.content.purpose, currentProcedure.content.indications]).map(formatContentItem).join(' ') : 'No procedure description is available.';
-  useEffect(() => {
-    if (!current) return;
-    let disposed = false;
-    let player = null;
-    const connectPlayer = () => {
-      if (disposed || !window.YT?.Player) return;
-      const frame = document.getElementById('nursepro-youtube-player');
-      if (!frame) return;
-      try {
-        player = new window.YT.Player(frame, {
-          events: {
-            onStateChange: event => {
-              if (event.data === 0) {
-                handlers.current.onVideoComplete?.(current.id);
-                setReplayVideoId(null);
-              } else if (event.data === 2) {
-                const seconds = event.target?.getCurrentTime?.() || 0;
-                handlers.current.onVideoProgress?.(current.id, seconds);
-              }
-            }
-          }
-        });
-      } catch { /* The video remains playable even if the API cannot attach. */ }
-    };
-    if (window.YT?.Player) connectPlayer();
-    else {
-      const previousReady = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        previousReady?.();
-        connectPlayer();
-      };
-      if (!document.querySelector('script[data-nursepro-youtube-api]')) {
-        const script = document.createElement('script');
-        script.src = 'https://www.youtube.com/iframe_api';
-        script.async = true;
-        script.dataset.nurseproYoutubeApi = 'true';
-        document.head.appendChild(script);
-      }
-    }
-    return () => {
-      disposed = true;
-      try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ }
-    };
-  }, [current?.id]);
-  const external = videoResourceCandidates.flatMap(resource => {
-    if (!resource.url || resource.embedVerified === true) return [];
-    const ids = resource.procedureIds || [resource.procedureId];
-    const procedure = ids.map(procedureId => approvedProceduresForLocation.find(candidate => candidate.id === procedureId)).find(Boolean);
-    return procedure ? [{ procedure, resource }] : [];
-  });
-  return <div className="video-screen video-library">
-    <div className="video-library-controls" role="tablist" aria-label="Video categories">
-      <button role="tab" aria-selected={mode === 'embedded' && level === 'Basic'} className={mode === 'embedded' && level === 'Basic' ? 'active' : ''} onClick={() => { setLevel('Basic'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Basic</button>
-      <button role="tab" aria-selected={mode === 'embedded' && level === 'Advanced'} className={mode === 'embedded' && level === 'Advanced' ? 'active' : ''} onClick={() => { setLevel('Advanced'); setMode('embedded'); setReplayVideoId(null); setActive(0); }}>Advanced</button>
-      <button role="tab" aria-selected={mode === 'external'} className={mode === 'external' ? 'active' : ''} onClick={() => { setMode('external'); setReplayVideoId(null); setActive(0); }}>External</button>
-      <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search videos" title="Search videos"><Search size={19}/></button>
-    </div>
-    {mode === 'embedded' ? current ? <section className="embedded-video-feed" aria-label={level + ' procedure videos'}>
-      <div className="embedded-video-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        <iframe id="nursepro-youtube-player" key={current.id} src={current.embedUrl + (current.embedUrl.includes('?') ? '&' : '?') + 'autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin) + (resumePositions[current.id] ? '&start=' + Math.floor(resumePositions[current.id]) : '')} title={current.title || 'Nursing procedure video'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
-        <div className="video-action-rail">
-          <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
-          {currentProcedure && <button className="video-procedure-button" onClick={() => onOpenProcedure(currentProcedure)} aria-label="Open procedure guide"><BookOpen size={19}/></button>}
-          <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open video externally"><ExternalLink size={18}/></button>
-        </div>
-        {showSwipeHint && <div className="video-swipe-hint" role="status">
-          <div><strong>Navigate nursing videos</strong><span>Swipe left for the next video</span><span>Swipe right for the previous video</span></div>
-          <button onClick={dismissSwipeHint}>Got it</button>
-        </div>}
-      </div>
-      <div className="embedded-video-footer"><span>{currentProcedure?.title || current.title || 'Nursing procedure'}</span><small>{active + 1} of {feed.length}</small></div>
-      {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedure?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
-    </section> : <div className="video-empty-state">You have reached the end of this video sequence. Use Search or History to revisit a video.</div> : <section className="external-video-grid" aria-label="External procedure videos" aria-roledescription="carousel">
-      {external.map(({ procedure, resource }) => <ExternalVideoCard key={resource.id} item={resource} procedure={procedure} onOpenProcedure={onOpenProcedure} onPlay={setExternalPlayer} onOpenExternal={onOpenExternal}/>)} 
-      {!external.length && <div className="video-empty-state">No external videos available</div>}
-    </section>}
-    {externalPlayer && <ExternalVideoPlayer item={externalPlayer} onClose={() => setExternalPlayer(null)} onOpenExternal={onOpenExternal}/>}
-  </div>;
-}
-
 function VideoSearchScreen({ videos, onSelect, onBack }) {
   const [query, setQuery] = useState('');
   const normalized = query.trim().toLowerCase();
@@ -250,19 +91,57 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
     </div>}
   </section>;
 }
-function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
+function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, saved, onSave, videoProgress, onOpenAsk, onOpenAbout }) {
   const [query, setQuery] = useState('');
-  const filtered = useMemo(() => filterProcedures(readCatalogue, { level, query }), [level, query]);
-  return <div className="read-screen"><div className="page-top"><h1>Learning</h1></div>
-    <TrackSwitch value={level} onChange={setLevel}/>
-    <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedure topics..." aria-label="Search procedure topics"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
-    <div className="results-heading"><strong>{filtered.length} procedures</strong><span>Procedure topics</span></div>
-    <div className="procedure-groups">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
-    {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term.</p><button className="text-btn" onClick={() => setQuery('')}>Clear search</button></div>}
-    <div className="content-availability"><Info size={17}/><span>All 110 procedure topics have structured guides and linked source/video resources. Review the material against current local policy, patient-specific orders, device instructions and professional scope.</span></div>
+  const [track, setTrack] = useState('All');
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const progressFor = item => { const video = (item.videoResources || []).find(candidate => getVideoEmbedUrl(candidate)); if (!video) return { video: null, percent: 0 }; const state = videoProgress?.[video.id] || {}; return { video, percent: state.completed ? 100 : Math.max(0, Math.min(99, Math.round((state.positions || 0) / Math.max(state.duration || video.durationSeconds || 600, 1) * 100))) }; };
+  const filtered = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    return readCatalogue.filter(item => {
+      const matchesTrack = track === 'All' || item.level === track;
+      const matchesQuery = !normalized || [item.title, item.category, item.level, item.id].join(' ').toLowerCase().includes(normalized);
+      const matchesSaved = !showSavedOnly || saved.includes(item.id);
+      return matchesTrack && matchesQuery && matchesSaved;
+    });
+  }, [track, query, showSavedOnly, saved]);
+  return <div className="procedures-screen">
+    <header className="procedures-hero">
+      <div className="procedures-greeting"><span>YOUR LEARNING SPACE</span><h1>Welcome to NursePro</h1></div>
+      <div className="procedures-header-actions">
+        <button className="procedures-header-icon" aria-label="Ask Nursepro" onClick={onOpenAsk}><MessageCircle size={19}/></button>
+        <button className="procedures-avatar" aria-label="About Nursepro" onClick={onOpenAbout}>N</button>
+      </div>
+    </header>
+    <div className="procedures-search-row">
+      <label className="procedures-search"><Search size={19}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures" aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label>
+      <button className={'procedures-filter-toggle ' + (showSavedOnly ? 'active' : '')} aria-label={showSavedOnly ? 'Show all procedures' : 'Show saved procedures'} aria-pressed={showSavedOnly} onClick={() => setShowSavedOnly(value => !value)}><SlidersHorizontal size={19}/></button>
+    </div>
+    <section className="procedures-list-section">
+      <div className="procedures-section-heading"><div><span>LEARN & PRACTISE</span><h2>Procedures</h2></div><small>{filtered.length} topics</small></div>
+      <div className="procedures-filter-pills" role="tablist" aria-label="Procedure category">
+        {['All', 'Basic', 'Advanced'].map(value => <button key={value} role="tab" aria-selected={track === value} className={track === value ? 'active' : ''} onClick={() => { setTrack(value); setLevel(value === 'Advanced' ? 'Advanced' : 'Basic'); }}>{value}</button>)}
+      </div>
+      <div className="procedures-card-list">
+        {filtered.map((item, index) => <article className="procedure-list-card" key={item.id}>
+          <button className="procedure-list-main" onClick={() => onOpenProcedure(item)} aria-label={'Open ' + item.title}>
+            {(() => { const { video } = progressFor(item); const parsedUrl = video?.url ? new URL(video.url) : null; const id = parsedUrl?.searchParams.get('v') || parsedUrl?.pathname.split('/').filter(Boolean).pop() || ''; const src = video?.thumbnailUrl || video?.thumbnail || (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : ""); return <button className="procedure-video-thumb-button" disabled={!video} onClick={event => { event.stopPropagation(); if (video) onOpenVideo(video); }} aria-label={video ? "Play video for " + item.title : "No video available"}><span className="procedure-video-thumb"><Activity size={22}/></span>{src && <img src={src} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }}/>}{video && <span className="procedure-thumb-play"><Play size={14} fill="currentColor"/></span>}</button>; })()}
+            <span className="procedure-list-copy">
+              <strong><span className="procedure-number">{String(index + 1).padStart(2, '0')}.</span> {item.title}</strong>
+              <span className="procedure-list-meta">{item.level} <i/> {item.category}</span>
+              <span className="procedure-progress-track"><i className={progressFor(item).percent >= 100 ? 'ready' : '' } style={{width: progressFor(item).percent + '%'}}/></span>
+              <span className="procedure-status">{progressFor(item).percent >= 100 ? 'Completed' : progressFor(item).percent > 0 ? 'In Progress' : 'Not Started'}{progressFor(item).percent > 0 ? ' · ' + progressFor(item).percent + '%' : ''}</span>
+            </span>
+            <span className="procedure-list-state" aria-label={item.contentReady ? 'Guide available' : 'Bookmark procedure'}>{item.contentReady ? <CheckCircle2 size={18}/> : <Bookmark size={18}/>}</span>
+            <ChevronRight className="procedure-list-chevron" size={19}/>
+          </button>
+          <button className={'procedure-card-bookmark ' + (saved.includes(item.id) ? 'saved' : '')} aria-label={saved.includes(item.id) ? 'Remove bookmark' : 'Bookmark procedure'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved.includes(item.id) ? 'currentColor' : 'none'}/></button>
+        </article>)}
+      </div>
+      {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try another search or change the filters.</p><button className="text-btn" onClick={() => { setQuery(''); setTrack('All'); setShowSavedOnly(false); }}>Clear filters</button></div>}
+    </section>
   </div>;
 }
-
 function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
   const [progress, setProgress] = useState(() => normalizeQuizProgress(readStorage('nursepro:quiz-progress', {})));
   const [session, setSession] = useState(null);
@@ -302,8 +181,9 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
   </div>;
 }
 
-function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange }) {
-  const [expanded, setExpanded] = useState('');
+function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange, initialSection = '' }) {
+  const [expanded, setExpanded] = useState(initialSection);
+  useEffect(() => { if (initialSection) setExpanded(initialSection); }, [initialSection]);
   const [aboutDetail, setAboutDetail] = useState('');
   const [reportType, setReportType] = useState('App error');
   const [reportDetails, setReportDetails] = useState('');
@@ -391,11 +271,12 @@ export default function App() {
   });
   const [splash, setSplash] = useState(true);
   const [assistant, setAssistant] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [videoSearch, setVideoSearch] = useState(false);
   const [videoRequestId, setVideoRequestId] = useState(null);
   const [videoProgress, setVideoProgress] = useState(() => {
     const stored = readStorage('nursepro:video-progress', {});
-    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {} };
+    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {}, durations: stored?.durations && typeof stored.durations === 'object' ? stored.durations : {} };
   });
   const completedVideoItems = useMemo(() => embeddableVideosForLocation.filter(video => videoProgress.completed[video.id]).map(video => ({
     ...video,
@@ -404,11 +285,12 @@ export default function App() {
   const completeVideo = id => setVideoProgress(old => {
     const positions = { ...old.positions };
     delete positions[id];
-    return { completed: { ...old.completed, [id]: new Date().toISOString() }, positions };
+    const durations = { ...(old.durations || {}) }; delete durations[id];
+    return { durations, completed: { ...old.completed, [id]: new Date().toISOString() }, positions };
   });
-  const saveVideoPosition = (id, seconds) => setVideoProgress(old => {
+  const saveVideoPosition = (id, seconds, duration) => setVideoProgress(old => {
     if (old.completed[id] || !Number.isFinite(seconds) || seconds < 1) return old;
-    return { ...old, positions: { ...old.positions, [id]: seconds } };
+    return { ...old, positions: { ...old.positions, [id]: seconds }, durations: { ...(old.durations || {}), ...(Number.isFinite(duration) && duration > 0 ? { [id]: duration } : {}) } };
   });
   const openVideo = video => {
     if (!video) return;
@@ -457,16 +339,15 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === video.procedureId) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions}/> :
-          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} saved={saved} onSave={toggleSave}/> :
+          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} saved={saved} onSave={toggleSave} videoProgress={Object.fromEntries(embeddableVideosForLocation.map(video => [video.id, { positions: videoProgress.positions[video.id], duration: videoProgress.durations?.[video.id], completed: videoProgress.completed[video.id] }]))} onOpenAsk={() => setAssistant(true)} onOpenAbout={() => { setAboutOpen(true); changeTab('more'); }}/>
           tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
-          <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme}/>}
+          <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/>}
       </main>
     </main>
-    <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
-    {tab === 'read' && !detail && <button className="floating-assistant" onClick={() => setAssistant(true)} aria-label="Ask Nursepro"><MessageCircle size={20}/><span>Ask</span></button>}
+    <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); setAboutOpen(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>
     {assistant && <Assistant onClose={() => setAssistant(false)} onOpenProcedure={openProcedure} approvedProceduresForLocation={approvedProceduresForLocation}/>}
   </div>;
 }
