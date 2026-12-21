@@ -1385,30 +1385,6 @@ videoResourceCandidates.push(...[
     "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
   },
   {
-    "id": "component-task-rgn-013",
-    "title": "DISCHARGE PLANNING — RGN practical demonstration",
-    "publisher": "Component Task RGN procedure library",
-    "url": "https://my.clevelandclinic.org/podcasts/nurse-essentials/planning-for-safe-patient-discharges",
-    "embedVerified": false,
-    "procedureId": "B-073",
-    "track": "Basic",
-    "population": "RGN nursing procedure demonstration",
-    "status": "editorial_review_required",
-    "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
-  },
-  {
-    "id": "component-task-rgn-014",
-    "title": "DISCHARGE OF A PATIENT — RGN practical demonstration",
-    "publisher": "Component Task RGN procedure library",
-    "url": "https://www.osmosis.org/learn/Hospital_discharges%3A_Role_of_the_nurse",
-    "embedVerified": false,
-    "procedureId": "B-074",
-    "track": "Basic",
-    "population": "RGN nursing procedure demonstration",
-    "status": "editorial_review_required",
-    "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
-  },
-  {
     "id": "component-task-rgn-021",
     "title": "PRE-OPERATIVE PREPARATION OF A PATIENT — RGN practical demonstration",
     "publisher": "Component Task RGN procedure library",
