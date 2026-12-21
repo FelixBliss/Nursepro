@@ -37,9 +37,13 @@ function sourcesFor(record, content) {
 }
 
 function videoResourcesFor(record, content) {
+  const directlyLinked = videoResourceCandidates
+    .filter(video => video.procedureId === record.id)
+    .map(video => video.id);
   const ids = new Set([
     ...(record.videoCandidateIds || []),
-    ...(content?.videoCandidateIds || [])
+    ...(content?.videoCandidateIds || []),
+    ...directlyLinked
   ]);
   return [...ids]
     .map(id => videoResourceCandidates.find(video => video.id === id))
