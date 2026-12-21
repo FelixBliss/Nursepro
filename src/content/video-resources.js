@@ -1371,6 +1371,86 @@ export const videoResourceCandidates = [
     note: 'Dedicated video page linked from the openly licensed Clinical Procedures for Safer Patient Care textbook (CC BY 4.0 except where otherwise noted). The page is not a direct YouTube URL; open in the in-app browser if the embedded player is not supported. Review the exact wound plan, packing product, irrigation method and local policy. Do not treat the page licence as a blanket licence for the embedded video.'
   }
 
+
+  ,
+  {
+    id: 'leveluprn-canes-walkers-crutches-b039',
+    title: 'Canes, Walkers, and Crutches — Fundamentals of Nursing',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WZ4eujiQ5To',
+    procedureId: 'B-039',
+    track: 'Basic',
+    population: 'Adult nursing education; mobility aid selection and teaching',
+    status: 'editorial_review_required',
+    note: 'Practical overview of canes, walkers and crutches with demonstration segments. Use only after the patient has an individualized mobility assessment and device plan; confirm fit, weight-bearing status and physiotherapy instructions. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-walker-use-b040',
+    title: 'Canes, Walkers, and Crutches — Walker Demonstration',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WZ4eujiQ5To',
+    procedureId: 'B-040',
+    track: 'Basic',
+    population: 'Adult nursing education; walker use segment',
+    status: 'editorial_review_required',
+    note: 'Walker segment begins at approximately 1:40. Confirm prescribed device, fit, patient strength/balance and weight-bearing restrictions before use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-crutch-use-b041',
+    title: 'Canes, Walkers, and Crutches — Crutch Demonstration',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WZ4eujiQ5To',
+    procedureId: 'B-041',
+    track: 'Basic',
+    population: 'Adult nursing education; crutch use and gait segments',
+    status: 'editorial_review_required',
+    note: 'Crutch-use segment begins at approximately 2:34 and gait/stairs segments follow. Confirm prescribed weight-bearing status, device fit and patient competency; do not use as a substitute for physiotherapy assessment. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-pressure-injury-prevention-b064',
+    title: 'Pressure Injuries — Risk Factors, Prevention, and Staging',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=UHfZL5W9FEc',
+    procedureId: 'B-064',
+    track: 'Basic',
+    population: 'Adult nursing education; pressure injury prevention and skin care',
+    status: 'editorial_review_required',
+    note: 'Video includes pressure-injury prevention, pressure redistribution, heel elevation and staging. Use as a supplementary prevention resource; apply individual risk assessment, repositioning plan and local wound-care policy. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-subcutaneous-injection-b055',
+    title: 'Intradermal, Subcutaneous, and Intramuscular Injections — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=mHeETNVXeoY',
+    procedureId: 'B-055',
+    track: 'Basic',
+    population: 'Nursing education; subcutaneous injection segment',
+    status: 'editorial_review_required',
+    note: 'Video covers intradermal, subcutaneous and intramuscular injection techniques. Use only the subcutaneous segment for this procedure and follow the medication-specific prescription, device instructions, site selection and local medication policy. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-bedmaking-unoccupied-b083',
+    title: 'Bed Baths, Bed Making, Oral and Denture Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-083',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; bed-making segment',
+    status: 'editorial_review_required',
+    note: 'Bed-making segment begins at approximately 1:32. Review against local bed-making and infection-prevention procedures; the short segment may not show every variation. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-bedmaking-occupied-b084',
+    title: 'Bed Baths, Bed Making, Oral and Denture Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-084',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; bed-making segment',
+    status: 'editorial_review_required',
+    note: 'Bed-making segment begins at approximately 1:32. Use as an overview only and confirm the specific occupied-bed sequence, patient safety and local policy. External link only; rights and captions not cleared.'
+  }
+
 ];
 
 videoResourceCandidates.push(
