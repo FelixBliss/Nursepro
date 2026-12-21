@@ -3,7 +3,6 @@ import SplashScreen from './SplashScreen.jsx';
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
-import { getVideoEmbedUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { filterProcedures } from './catalogue';
@@ -74,43 +73,6 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
   </div>;
 }
 
-function ExternalVideoCard({ item, procedure, onOpenProcedure, onPlay, onOpenExternal }) {
-  const [thumbnailFailed, setThumbnailFailed] = useState(false);
-  const videoId = item.url.match(/[?&]v=([^&]+)/)?.[1]
-    || item.url.match(/youtu\.be\/([^?&/]+)/)?.[1]
-    || item.url.match(/youtube\.com\/(?:embed|shorts)\/([^?&/]+)/)?.[1]
-    || '';
-  const thumbnail = item.thumbnailUrl || item.thumbnail || (videoId ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : '');
-  const canEmbed = Boolean(getVideoEmbedUrl(item));
-  const watch = () => canEmbed ? onPlay(item) : onOpenExternal(item.url);
-  return <article className="external-video-card">
-    <button type="button" className="external-video-thumb" onClick={watch} aria-label={'Watch ' + (item.title || 'external video') + ' for ' + procedure.title}>
-      {thumbnail && !thumbnailFailed
-        ? <img src={thumbnail} alt="" loading="lazy" onError={() => setThumbnailFailed(true)}/>
-        : <span className="external-thumb-fallback"><Video size={30}/><small>Video preview unavailable</small></span>}
-      <span className="external-play"><Play size={22} fill="currentColor"/></span>
-    </button>
-    <div className="external-video-title">
-      <div><strong>{item.title || procedure.title}</strong><small>{item.publisher ? item.publisher + ' · ' : ''}{procedure.level} · {procedure.title}</small></div>
-      <button onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={16}/><span>Guide</span></button>
-    </div>
-    <button type="button" className="external-video-watch" onClick={watch}><Play size={15}/>{canEmbed ? 'Watch in app' : 'Open video'}</button>
-  </article>;
-}
-
-function ExternalVideoPlayer({ item, onClose, onOpenExternal }) {
-  const playerUrl = buildVideoPlayerUrl(item);
-  return <div className="external-player-backdrop" role="presentation" onClick={onClose}>
-    <section className="external-player-dialog" role="dialog" aria-modal="true" aria-label={item.title || 'External video'} onClick={event => event.stopPropagation()}>
-      <header><div><strong>{item.title || 'External video'}</strong><small>{item.publisher || 'Third-party video provider'}</small></div><button type="button" onClick={onClose} aria-label="Close video"><X size={20}/></button></header>
-      {playerUrl
-        ? <iframe src={playerUrl} title={item.title || 'External procedure video'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
-        : <div className="external-player-unavailable"><Video size={30}/><p>This provider cannot be embedded here.</p></div>}
-      <p className="external-player-note">If playback is blocked by the publisher, provider, sign-in or network restrictions, open the original video instead.</p>
-      <button type="button" className="external-player-fallback" onClick={() => onOpenExternal(item.url)}><ExternalLink size={16}/> Open original video</button>
-    </section>
-  </div>;
-}
 function VideoSearchScreen({ videos, onSelect, onBack }) {
   const [query, setQuery] = useState('');
   const normalized = query.trim().toLowerCase();
