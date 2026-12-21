@@ -37,7 +37,7 @@ export default function VideoScreen({
   completedVideos = {}, onVideoComplete, onVideoProgress,
   videoRequestId, onVideoRequestConsumed, resumePositions = {}, theme = 'system'
 }) {
-  const [category, setCategory] = useState(level === 'Advanced' ? 'Advanced' : 'Basic');
+  const [category, setCategory] = useState('All');
   const [replayVideoId, setReplayVideoId] = useState(null);
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
@@ -222,6 +222,7 @@ export default function VideoScreen({
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
       <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search videos" title="Search videos"><Search size={18}/></button>
+      <button type="button" role="tab" aria-selected={category === 'All'} className={category === 'All' ? 'active' : ''} onClick={() => setCategoryAndTrack('All')}><Video size={17}/><span>All</span></button>
       <button type="button" role="tab" aria-selected={category === 'Basic'} className={category === 'Basic' ? 'active' : ''} onClick={() => setCategoryAndTrack('Basic')}><FileText size={17}/><span>Basic</span></button>
       <button type="button" role="tab" aria-selected={category === 'Advanced'} className={category === 'Advanced' ? 'active' : ''} onClick={() => setCategoryAndTrack('Advanced')}><SlidersHorizontal size={17}/><span>Advanced</span></button>
       <button type="button" role="tab" aria-selected={category === 'External'} className={category === 'External' ? 'active' : ''} onClick={() => setCategoryAndTrack('External')}><ExternalLink size={16}/><span>External</span></button>
