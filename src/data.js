@@ -116,6 +116,10 @@ export const procedures = [
   { id: 'B-127', title: 'Application and care of an external male condom catheter', category: 'Fluid, elimination and specimens', level: 'Basic', duration: 'Structured guide', summary: 'Apply a non-invasive external urinary drainage device and protect skin integrity.', icon: 'activity' },
   { id: 'B-128', title: 'Application and monitoring of anti-embolism stockings', category: 'Mobility and patient safety', level: 'Basic', duration: 'Structured guide', summary: 'Apply prescribed graduated compression stockings after contraindication screening.', icon: 'activity' },
   { id: 'B-129', title: 'Assisting with active, active-assisted and passive range-of-motion exercises', category: 'Mobility and patient safety', level: 'Basic', duration: 'Structured guide', summary: 'Support prescribed joint movement while observing patient tolerance and restrictions.', icon: 'activity' }
+  { id: 'A-057', title: 'Adult oropharyngeal suctioning', category: 'Airway and respiratory nursing', level: 'Advanced', duration: 'Structured guide', summary: 'Remove obstructive oral and pharyngeal secretions using an authorized suction technique.', icon: 'activity' },
+  { id: 'A-058', title: 'Blood sampling from a central venous access device (CVAD)', category: 'Vascular access and IV therapy', level: 'Advanced', duration: 'Structured guide', summary: 'Obtain prescribed blood samples from an established central venous access device.', icon: 'activity' },
+  { id: 'A-059', title: 'Removal of a peripherally inserted central catheter (PICC) in an authorized role', category: 'Vascular access and IV therapy', level: 'Advanced', duration: 'Structured guide', summary: 'Remove a PICC only with specific competency and local authorization.', icon: 'activity' },
+  { id: 'A-060', title: 'Advanced wound irrigation and wound packing', category: 'Skin, wound and personal care', level: 'Advanced', duration: 'Structured guide', summary: 'Perform prescribed wound irrigation and cavity packing using a wound-specific plan.', icon: 'activity' }
 ];
 
 export const videoCollections = {
