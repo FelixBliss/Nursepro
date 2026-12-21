@@ -26,3 +26,84 @@
   .video-vertical-nav { right: 8px; }
   .video-vertical-nav button { width: 38px; height: 38px; }
 }
+
+
+/* Gemini-inspired Nursepro blue video experience */
+.video-screen.video-library {
+  --np-bg:#050E1F; --np-surface:#0B172E; --np-elevated:#132444;
+  --np-header:#081838; --np-blue:#3B82F6; --np-active:#2563EB;
+  --np-cyan:#4CC9F0; --np-text:#F8FAFC; --np-muted:#CBD5E1; --np-subtle:#94A3B8;
+  color:var(--np-text);
+}
+.app-shell.theme-light .video-screen.video-library {
+  --np-bg:#F4F6FA; --np-surface:#FFFFFF; --np-elevated:#E8EEF8;
+  --np-header:#1B366D; --np-blue:#1E40AF; --np-active:#2563EB;
+  --np-cyan:#4CC9F0; --np-text:#10203A; --np-muted:#334155; --np-subtle:#64748B;
+}
+.video-library-controls {
+  display:flex; align-items:center; gap:7px; width:100%; padding:9px 10px; margin:0 0 12px;
+  overflow-x:auto; scrollbar-width:none; background:rgba(8,24,56,.82);
+  border:1px solid rgba(148,163,184,.14); border-radius:17px;
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+.video-library-controls::-webkit-scrollbar {display:none}
+.video-library-controls button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; flex:0 0 auto;
+  min-height:39px; padding:0 13px; border:1px solid rgba(148,163,184,.13);
+  border-radius:12px; background:rgba(30,41,59,.85); color:#CBD5E1;
+  font:600 13px/1 inherit; white-space:nowrap;
+}
+.video-library-controls button.active {
+  color:#fff; background:#2563EB; border-color:rgba(96,165,250,.8);
+  box-shadow:0 5px 18px rgba(37,99,235,.28);
+}
+.video-library-controls .video-search-tab {color:#E2E8F0}
+.video-vertical-stage {
+  position:relative; touch-action:pan-y; overflow:hidden; background:#050E1F;
+  border:1px solid rgba(96,165,250,.18); border-radius:18px;
+  box-shadow:0 14px 36px rgba(2,8,23,.28);
+}
+.video-vertical-stage iframe {width:100%;height:100%;border:0;display:block}
+.video-vertical-nav {
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  z-index:5;display:flex;flex-direction:column;gap:10px;
+}
+.video-vertical-nav button {
+  display:grid;place-items:center;width:42px;height:42px;
+  border:1px solid rgba(191,219,254,.35);border-radius:14px;
+  background:rgba(5,14,31,.78);color:#F8FAFC;backdrop-filter:blur(12px);
+}
+.video-vertical-nav button:disabled {opacity:.35}
+.video-vertical-stage .video-action-rail {z-index:6}
+.video-vertical-stage .video-swipe-hint {z-index:7}
+.video-swipe-description {
+  display:flex;flex-direction:column;gap:9px;margin:10px 0 16px;padding:13px 15px;
+  border:1px solid rgba(96,165,250,.2);border-radius:16px;
+  background:linear-gradient(135deg,rgba(11,23,46,.98),rgba(19,36,68,.94));
+  color:#F8FAFC;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ns-resize;
+}
+.video-swipe-description-copy strong {display:block;font-size:14px;color:#F8FAFC}
+.video-swipe-description-copy p {
+  margin:6px 0 0;color:#CBD5E1;font-size:12px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.video-swipe-description-meta {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;color:#94A3B8;font-size:11px;
+}
+.video-swipe-description-meta span {display:inline-flex;align-items:center;gap:2px;color:#93C5FD}
+.external-video-card {
+  overflow:hidden;border:1px solid rgba(96,165,250,.2);border-radius:17px;
+  background:linear-gradient(145deg,#0B172E,#132444);color:#F8FAFC;
+}
+.external-video-procedure-links {display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 10px}
+.external-video-procedure-links button {
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 10px;
+  border:1px solid rgba(148,163,184,.22);border-radius:999px;
+  background:rgba(30,41,59,.85);color:#E2E8F0;font:600 12px/1.3 inherit;text-align:left;
+}
+@media(max-width:520px) {
+  .video-library-controls {gap:6px;padding:8px}
+  .video-library-controls button {min-height:37px;padding:0 10px;font-size:12px}
+  .video-vertical-nav {right:8px}
+  .video-vertical-nav button {width:38px;height:38px}
+}
