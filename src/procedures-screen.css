@@ -37,3 +37,8 @@
 .theme-dark .procedures-filter-pills button.active{background:#2563eb;border-color:#2563eb;color:#fff}
 @media(prefers-color-scheme:dark){.theme-system .procedures-screen{background:#000;color:#fff}.theme-system .procedure-list-card{background:#111;border-color:#303030;color:#fff}.theme-system .procedures-section-heading>small,.theme-system .procedure-list-meta{color:#aab7ca}.theme-system .procedures-filter-pills button{background:#111;border-color:#303030;color:#e2e8f0}.theme-system .procedures-filter-pills button.active{background:#2563eb;border-color:#2563eb;color:#fff}}
 @media(min-width:700px){.procedures-hero{margin-left:-24px;margin-right:-24px;padding-left:28px;padding-right:28px}.procedures-screen{max-width:820px;margin:0 auto}.procedures-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Procedures page reaches the top edge; the hero itself respects the device status-bar inset. */
+.app-shell .content-area:has(.procedures-screen){padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
+.app-shell .procedures-screen{margin-top:0!important}
+.app-shell .procedures-hero{margin-top:0!important}
