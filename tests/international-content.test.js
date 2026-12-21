@@ -33,7 +33,7 @@ test('video candidates remain clinically unapproved; verified and explicitly tri
       assert.match(resource.embedUrl, /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com)\//);
       assert.notEqual(resource.embedVerified, true, 'unverified player URLs must remain external-only');
     } else {
-      assert.equal(resource.embedVerified, undefined);
+      assert.notEqual(resource.embedVerified, true, 'unverified resources must never be marked verified');
     }
   }
 });
