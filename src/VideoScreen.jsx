@@ -86,7 +86,7 @@ export default function VideoScreen({
     parsed.searchParams.set('playsinline', '1');
     const isLight = playerTheme === 'light';
     if (parsed.hostname.includes('youtube')) {
-      parsed.searchParams.set('theme', isLight ? 'light' : 'dark');
+      // YouTube deprecated the theme parameter; its embedded HTML5 controls are always dark.
       parsed.searchParams.set('color', isLight ? 'red' : 'white');
     } else if (parsed.hostname === 'player.vimeo.com') {
       parsed.searchParams.set('color', isLight ? '1e40af' : '60a5fa');
