@@ -2,7 +2,7 @@ const adult = 'Adults aged 18 years and over';
 
 function makeCore({
   id, title, purpose, indications, equipment, steps, safetyPrecautions,
-  evidenceSourceIds, videoCandidateIds, learningOutcomes
+  evidenceSourceIds, videoCandidateIds, learningOutcomes, track = 'Advanced'
 }) {
   const evidenceClaims = [
     {
@@ -19,7 +19,7 @@ function makeCore({
     }
   ];
   return {
-    id, title, track: 'Advanced', population: adult, learningOutcomes,
+    id, title, track, population: adult, learningOutcomes,
     evidenceClaims, videoCandidateIds,
     workingDraft: {
       purpose, indications, equipment, steps, safetyPrecautions,
@@ -32,7 +32,7 @@ function makeCore({
 
 export const advancedCoreProcedures = [
   makeCore({
-    id:'A-001', title:'Peripheral IV cannulation',
+    id:'B-115', track:'Basic', title:'Peripheral IV cannulation',
     purpose:'Establish short peripheral intravenous access in an adult when clinically indicated, using an appropriate device and aseptic technique within the practitioner\'s current authorization and competency.',
     indications:['A valid clinical plan requires peripheral IV access for prescribed fluids, medication, contrast or other authorized therapy.','The selected vein and device are appropriate for the intended therapy, expected duration and patient factors.','The practitioner is trained and authorized for adult peripheral IV insertion and the exact device used.'],
     equipment:['Current access plan and exact peripheral catheter/device instructions.','Appropriate peripheral IV catheter and compatible extension/needleless connector selected for the patient and therapy.','Tourniquet or approved vein-visualization aid, skin antiseptic and sterile dressing/securement system.','Hand hygiene supplies, gloves and PPE.','Approved flush solution and syringe only when ordered/authorized and compatible with the device.','Sharps container, labels and documentation record.'],
