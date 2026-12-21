@@ -253,3 +253,70 @@ body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
 @media (prefers-color-scheme: dark) {
   body:has(> #root > .app-shell.theme-system) { background: #050e1f; }
 }
+
+/* Vertical, full-screen nursing video feed — adapted from Gemini's React Native layout. */
+.app-shell .video-library { height: calc(100dvh - 68px); min-height: 0; }
+.app-shell .embedded-video-feed { flex: 1; min-height: 0; }
+.app-shell .embedded-video-stage {
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  background: #000;
+}
+.app-shell .embedded-video-stage iframe {
+  touch-action: pan-y;
+  background: #000;
+}
+.app-shell .video-content-overlay {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  right: 76px;
+  bottom: 12px;
+  display: grid;
+  gap: 5px;
+  padding: 48px 12px 10px 0;
+  color: #f8fafc;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(5,14,31,.92), rgba(5,14,31,0));
+}
+.app-shell .video-content-overlay strong {
+  max-width: 100%;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.28;
+  font-weight: 750;
+  text-shadow: 0 1px 4px #000;
+}
+.app-shell .video-content-overlay span,
+.app-shell .video-content-overlay small {
+  color: #e2e8f0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.app-shell .video-action-rail { top: 50%; transform: translateY(-50%); gap: 12px; }
+.app-shell .video-action-rail button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 50%;
+  background: rgba(5,14,31,.78);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+.app-shell .video-action-rail button svg { color: #fff; }
+.app-shell .embedded-video-footer { min-height: 34px; padding: 6px 2px 4px; }
+.app-shell .embedded-video-footer > span { color: var(--text-2); font-size: 11px; }
+.app-shell .video-swipe-hint {
+  left: 12px;
+  right: 70px;
+  bottom: 74px;
+  z-index: 6;
+}
+.app-shell .video-swipe-hint span:first-of-type::before { content: "↑ "; font-weight: 800; }
+.app-shell .video-swipe-hint span:last-of-type::before { content: "↓ "; font-weight: 800; }
+@media (max-width: 700px) {
+  .app-shell .video-library { height: calc(100dvh - 68px); }
+  .app-shell .embedded-video-stage { min-height: 0; }
+  .app-shell .embedded-video-stage iframe { min-height: 0; }
+  .app-shell .video-content-overlay strong { font-size: 16px; }
+}
