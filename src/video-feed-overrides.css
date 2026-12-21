@@ -249,3 +249,223 @@
   min-height:40px!important;
   border-radius:50%!important;
 }
+
+
+/* Requested theme refinements: flat category bar, black navigation surfaces,
+   blue selected states, and consistent blue learning/search icons. */
+.app-shell.theme-dark,
+.app-shell.theme-system {
+  --np-primary:#3b82f6;
+  --np-primary-soft:rgba(59,130,246,.16);
+}
+.app-shell.theme-light {
+  --np-primary:#1e40af;
+  --np-primary-soft:rgba(30,64,175,.10);
+}
+
+/* Video category bar: keep the bar dark in dark mode but remove its rounded
+   container/panel treatment. Category buttons never change their background. */
+.app-shell .video-library-controls {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:5px 2px!important;
+  margin:0 0 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.app-shell.theme-dark .video-library-controls,
+.app-shell.theme-system .video-library-controls {
+  background:#050505!important;
+}
+.app-shell.theme-light .video-library-controls {
+  background:#fff!important;
+}
+.app-shell .video-library-controls > button,
+.app-shell .video-library-controls > button.active,
+.app-shell .video-library-controls .video-search-tab {
+  flex:0 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:38px!important;
+  min-height:38px!important;
+  padding:0 8px!important;
+  border:0!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  font-size:11px!important;
+  white-space:nowrap!important;
+}
+.app-shell.theme-light .video-library-controls > button { color:#17212b!important; }
+.app-shell.theme-light .video-library-controls > button svg { color:#17212b!important; }
+.app-shell.theme-light .video-library-controls > button.active,
+.app-shell.theme-light .video-library-controls > button.active svg,
+.app-shell.theme-light .video-library-controls .video-search-tab svg { color:#1e40af!important; }
+.app-shell.theme-dark .video-library-controls > button,
+.app-shell.theme-dark .video-library-controls > button svg { color:#fff!important; }
+.app-shell.theme-dark .video-library-controls > button.active,
+.app-shell.theme-dark .video-library-controls > button.active svg,
+.app-shell.theme-dark .video-library-controls .video-search-tab svg { color:#3b82f6!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-library-controls > button,
+  .app-shell.theme-system .video-library-controls > button svg { color:#fff!important; }
+  .app-shell.theme-system .video-library-controls > button.active,
+  .app-shell.theme-system .video-library-controls > button.active svg,
+  .app-shell.theme-system .video-library-controls .video-search-tab svg { color:#3b82f6!important; }
+}
+@media(max-width:420px) {
+  .app-shell .video-library-controls { gap:2px!important; padding-inline:0!important; }
+  .app-shell .video-library-controls > button { gap:3px!important; padding-inline:5px!important; font-size:10px!important; }
+  .app-shell .video-library-controls .video-search-tab { flex:0 0 32px!important; width:32px!important; padding:0!important; }
+}
+
+/* Bottom navigation uses true black in dark mode, with white idle items and
+   blue active items. Light mode uses dark idle items and blue active items. */
+.app-shell .mobile-nav {
+  background:#fff!important;
+  border-top:1px solid #e2e8f0!important;
+}
+.app-shell.theme-light .mobile-nav button,
+.app-shell.theme-light .mobile-nav button svg { color:#17212b!important; }
+.app-shell.theme-light .mobile-nav button.active,
+.app-shell.theme-light .mobile-nav button.active svg { color:#1e40af!important; }
+.app-shell.theme-dark .mobile-nav {
+  background:#050505!important;
+  border-top:1px solid #252525!important;
+}
+.app-shell.theme-dark .mobile-nav button,
+.app-shell.theme-dark .mobile-nav button svg { color:#fff!important; }
+.app-shell.theme-dark .mobile-nav button.active,
+.app-shell.theme-dark .mobile-nav button.active svg { color:#3b82f6!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .mobile-nav {
+    background:#050505!important;
+    border-top:1px solid #252525!important;
+  }
+  .app-shell.theme-system .mobile-nav button,
+  .app-shell.theme-system .mobile-nav button svg { color:#fff!important; }
+  .app-shell.theme-system .mobile-nav button.active,
+  .app-shell.theme-system .mobile-nav button.active svg { color:#3b82f6!important; }
+}
+
+/* Learning and More: blue iconography. */
+.app-shell .read-screen svg,
+.app-shell .more-list svg,
+.app-shell .more-icon svg,
+.app-shell .more-back-button svg,
+.app-shell .settings-panel svg,
+.app-shell .saved-library svg { color:#1e40af!important; }
+.app-shell.theme-dark .read-screen svg,
+.app-shell.theme-dark .more-list svg,
+.app-shell.theme-dark .more-icon svg,
+.app-shell.theme-dark .more-back-button svg,
+.app-shell.theme-dark .settings-panel svg,
+.app-shell.theme-dark .saved-library svg { color:#3b82f6!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .read-screen svg,
+  .app-shell.theme-system .more-list svg,
+  .app-shell.theme-system .more-icon svg,
+  .app-shell.theme-system .more-back-button svg,
+  .app-shell.theme-system .settings-panel svg,
+  .app-shell.theme-system .saved-library svg { color:#3b82f6!important; }
+}
+
+/* All navigation/chevron arrows use blue in light theme. */
+.app-shell.theme-light button svg[class*="arrow"],
+.app-shell.theme-light button svg[class*="chevron"],
+.app-shell.theme-light a svg[class*="arrow"],
+.app-shell.theme-light a svg[class*="chevron"],
+.app-shell.theme-light .video-search-heading button svg { color:#1e40af!important; }
+
+/* Quiz answer labels A/B/C/D are blue, independently of answer correctness. */
+.app-shell .quiz-options button > span {
+  color:#1e40af!important;
+  background:rgba(30,64,175,.10)!important;
+}
+.app-shell.theme-dark .quiz-options button > span {
+  color:#3b82f6!important;
+  background:rgba(59,130,246,.16)!important;
+}
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .quiz-options button > span {
+    color:#3b82f6!important;
+    background:rgba(59,130,246,.16)!important;
+  }
+}
+
+/* External resources use blue cards with high-contrast white copy. */
+.app-shell .external-video-card {
+  background:#1e40af!important;
+  border:1px solid #3b82f6!important;
+  color:#fff!important;
+}
+.app-shell .external-video-card :is(strong,small,p,span,button) { color:#fff!important; }
+.app-shell .external-video-card .external-video-thumb { background:#102d70!important; }
+.app-shell .external-video-card .external-video-watch {
+  background:#fff!important;
+  color:#1e40af!important;
+  border:0!important;
+}
+.app-shell .external-video-card .external-video-watch svg { color:#1e40af!important; }
+.app-shell .external-video-card .external-video-procedure-links button {
+  background:#16357f!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.28)!important;
+}
+.app-shell .external-video-card .external-video-procedure-links button svg { color:#fff!important; }
+
+/* First-use guidance belongs only to the External page, never the feed. */
+.external-swipe-first-use {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  position:relative;
+  padding:11px 34px 11px 12px;
+  margin:0 0 12px;
+  border:1px solid rgba(59,130,246,.35);
+  border-radius:12px;
+  background:#eaf1ff;
+  color:#163b85;
+  font-size:11px;
+  line-height:1.3;
+  text-align:center;
+}
+.external-swipe-first-use > span {
+  color:#1e40af;
+  font-size:19px;
+  font-weight:800;
+}
+.external-swipe-first-use > strong { font-weight:700; }
+.external-swipe-first-use > button {
+  position:absolute;
+  top:4px;
+  right:7px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-size:20px;
+  line-height:1;
+}
+.app-shell.theme-dark .external-swipe-first-use {
+  background:#102d70;
+  border-color:#3b82f6;
+  color:#fff;
+}
+.app-shell.theme-dark .external-swipe-first-use > span { color:#93c5fd; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .external-swipe-first-use {
+    background:#102d70;
+    border-color:#3b82f6;
+    color:#fff;
+  }
+  .app-shell.theme-system .external-swipe-first-use > span { color:#93c5fd; }
+}
