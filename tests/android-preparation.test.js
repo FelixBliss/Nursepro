@@ -46,11 +46,11 @@ test('Android CI builds and uploads a debug APK after tests, lint and unit tests
   assert.match(pkg.scripts['android:apk'], /assembleDebug/);
 });
 
-test('external video players provide a visible original-link fallback', async () => {
+test('external video players open the actual video endpoint', async () => {
   const player = await read('src/VideoScreen.jsx');
   const launcher = await read('src/platform/open-external-link.js');
   assert.match(player, /function ExternalCard/);
-  assert.match(player, /Open original video/);
+  assert.match(player, /Open video/);
   assert.match(player, /onOpenExternal\(videoUrl\)/);
   assert.match(launcher, /Browser\.open\(\{ url:/);
   assert.match(launcher, /AppLauncher\.openUrl\(\{ url:/);
