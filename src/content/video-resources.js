@@ -2062,3 +2062,177 @@ videoResourceCandidates.push(...[
     note: 'External chest-tube insertion teaching video referenced by a nursing skills laboratory manual. Use as a supplementary visual only; insertion is performed by an appropriately credentialed clinician.'
   }
 ]);
+
+
+// Direct video matches recovered for procedure resources removed in the external-page audit.
+// External destinations are actual YouTube/Vimeo players, direct MP4 assets, or a dedicated
+// RCUK video lesson player page; no generic publisher information pages are linked.
+videoResourceCandidates.push(...[
+  {
+    id: 'rcuk-casdemo-adult-als-a026',
+    title: 'Cardiac Arrest Simulation Demonstration (CASDemo)',
+    publisher: 'Resuscitation Council UK',
+    url: 'https://lms.resus.org.uk/modules/m25-v2-als-algorithm/10346/m25/t15/content/m25_t15_005.htm',
+    procedureId: 'A-026',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Dedicated video-player lesson page, not a general information page. It presents an adult ALS cardiac-arrest manikin simulation covering ABCDE assessment, arrest recognition, safe defibrillation, teamwork and leadership. The player is hosted by Resuscitation Council UK and could not be extracted as a direct YouTube/Vimeo URL, so this is an external-player fallback only. Content is from 2011 and must be checked against current resuscitation guidance before use.'
+  },
+  {
+    id: 'intersurgical-igel-training-a017-direct',
+    title: 'i-gel Supraglottic Airway: Training and Guidance',
+    publisher: 'Intersurgical',
+    url: 'https://www.youtube.com/watch?v=Z0962B8axAY',
+    embedUrl: 'https://www.youtube.com/embed/Z0962B8axAY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-017',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct official Intersurgical YouTube video demonstrating the i-gel supraglottic airway and device features. Device-specific training only; verify current manufacturer IFU, sizing, insertion technique, contraindications and local airway authorization.'
+  },
+  {
+    id: 'glasgow-gcs-assessment-vimeo-b014',
+    title: 'Glasgow Coma Scale: A Structured Approach to Assessment',
+    publisher: 'Glasgow Coma Scale / Edinburgh Film Company',
+    url: 'https://player.vimeo.com/video/103033497',
+    embedUrl: 'https://player.vimeo.com/video/103033497',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-014',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Vimeo player for the official Glasgow Coma Scale structured assessment video. Review the complete three-component assessment, stimulation sequence and documentation approach; report eye, verbal and motor components separately in line with current GCS guidance.'
+  },
+  {
+    id: 'leveluprn-cvc-dressing-change-a003',
+    title: 'Central Venous Catheter Dressing Change — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=XX7hhKuGS34',
+    embedUrl: 'https://www.youtube.com/embed/XX7hhKuGS34',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-003',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Level Up RN video showing CVC dressing preparation, removal, hand hygiene, sterile gloving, site antisepsis and dressing application. Review antiseptic contact/drying time, CHG patch use, dressing products, hub care and local central-line bundle before clinical use.'
+  },
+  {
+    id: 'smith-nephew-renasys-foam-a040',
+    title: 'RENASYS TOUCH: Negative Pressure Wound Therapy Foam Dressing Application',
+    publisher: 'Smith+Nephew',
+    url: 'https://www.youtube.com/watch?v=HSbaN0HkbQI',
+    embedUrl: 'https://www.youtube.com/embed/HSbaN0HkbQI',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Smith+Nephew manufacturer video showing RENASYS TOUCH foam dressing kit application and connection to the pump. Device-specific; follow current IFU, wound assessment, prescribed settings and local NPWT policy.'
+  },
+  {
+    id: 'smith-nephew-renasys-gauze-a040',
+    title: 'RENASYS TOUCH: Negative Pressure Wound Therapy Gauze Dressing Application',
+    publisher: 'Smith+Nephew',
+    url: 'https://www.youtube.com/watch?v=q6i3_gJpfmE',
+    embedUrl: 'https://www.youtube.com/embed/q6i3_gJpfmE',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Smith+Nephew manufacturer video showing RENASYS TOUCH gauze dressing kit application and pump connection. Device-specific; follow current IFU, wound assessment, prescribed settings and local NPWT policy.'
+  },
+  {
+    id: 'geekymedics-blood-culture-a008',
+    title: 'Blood Culture Collection — OSCE Guide',
+    publisher: 'Geeky Medics',
+    url: 'https://www.youtube.com/watch?v=SHx_P08m3_Y',
+    embedUrl: 'https://www.youtube.com/embed/SHx_P08m3_Y',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-008',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Geeky Medics video demonstrating blood culture collection, including preparation, site selection/cleaning, venepuncture, aerobic/anaerobic bottles and completion. Verify local bottle system, antiseptic, blood volume, order of draw and contamination-prevention policy.'
+  },
+  {
+    id: 'fortis-fall-prevention-education-b043',
+    title: 'Patient Fall Prevention Education',
+    publisher: 'Fortis Hospital, Bannerghatta Road',
+    url: 'https://www.youtube.com/watch?v=MFyZ_T-z6G4',
+    embedUrl: 'https://www.youtube.com/embed/MFyZ_T-z6G4',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-043',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Fortis Hospital patient-education video covering call-bell access, asking for assistance, footwear, lighting, grab bars and wet-floor awareness. Supplementary patient education only; it is not a complete nursing falls-risk assessment, individualized intervention, documentation or reassessment demonstration.'
+  },
+  {
+    id: 'stryker-lifepak15-cardioversion-a028-direct',
+    title: 'LIFEPAK 15 — Synchronized Cardioversion',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifepak-15-synchronized-cardioversion.mp4',
+    procedureId: 'A-028',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates synchronized cardioversion on the LIFEPAK 15 monitor/defibrillator. Device-specific training; follow current manufacturer instructions, clinical indications, team safety checks and local ACLS protocol. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'stryker-lifepak15-pacing-a029-direct',
+    title: 'LIFEPAK 15 — Noninvasive Pacing',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifenet-15-noninvasive-pacing.mp4',
+    procedureId: 'A-029',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates noninvasive pacing on the LIFEPAK 15 monitor/defibrillator. Device-specific training; follow current manufacturer instructions, indications, capture confirmation, monitoring and local protocol. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'stryker-lifepak15-ecg-a030-direct',
+    title: 'LIFEPAK 15 — Monitoring the ECG',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifepak-15-monitoring-the-ecg.mp4',
+    procedureId: 'A-030',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates ECG monitoring using the LIFEPAK 15. Device-specific; follow current manufacturer instructions and local ECG monitoring policy. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'stryker-lifepak15-invasive-pressure-a031-direct',
+    title: 'LIFEPAK 15 — Monitoring Invasive Pressure',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifepak-15-monitoring-invasive-pressure.mp4',
+    procedureId: 'A-031',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates invasive pressure monitoring using the LIFEPAK 15. Device-specific; follow current manufacturer instructions, transducer setup/zeroing and local invasive pressure monitoring policy. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'leveluprn-pitting-edema-b019',
+    title: 'Pitting Edema: Assessment and Grading',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=4AIX7KTT4sE',
+    embedUrl: 'https://www.youtube.com/embed/4AIX7KTT4sE',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-019',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Level Up RN nursing assessment video explaining how to assess and document pitting edema, including the 1+ to 4+ grading scale. This is a short focused teaching clip, not a complete lower-limb vascular assessment; use the facility\'s documentation standard.'
+  }
+]);
