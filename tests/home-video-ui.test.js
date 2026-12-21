@@ -34,7 +34,8 @@ test('description and procedure actions are stacked in a non-overlapping vertica
 });
 
 test('light mode uses white surfaces, dark text and blue learning icons', () => {
-  assert.ok(theme.includes('.app-shell.theme-light .content-area { background:#fff; color:#111827; }'));
+  assert.ok(theme.includes('.app-shell.theme-light .content-area,'));
+  assert.ok(theme.includes('.app-shell.theme-system .content-area { background:#fff; color:#111827; }'));
   assert.ok(theme.includes('background:#fff'));
   assert.ok(theme.includes('color:#111827'));
   assert.ok(feed.includes('color:#1e40af!important'));
