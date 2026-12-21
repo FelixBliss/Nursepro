@@ -24,26 +24,31 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('video candidates remain discoverable while only technically verified resources enter the embedded player', () => {
+test('video candidates retain legacy in-app playback unless explicitly marked external-only', () => {
   assert.ok(app.includes('videoResourceCandidates.filter(video => video).map(video => ({ ...video, category: video.track }))'));
-  assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
+  assert.ok(videoScreen.includes('video.embedVerified === false || !getVideoEmbedUrl(video)'));
   assert.ok(videoScreen.includes("category === 'All'"));
   assert.ok(videoScreen.includes('<span>All</span>'));
 });
 
 test('video search includes all candidates and routes external-only resources to their original link', () => {
   assert.ok(app.includes('videos={embeddableVideosForLocation.map(video => ({ ...video, procedure:'));
-  assert.ok(app.includes('video.embedVerified === true && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.url)'));
-  assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+  assert.ok(app.includes('video.embedVerified !== false && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.url)'));
+  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
 });
 
-test('first-use swipe guidance explains both horizontal directions and is remembered', () => {
-  assert.ok(videoScreen.includes('Swipe left for the next video'));
-  assert.ok(videoScreen.includes('Swipe right for the previous video'));
+test('first-use swipe guidance explains vertical navigation and is remembered', () => {
+  assert.ok(videoScreen.includes('Swipe up for the next video'));
+  assert.ok(videoScreen.includes('Swipe down for the previous video'));
   assert.ok(videoScreen.includes("'nursepro:external-swipe-hint-seen'"));
   assert.ok(videoScreen.includes("localStorage.setItem('nursepro:external-swipe-hint-seen', 'true')"));
-  assert.ok(videoScreen.includes('Math.abs(dx) > 55'));
+  assert.ok(videoScreen.includes('Math.abs(dy) > 55'));
+  assert.ok(videoScreen.includes('move(dy < 0 ? 1 : -1)'));
+  assert.ok(videoScreen.includes('video-vertical-nav'));
+  assert.ok(videoScreen.includes('ChevronUp'));
+  assert.ok(videoScreen.includes('ChevronDown'));
 });
 
 test('description and procedure actions are stacked in a vertical rail', () => {
@@ -56,6 +61,8 @@ test('description and procedure actions are stacked in a vertical rail', () => {
 test('light and dark themes keep the video player stage matched to the app theme', () => {
   assert.ok(feed.includes('.app-shell.theme-light .video-vertical-stage{background:#fff'));
   assert.ok(feed.includes('.app-shell.theme-dark .video-vertical-stage{background:#050505'));
+  assert.ok(videoScreen.includes("window.matchMedia('(prefers-color-scheme: light)')"));
+  assert.ok(videoScreen.includes('const isLight = playerTheme === \'light\';'));
   assert.ok(theme.includes('--app-bg:#000000'));
   assert.ok(theme.includes('--app-bg:#ffffff'));
 });
