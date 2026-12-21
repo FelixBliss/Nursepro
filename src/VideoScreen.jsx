@@ -35,7 +35,7 @@ export default function VideoScreen({
   level, setLevel, onOpenProcedure, onOpenExternal, onSearch,
   embeddableVideosForLocation = [], approvedProceduresForLocation = [],
   completedVideos = {}, onVideoComplete, onVideoProgress,
-  videoRequestId, onVideoRequestConsumed, resumePositions = {}
+  videoRequestId, onVideoRequestConsumed, resumePositions = {}, theme = 'system'
 }) {
   const [category, setCategory] = useState('All');
   const [active, setActive] = useState(0);
@@ -75,10 +75,10 @@ export default function VideoScreen({
     parsed.searchParams.set('enablejsapi', '1');
     parsed.searchParams.set('origin', window.location.origin);
     parsed.searchParams.set('autoplay', '1');
-    const isLight = document.documentElement.dataset.theme === 'light' || document.querySelector('.app-shell.theme-light');
+    const isLight = theme === 'light';
     if (parsed.hostname.includes('youtube')) {
       parsed.searchParams.set('theme', isLight ? 'light' : 'dark');
-      parsed.searchParams.set('color', isLight ? 'white' : 'white');
+      parsed.searchParams.set('color', isLight ? 'red' : 'white');
     } else if (parsed.hostname === 'player.vimeo.com') {
       parsed.searchParams.set('color', isLight ? '1e40af' : '60a5fa');
     }
