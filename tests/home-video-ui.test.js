@@ -8,7 +8,7 @@ const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'ut
 
 test('video search is a fourth top-level video tab beside Basic, Advanced and External', () => {
   assert.ok(app.includes('className="video-search-tab"'));
-  assert.ok(app.includes('<Search size={19}/></button>'));
+  assert.ok(app.includes('<Search size={19}/><span>Search</span></button>'));
   assert.ok(app.includes('aria-label="Search videos"'));
   assert.ok(theme.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
   assert.ok(theme.includes('display:grid !important'));

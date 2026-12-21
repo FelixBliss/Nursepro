@@ -74,7 +74,7 @@ test('the app shell has no top header/menu and provides a timed Nursepro splash 
   assert.ok(!appSource.includes('<header className="topbar">'));
   assert.ok(!appSource.includes('header-avatar'));
   assert.ok(appSource.includes('setTimeout(() => setSplash(false), 2400)'));
-  assert.ok(appSource.includes('NURSEPRO'));
+  assert.ok(appSource.includes('Nurse<span>Pro</span>'));
   assert.ok(appSource.includes('<option value="system">System</option>'));
   assert.ok(appSource.includes('<option value="light">Light</option>'));
   assert.ok(appSource.includes('<option value="dark">Dark</option>'));

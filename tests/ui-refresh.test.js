@@ -36,7 +36,7 @@ test('ui refresh stylesheet loads last so it wins the cascade', () => {
 });
 
 test('light, dark and system-dark each define the full colour token set', () => {
-  const tokens = ['bg', 'surface', 'surface-2', 'text', 'text-2', 'muted', 'line', 'accent', 'on-accent', 'ok-bg', 'bad-bg'];
+  const tokens = ['bg', 'surface', 'surface-2', 'text', 'text-2', 'muted', 'line', 'accent', 'accent-fill', 'accent-soft', 'on-accent', 'ok-bg', 'bad-bg', 'header', 'header-text', 'header-kicker'];
   const light = blockFor(refresh, '.app-shell');
   const dark = blockFor(refresh, '.app-shell.theme-dark');
   assert.ok(refresh.includes('@media (prefers-color-scheme: dark) {'));
@@ -56,12 +56,15 @@ test('primary text and secondary text meet WCAG AA on every surface, in light an
     assert.ok(contrast(token(block, 'text-2'), surface) >= 4.5, 'secondary text on surface');
     assert.ok(contrast(token(block, 'muted'), surface) >= 4.5, 'muted text on surface');
     assert.ok(contrast(token(block, 'text'), surface2) >= 4.5, 'text on surface-2');
-    assert.ok(contrast(token(block, 'on-accent'), token(block, 'accent')) >= 4.5, 'label on accent');
+    assert.ok(contrast(token(block, 'on-accent'), token(block, 'accent-fill')) >= 4.5, 'label on accent fill');
+    assert.ok(contrast(token(block, 'accent'), surface) >= 4.5, 'accent text on surface');
+    assert.ok(contrast(token(block, 'header-text'), token(block, 'header')) >= 4.5, 'header text on header');
+    assert.ok(contrast(token(block, 'header-kicker'), token(block, 'header')) >= 4.5, 'header kicker on header');
   }
 });
 
-test('tabs are text with an indicator: no background or border on the tab buttons', () => {
-  const tabRule = refresh.slice(refresh.indexOf('.track-switch button,'), refresh.indexOf('.track-switch button,') + 400);
+test('video tabs are text with an indicator: no background or border on the tab buttons', () => {
+  const tabRule = blockFor(refresh, '.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-library-controls button');
   assert.ok(tabRule.includes('background: none;'));
   assert.ok(tabRule.includes('border: 0;'));
   assert.ok(refresh.includes('button.active::after'));
@@ -81,9 +84,17 @@ test('learning procedures are grouped into collapsible categories', () => {
   assert.ok(app.includes('open={!!query.trim()}'));
 });
 
-test('procedure guide sections are collapsible accordions with the first open by default', () => {
-  assert.ok(app.includes('<details className="detail-accordion detail-content-section" key={heading} open={sectionIndex === 0}>'));
-  assert.ok(app.includes('<summary><h2>{heading}</h2>'));
+test('procedure guide shows one section at a time behind a segmented control, with a bottom action bar', () => {
+  assert.ok(app.includes('<div className="segmented" role="tablist" aria-label="Procedure sections">'));
+  assert.ok(app.includes('const [activeSection, setActiveSection] = useState(0);'));
+  assert.ok(app.includes('<SectionPanel heading={sections[activeIndex][0]}'));
+  assert.ok(app.includes('<div className="detail-cta">'));
+  assert.ok(app.includes('onStartQuiz={() => { setLevel(detail.level); changeTab(\'quiz\'); }}'));
+});
+
+test('the procedure page keeps its real content sections and labels', () => {
+  assert.ok(app.includes("'Step-by-step procedure': 'Steps'"));
+  assert.ok(app.includes("'Safety precautions': 'Precautions'"));
 });
 
 test('the learner app still exposes the four primary navigation sections', () => {
