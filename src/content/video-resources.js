@@ -2339,20 +2339,6 @@ videoResourceCandidates.push(...[
     note: 'Direct YouTube demonstration of dressing trolley contents and their purpose, including sterile/non-sterile supplies and preparation. Check all items against the prescribed wound plan and local infection-prevention policy.'
   },
   {
-    id: 'registerednurserern-foley-kit-setup-b105',
-    title: 'How to Prepare a Foley Catheter Kit: Set-up a Foley for Insertion',
-    publisher: 'RegisteredNurseRN',
-    url: 'https://www.youtube.com/watch?v=P29UJm33GKE',
-    embedUrl: 'https://www.youtube.com/embed/P29UJm33GKE',
-    embedVerified: true,
-    embedCheckedAt: '2026-12-21',
-    procedureId: 'B-105',
-    track: 'Basic',
-    status: 'editorial_review_required',
-    rightsStatus: 'external_link_only',
-    note: 'Direct YouTube demonstration of urinary catheter kit contents and sterile-field setup. Published 2014 and includes outdated balloon pre-testing advice; it must not be followed for that step. Keep as a review-only reference and follow current catheter IFU/local policy; do not use it as an unqualified procedural instruction.'
-  },
-  {
     id: 'leveluprn-intradermal-injection-b089',
     title: 'Intradermal, Subcutaneous, and Intramuscular Injections: Clinical Nursing Skills',
     publisher: 'Level Up RN',
