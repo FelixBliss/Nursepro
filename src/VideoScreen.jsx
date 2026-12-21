@@ -58,8 +58,8 @@ export default function VideoScreen({
   handlers.current = { onVideoComplete, onVideoProgress };
 
   const resources = embeddableVideosForLocation;
-  const playableCandidates = useMemo(() => resources.filter(video => Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
-  const externalVideos = useMemo(() => resources.filter(video => video.url && (!getVideoEmbedUrl(video) || failures.has(video.id))), [resources, failures]);
+  const playableCandidates = useMemo(() => resources.filter(video => video.embedVerified === true && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
+  const externalVideos = useMemo(() => resources.filter(video => video.url && (video.embedVerified !== true || !getVideoEmbedUrl(video) || failures.has(video.id))), [resources, failures]);
   const visibleVideos = useMemo(() => {
     const trackVideos = category === 'Basic' || category === 'Advanced'
       ? playableCandidates.filter(video => {
@@ -228,6 +228,8 @@ export default function VideoScreen({
     {category !== 'External' ? current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
       {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe left for next video</strong><strong>Swipe right for previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
       <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
+        <div className="video-swipe-edge video-swipe-edge-left" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
+        <div className="video-swipe-edge video-swipe-edge-right" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
         {playerUrl ? <iframe key={current.id} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player. <button onClick={() => { failCurrent(); onOpenExternal(current.url); }}>Open original video</button></div>}
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
