@@ -1,10 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import logoSource from './file_00000000ebd48243b0dc27ffa160eb81.png';
 import './splash-screen.css';
 
 export default function SplashScreen({ onFinish, durationMs = 2600 }) {
   const [exiting, setExiting] = useState(false);
-  const spinRef = useRef(null);
 
   useEffect(() => {
     const exitTimer = window.setTimeout(() => setExiting(true), durationMs);
