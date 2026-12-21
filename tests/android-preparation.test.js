@@ -51,7 +51,7 @@ test('external video players provide a visible original-link fallback', async ()
   const launcher = await read('src/platform/open-external-link.js');
   assert.match(player, /function ExternalCard/);
   assert.match(player, /Open original video/);
-  assert.match(player, /onOpenExternal\(video\.url\)/);
+  assert.match(player, /onOpenExternal\(videoUrl\)/);
   assert.match(launcher, /Browser\.open\(\{ url:/);
   assert.match(launcher, /AppLauncher\.openUrl\(\{ url:/);
 });
