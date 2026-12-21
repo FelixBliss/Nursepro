@@ -469,3 +469,38 @@
   }
   .app-shell.theme-system .external-swipe-first-use > span { color:#93c5fd; }
 }
+
+
+/* System theme follows the light palette unless the device requests dark mode. */
+.app-shell.theme-system .video-library-controls { background:#fff!important; }
+.app-shell.theme-system .video-library-controls > button,
+.app-shell.theme-system .video-library-controls > button svg { color:#17212b!important; }
+.app-shell.theme-system .video-library-controls > button.active,
+.app-shell.theme-system .video-library-controls > button.active svg,
+.app-shell.theme-system .video-library-controls .video-search-tab svg { color:#1e40af!important; }
+.app-shell.theme-system .mobile-nav {
+  background:#fff!important;
+  border-top:1px solid #e2e8f0!important;
+}
+.app-shell.theme-system .mobile-nav button,
+.app-shell.theme-system .mobile-nav button svg { color:#17212b!important; }
+.app-shell.theme-system .mobile-nav button.active,
+.app-shell.theme-system .mobile-nav button.active svg { color:#1e40af!important; }
+.app-shell.theme-system button svg[class*="arrow"],
+.app-shell.theme-system button svg[class*="chevron"],
+.app-shell.theme-system a svg[class*="arrow"],
+.app-shell.theme-system a svg[class*="chevron"],
+.app-shell.theme-system .video-search-heading button svg { color:#1e40af!important; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system .video-library-controls { background:#050505!important; }
+  .app-shell.theme-system .video-library-controls > button,
+  .app-shell.theme-system .video-library-controls > button svg { color:#fff!important; }
+  .app-shell.theme-system .video-library-controls > button.active,
+  .app-shell.theme-system .video-library-controls > button.active svg,
+  .app-shell.theme-system .video-library-controls .video-search-tab svg { color:#3b82f6!important; }
+  .app-shell.theme-system button svg[class*="arrow"],
+  .app-shell.theme-system button svg[class*="chevron"],
+  .app-shell.theme-system a svg[class*="arrow"],
+  .app-shell.theme-system a svg[class*="chevron"],
+  .app-shell.theme-system .video-search-heading button svg { color:#3b82f6!important; }
+}
