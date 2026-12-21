@@ -24,6 +24,11 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
+test('editorial-review-required video candidates stay out of the learner feed and procedure catalogue', () => {
+  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status !== 'editorial_review_required')"));
+  assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+});
+
 test('video search suggestions come only from verified embeddable catalogue entries', () => {
   assert.ok(app.includes('filter(video => video.embedVerified === true && getVideoEmbedUrl(video))'));
   assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
