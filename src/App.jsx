@@ -141,13 +141,21 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearc
     setReplayVideoId(null);
     setActive(index => Math.max(0, Math.min(feed.length - 1, index + direction)));
   };
-  const handleTouchStart = event => { touchStart.current = event.touches?.[0]?.clientX ?? null; };
+  const handleTouchStart = event => {
+    const touch = event.touches?.[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
   const handleTouchEnd = event => {
-    if (touchStart.current === null) return;
-    const delta = touchStart.current - (event.changedTouches?.[0]?.clientX ?? touchStart.current);
-    if (Math.abs(delta) > 48) {
+    if (!touchStart.current) return;
+    const touch = event.changedTouches?.[0];
+    if (!touch) { touchStart.current = null; return; }
+    const deltaY = touchStart.current.y - touch.clientY;
+    const deltaX = touchStart.current.x - touch.clientX;
+    // The feed is intentionally vertical: swipe up = next lesson, swipe down = previous.
+    // Ignore horizontal gestures so they never change the active lesson.
+    if (Math.abs(deltaY) > 48 && Math.abs(deltaY) > Math.abs(deltaX) * 1.15) {
       dismissSwipeHint();
-      move(delta > 0 ? 1 : -1);
+      move(deltaY > 0 ? 1 : -1);
     }
     touchStart.current = null;
   };
@@ -220,7 +228,7 @@ function VideoScreen({ level, setLevel, onOpenProcedure, onOpenExternal, onSearc
           <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open video externally"><ExternalLink size={18}/></button>
         </div>
         {showSwipeHint && <div className="video-swipe-hint" role="status">
-          <div><strong>Navigate nursing videos</strong><span>Swipe left for the next video</span><span>Swipe right for the previous video</span></div>
+          <div><strong>Navigate nursing videos</strong><span>Swipe up for the next video</span><span>Swipe down for the previous video</span></div>
           <button onClick={dismissSwipeHint}>Got it</button>
         </div>}
       </div>
