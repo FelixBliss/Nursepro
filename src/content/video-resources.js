@@ -2675,3 +2675,9 @@ videoResourceCandidates.push(...[
     note: 'Direct Level Up RN video demonstrating intradermal, subcutaneous and intramuscular injection techniques. For B-089, use only the intradermal section; medication, indication, dose, site, needle and local immunization/TB policy must be checked independently.'
   }
 ]);
+
+
+// Defensive cleanup: sparse entries are not valid video candidates and can break consumers that inspect .id.
+for (let index = videoResourceCandidates.length - 1; index >= 0; index -= 1) {
+  if (!videoResourceCandidates[index]) videoResourceCandidates.splice(index, 1);
+}
