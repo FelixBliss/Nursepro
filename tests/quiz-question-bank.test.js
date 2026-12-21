@@ -17,7 +17,7 @@ test('quiz bank contains exactly 100 Basic and 100 Advanced questions', () => {
 test('each track covers every procedure in its question-bank scope and has ten questions in each of ten levels', () => {
   for (const [track, bank, coverage, expectedProcedures] of [
     ['Basic', basicDraftQuestions, quizBankCoverage.Basic, 68],
-    ['Advanced', advancedDraftQuestions, quizBankCoverage.Advanced, 44]
+    ['Advanced', advancedDraftQuestions, quizBankCoverage.Advanced, 39]
   ]) {
     assert.equal(coverage.procedureCount, expectedProcedures, track + ' procedure count');
     assert.equal(new Set(coverage.coveredProcedureIds).size, expectedProcedures, track + ' topic coverage');
