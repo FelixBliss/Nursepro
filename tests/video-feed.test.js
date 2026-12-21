@@ -24,13 +24,16 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('editorial-review-required video candidates stay out of the learner feed and procedure catalogue', () => {
-  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status !== 'editorial_review_required')"));
+test('video candidates remain discoverable while only technically verified resources enter the embedded player', () => {
+  assert.ok(app.includes('videoResourceCandidates.filter(video => video).map(video => ({ ...video, category: video.track }))'));
   assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+  assert.ok(videoScreen.includes("category === 'All'"));
+  assert.ok(videoScreen.includes('<span>All</span>'));
 });
 
-test('video search suggestions come only from verified embeddable catalogue entries', () => {
-  assert.ok(app.includes('filter(video => video.embedVerified === true && getVideoEmbedUrl(video))'));
+test('video search includes all candidates and routes external-only resources to their original link', () => {
+  assert.ok(app.includes('videos={embeddableVideosForLocation.map(video => ({ ...video, procedure:'));
+  assert.ok(app.includes('video.embedVerified === true && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.url)'));
   assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
 });
