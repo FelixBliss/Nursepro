@@ -27,7 +27,7 @@ test('video candidates remain clinically unapproved; verified and explicitly tri
     assert.equal(resource.status, 'editorial_review_required');
     assert.ok(resource.note);
     if (resource.embedVerified === true) {
-      assert.match(resource.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//);
+      assert.match(resource.embedUrl, /^https:\/\/(www\.youtube\.com\/embed\/|player\.vimeo\.com\/video\/)/);
       assert.match(resource.embedCheckedAt, /^\d{4}-\d{2}-\d{2}$/);
     } else if (resource.embedUrl) {
       assert.match(resource.embedUrl, /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com)\//);
