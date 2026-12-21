@@ -80,7 +80,7 @@
   display:flex;flex-direction:column;gap:9px;margin:10px 0 16px;padding:13px 15px;
   border:1px solid rgba(96,165,250,.2);border-radius:16px;
   background:linear-gradient(135deg,rgba(11,23,46,.98),rgba(19,36,68,.94));
-  color:#F8FAFC;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ns-resize;
+  color:#F8FAFC;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;
 }
 .video-swipe-description-copy strong {display:block;font-size:14px;color:#F8FAFC}
 .video-swipe-description-copy p {
