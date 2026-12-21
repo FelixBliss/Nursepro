@@ -452,7 +452,7 @@ export default function App() {
     setDetail(null);
     window.scrollTo({ top: 0, behavior: preferences.reduceMotion ? 'auto' : 'smooth' });
   };
-  if (splash) return <SplashScreen onFinish={() => setSplash(false)} durationMs={2600}/>;
+  if (splash) return <SplashScreen onFinish={() => setSplash(false)} durationMs={4000}/>;
   return <div className={'app-shell theme-' + theme + ' ' + (preferences.largeText ? 'large-text ' : '') + (preferences.highContrast ? 'high-contrast ' : '') + (preferences.reduceMotion ? 'reduce-motion' : '')}>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
