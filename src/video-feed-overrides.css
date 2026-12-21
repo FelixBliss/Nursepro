@@ -658,3 +658,9 @@
   .app-shell.theme-system .mobile-nav button.active,
   .app-shell.theme-system .mobile-nav button.active svg { color:#1e40af!important; }
 }
+
+/* Player stage uses the active app surface behind letterboxed video. */
+.app-shell.theme-light .video-vertical-stage{background:#fff;border-color:#dbe3ef}
+.app-shell.theme-dark .video-vertical-stage{background:#050505;border-color:#303030}
+@media(prefers-color-scheme:light){.app-shell.theme-system .video-vertical-stage{background:#fff;border-color:#dbe3ef}}
+@media(prefers-color-scheme:dark){.app-shell.theme-system .video-vertical-stage{background:#050505;border-color:#303030}}
