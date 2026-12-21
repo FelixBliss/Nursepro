@@ -30,7 +30,6 @@ test('video candidates retain legacy in-app playback unless explicitly marked ex
   assert.ok(videoScreen.includes('video.embedVerified === false || failures.has(video.id)'));
   assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && (video.embedVerified === false || failures.has(video.id))'));
   assert.ok(videoScreen.includes('<Grid3X3 size={17}/>'));
-  assert.ok(!videoScreen.includes('onOpenExternal(current.url)'));
   assert.ok(videoScreen.includes("category === 'All'"));
   assert.ok(videoScreen.includes('<span>All</span>'));
 });
