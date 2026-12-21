@@ -121,4 +121,63 @@ export const practicalSkillAdditions = [
     }
   }
 
+
+  ,
+  {
+    id: 'B-126',
+    title: 'Routine suprapubic catheter site and device care',
+    track: 'Basic',
+    population: 'Adult patients with an established suprapubic catheter; trained nursing staff',
+    learningOutcomes: ['Assess the suprapubic insertion site, fixation and drainage system.','Provide routine site hygiene and dressing care according to the device and local plan.','Recognize infection, obstruction, leakage and displacement requiring escalation.'],
+    workingDraft: {
+      purpose: 'To maintain hygiene, skin integrity, securement and unobstructed drainage for a patient with an established suprapubic catheter.',
+      indications: ['A patient has an established suprapubic catheter requiring routine care or site assessment.','A documented plan specifies site cleansing, dressing and drainage-system care.'],
+      equipment: ['Clean gloves and task-appropriate PPE.','Approved cleansing solution or clean water as specified by local policy and device instructions.','Sterile or clean dressing supplies as prescribed for the site.','Waste receptacle, drainage-bag supplies and documentation chart.'],
+      steps: ['Confirm identity, catheter type, care plan, allergies and any recent insertion or exchange instructions.','Assess pain, urine drainage, tubing position, fixation, insertion-site appearance and surrounding skin before care.','Perform hand hygiene, provide privacy and apply appropriate PPE.','Position the patient comfortably and protect clothing and bedding.','Remove the old dressing if present and inspect for redness, swelling, discharge, bleeding, leakage, skin damage or catheter movement.','Clean the site and surrounding skin using the locally approved method; avoid traction on the catheter and protect the insertion tract.','Apply a new dressing only if indicated by the care plan or local policy; maintain securement without tension.','Check that tubing is unkinked, the drainage bag is below bladder level and the system remains closed.','Dispose of waste, perform hand hygiene and document site findings, care, drainage and patient tolerance.','Escalate new pain, fever, purulent discharge, bleeding, leakage, reduced output, suspected blockage or catheter displacement.'],
+      safetyPrecautions: ['Routine site care does not authorize catheter exchange, reinsertion, balloon manipulation or tract assessment.','Do not rotate, advance, withdraw or perform balloon checks unless the exact catheter IFU and a specific authorized plan require it.','Do not disconnect the closed drainage system unnecessarily.','A newly inserted or immature suprapubic tract requires specialist instructions; accidental removal is urgent.','Use the exact device IFU and local urology policy.']
+    }
+  },
+  {
+    id: 'B-127',
+    title: 'Application and care of an external male condom catheter',
+    track: 'Basic',
+    population: 'Adult male patients requiring non-invasive urinary drainage; trained nursing staff',
+    learningOutcomes: ['Assess suitability and skin condition before applying an external catheter.','Select and apply the correct device size without constriction.','Maintain drainage, skin integrity and patient comfort.'],
+    workingDraft: {
+      purpose: 'To provide non-invasive urinary drainage using an external male catheter while protecting penile skin and maintaining a secure, unobstructed drainage system.',
+      indications: ['A documented plan identifies external urinary drainage as appropriate.','The patient has suitable anatomy and intact skin for the selected device.'],
+      equipment: ['Correct type and size of external condom catheter.','Manufacturer-approved adhesive or securement system.','Drainage tubing and collection bag.','Clean gloves, cleansing supplies and documentation chart.'],
+      steps: ['Confirm identity, indication, allergies, patient preference and the selected device instructions.','Assess penile and surrounding skin for irritation, swelling, wounds, impaired circulation or other contraindications.','Explain the procedure, provide privacy and obtain consent.','Perform hand hygiene and apply clean gloves.','Clean and dry the skin using the approved method; ensure the skin is fully dry before applying adhesive.','Select the correct size and apply the device according to the exact manufacturer instructions, leaving the required clearance at the tip.','Secure the device without constricting the penis; avoid circumferential tape directly on the skin.','Connect the drainage tubing and bag, ensuring free flow and appropriate bag positioning.','Check comfort, skin colour, fit, leakage and drainage; explain routine checks and removal/replacement timing.','Document device type/size, skin assessment, application, urine drainage and patient response.'],
+      safetyPrecautions: ['Do not apply over damaged skin or where constriction could impair circulation.','Never secure with tape directly around the penis or apply a device that is too tight.','Inspect skin regularly and remove promptly for pain, swelling, discolouration, leakage or skin injury.','Follow the exact product IFU; adhesive and non-adhesive systems differ.']
+    }
+  },
+  {
+    id: 'B-128',
+    title: 'Application and monitoring of anti-embolism stockings',
+    track: 'Basic',
+    population: 'Adult patients prescribed graduated compression stockings; trained nursing staff',
+    learningOutcomes: ['Confirm the prescription and screen for contraindications.','Measure and apply the correct stocking size without folds or constriction.','Inspect skin and distal circulation and document ongoing tolerance.'],
+    workingDraft: {
+      purpose: 'To apply prescribed graduated anti-embolism stockings correctly as part of an individualized venous thromboembolism prevention plan.',
+      indications: ['A clinician has prescribed anti-embolism stockings following an individualized VTE and limb assessment.','The patient is suitable for the selected stocking type and size.'],
+      equipment: ['Prescribed anti-embolism stockings of the correct size and length.','Manufacturer sizing guide and limb-measurement equipment.','Skin assessment and documentation chart.'],
+      steps: ['Confirm the prescription, indication, stocking type, size and planned duration of use.','Review contraindication screening and the patient-specific VTE prevention plan; seek review if arterial disease, severe oedema, fragile skin, neuropathy, wounds or limb-shape concerns are present.','Assess and document skin condition, limb circumference/measurements and distal circulation as required by local policy.','Explain the procedure and position the patient safely with the limb supported.','Turn the stocking inside out to the heel as instructed by the manufacturer and position the heel and toe correctly.','Gently roll or slide the stocking up the limb without twisting, pulling excessively or damaging the skin.','Smooth out wrinkles and ensure the top band is not rolled or constricting.','Reassess comfort, fit, skin colour, temperature, sensation and distal perfusion.','Remove and reapply for skin inspection at the frequency specified by the prescription and local policy.','Document application, size, skin/perfusion findings, tolerance and any escalation.'],
+      safetyPrecautions: ['Do not apply without prescription and contraindication screening.','Compression stockings are not suitable for every patient; follow local vascular assessment requirements and the exact product IFU.','Do not fold or roll the top band, as this can create a tourniquet effect.','Stop and seek review for pain, numbness, colour change, coldness, pressure injury or impaired perfusion.','Stockings do not replace prescribed intermittent pneumatic compression or other VTE prevention measures.']
+    }
+  },
+  {
+    id: 'B-129',
+    title: 'Assisting with active, active-assisted and passive range-of-motion exercises',
+    track: 'Basic',
+    population: 'Adult patients with a documented mobility or rehabilitation plan; trained nursing staff',
+    learningOutcomes: ['Distinguish active, active-assisted and passive range-of-motion activity.','Support joints and guide movement within the prescribed plan.','Recognize pain, resistance, fatigue or new neurological symptoms and report them.'],
+    workingDraft: {
+      purpose: 'To maintain or support joint mobility and function through prescribed active, active-assisted or passive movement while minimizing discomfort and injury.',
+      indications: ['A care or rehabilitation plan includes range-of-motion exercises.','The patient requires assistance because of weakness, immobility or limited ability to move a joint independently.'],
+      equipment: ['Prescribed exercise plan and any required positioning aids.','Pillows or supports for limb alignment.','Documentation chart.'],
+      steps: ['Confirm identity, prescribed exercise plan, affected joints, restrictions, precautions and patient consent.','Assess baseline pain, movement, strength, sensation and any recent injury or surgery restrictions.','Explain the activity and position the patient comfortably with the limb supported.','Encourage the patient to perform active movement independently where able; provide assistance only to the extent required by the plan.','For passive movement, support the limb on both sides of the joint and move slowly through the permitted range without forcing.','Perform only the movements and repetitions specified in the individualized plan; allow rest and encourage patient participation.','Observe facial expression, pain, resistance, muscle tone, fatigue, swelling and any new neurological symptoms throughout.','Stop if pain, resistance, spasm, dizziness or deterioration occurs and seek review.','Return the limb to a comfortable supported position and ensure patient safety.','Document joints exercised, type of movement, patient participation, tolerance, limitations and any escalation.'],
+      safetyPrecautions: ['Do not move a joint beyond prescribed restrictions or against resistance.','Use particular caution after fracture, surgery, joint replacement, stroke, spinal injury or when lines/drains are present.','Do not treat passive movement as a substitute for prescribed physiotherapy or rehabilitation.','Stop for new pain, swelling, spasm, resistance, dizziness or neurological change.','Follow the individualized plan and local rehabilitation guidance.']
+    }
+  }
+
 ];
