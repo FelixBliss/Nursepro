@@ -48,6 +48,8 @@ export default function VideoScreen({
   const playerRef = useRef(null);
   const currentRef = useRef(null);
   const gestureLock = useRef(false);
+  const handlers = useRef({});
+  handlers.current = { onVideoComplete, onVideoProgress };
 
   const resources = embeddableVideosForLocation;
   const playableCandidates = useMemo(() => resources.filter(video => Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
@@ -77,15 +79,18 @@ export default function VideoScreen({
   useEffect(() => { setActive(0); setDescriptionOpen(false); }, [category]);
   useEffect(() => {
     if (!videoRequestId) return;
-    const index = playableCandidates.findIndex(video => video.id === videoRequestId);
-    if (index >= 0) {
-      const requested = playableCandidates[index];
+    const requested = playableCandidates.find(video => video.id === videoRequestId);
+    if (requested) {
       const requestedCategory = requested.track === 'Advanced' ? 'Advanced' : 'Basic';
+      const trackVideos = playableCandidates.filter(video => {
+        const linked = relatedProcedures(video, approvedProceduresForLocation);
+        return linked.some(procedure => procedure.level === requestedCategory) || (!linked.length && video.track === requestedCategory);
+      });
       setCategory(requestedCategory);
-      setActive(index);
+      setActive(Math.max(0, trackVideos.findIndex(video => video.id === videoRequestId)));
     }
     onVideoRequestConsumed?.();
-  }, [videoRequestId, playableCandidates, onVideoRequestConsumed]);
+  }, [videoRequestId, playableCandidates, approvedProceduresForLocation]);
 
   useEffect(() => {
     if (!current || !window.YT?.Player || !playerRef.current) return undefined;
@@ -98,9 +103,9 @@ export default function VideoScreen({
               // A real PLAYING event, rather than an embed URL or thumbnail, confirms playback.
             } else if (event.data === window.YT.PlayerState.PAUSED) {
               const seconds = event.target?.getCurrentTime?.() || 0;
-              onVideoProgress?.(current.id, seconds);
+              handlers.current.onVideoProgress?.(current.id, seconds);
             } else if (event.data === window.YT.PlayerState.ENDED) {
-              onVideoComplete?.(current.id);
+              handlers.current.onVideoComplete?.(current.id);
             }
           },
           onError: () => {
@@ -114,7 +119,7 @@ export default function VideoScreen({
       });
     } catch { /* Keep the original-provider fallback available. */ }
     return () => { try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ } };
-  }, [current?.id, onVideoComplete, onVideoProgress]);
+  }, [current?.id, apiReady]);
 
   useEffect(() => {
     if (!current || window.YT?.Player) return undefined;
