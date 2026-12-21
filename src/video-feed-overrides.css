@@ -678,3 +678,10 @@
 .video-vertical-stage .video-swipe-edge-right { right:0; }
 .video-vertical-stage .video-action-rail { z-index:6; }
 .video-vertical-stage .video-vertical-nav { z-index:7; }
+
+
+/* Provider iframe cannot be recolored across origins; keep Nursepro's player stage theme-aware. */
+.app-shell.theme-light .video-vertical-stage { background:#fff!important; }
+.app-shell.theme-dark .video-vertical-stage { background:#050505!important; }
+@media(prefers-color-scheme:light) { .app-shell.theme-system .video-vertical-stage { background:#fff!important; } }
+@media(prefers-color-scheme:dark) { .app-shell.theme-system .video-vertical-stage { background:#050505!important; } }
