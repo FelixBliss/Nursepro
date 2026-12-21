@@ -2322,11 +2322,11 @@ videoResourceCandidates.push(...[
     track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
-    note: 'Direct video linked from SAM Medical\\'s official splint-training page. Demonstrates SAM splint use; device-specific and not a universal plaster/backslab technique. Follow the SAM IFU, injury pathway and pre/post neurovascular checks.'
+    note: 'Direct video linked from SAM Medical\'s official splint-training page. Demonstrates SAM splint use; device-specific and not a universal plaster/backslab technique. Follow the SAM IFU, injury pathway and pre/post neurovascular checks.'
   },
   {
     id: 'bappi-mondol-dressing-trolley-b103',
-    title: 'What\\'s in a Surgery Ward Dressing Trolley? Dressing Trolley Items',
+    title: 'What\'s in a Surgery Ward Dressing Trolley? Dressing Trolley Items',
     publisher: 'Bappi Mondol',
     url: 'https://www.youtube.com/watch?v=g3bFmHDEVAk',
     embedUrl: 'https://www.youtube.com/embed/g3bFmHDEVAk',
