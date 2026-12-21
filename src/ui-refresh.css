@@ -1156,3 +1156,50 @@ body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
   .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls button {gap:4px!important;padding:0 6px!important;font-size:10px!important}
   .app-shell:is(.theme-light,.theme-dark,.theme-system) .video-library-controls .video-search-tab {flex-basis:33px!important;width:33px!important;min-width:33px!important;max-width:33px!important}
 }
+
+
+/* Remove legacy teal/green accents across the app in favour of the blue theme. */
+.app-shell {
+  --teal:var(--accent);
+  --teal-dark:var(--accent);
+  --mint:var(--accent-soft);
+  --nav-active:var(--accent);
+  --ok-bg:var(--accent-soft);
+  --ok-text:var(--accent);
+  --np-success:var(--accent);
+}
+.app-shell.theme-light { --np-success:#1e40af; --ok-text:#1e40af; }
+.app-shell.theme-dark { --np-success:#3b82f6; --ok-text:#3b82f6; }
+@media(prefers-color-scheme:dark) {
+  .app-shell.theme-system { --np-success:#3b82f6; --ok-text:#3b82f6; }
+}
+.app-shell :is(.brand-mark,.video-top-icon,.mini-play,.procedure-icon,.detail-icon,.profile-mark,.more-icon,.assistant-card-icon,.assistant-avatar,.video-search-result-icon) {
+  background:var(--accent-soft)!important;
+  color:var(--accent)!important;
+}
+.app-shell :is(.brand-accent,.text-btn,.back-link,.category-chip,.level-open .level-number,.level-open svg,.saved-head,.assistant-welcome,.quiz-note svg,.grounded-caption svg,.grounding-note svg) {
+  color:var(--accent)!important;
+}
+.app-shell :is(.primary-btn,.floating-assistant,.assistant-input button) {
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  color:var(--on-accent)!important;
+}
+.app-shell :is(.rail-item.active,.category-strip button.chosen,.level-open,.review-notice,.quiz-note,.governance-card,.grounding-note) {
+  background:var(--accent-soft)!important;
+  border-color:var(--accent)!important;
+  color:var(--text)!important;
+}
+.app-shell :is(.mobile-nav button.active,.mobile-nav button.active svg,.mobile-nav button svg) {
+  color:var(--accent)!important;
+}
+.app-shell .quiz-summary {
+  background:var(--surface-2)!important;
+  border:1px solid var(--line)!important;
+  color:var(--text)!important;
+}
+.app-shell .quiz-summary :is(.eyebrow,p) { color:var(--text-2)!important; }
+.app-shell .video-library-controls button,
+.app-shell .video-library-controls button svg { color:var(--text)!important; }
+.app-shell .video-library-controls button.active,
+.app-shell .video-library-controls button.active svg { color:var(--accent)!important; }
