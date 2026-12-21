@@ -37,7 +37,7 @@ export default function VideoScreen({
   completedVideos = {}, onVideoComplete, onVideoProgress,
   videoRequestId, onVideoRequestConsumed, resumePositions = {}
 }) {
-  const [category, setCategory] = useState(level || 'All');
+  const [category, setCategory] = useState('All');
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [failures, setFailures] = useState(() => new Set(readFailures()));
@@ -47,7 +47,6 @@ export default function VideoScreen({
   });
   const touchStart = useRef(null);
   const playerRef = useRef(null);
-  const currentRef = useRef(null);
   const gestureLock = useRef(false);
   const handlers = useRef({});
   handlers.current = { onVideoComplete, onVideoProgress };
@@ -62,7 +61,6 @@ export default function VideoScreen({
       })
     : playableCandidates, [category, playableCandidates, approvedProceduresForLocation]);
   const current = visibleVideos[Math.min(active, Math.max(visibleVideos.length - 1, 0))] || null;
-  currentRef.current = current;
   const currentProcedures = current ? relatedProcedures(current, approvedProceduresForLocation) : [];
   const description = currentProcedures.map(procedure => procedure.content ? [procedure.content.purpose, procedure.content.indications].filter(Boolean).join(' ') : '').filter(Boolean).join('\n\n') || 'No procedure description is available.';
   const playerUrl = current ? (() => {
@@ -94,51 +92,67 @@ export default function VideoScreen({
   }, [videoRequestId, playableCandidates, approvedProceduresForLocation]);
 
   useEffect(() => {
-    if (!current || !window.YT?.Player || !playerRef.current) return undefined;
+    if (!current || !playerRef.current) return undefined;
     let player;
+    const markFailed = () => setFailures(previous => {
+      const next = new Set(previous).add(current.id);
+      saveFailures(next);
+      return next;
+    });
     try {
-      player = new window.YT.Player(playerRef.current, {
-        events: {
-          onStateChange: event => {
-            if (event.data === window.YT.PlayerState.PLAYING) {
-              // A real PLAYING event, rather than an embed URL or thumbnail, confirms playback.
-            } else if (event.data === window.YT.PlayerState.PAUSED) {
-              const seconds = event.target?.getCurrentTime?.() || 0;
-              handlers.current.onVideoProgress?.(current.id, seconds);
-            } else if (event.data === window.YT.PlayerState.ENDED) {
-              handlers.current.onVideoComplete?.(current.id);
-            }
-          },
-          onError: () => {
-            setFailures(previous => {
-              const next = new Set(previous).add(current.id);
-              saveFailures(next);
-              return next;
-            });
+      if (window.YT?.Player && new URL(playerUrl).hostname.includes('youtube')) {
+        player = new window.YT.Player(playerRef.current, {
+          events: {
+            onStateChange: event => {
+              if (event.data === window.YT.PlayerState.PAUSED) {
+                const seconds = event.target?.getCurrentTime?.() || 0;
+                handlers.current.onVideoProgress?.(current.id, seconds);
+              } else if (event.data === window.YT.PlayerState.ENDED) {
+                handlers.current.onVideoComplete?.(current.id);
+              }
+            },
+            onError: markFailed
           }
-        }
-      });
+        });
+      } else if (window.Vimeo?.Player && new URL(playerUrl).hostname === 'player.vimeo.com') {
+        player = new window.Vimeo.Player(playerRef.current);
+        player.on('pause', data => handlers.current.onVideoProgress?.(current.id, data?.seconds || 0));
+        player.on('ended', () => handlers.current.onVideoComplete?.(current.id));
+        player.on('error', markFailed);
+      }
     } catch { /* Keep the original-provider fallback available. */ }
     return () => { try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ } };
   }, [current?.id, apiReady]);
 
   useEffect(() => {
-    if (!current || window.YT?.Player) return undefined;
-    const previous = window.onYouTubeIframeAPIReady;
+    if (!current) return undefined;
     let cancelled = false;
-    window.onYouTubeIframeAPIReady = () => {
-      previous?.();
-      if (!cancelled) {
-        // The component re-renders after the API becomes available so its player can attach.
-        setApiReady(true);
+    if (playerUrl && new URL(playerUrl).hostname.includes('youtube') && !window.YT?.Player) {
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        previous?.();
+        if (!cancelled) setApiReady(true);
+      };
+      if (!document.querySelector('script[data-nursepro-youtube-api]')) {
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        script.async = true;
+        script.dataset.nurseproYoutubeApi = 'true';
+        document.head.appendChild(script);
       }
-    };
-    if (!document.querySelector('script[data-nursepro-youtube-api]')) {
-      const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      script.dataset.nurseproYoutubeApi = 'true';
-      document.head.appendChild(script);
+    }
+    if (playerUrl && new URL(playerUrl).hostname === 'player.vimeo.com' && !window.Vimeo?.Player) {
+      if (!document.querySelector('script[data-nursepro-vimeo-api]')) {
+        const script = document.createElement('script');
+        script.src = 'https://player.vimeo.com/api/player.js';
+        script.async = true;
+        script.dataset.nurseproVimeoApi = 'true';
+        script.onload = () => { if (!cancelled) setApiReady(true); };
+        document.head.appendChild(script);
+      } else {
+        const script = document.querySelector('script[data-nursepro-vimeo-api]');
+        script.addEventListener('load', () => { if (!cancelled) setApiReady(true); }, { once: true });
+      }
     }
     return () => { cancelled = true; };
   }, [current?.id]);
