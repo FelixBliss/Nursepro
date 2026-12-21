@@ -27,14 +27,19 @@ test('completed videos are persisted and excluded from automatic playback, with 
 test('video candidates retain legacy in-app playback unless explicitly marked external-only', () => {
   assert.ok(app.includes('videoResourceCandidates.filter(video => video).map(video => ({ ...video, category: video.track }))'));
   assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
-  assert.ok(videoScreen.includes('video.embedVerified === false || !getVideoEmbedUrl(video)'));
+  assert.ok(videoScreen.includes('video.embedVerified === false || failures.has(video.id)'));
+  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && (video.embedVerified === false || failures.has(video.id))'));
+  assert.ok(videoScreen.includes('<Grid3X3 size={17}/>'));
+  assert.ok(!videoScreen.includes('onOpenExternal(current.url)'));
+  assert.ok(app.includes('return null; }'));
+  assert.ok(app.includes('getVideoEmbedUrl(video)) || null;'));
   assert.ok(videoScreen.includes("category === 'All'"));
   assert.ok(videoScreen.includes('<span>All</span>'));
 });
 
 test('video search includes all candidates and routes external-only resources to their original link', () => {
   assert.ok(app.includes('videos={embeddableVideosForLocation.map(video => ({ ...video, procedure:'));
-  assert.ok(app.includes('video.embedVerified !== false && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.url)'));
+  assert.ok(app.includes('video.embedVerified !== false && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)'));
   assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
 });
@@ -71,7 +76,9 @@ test('external tab lists all non-verified resources with a visible original-link
   assert.ok(videoScreen.includes('const externalVideos = useMemo'));
   assert.ok(videoScreen.includes('externalVideos.map(video => <ExternalCard'));
   assert.ok(videoScreen.includes('relatedProcedures(video, approvedProceduresForLocation)'));
-  assert.ok(videoScreen.includes('Open original video'));
+  assert.ok(videoScreen.includes('Open video'));
+  assert.ok(!videoScreen.includes('Open original video'));
+  assert.ok(!videoScreen.includes('video.url && (video.embedVerified === false || !getVideoEmbedUrl(video)'));
   assert.ok(videoScreen.includes('onOpenExternal(video.url)'));
 });
 
@@ -100,6 +107,7 @@ test('uses an official YouTube privacy-enhanced player for watch links', () => {
 
 test('preserves an explicitly supplied official provider embed URL', () => {
   assert.equal(getVideoEmbedUrl({ url: 'https://example.org/lesson', embedUrl: 'https://www.youtube.com/embed/abc123' }), 'https://www.youtube.com/embed/abc123');
+  assert.equal(getVideoEmbedUrl({ embedUrl: 'https://www.youtube.com/embed/abc123' }), 'https://www.youtube.com/embed/abc123');
 });
 
 test('rejects unsupported providers and unsafe schemes', () => {
