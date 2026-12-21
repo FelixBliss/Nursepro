@@ -783,7 +783,7 @@ export const videoResourceCandidates = [
     publisher: 'Geeky Medics',
     url: 'https://www.youtube.com/watch?v=fGCwMWod3BM',
     procedureId: 'B-122',
-    track: 'Advanced',
+    track: 'Basic',
     population: 'Adult female urethral catheterisation simulation',
     status: 'editorial_review_required',
     note: 'Verified 2025 practical OSCE demonstration with equipment, preparation, insertion and completion chapters. Review sterile/aseptic technique, consent, anatomy, local scope and catheter kit IFUs; OSCE simulation is not supervised clinical competency or authority to perform.'
@@ -794,7 +794,7 @@ export const videoResourceCandidates = [
     publisher: 'RegisteredNurseRN',
     url: 'https://www.youtube.com/watch?v=5WSdQ0M_xQc',
     procedureId: 'B-122',
-    track: 'Advanced',
+    track: 'Basic',
     population: 'Adult male urethral catheterisation; BARD kit demonstration',
     status: 'editorial_review_required',
     note: 'Practical demonstration published March 2024 using a BARD kit. Review exact kit/device instructions, anatomy, contraindication screening, asepsis and local scope. The publisher states facility protocols and equipment may vary; no reuse rights assumed.'
@@ -806,7 +806,7 @@ export const videoResourceCandidates = [
     url: 'https://player.vimeo.com/video/679374950',
     embedUrl: 'https://player.vimeo.com/video/679374950',
     procedureId: 'B-122',
-    track: 'Advanced',
+    track: 'Basic',
     population: 'Adult female catheter insertion demonstration; removal segment is mapped separately under B-123',
     status: 'editorial_review_required',
     note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. This mapping is for the insertion portion under B-122 only. The removal segment is mapped separately under B-123; do not treat the insertion portion as evidence for removal. Verify both segments, local policy, exact catheter IFU and permissions.'
@@ -818,7 +818,7 @@ export const videoResourceCandidates = [
     publisher: 'Level Up RN',
     url: 'https://www.youtube.com/watch?v=OsVL10klh8w',
     procedureId: 'B-123',
-    track: 'Advanced',
+    track: 'Basic',
     population: 'Adult male catheter demonstration; removal segment requires separate review',
     status: 'editorial_review_required',
     note: 'A university resource list identifies this Level Up RN male catheter video as including catheter removal. The same video may be indexed under insertion; use only the independently reviewed removal segment for A-034. Confirm current source, exact device, local authorization and post-removal pathway.'
@@ -844,7 +844,7 @@ export const videoResourceCandidates = [
     url: 'https://player.vimeo.com/video/680204201',
     embedUrl: 'https://player.vimeo.com/video/680204201',
     procedureId: 'B-124',
-    track: 'Advanced',
+    track: 'Basic',
     population: 'Adult nursing education; pump and gravity feeding demonstration',
     status: 'editorial_review_required',
     note: 'Practical pump and gravity feeding demonstration, updated September 2025. Separate nutrition feeding from medication administration; verify tube position/access, prescribed plan, formula and pump IFUs, local residual/flush/position policy and rights. No generic rates or volumes approved.'
@@ -855,7 +855,7 @@ export const videoResourceCandidates = [
     publisher: 'Zorg-Wijs',
     url: 'https://www.youtube.com/watch?v=aGPd9dqxTq0',
     procedureId: 'B-125',
-    track: 'Advanced',
+    track: 'Basic',
     population: 'PEG and balloon-retained gastrostomy/button device training; professional education provider',
     status: 'editorial_review_required',
     note: 'Practical professional-training video published November 2025, with chapters on site cleaning, fixation device, balloon check and button extension. Dutch-language resource; assess translation/captions and exact tube design. Rotation, advancement and balloon checks are not universal—only teach when the exact device IFU and mature-tract specialist plan authorize them.'
@@ -1458,8 +1458,8 @@ export const videoResourceCandidates = [
     embedUrl: 'https://www.youtube.com/embed/ZLImaClqezE',
     embedVerified: true,
     embedCheckedAt: '2026-12-19',
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     population: 'Adult nursing education; US educational context',
     status: 'editorial_review_required',
     note: 'Practical demonstration with preparation, site assessment, insertion, dressing and securement. Review the full video against current local ANTT policy and exact catheter/extension-set IFUs. YouTube availability does not grant rehosting or embedding rights; link-only pending rights review.'
@@ -1622,8 +1622,8 @@ export const videoResourceCandidates = [
     title: 'Indwelling Urinary Catheter Removal (Female) — Practical Video Segment',
     publisher: 'Level Up RN',
     url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
-    procedureId: 'A-034',
-    track: 'Advanced',
+    procedureId: 'B-123',
+    track: 'Basic',
     population: 'Adult female catheter removal segment; insertion is mapped separately under A-033',
     status: 'editorial_review_required',
     note: 'The source video includes a distinct catheter-removal segment. This separate mapping is for A-034 only; review the complete removal segment against the exact catheter IFU and local post-removal pathway. Do not infer that the insertion portion teaches removal. External link only; rights and full footage remain to be checked.'
