@@ -197,7 +197,7 @@ export default function VideoScreen({
 
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
-      <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search videos" title="Search videos"><Search size={18}/><span>Search</span></button>
+      <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search videos" title="Search videos"><Search size={18}/></button>
       <button type="button" role="tab" aria-selected={category === 'All'} className={category === 'All' ? 'active' : ''} onClick={() => setCategoryAndTrack('All')}><Grid3X3 size={17}/><span>All</span></button>
       <button type="button" role="tab" aria-selected={category === 'Basic'} className={category === 'Basic' ? 'active' : ''} onClick={() => setCategoryAndTrack('Basic')}><FileText size={17}/><span>Basic</span></button>
       <button type="button" role="tab" aria-selected={category === 'Advanced'} className={category === 'Advanced' ? 'active' : ''} onClick={() => setCategoryAndTrack('Advanced')}><SlidersHorizontal size={17}/><span>Advance</span></button>
@@ -211,10 +211,10 @@ export default function VideoScreen({
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedures.map(procedure => <button key={procedure.id} className="video-procedure-button" onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={19}/></button>)}
           <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open original video externally"><ExternalLink size={18}/></button>
-        </div>
-        <div className="video-vertical-nav">
-          <button type="button" onClick={() => move(-1)} disabled={active <= 0} aria-label="Previous video"><ChevronUp size={21}/></button>
-          <button type="button" onClick={() => move(1)} disabled={active >= visibleVideos.length - 1} aria-label="Next video"><ChevronDown size={21}/></button>
+          <div className="video-vertical-nav" aria-label="Video navigation">
+            <button type="button" onClick={() => move(-1)} disabled={active <= 0} aria-label="Previous video"><ChevronUp size={21}/></button>
+            <button type="button" onClick={() => move(1)} disabled={active >= visibleVideos.length - 1} aria-label="Next video"><ChevronDown size={21}/></button>
+          </div>
         </div>
       </div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedures[0]?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
