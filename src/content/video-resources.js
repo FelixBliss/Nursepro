@@ -649,8 +649,8 @@ export const videoResourceCandidates = [
     title: 'How to Start an IV — IV Catheter Insertion and Flush Technique',
     publisher: 'RegisteredNurseRN',
     url: 'https://www.youtube.com/watch?v=ue96cuS-lNs',
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     population: 'Adult nursing skill demonstration; US educational context',
     status: 'editorial_review_required',
     note: 'Practical hand-IV demonstration including preparation, site selection, insertion, extension tubing, dressing and securement. The creator notes that site-preparation technique has changed; compare the complete video with current local policy and exact device IFU. Do not copy flush technique without local authorization. Link-only pending rights review.'
@@ -1103,6 +1103,75 @@ export const videoResourceCandidates = [
     rightsStatus: 'external_link_only',
     note: 'NTSP tracheostomy dressing and securing-ties demonstration. Check the exact tube/tie system, patient-specific plan and local competency requirements before clinical use.'
   },
+
+  ,
+  {
+    id: 'leveluprn-intermittent-catheter-female-b120',
+    title: 'Straight Catheter Insertion on Female — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=UcNH7ub6iOQ',
+    procedureId: 'B-120',
+    track: 'Basic',
+    population: 'Adult nursing skills demonstration; female anatomy',
+    status: 'editorial_review_required',
+    note: 'Direct practical demonstration of intermittent/straight urinary catheter insertion and removal in a patient with female anatomy. Review full technique against current local catheter policy, selected catheter system, infection-prevention requirements and patient-specific risks. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-intermittent-catheter-male-b120',
+    title: 'Straight Catheter Insertion on Male — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=NBEsPkoDgZk',
+    procedureId: 'B-120',
+    track: 'Basic',
+    population: 'Adult nursing skills demonstration; male anatomy',
+    status: 'editorial_review_required',
+    note: 'Direct practical demonstration of intermittent/straight urinary catheter insertion and removal in a patient with male anatomy. Review full technique against current local catheter policy, selected catheter system, infection-prevention requirements and patient-specific risks. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-ng-tube-removal-a056',
+    title: 'NG Tube Insertion and Removal — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=ypFP_vW5cNg',
+    procedureId: 'A-056',
+    track: 'Advanced',
+    population: 'Adult nursing skills demonstration',
+    status: 'editorial_review_required',
+    note: 'Video includes a dedicated removal segment beginning at approximately 7:03 as well as insertion and pH-placement content. Use only the removal segment for this procedure; the insertion/placement portions are supplementary to A-036/A-037. Review against current local policy and tube IFU. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-iv-piggyback-a011',
+    title: 'IV Piggyback (Secondary) — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WEsGT370Iv0',
+    procedureId: 'A-011',
+    track: 'Advanced',
+    population: 'Nursing clinical-skills demonstration; specific infusion device and medication compatibility require local verification',
+    status: 'editorial_review_required',
+    note: 'Practical secondary-line setup demonstration including spiking, priming, connection to an infusion pump and programming sequence. This is not a universal medication-administration protocol. Verify compatibility, exact medication instructions, pump model, independent checks and local policy before learner use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'lecturio-chest-tube-assessment-a041',
+    title: 'How to Assess and Manage a Chest Tube for Nurses',
+    publisher: 'Lecturio Nursing',
+    url: 'https://www.youtube.com/watch?v=gegJV4_vtO0',
+    procedureId: 'A-041',
+    track: 'Advanced',
+    population: 'Adult nursing education; wet and dry suction chest drainage systems',
+    status: 'editorial_review_required',
+    note: 'Focused nursing demonstration of wet/dry suction systems, drainage chamber assessment, insertion-site dressing and air-leak assessment. Review the complete video against the exact drainage device IFU and local chest-drain policy; it does not replace supervised competency or cover every emergency. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'registerednurserern-priming-iv-tubing-b121',
+    title: 'How to Prime IV Tubing and Spike an IV Bag',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=4ntqS_R1r70',
+    procedureId: 'B-121',
+    track: 'Basic',
+    population: 'Nursing skills demonstration; IV administration-set preparation',
+    status: 'editorial_review_required',
+    note: 'Referenced in the Nursing Skills IV Therapy Management chapter as a demonstration of priming IV tubing and spiking an IV bag. Review the complete video against the exact administration-set IFU, local aseptic technique, air-removal requirements and facility policy. External link only; rights and captions not cleared.'
+  }
+
 ];
 
 videoResourceCandidates.push(
@@ -1817,8 +1886,8 @@ videoResourceCandidates.push(...[
     url: 'https://vimeo.com/188140164',
     embedUrl: 'https://player.vimeo.com/video/188140164',
     embedAttempt: true,
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Two-scenario demonstration contrasting ANTT breaches with a correct IV cannulation technique. Vimeo metadata reports public embedding and a BY-NC-ND licence; do not modify, adapt, download or re-host. Use the official Vimeo player only. Review the complete second scenario, patient context, device, local ANTT policy and clinical currency before use.'
@@ -2252,7 +2321,7 @@ videoResourceCandidates.push(...[
     embedUrl: 'https://www.youtube.com/embed/Ib5CPcjr62I',
     embedVerified: true,
     embedCheckedAt: '2026-12-21',
-    procedureId: 'B-101',
+    procedureId: 'B-116',
     track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
@@ -2266,7 +2335,7 @@ videoResourceCandidates.push(...[
     embedUrl: 'https://www.youtube.com/embed/MkmH07CY_5c',
     embedVerified: true,
     embedCheckedAt: '2026-12-21',
-    procedureId: 'A-048',
+    procedureId: 'A-055',
     track: 'Advanced',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
@@ -2280,7 +2349,7 @@ videoResourceCandidates.push(...[
     embedUrl: 'https://www.youtube.com/embed/7BEZTVqUBe0',
     embedVerified: true,
     embedCheckedAt: '2026-12-21',
-    procedureId: 'A-048',
+    procedureId: 'A-055',
     track: 'Advanced',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
@@ -2294,7 +2363,7 @@ videoResourceCandidates.push(...[
     embedUrl: 'https://www.youtube.com/embed/DPjiuDalBEI',
     embedVerified: true,
     embedCheckedAt: '2026-12-21',
-    procedureId: 'B-102',
+    procedureId: 'B-117',
     track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
@@ -2308,7 +2377,7 @@ videoResourceCandidates.push(...[
     embedUrl: 'https://www.youtube.com/embed/g3bFmHDEVAk',
     embedVerified: true,
     embedCheckedAt: '2026-12-21',
-    procedureId: 'B-103',
+    procedureId: 'B-118',
     track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'external_link_only',
