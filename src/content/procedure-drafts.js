@@ -1696,6 +1696,7 @@ procedureDrafts.push({
 procedureDrafts.push({
   id: 'B-060',
   title: 'Adult basic life support and automated external defibrillator use',
+  videoCandidateId: 'aha-2025-bls-provider-practice-videos-b060',
   level: 'Basic',
   category: 'Emergency and resuscitation',
   summary: 'Adult-focused BLS and AED practical draft covering arrest recognition, emergency activation, high-quality CPR, AED safety, team coordination and documentation. Learner release requires one locally adopted 2025 guideline variant, exact AED model and practical competency assessment.',
