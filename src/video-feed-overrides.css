@@ -125,7 +125,7 @@
   --np-border:#e2e8f0;
   --np-primary:#1e40af;
   --np-primary-soft:rgba(30,64,175,.1);
-  --np-success:#16a34a;
+  --np-success:#1645a3;
   --np-warning-bg:#fef3c7;
   --np-warning-border:#f59e0b;
   --np-danger:#dc2626;
@@ -148,7 +148,7 @@
   --np-border:rgba(148,163,184,.18);
   --np-primary:#3b82f6;
   --np-primary-soft:rgba(59,130,246,.18);
-  --np-success:#80ed99;
+  --np-success:#80a4ed;
   --np-warning-bg:rgba(245,158,11,.14);
   --np-warning-border:rgba(245,158,11,.35);
   --np-danger:#f87171;
@@ -201,6 +201,7 @@
 
 .video-swipe-edge {position:absolute;top:0;bottom:0;width:14%;z-index:4;background:transparent;touch-action:pan-y}
 .video-swipe-edge-left {left:0}
+.video-swipe-edge-right {right:0}
 .video-vertical-stage .video-action-rail {z-index:7}
 .video-vertical-nav {z-index:8!important}
 
@@ -658,3 +659,9 @@
   .app-shell.theme-system .mobile-nav button.active,
   .app-shell.theme-system .mobile-nav button.active svg { color:#1e40af!important; }
 }
+
+/* Player stage uses the active app surface behind letterboxed video. */
+.app-shell.theme-light .video-vertical-stage{background:#fff;border-color:#dbe3ef}
+.app-shell.theme-dark .video-vertical-stage{background:#050505;border-color:#303030}
+@media(prefers-color-scheme:light){.app-shell.theme-system .video-vertical-stage{background:#fff;border-color:#dbe3ef}}
+@media(prefers-color-scheme:dark){.app-shell.theme-system .video-vertical-stage{background:#050505;border-color:#303030}}

@@ -159,12 +159,13 @@ export const videoResourceCandidates = [
     id: 'shot-pretransfusion-check-video-a009',
     title: 'Pre-administration Blood Component Checking Process',
     publisher: 'Serious Hazards of Transfusion (SHOT), United Kingdom',
-    url: 'https://www.shotuk.org/resources/pre-administration-blood-component-checking-process/',
+    url: 'https://www.youtube.com/watch?v=63zio_3abfo',
+    embedUrl: 'https://www.youtube.com/embed/63zio_3abfo',
     procedureId: 'A-009',
     track: 'Advanced',
     population: 'Healthcare professionals; UK haemovigilance resource, intended population and exact check method require full review',
     status: 'editorial_review_required',
-    note: 'SHOT describes this as a video highlighting the final bedside pre-administration blood-component check. It is a focused adjunct to a full practical administration demonstration, not a complete transfusion procedure. Verify the current UK checking requirements, patient-identification method, component label fields, access, captions and reuse rights; do not export the UK workflow as a universal rule. External link only.'
+    note: 'SHOT describes this as a video highlighting the final bedside pre-administration blood-component check. It is a focused adjunct to a full practical administration demonstration, not a complete transfusion procedure. Verify the current UK checking requirements, patient-identification method, component label fields, access, captions and reuse rights; do not export the UK workflow as a universal rule. Direct player URL; verified from publisher page.'
   },
 
   {
@@ -189,61 +190,11 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Description identifies a raw manikin simulation with a nurse assisting an authorized intubator using video laryngoscopy. It explicitly states that nurses in this context do not perform patient intubation. Review role boundaries, full sequence, equipment and current local airway policy; do not treat as authority for nurse intubation. Link-only; rights/captions not cleared.'
   },
-  {
-    id: 'aha-2025-bls-provider-practice-videos-b060',
-    title: 'BLS Provider Course Videos: Digital & Streaming (2025 Guidelines)',
-    publisher: 'American Heart Association',
-    url: 'https://shopcpr.heart.org/bls-digital-video',
-    procedureId: 'B-060',
-    track: 'Basic',
-    population: 'Healthcare professionals; instructor-led in-hospital or out-of-hospital track',
-    status: 'editorial_review_required',
-    note: 'Official AHA instructor course video resource uses Practice-While-Watching skills modeling and supports adult healthcare-provider BLS, CPR and AED skills. Instructor/course access is restricted and commercial reuse/learner playback rights are not established. Confirm 2025 edition, selected in-hospital track, exact content, captions, access and rights; link-only, not approved.'
-  },
-  {
-    id: 'rcuk-casdemo-adult-als-a026',
-    title: 'Cardiac Arrest Simulation Demonstration (CASDemo)',
-    publisher: 'Resuscitation Council UK',
-    url: 'https://lms.resus.org.uk/modules/m25-v2-als-algorithm/10346/m25/t15/content/m25_t15_005.htm',
-    procedureId: 'A-026',
-    track: 'Advanced',
-    population: 'Adult cardiac-arrest manikin simulation; multidisciplinary ALS team',
-    status: 'editorial_review_required',
-    note: 'Official practical manikin-based simulation showing ABCDE assessment, arrest recognition, safe defibrillation, ALS algorithm use, teamwork and leadership. Review the complete resource against the 2025 RCUK algorithm and the intended learner role. RCUK-specific; do not generalize to AHA/ERC or another jurisdiction. Check access, captions, accessibility and reuse rights; link-only, not approved.'
-  },
-  {
-    id: 'osmosis-indwelling-catheter-care',
-    title: 'Urinary catheters and routine indwelling catheter care',
-    publisher: 'Osmosis',
-    url: 'https://www.osmosis.org/learn/Urinary_catheters_and_routine_indwelling_catheter_care%3A_Clinical_skills_notes',
-    procedureId: 'B-024',
-    track: 'Basic',
-    population: 'Adult content requires full verification',
-    status: 'editorial_review_required',
-    note: 'The resource includes practical catheter care and drainage-bag emptying, but its written instructions include placing the graduate on the floor and a fixed end-of-shift emptying frequency. These details must not be copied into Nursepro; independently verify the complete video against current IPC guidance, closed-system principles, local policy and the exact device IFU. Candidate only; no approval or reuse rights assumed.'
-  },
-  {
-    id: 'royal-marsden-catheter-care',
-    title: 'Catheter care patient information and videos',
-    publisher: 'The Royal Marsden NHS Foundation Trust',
-    url: 'https://patientinfolibrary.royalmarsden.nhs.uk/catheter-care',
-    procedureId: 'urinary-catheter',
-    track: 'Basic',
-    population: 'Patient-facing resource; learner suitability not established',
-    status: 'editorial_review_required',
-    note: 'The collection includes different catheter-related topics. Screen each item individually; exclude suprapubic catheter changes and ureteric-stent procedures from routine adult catheter maintenance.'
-  },
-  {
-    id: 'who-handwashing-demonstration-b001',
-    title: 'WHO: How to handwash? With soap and water',
-    publisher: 'World Health Organization',
-    url: 'https://www.who.int/europe/multi-media/item/who-how-to-handwash-with-soap-and-water',
-    procedureId: 'B-001',
-    track: 'Basic',
-    population: 'General demonstration; healthcare adaptation requires review',
-    status: 'editorial_review_required',
-    note: 'Official WHO practical handwashing demonstration. Review the full video against the approved healthcare hand-hygiene method; it covers soap-and-water technique and does not replace handrub technique or the healthcare 5 Moments.'
-  },
+  
+  
+  
+  
+  
   {
     id: 'cdc-hand-hygiene-foundations-b001',
     title: 'Educate: Developing Knowledge and Skill in Hand Hygiene',
@@ -270,7 +221,8 @@ export const videoResourceCandidates = [
     id: 'paho-ppe-donning-covid-b002',
     title: 'Video — Donning of Personal Protective Equipment (PPE)',
     publisher: 'Pan American Health Organization / WHO',
-    url: 'https://www.paho.org/en/news/17-6-2020-video-donning-personal-protective-equipment-ppe',
+    url: 'https://www.youtube.com/watch?v=SBifnIT4dz4',
+    embedUrl: 'https://www.youtube.com/embed/SBifnIT4dz4',
     procedureId: 'B-002',
     track: 'Basic',
     population: 'COVID-19 clinical-care context; aerosol and non-aerosol environments',
@@ -281,25 +233,15 @@ export const videoResourceCandidates = [
     id: 'paho-ppe-doffing-covid-b003',
     title: 'Video — Doffing of Personal Protective Equipment (PPE)',
     publisher: 'Pan American Health Organization / WHO',
-    url: 'https://www.paho.org/en/news/17-6-2020-video-doffing-personal-protective-equipment-ppe',
+    url: 'https://www.youtube.com/watch?v=y8lc4egljzI',
+    embedUrl: 'https://www.youtube.com/embed/y8lc4egljzI',
     procedureId: 'B-003',
     track: 'Basic',
     population: 'COVID-19 clinical-care context',
     status: 'editorial_review_required',
     note: 'Practical PPE removal demonstration produced by PAHO Barbados/Eastern Caribbean. Review the full video for the exact ensemble, sequence, hand-hygiene moments and contamination controls; do not generalize to all isolation precautions.'
   },
-  {
-    id: 'dvids-ppe-donning-doffing-simulation-b002-b003',
-    title: 'The proper donning and doffing of PPE',
-    publisher: 'Defense Visual Information Distribution Service (DVIDS)',
-    url: 'https://www.dvidshub.net/video/743796/proper-doffing-ppe',
-    procedureId: 'B-002',
-    procedureIds: ['B-002', 'B-003'],
-    track: 'Basic',
-    population: 'Simulated healthcare setting; COVID-19 response context',
-    status: 'editorial_review_required',
-    note: 'Demonstration by a physician assistant and clinician in a simulated healthcare setting. DVIDS labels the work public domain, but the exact rights notice, PPE ensemble, 2020 response sequence and current local equivalence still require review before reuse or approval.'
-  },
+  
   {
     id: 'geeky-medics-opa-adult-a014',
     title: 'Oropharyngeal Airway Insertion — Guedel OPA',
@@ -333,44 +275,18 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: '2026 practical healthcare-staff demonstration covering airway manoeuvres, suction and BVM mask seal/ventilation. Review against adopted 2025 resuscitation guideline and local device set. Reuse/embedding rights not established; link-only.'
   },
-  {
-    id: 'uct-oer-bvm-a016',
-    title: 'Procedures in Emergency Medicine: Bag-Valve-Mask Ventilation',
-    publisher: 'University of Cape Town — Division of Emergency Medicine',
-    url: 'https://open.uct.ac.za/items/9e85c34f-7452-431d-9957-f662d6787d1b',
-    procedureId: 'A-016',
-    track: 'Advanced',
-    population: 'Adult emergency medicine simulation; South African academic resource',
-    status: 'editorial_review_required',
-    note: 'Simulated practical BVM demonstration created by Cape Town Emergency Medicine consultants/registrars. OpenUCT lists CC BY-NC-SA 4.0; non-commercial terms may not permit Nursepro commercial reuse. Link externally unless separate permission is obtained; review 2013 content for current guideline/device match.'
-  },
-  {
-    id: 'dvids-bvm-apneic-adult-a016',
-    title: 'BVM of an Apneic Adult Patient',
-    publisher: 'Defense Visual Information Distribution Service / Medical Education Training Campus',
-    url: 'https://www.dvidshub.net/video/543532/bvm-apneic-adult-patient',
-    procedureId: 'A-016',
-    track: 'Advanced',
-    population: 'Adult manikin simulation; US military training context',
-    status: 'editorial_review_required',
-    note: 'Short practical adult-manikin demonstration combining airway opening, suction, OPA and BVM ventilation. DVIDS labels the work public domain subject to item-specific restrictions; verify notice and current clinical equivalence before reuse.'
-  },
-  {
-    id: 'intersurgical-igel-training-a017',
-    title: 'i-gel Training and Guidance',
-    publisher: 'Intersurgical',
-    url: 'https://www.intersurgical.com/products/airway-management/i-gel-supraglottic-airway',
-    procedureId: 'A-017',
-    track: 'Advanced',
-    population: 'Device-specific adult i-gel training; manufacturer resource',
-    status: 'editorial_review_required',
-    note: 'Manufacturer product page provides an i-gel training video and adult device information. It applies to the i-gel design only; verify current IFU, local authorization and exact video content. Manufacturer rights/embedding permission not established.'
-  },
+  
+  
+  
   {
     id: 'ntsp-adult-inner-cannula-video-a021',
     title: 'Adult Tracheostomy Inner Cannula Care — Practical Video',
     publisher: 'National Tracheostomy Safety Project',
-    url: 'https://tracheostomy.org.uk/healthcare-staff/basic-care/inner-cannula-care/',
+    url: 'https://www.youtube.com/watch?v=TFFl7pU51yI',
+    embedUrl: 'https://www.youtube.com/embed/TFFl7pU51yI',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    sourcePageUrl: 'https://tracheostomy.org.uk/healthcare-staff/basic-care/inner-cannula-care/',
     procedureId: 'A-021',
     track: 'Advanced',
     population: 'Adult tracheostomy care; device-type differences highlighted',
@@ -381,7 +297,11 @@ export const videoResourceCandidates = [
     id: 'ntsp-adult-tracheostomy-suction-video-a022',
     title: 'Adult Tracheostomy Suctioning — NTSP Practical Training',
     publisher: 'National Tracheostomy Safety Project',
-    url: 'https://tracheostomy.org.uk/healthcare-staff/basic-care/suctioning',
+    url: 'https://www.youtube.com/watch?v=lGpfuHdrUgk',
+    embedUrl: 'https://www.youtube.com/embed/lGpfuHdrUgk',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    sourcePageUrl: 'https://tracheostomy.org.uk/healthcare-staff/basic-care/suctioning',
     procedureId: 'A-022',
     track: 'Advanced',
     population: 'Adult tracheostomy; specialist training resource',
@@ -392,7 +312,8 @@ export const videoResourceCandidates = [
     id: 'ntsp-adult-tracheostomy-tube-change-a023',
     title: 'Changing a Tracheostomy Tube — Adult Basic Care',
     publisher: 'National Tracheostomy Safety Project',
-    url: 'https://tracheostomy.org.uk/healthcare-staff/basic-care/changing-a-tracheostomy-tube',
+    url: 'https://www.youtube.com/watch?v=uDQmMQ9oF_g',
+    embedUrl: 'https://www.youtube.com/embed/uDQmMQ9oF_g',
     procedureId: 'A-023',
     track: 'Advanced',
     population: 'Adult tracheostomy; elective tube-change training',
@@ -461,7 +382,8 @@ export const videoResourceCandidates = [
     id: 'torontomu-radial-pulse-b009',
     title: 'Radial Pulse — Nursing Health Assessment',
     publisher: 'Toronto Metropolitan University',
-    url: 'https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/radial-pulse/',
+    url: 'https://www.youtube.com/watch?v=cn3aA0G1mgc',
+    embedUrl: 'https://www.youtube.com/embed/cn3aA0G1mgc',
     procedureId: 'B-009',
     track: 'Basic',
     population: 'Canadian nursing education OER',
@@ -479,50 +401,21 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Practical demonstration of respiratory rate, rhythm and effort. Review count method and ensure no unapproved threshold is treated as universal.'
   },
-  {
-    id: 'uab-vital-signs-b010',
-    title: 'Vital Signs Assessment — UAB School of Nursing',
-    publisher: 'University of Alabama at Birmingham School of Nursing',
-    url: 'https://www.uab.edu/nursing/home/health-network/basic-nursing-care',
-    procedureId: 'B-010',
-    track: 'Basic',
-    population: 'Pre-licensure nursing education; US context',
-    status: 'editorial_review_required',
-    note: 'Faculty demonstration includes pulse and respiratory rate assessment and BP equipment. Review exact segment, adult applicability and local observation policy.'
-  },
+  
   {
     id: 'bihs-manual-bp-tutorials-b011',
     title: 'Auscultatory Blood Pressure Measurement Tutorials',
     publisher: 'British and Irish Hypertension Society',
-    url: 'https://bihs.org.uk/blood_pressure_technology/measurement_tutorials.aspx',
+    url: 'https://www.youtube.com/watch?v=Y5jhoY0pKzE',
+    embedUrl: 'https://www.youtube.com/embed/Y5jhoY0pKzE',
     procedureId: 'B-011',
     track: 'Basic',
     population: 'Healthcare professional education; UK/Ireland context',
     status: 'editorial_review_required',
     note: 'Practical video tutorials for manual auscultatory BP measurement. Match cuff/device and patient preparation to local policy and IFU.'
   },
-  {
-    id: 'nottingham-manual-bp-video-b011',
-    title: 'Manual Blood Pressure Overview',
-    publisher: 'University of Nottingham School of Nursing',
-    url: 'https://www.nottingham.ac.uk/nursing/practice/clinicalskills/resources/procedures/bloodpressure/index.php',
-    procedureId: 'B-011',
-    track: 'Basic',
-    population: 'Nursing clinical-skills education; UK university resource',
-    status: 'editorial_review_required',
-    note: 'University resource links to a manual BP demonstration. Confirm current technique, cuff selection and local measurement standard.'
-  },
-  {
-    id: 'who-pulse-oximeter-setup-b012',
-    title: 'WHO Respiratory Care Expert Panel — Pulse Oximeter Setup',
-    publisher: 'World Health Organization',
-    url: 'https://www.who.int/publications/m/item/who-respiratory-care-expert-panel',
-    procedureId: 'B-012',
-    track: 'Basic',
-    population: 'Healthcare providers; fingertip, handheld and tabletop devices',
-    status: 'editorial_review_required',
-    note: 'WHO training resource includes a practical setup/function-check demonstration. Verify the exact released video and device version; pulse oximeter readings require clinical context and awareness of accuracy limitations.'
-  },
+  
+  
   {
     id: 'thatnursingprof-pain-assessment-b013',
     title: 'How to Conduct a Pain Assessment',
@@ -534,27 +427,17 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Practical patient-interview demonstration using PQRST. Review language access, cultural responsiveness, tool selection and local documentation; no analgesic prescribing is authorized.'
   },
-  {
-    id: 'glasgow-coma-scale-assessment-b014',
-    title: 'The Glasgow Structured Approach to Assessment of the GCS',
-    publisher: 'Glasgow Coma Scale',
-    url: 'https://www.glasgowcomascale.org/',
-    procedureId: 'B-014',
-    track: 'Basic',
-    population: 'Adult neurological assessment education',
-    status: 'editorial_review_required',
-    note: 'Official structured GCS assessment video and recording guidance. GCS is not the only consciousness tool; local pathway may require AVPU/ACVPU or another chart. Video completion does not prove competency.'
-  },
+  
 
 
   {
     id: 'leveluprn-capillary-glucose-b017',
     title: 'Capillary Blood Glucose Sample — Clinical Skills',
     publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/9-capillary-blood-glucose-sample',
-    embedUrl: 'https://www.youtube.com/embed/DwHHp4pimCg',
+    url: 'https://player.vimeo.com/video/675785182',
+    embedUrl: 'https://player.vimeo.com/video/675785182',
     embedVerified: true,
-    embedCheckedAt: '2026-12-19',
+    embedCheckedAt: '2026-12-21',
     procedureId: 'B-017',
     track: 'Basic',
     population: 'Nursing education; glucometer demonstration',
@@ -587,35 +470,16 @@ export const videoResourceCandidates = [
     id: 'torontomu-capillary-refill-b018',
     title: 'Testing Capillary Refill — Peripheral Vascular Assessment',
     publisher: 'Toronto Metropolitan University',
-    url: 'https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/inspection-and-palpation-of-hands-and-arms/',
+    url: 'https://www.youtube.com/watch?v=N_N8Fkg5A1Y',
+    embedUrl: 'https://www.youtube.com/embed/N_N8Fkg5A1Y',
     procedureId: 'B-018',
     track: 'Basic',
     population: 'Canadian nursing education OER',
     status: 'editorial_review_required',
     note: 'Practical video within a peripheral vascular assessment chapter; discusses contextual factors such as cold hands. Verify local assessment method and OER attribution/license before reuse.'
   },
-  {
-    id: 'medbridge-peripheral-edema-b019',
-    title: 'Lower Extremity Peripheral Edema Assessment',
-    publisher: 'Medbridge',
-    url: 'https://www.medbridge.com/educate/courses/lower-extremity-peripheral-edema-assessment-amanda-fay',
-    procedureId: 'B-019',
-    track: 'Basic',
-    population: 'Clinical staff; lower-extremity assessment',
-    status: 'editorial_review_required',
-    note: 'Subscription course includes a practical video demonstration and RN/PhD review. Confirm access and reuse licence; select the local edema grading/documentation framework.'
-  },
-  {
-    id: 'geekymedics-peripheral-edema-b019',
-    title: 'Cardiovascular Examination — Peripheral Oedema Assessment',
-    publisher: 'Geeky Medics',
-    url: 'https://ndl.iitkgp.ac.in/ch_document/geeky_medics/geeky_medics/rqdqv2m60ec',
-    procedureId: 'B-019',
-    track: 'Basic',
-    population: 'Adult OSCE cardiovascular assessment',
-    status: 'editorial_review_required',
-    note: 'Practical video includes peripheral oedema assessment within a broader cardiovascular examination. Review the full segment and do not generalize one grading scale or use it as diagnostic instruction.'
-  },
+  
+  
 
 
   {
@@ -630,17 +494,7 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Practical fluid-balance chart demonstration and worked examples. UK chart/abbreviations and thresholds must not be generalized; match target facility chart and policy.'
   },
-  {
-    id: 'osmosis-intake-output-b020',
-    title: 'Monitoring Fluid Intake and Output',
-    publisher: 'Osmosis',
-    url: 'https://www.osmosis.org/learn/GIGU%3A_Monitoring_fluid_intake_and_output',
-    procedureId: 'B-020',
-    track: 'Basic',
-    population: 'Nursing assistant/clinical skills education',
-    status: 'editorial_review_required',
-    note: 'Practical I&O monitoring teaching. Review chart categories, units, patient role and local policy; subscription and reuse rights apply.'
-  },
+  
   {
     id: 'englishmeded-parenteral-intake-b021',
     title: 'How US Nurses Track Intake and Output — IV Intake Segment',
@@ -656,7 +510,8 @@ export const videoResourceCandidates = [
     id: 'leveluprn-fluid-balance-calculation-b023',
     title: 'Calculating Intake and Output — 24-hour Fluid Balance',
     publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/dosage-calculation/20-calculating-intake-output',
+    url: 'https://player.vimeo.com/video/853923167',
+    embedUrl: 'https://player.vimeo.com/video/853923167',
     procedureId: 'B-023',
     track: 'Basic',
     population: 'Nursing education; worked calculation examples',
@@ -687,17 +542,7 @@ export const videoResourceCandidates = [
   },
 
 
-  {
-    id: 'rcgp-target-msu-adult-b026',
-    title: 'How to Collect a Midstream Urine Sample — Adult Male/Female Guidance',
-    publisher: 'Royal College of General Practitioners / UKHSA TARGET',
-    url: 'https://elearning.rcgp.org.uk/mod/book/tool/print/index.php?id=12647',
-    procedureId: 'B-026',
-    track: 'Basic',
-    population: 'Older children and adults; patient-facing male/female variants',
-    status: 'editorial_review_required',
-    note: 'Current July 2026 patient-facing male/female MSU video and leaflet variants for older children and adults with a male or female urinary system; developed with clinicians and patients under UKHSA TARGET/RCGP. Appropriate for supporting patient explanation and self-collection only. Not a nurse-performed or dependent-adult assistance competency; UK guidance and UTI scope must be localized.'
-  },
+  
   {
     id: 'cuh-urine-collection-b026',
     title: 'Urine Specimen Collection — Laboratory-Specific Video',
@@ -709,50 +554,21 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Laboratory-linked Cork University Hospital/HSE demonstration candidate. Treat container, fill-line/minimum-volume and transport directions as Cork laboratory-specific; verify the recording against the current Cork handbook and do not transfer those instructions to another laboratory, container or assay. Review whether it demonstrates nurse-assisted collection or only patient collection before assigning a competency role.'
   },
-  {
-    id: 'osmosis-stool-specimen-b027',
-    title: 'Collecting a Stool Specimen — Nursing Assistant Training',
-    publisher: 'Osmosis',
-    url: 'https://www.osmosis.org/video/Gastrointestinal%3A_Collecting_a_stool_specimen_%28for_nursing_assistant_training%29',
-    procedureId: 'B-027',
-    track: 'Basic',
-    population: 'Nursing assistant training; specimen collection',
-    status: 'editorial_review_required',
-    note: 'Practical specimen-collection demonstration aimed at nursing assistants, not established as an RN competency or universal method. Full review must verify the requested assay, adult inpatient setting, collection receptacle, avoidance of urine/toilet-water contamination, correct kit/preservative, PPE, labeling and receiving-laboratory instructions. Subscription and reuse rights apply; candidate only.'
-  },
+  
   {
     id: 'nhs-midlands-stool-sample-animation-b027',
     title: 'How to Take a Stool Sample — Patient Explainer',
     publisher: 'NHS England Midlands IPC Collaborative',
-    url: 'https://www.infectionpreventioncontrol.co.uk/resources/how-to-take-a-stool-sample-nhs/',
+    url: 'https://www.youtube.com/watch?v=xTFnvOeTshA',
+    embedUrl: 'https://www.youtube.com/embed/xTFnvOeTshA',
     procedureId: 'B-027',
     track: 'Basic',
     population: 'Patient-facing animation for diarrhoea/stool collection',
     status: 'editorial_review_required',
     note: 'Supplementary patient explainer only; animation is not the required hands-on practical demonstration. Follow the requested assay and local laboratory kit.'
   },
-  {
-    id: 'anhi-diverse-skin-tone-assessment-b028',
-    title: 'Skin in the Game — Hands-on Skin/Tissue Assessment Across Diverse Skin Tones',
-    publisher: 'American Nurses Health Institute',
-    url: 'https://www.anhi.org/education/course-catalog/course/F4895912B6D647199590C0A6FAAF106D',
-    procedureId: 'B-028',
-    track: 'Basic',
-    population: 'Adult clinical staff; diverse skin tones',
-    status: 'editorial_review_required',
-    note: 'Best-fit current hands-on candidate: ANHI lists Kathleen Vollman, RN, and a 21 May 2026 demonstration covering systematic skin/tissue assessment across diverse skin tones using visual inspection, palpation and emerging technologies. Public page confirms objectives, not the complete recording; verify full lesson, adult bedside technique, access/subscription, territorial availability, captioning and commercial embedding/reuse rights before any learner use.'
-  },
-  {
-    id: 'sage-skin-assessment-b028',
-    title: 'Fundamental Skin Assessment — Clinical Skills Video',
-    publisher: 'SAGE Student Resources',
-    url: 'https://study.sagepub.com/rowberry/student-resources/videos/chapter-6-hygiene-and-skin-integrity/video-62',
-    procedureId: 'B-028',
-    track: 'Basic',
-    population: 'Nursing student clinical skills',
-    status: 'editorial_review_required',
-    note: 'SAGE identifies this as a fundamental nursing-student skin assessment and high-risk anatomical-area demonstration. Useful as a general inspection sequence only; public description does not establish comprehensive diverse-skin-tone assessment, tactile technique, device/fold coverage or current adult inpatient applicability. Supplement, do not use as the sole B-028 practical.'
-  },
+  
+  
   {
     id: 'dark-skin-assessment-b028',
     title: 'Skin Assessment and Documentation for Patients with Dark Skin Tone',
@@ -768,24 +584,15 @@ export const videoResourceCandidates = [
     id: 'sekoia-waterlow-risk-assessment-b029',
     title: 'Waterlow Pressure-Injury Risk Assessment — Video Demonstration',
     publisher: 'Sekoia Support & Universe',
-    url: 'https://support.sekoia.one/hc/en-gb/articles/5276399129874-Risk-Assessment-Waterlow',
+    url: 'https://player.vimeo.com/video/703187047',
+    embedUrl: 'https://player.vimeo.com/video/703187047',
     procedureId: 'B-029',
     track: 'Basic',
     population: 'UK Waterlow tool demonstration',
     status: 'editorial_review_required',
     note: 'Embedded Sekoia demonstration is specifically for the Waterlow tool and its own scoring/recording workflow. Suitable only where the facility has adopted the same current Waterlow version for the relevant adult population; not transferable to Braden, Norton or another instrument. The publisher page itself warns that scoring tools are simplistic and professional judgement remains essential.'
   },
-  {
-    id: 'ahrq-pressure-injury-risk-assessment-b029',
-    title: 'Best Practices in Pressure Injury Prevention — Skin and Risk Assessment',
-    publisher: 'Agency for Healthcare Research and Quality',
-    url: 'https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureinjury/workshop/guide3.html',
-    procedureId: 'B-029',
-    track: 'Basic',
-    population: 'US hospital pressure-injury prevention program',
-    status: 'editorial_review_required',
-    note: 'AHRQ US hospital implementation module combines skin assessment, risk-factor assessment, videos, case study and individualized care planning. It explicitly tells instructors to replace Braden/Norton teaching with the tool adopted by the hospital. Strong implementation/training companion, but its example scales, thresholds, timing and US hospital workflow are not universal or a substitute for current local policy.'
-  },
+  
   {
     id: 'homerton-moving-handling-practical-b030',
     title: 'Moving and Handling Patients — Teaching Aid Video',
@@ -822,22 +629,13 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Practical repositioning resource referenced in RNAO 2024 pressure injury guidance. Review the actual maneuver and patient context; match it to local handling equipment, staff competency and the individualized plan. RNAO guidance is not a substitute for local safe-handling rules.'
   },
-  {
-    id: 'ttsh-bed-mobility-b030',
-    title: 'Bed Mobility — One- and Two-Person Practical Demonstrations',
-    publisher: 'Tan Tock Seng Hospital, Singapore',
-    url: 'https://www.nhghealth.com.sg/find-care/HealthLibrary/ttsh-hl-bed-mobility',
-    procedureId: 'B-030',
-    track: 'Basic',
-    population: 'Adult bed mobility and slide-sheet demonstrations',
-    status: 'editorial_review_required',
-    note: '2026 Singapore hospital resource covers one- and two-person bed mobility, slide sheets and positioning. Strong practical candidate for equipment-aware technique review; staffing, competency, patient weight/condition and equipment authorization remain facility-specific.'
-  },
+  
   {
     id: 'wounds-africa-repositioning-b030',
     title: 'Pressure Injury Prevention — Adult Repositioning Techniques',
     publisher: 'Wounds Africa',
-    url: 'https://www.woundsafrica.com/forebygging-av-trykksar',
+    url: 'https://player.vimeo.com/video/145610948',
+    embedUrl: 'https://player.vimeo.com/video/145610948',
     procedureId: 'B-030',
     track: 'Basic',
     population: 'Adult side-turn demonstration; Africa-focused resource',
@@ -845,92 +643,19 @@ export const videoResourceCandidates = [
     note: 'Practical demonstration includes a single-caregiver side turn and automated aid in its own context. Do not generalize one-caregiver handling to patients with different weight, mobility, lines, instability or equipment needs; local risk assessment and safe-handling policy control.'
   },
 
-  { id: 'wistech-full-bed-bath-b031', title: 'Full Bed Bath — Nursing Assistant Skills Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College / Open RN', url: 'https://www.youtube.com/watch?v=j5GYMOvjjtk', procedureId: 'B-031', track: 'Basic', population: 'Adult full bed bath; nursing assistant educational demonstration', status: 'editorial_review_required', note: 'Instructor demonstration accompanying the Open RN nursing assistant OER. Published 2023-01-14 and explicitly licensed CC BY 4.0 with attribution. Useful full-bed-bath practical candidate; verify the complete recording against registered-nurse scope, local IPC, patient-specific assessment and product/linen policy before use.' },
-  { id: 'wistech-modified-bed-bath-b031', title: 'Modified Bed Bath — Nursing Assistant Skills Demonstration', publisher: 'WisTech Open / Lakeshore College', url: 'https://www.youtube.com/watch?v=2R4uOPdMnrc', procedureId: 'B-031', track: 'Basic', population: 'Adult modified bed bath; educational skills demonstration', status: 'editorial_review_required', note: '2026 practical demonstration. Hosting channel states Lakeshore College owns copyright and shared with permission; confirm permission for intended distribution, adult relevance and local bath policy.' },
-  { id: 'wistech-openrn-oral-care-b032', title: 'Oral Care — Nursing Skills Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN', url: 'https://www.youtube.com/watch?v=SQEjgHODEz0',
-    embedUrl: 'https://www.youtube.com/embed/SQEjgHODEz0',
-    embedVerified: true,
-    embedCheckedAt: '2026-12-19', procedureId: 'B-032', track: 'Basic', population: 'Nursing learners; broad oral-care demonstration; dependent/unconscious and ventilated pathways require separate review', status: 'editorial_review_required', note: 'Published 2023-01-14. Publisher description identifies this as an instructor demonstration and explicitly states CC BY 4.0 reuse with attribution: Chippewa Valley Technical College. (2022, December). Oral Care. [Video]. YouTube. Licensed CC BY 4.0. Strong broad practical resource candidate, but verify the complete recording for adult scope, denture handling, aspiration precautions, current products, captions and any steps that need local adaptation. It does not replace a separate unconscious/aspiration-risk or ventilated-patient demonstration.' },
-  { id: 'sweta-unconscious-mouth-care-b032', title: 'Mouth Care for Unconscious Patient — Oral Care Demonstration', publisher: 'Sweta Parikh Nursing Academy', url: 'https://www.youtube.com/watch?v=0kvwliMiEWQ', procedureId: 'B-032', track: 'Basic', population: 'Nursing learners; unconscious-patient mouth-care demonstration', status: 'editorial_review_required', note: 'Published 2024-02-18. The public listing identifies this as a practical demonstration specifically for mouth care of an unconscious patient. Review the complete video for safe side-lying positioning, controlled product use, suction method, airway protection, equipment and current practice. Copyright/reuse permission is not established; link-only until permission and clinical review are confirmed.' },
-  { id: 'umanitoba-dependent-mouthcare-series-b032', title: 'Mouth Care Demonstration Videos for Dependent Adults', publisher: 'University of Manitoba — Centre for Community Oral Health', url: 'https://www.umanitoba.ca/dentistry/community-and-partners/centre-community-oral-health', procedureId: 'B-032', track: 'Basic', population: 'Caregivers and nursing learners supporting dependent adults', status: 'editorial_review_required', note: 'The University’s caregiver-training collection includes bedside demonstrations for positioning the patient and caregiver, brushing another person’s teeth, mouth rests and denture/oral-care techniques. The University states the video clips are available for use with formal recognition of origin and authors. Review each exact clip, authorship/attribution requirements, adult ward relevance, captions and the intended reuse method before embedding or redistribution.' },
-  { id: 'harmon-mouthcare-partial-bath-b031-b032', title: 'Mouth Care and Partial Bath — Staff Orientation Video Library', publisher: 'Harmon Home Healthcare', url: 'https://www.harmonhomehealthcare.com/orientation-training', procedureId: 'B-032', track: 'Basic', population: 'Care staff orientation; mouth care and partial bath videos', status: 'editorial_review_required', note: 'Index page lists mouthcare and partial bath clips; obtain and review each exact video, verify adult applicability, aspiration safeguards and reuse rights before use.' },
-  { id: 'wistech-openrn-perineal-female-b033', title: 'Perineal Care — Female', publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN', url: 'https://www.youtube.com/watch?v=6Xu2Sgk1y80', procedureId: 'B-033', track: 'Basic', population: 'Nursing learners; external perineal care for patients with vulval anatomy', status: 'editorial_review_required', note: 'Instructor demonstration published 2023-01-14. Public description explicitly states CC BY 4.0 reuse with attribution: Chippewa Valley Technical College. (2022, December). Perineal Care - Female. [Video]. YouTube. Licensed CC BY 4.0. Strong anatomy-specific practical candidate; verify full technique, dignity, consent, cross-contamination prevention, local products and adult RN-scope fit. Does not teach catheter insertion or internal vaginal cleansing.' },
-  { id: 'wistech-openrn-perineal-male-b033', title: 'Perineal Care — Male', publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN', url: 'https://www.youtube.com/watch?v=n3Ed36YSz9w', procedureId: 'B-033', track: 'Basic', population: 'Nursing learners; external perineal care for patients with penile/scrotal anatomy', status: 'editorial_review_required', note: 'Instructor demonstration published 2023-01-14. Public description explicitly states CC BY 4.0 reuse with attribution: Chippewa Valley Technical College. (2022, December). Perineal Care - Male. [Video]. YouTube. Licensed CC BY 4.0. Strong anatomy-specific practical candidate; verify full technique, consent, gentle foreskin handling and immediate replacement, cross-contamination prevention, local products and adult RN-scope fit.' },
-  { id: 'cal-ace-perineal-care-female-b033', title: 'Perineal Care for Female — Skills Demonstration', publisher: 'CAL ACE Nursing', url: 'https://vimeo.com/1103841618', procedureId: 'B-033', track: 'Basic', population: 'Female perineal hygiene; practical skills checklist demonstration', status: 'editorial_review_required', note: 'Practical female-specific demonstration. Review dignity, anatomy, consent, contamination prevention, inclusive care and local product/IPC policy; no reuse rights assumed.' },
-  { id: 'leveluprn-sterile-dressing-change-b035', title: 'Clinical Skills — Sterile Wound Dressing Change', publisher: 'Level Up RN', url: 'https://leveluprn.com/blogs/clinical-nursing-skills/7-sterile-wound-dressing-change',
-    embedUrl: 'https://www.youtube.com/embed/0vRFW2bsKpM',
-    embedVerified: true,
-    embedCheckedAt: '2026-12-19', procedureId: 'B-035', track: 'Basic', population: 'Nursing student practical demonstration; adult applicability and wound type require reviewer confirmation', status: 'editorial_review_required', note: 'Updated 2025-09-12; chaptered demonstration covers preparation, old dressing removal, wound assessment, sterile field/gloving, cleansing, drying and covering. It also demonstrates packing at 6:28; packing/cavity care is explicitly outside B-035 and that segment must be excluded. Review full video against the exact locally approved simple-wound scope, aseptic approach, cleansing product and dressing IFU. External link only; no reuse/embedding rights assumed.' },
-  { id: 'sage-anttt-dressing-pack-b034-b035', title: 'Aseptic Non-Touch Technique — Opening a Simple Dressing Pack', publisher: 'SAGE Student Resources', url: 'https://study.sagepub.com/rowberry/student-resources/videos/chapter-11-preventing-and-managing-infection/video-113', procedureId: 'B-035', track: 'Basic', population: 'Nursing student ANTT demonstration; simple dressing-pack opening', status: 'editorial_review_required', note: 'Step-by-step ANTT pack-opening demonstration. It is not a complete wound assessment or dressing-change competency video; local ANTT standard governs.' },
-  { id: 'nottingham-anttt-practical-b035', title: 'Aseptic Non-Touch Technique — Video Demonstration', publisher: 'University of Nottingham / Nottingham University Hospitals', url: 'https://www.nottingham.ac.uk/helmopen/rlos/practice-learning/clinical-skills/infection-control/antt/4.html', procedureId: 'B-035', track: 'Basic', population: 'Clinical skills ANTT video; 5.5-minute demonstration', status: 'editorial_review_required', note: 'Older practical resource; verify current ANTT framework, media accessibility and rights. Do not use as a full wound-specific dressing procedure.' },
-  { id: 'wistech-bed-chair-gaitbelt-b038', title: 'Transfer From Bed to Chair With a Gait Belt', publisher: 'WisTech Open / Chippewa Valley Technical College', url: 'https://www.youtube.com/watch?v=pyoHSHef90c', procedureId: 'B-038', track: 'Basic', population: 'Adult bed-to-chair transfer; instructor demonstration', status: 'editorial_review_required', note: 'Open RN/WisTech instructor demonstration, CC BY 4.0 as stated by publisher. Attribute correctly; gait-belt use, patient selection and staffing must match local policy.' },
-  { id: 'ttsh-bed-mobility-b037', title: 'Bed Mobility — One- and Two-Person Assistance and Slide Sheets', publisher: 'Tan Tock Seng Hospital, Singapore', url: 'https://www.nhghealth.com.sg/find-care/HealthLibrary/ttsh-hl-bed-mobility', procedureId: 'B-037', track: 'Basic', population: 'Adult bed mobility; one/two-person assistance and slide-sheet videos', status: 'editorial_review_required', note: 'Current practical video set updated 2026. Review exact local equipment, staffing and patient risk; no blanket one-person authorization.' },
-  { id: 'openrn-crutches-gait-b041', title: 'How to Use Crutches — Gait Patterns and Stairs', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=ElZkPye4WtA', procedureId: 'B-041', track: 'Basic', population: 'Crutch gait patterns, fit and stairs; nursing education demonstration', status: 'editorial_review_required', note: '2019 demonstration covers several gait patterns. Must be selected only after prescribed weight-bearing status and exact gait pattern are confirmed; not universal patient advice. Reuse rights are not established.' },
-  { id: 'southtees-walking-frame-b040', title: 'How to Use a Walking Frame or Wheeled Walking Frame', publisher: 'South Tees Hospitals NHS Foundation Trust', url: 'https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/', procedureId: 'B-040', track: 'Basic', population: 'Walking frame and wheeled frame use; physiotherapy patient instruction', status: 'editorial_review_required', note: 'Practical written/video resource page. Check embedded media and exact frame model; frame fitting and gait sequence must follow local physiotherapy plan.' },
-  { id: 'nhs-crutches-video-b041', title: 'How to Use Crutches — Walking, Stairs and Transfers', publisher: 'Torbay and South Devon NHS Foundation Trust', url: 'https://www.torbayandsouthdevon.nhs.uk/services/physiotherapy/support-videos/how-to-use-crutches/', procedureId: 'B-041', track: 'Basic', population: 'Crutch walking, stairs and sit-to-stand patient videos', status: 'editorial_review_required', note: 'NHS physiotherapy video set. Use only the exact prescribed weight-bearing pattern and local transfer instructions. Review the exact clip, patient population and reuse terms before learner release.' },
-  { id: 'ahrq-fall-tips-care-planning-b043', title: 'Patient-Centered Fall Prevention Care Planning: AHRQ Toolkit for Preventing Falls in Hospitals', publisher: 'AHRQ Patient Safety / Fall TIPS', url: 'https://www.youtube.com/watch?v=Y8Ax51afTK4', procedureId: 'B-043', track: 'Basic', population: 'Adult inpatient patient-centered falls-prevention care planning', status: 'editorial_review_required', note: 'AHRQ webinar explains tailoring interventions and engaging patients/families. It is not a bedside demonstration; review against current local assessment tools, workflow and privacy requirements. Candidate only; reuse rights and accessibility require confirmation.' },
-  { id: 'cec-post-fall-management-adult-b042', title: 'Post Fall Management', publisher: 'Clinical Excellence Commission, NSW Health', url: 'https://www.youtube.com/watch?v=oD6Z1t-ZUzg', procedureId: 'B-042', track: 'Basic', population: 'Adult inpatient post-fall response and management; includes post-fall huddles', status: 'editorial_review_required', note: 'Official Clinical Excellence Commission educational video. Review in full against current local post-fall pathway, especially movement decisions, observation schedules and escalation. Candidate only; reuse rights and accessibility need confirmation.' },
-  { id: 'qualitycare-walker-ambulation-b039', title: 'STNA/CNA Skill Demo: Ambulation with a Walker Using a Gait Belt', publisher: 'Quality Care Academy and Staffing', url: 'https://www.youtube.com/watch?v=qaSs_GLWH5Y', procedureId: 'B-039', track: 'Basic', population: 'RN-led practical demonstration of assisted walker ambulation using a gait belt', status: 'editorial_review_required', note: 'RN instructor demonstration. Review the entire recording for patient selection, belt contraindications, device fit and safe ambulation technique. A single gait-belt demonstration is not a universal technique; reuse rights are not established.' },
-  { id: 'martlets-mobility-aid-b039', title: 'Mobility Aid and Sit-to-Stand — Rehabilitation Video Library', publisher: 'Martlets Rehabilitation Team', url: 'https://hub.martlets.org.uk/support-from-our-rehabilitation-team/', procedureId: 'B-039', track: 'Basic', population: 'Rehabilitation team demonstrations for sit-to-stand and mobility aids', status: 'editorial_review_required', note: 'Subtitled rehabilitation videos; patient/carer material is supplementary and not a substitute for supervised nursing competency. Review the exact clip and device technique before learner release; reuse rights must be confirmed.' },
-
-  { id: 'doctor-aliya-simple-mask-oxygen-b045', title: 'Oxygen Therapy — Simple Face Mask Setup', publisher: 'DOCTOR ALIYA', url: 'https://www.youtube.com/watch?v=fQBuETHDGBU', procedureId: 'B-045', track: 'Basic', population: 'Adult standard simple face-mask oxygen setup demonstration', status: 'editorial_review_required', note: 'Published November 2026 by an independent educator. Candidate only; review the simple-mask segment separately from the nasal-cannula segment, verify the exact mask minimum operating flow and all settings against local prescription and device IFU, and exclude unsupported techniques. No rights clearance assumed.' },
-  { id: 'doctor-aliya-oxygen-therapy-b044-b045', title: 'Oxygen Therapy — Nasal Cannula and Simple Mask Setup', publisher: 'DOCTOR ALIYA', url: 'https://www.youtube.com/watch?v=fQBuETHDGBU', procedureId: 'B-044', track: 'Basic', population: 'Adult oxygen device setup, cannula and simple face mask demonstration', status: 'editorial_review_required', note: 'Published November 2026 by an independent educator. Candidate only; review the nasal-cannula segment separately from the simple-mask segment, check every setting against local prescription and exact device IFU, and exclude any unsupported technique. No rights clearance assumed.' },
-  { id: 'euforea-peak-flow-b048', title: 'How to Measure Your Peak Flow Correctly', publisher: 'EUFOREA', url: 'https://www.euforea.org/news/how-to-measure-your-peak-flow-correctly-step-by-step-guide/', procedureId: 'B-048', track: 'Basic', population: 'Healthcare professional demonstrates adult peak-flow meter technique', status: 'editorial_review_required', note: 'Practical demonstration with device preparation, measurement and recording. Confirm local meter and action plan; no universal threshold.' },
-  { id: 'wistech-12lead-ecg-b049', title: 'Obtaining a 12-Lead ECG — Instructor Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College', url: 'https://www.youtube.com/watch?v=Ud6nr-hxA80', embedUrl: 'https://www.youtube.com/embed/Ud6nr-hxA80', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-049', track: 'Basic', population: 'Adult 12-lead ECG acquisition and electrode placement', status: 'editorial_review_required', note: 'Public 7:11 instructor demonstration by WisTech Open/Open RN, published 2023-01-13, with a descriptive transcript. The publisher states CC BY 4.0; attribute as required. Acquisition only; verify placement and machine workflow against current facility standards. Technical embed endpoint checked 2026-12-19.' },
-  { id: 'leveluprn-12lead-electrode-b049', title: 'Applying Electrodes for a 12-Lead EKG', publisher: 'Level Up RN', url: 'https://leveluprn.com/blogs/clinical-nursing-skills/19-applying-electrodes-for-a-12-lead-ekg', procedureId: 'B-049', track: 'Basic', population: 'Nursing skill video for 12-lead electrode placement', status: 'editorial_review_required', note: 'Updated September 2025; practical placement demonstration. Review local placement reference and avoid using it to teach interpretation.' },
-  { id: 'foamfrat-12lead-ecg-b049', title: 'How to Acquire a Clean 12-Lead ECG', publisher: 'FOAMfrat', url: 'https://www.youtube.com/watch?v=nUFijcs6oU0', procedureId: 'B-049', track: 'Basic', population: '12-lead electrode placement and artifact reduction', status: 'editorial_review_required', note: '2026 placement tutorial for EMS/clinical learners. Validate limb/precordial placement against facility standard; no reuse rights assumed.' },
-  { id: 'cdc-npin-sputum-collection-b050', title: 'Collecting Your Sputum Sample', publisher: 'County of San Diego Health and Human Services Agency / CDC NPIN', url: 'https://npin.cdc.gov/publication/collecting-your-sputum-sample-video', procedureId: 'B-050', track: 'Basic', population: 'Patient-facing sputum collection guidance for TB specimen', status: 'editorial_review_required', note: '2018 patient instruction video. Supplement only; match current TB assay, local lab requirements and respiratory isolation policy.' },
-  { id: 'cdc-npin-good-sputum-b050', title: 'Good Sputum, Correct Diagnosis — Sputum Collection', publisher: 'In Tune For Life / CDC NPIN', url: 'https://npin.cdc.gov/publication/good-sputum-correct-diagnosis-sputum-collection-0', procedureId: 'B-050', track: 'Basic', population: 'Patient-facing animated TB sputum collection instructions', status: 'editorial_review_required', note: '2018 public-facing animated guidance. Not a hands-on professional demonstration; check local assay and collection pathway.' },
-
-  { id: 'registerednurserern-medication-administration-b051', title: 'Medication Administration — Oral Medication Skills Demonstration', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE', procedureId: 'B-051', track: 'Basic', population: 'Adult nursing medication administration including oral liquid medications', status: 'editorial_review_required', note: '2026 compilation with oral liquid section. Review the exact segment and local medication policy; not a substitute for product information.' },
-  { id: 'registerednurserern-topical-medication-b052', title: 'Medication Administration — Topical Ointment and Patch Examples', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE', procedureId: 'B-052', track: 'Basic', population: 'Nursing demonstration includes topical ointment and transdermal patch examples', status: 'editorial_review_required', note: '2026 compilation. Topical and transdermal routes are distinct; use only a clinically reviewed relevant segment and product-specific instructions.' },
-  { id: 'registerednurserern-eye-drops-b053', title: 'Eye Drop Administration — Nursing Skills Demonstration', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE', procedureId: 'B-053', track: 'Basic', population: 'Adult eye-drop preparation and administration segment', status: 'editorial_review_required', note: '2026 compilation includes eye-drop demonstration. Verify product-specific technique, adult context and local policy.' },
-  { id: 'leveluprn-injections-b055-b056', title: 'Subcutaneous and Intramuscular Injections — Clinical Nursing Skills', publisher: 'Level Up RN', url: 'https://www.medicalvideos.com/watch/intradermal-subcutaneous-and-intramuscular-injections-clinical-nursing-skills-leveluprn_CC9QOy7nhHhlc2J.html',
-    embedUrl: 'https://www.youtube.com/embed/mHeETNVXeoY',
-    embedVerified: true,
-    embedCheckedAt: '2026-12-19', procedureId: 'B-055', track: 'Basic', population: 'Nursing student SC injection demonstration', status: 'editorial_review_required', note: 'Video mirror of Level Up RN tutorial. Prefer original publisher source where available; confirm reuse rights and product-specific technique.' },
-  { id: 'doctor-education-im-injection-b056', title: 'Intramuscular Injection Demonstration — Nursing Practical Skill', publisher: 'Doctor Education Life', url: 'https://www.youtube.com/watch?v=E0B0D11QqG0', procedureId: 'B-056', track: 'Basic', population: 'Adult IM injection educational demonstration', status: 'editorial_review_required', note: '2026 independent practical video. Clinical review required for site, device, product and local injection policy; no reuse rights assumed.' },
-  { id: 'cec-adult-venepuncture-b057', title: 'Adult Venepuncture — Competency Learning and Video Demonstration', publisher: 'Northern Ireland Clinical Education Centre', url: 'https://ceceducation.hscni.net/Course/Details/3615', procedureId: 'B-057', track: 'Basic', population: 'Adult venepuncture course with video demonstration and supervised practice', status: 'editorial_review_required', note: 'Adult professional course requires subsequent supervised practice. Verify current access, local competency framework and laboratory requirements.' },
-  { id: 'openrn-piv-removal-b059', title: 'Peripheral IV Removal — Clinical Nursing Skills Reference', publisher: 'Open RN / NCBI Bookshelf', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK594499/', procedureId: 'B-059', track: 'Basic', population: 'Peripheral IV removal checklist with referenced instructor demonstration', status: 'editorial_review_required', note: 'Use only after confirming the exact linked video and current local ANTT/removal policy. Reference text is not automatically an approved local procedure.' },
-
-
-  // Advanced vascular access and infusion: researched leads, not approved demonstrations.
-  {
-    id: 'leveluprn-peripheral-iv-cannulation-a001',
-    title: 'Peripheral IV Insertion (Venipuncture) — Clinical Nursing Skills',
-    publisher: 'Level Up RN',
-    url: 'https://www.youtube.com/watch?v=ZLImaClqezE',
-    embedUrl: 'https://www.youtube.com/embed/ZLImaClqezE',
-    embedVerified: true,
-    embedCheckedAt: '2026-12-19',
-    procedureId: 'A-001',
-    track: 'Advanced',
-    population: 'Adult nursing education; US educational context',
-    status: 'editorial_review_required',
-    note: 'Practical demonstration with preparation, site assessment, insertion, dressing and securement. Review the full video against current local ANTT policy and exact catheter/extension-set IFUs. YouTube availability does not grant rehosting or embedding rights; link-only pending rights review.'
-  },
+  
   {
     id: 'registerednurserern-peripheral-iv-cannulation-a001',
     title: 'How to Start an IV — IV Catheter Insertion and Flush Technique',
     publisher: 'RegisteredNurseRN',
     url: 'https://www.youtube.com/watch?v=ue96cuS-lNs',
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     population: 'Adult nursing skill demonstration; US educational context',
     status: 'editorial_review_required',
     note: 'Practical hand-IV demonstration including preparation, site selection, insertion, extension tubing, dressing and securement. The creator notes that site-preparation technique has changed; compare the complete video with current local policy and exact device IFU. Do not copy flush technique without local authorization. Link-only pending rights review.'
   },
-  {
-    id: 'jove-cvad-dressing-change-a003',
-    title: 'Central Venous Access Device Dressing Change',
-    publisher: 'JoVE Science Education — University of Utah College of Nursing contributors',
-    url: 'https://www.jove.com/v/10311/central-venous-access-device-dressing-change',
-    procedureId: 'A-003',
-    track: 'Advanced',
-    population: 'Adult nursing education; US institutional context',
-    status: 'editorial_review_required',
-    note: 'Detailed hands-on CVAD dressing-change demonstration (11:56). Full video requires a JoVE subscription. The depicted products, antiseptic, securement and dressing workflow must be checked against the actual catheter, product IFUs and facility policy; no universal sequence is approved. Confirm institutional access and commercial/linking rights before use.'
-  },
+  
   {
     id: 'medone-bd-alaris-8110-syringe-pump-a010',
     title: 'BD Alaris 8110 Syringe Pump Module Basic Demo',
@@ -946,7 +671,8 @@ export const videoResourceCandidates = [
     id: 'teleflex-arrow-ezio-clinical-vignettes-a013',
     title: 'Arrow EZ-IO Clinical Education — Adult Provider Vignette Series',
     publisher: 'Teleflex',
-    url: 'https://www.teleflex.com/usa/en/clinical-resources/ez-io/index',
+    url: 'https://www.youtube.com/watch?v=lgr1qDhd47A',
+    embedUrl: 'https://www.youtube.com/embed/lgr1qDhd47A',
     procedureId: 'A-013',
     track: 'Advanced',
     population: 'Adult provider scenarios; Arrow EZ-IO device-specific',
@@ -971,7 +697,11 @@ export const videoResourceCandidates = [
     id: 'leveluprn-tracheostomy-care-a021',
     title: 'Tracheostomy Care and Suctioning — Clinical Nursing Skills',
     publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/18-tracheostomy-care-suctioning',
+    url: 'https://www.youtube.com/watch?v=KW0eSGFfc4c',
+    embedUrl: 'https://www.youtube.com/embed/KW0eSGFfc4c',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    sourcePageUrl: 'https://leveluprn.com/blogs/clinical-nursing-skills/18-tracheostomy-care-suctioning',
     procedureId: 'A-021',
     track: 'Advanced',
     population: 'Adult nursing education; US educational context',
@@ -982,7 +712,11 @@ export const videoResourceCandidates = [
     id: 'leveluprn-tracheostomy-suction-a022',
     title: 'Tracheostomy Care and Suctioning — Tracheostomy Suction Segment',
     publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/18-tracheostomy-care-suctioning',
+    url: 'https://www.youtube.com/watch?v=KW0eSGFfc4c',
+    embedUrl: 'https://www.youtube.com/embed/KW0eSGFfc4c',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    sourcePageUrl: 'https://leveluprn.com/blogs/clinical-nursing-skills/18-tracheostomy-care-suctioning',
     procedureId: 'A-022',
     track: 'Advanced',
     population: 'Adult nursing education; US educational context',
@@ -1025,50 +759,10 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'Practical RN-led, physician-peer-reviewed device demonstration includes a manual defibrillation segment. Device-specific only; verify current ZOLL R Series model/software, IFU, local policy and full segment before any learner use. Not a resuscitation algorithm or competency substitute. Link-only; no reuse rights assumed.'
   },
-  {
-    id: 'stryker-lifepak15-synchronized-cardioversion-a028',
-    title: 'LIFEPAK 15 — Synchronized Cardioversion Training Video',
-    publisher: 'Stryker Emergency Care Learning Center',
-    url: 'https://ec.stryker-learning.com/resources/lifepak-15-synchronized-cardioversion',
-    procedureId: 'A-028',
-    track: 'Advanced',
-    population: 'LIFEPAK 15 device-specific training',
-    status: 'editorial_review_required',
-    note: 'Manufacturer learning-center practical video for synchronized cardioversion on LIFEPAK 15. Match exact installed device/software, current IFU, sedation governance and facility cardioversion policy. Does not authorize independent indication, energy or sedation decisions. Confirm access and reuse terms.'
-  },
-  {
-    id: 'stryker-lifepak15-pacing-a029',
-    title: 'LIFEPAK 15 Monitor/Defibrillator — Noninvasive Pacing Training',
-    publisher: 'Stryker',
-    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
-    procedureId: 'A-029',
-    track: 'Advanced',
-    population: 'LIFEPAK 15 device-specific noninvasive pacing training',
-    status: 'editorial_review_required',
-    note: 'Manufacturer training page lists a practical noninvasive pacing module. Review the exact module and installed device IFU; local policy governs initiation, adjustment, capture confirmation, analgesia/sedation and escalation. Not transvenous or implanted pacing training; confirm reuse rights.'
-  },
-  {
-    id: 'stryker-lifepak15-ecg-monitoring-a030',
-    title: 'LIFEPAK 15 — Monitoring the ECG',
-    publisher: 'Stryker',
-    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
-    procedureId: 'A-030',
-    track: 'Advanced',
-    population: 'LIFEPAK 15 device-specific ECG monitoring',
-    status: 'editorial_review_required',
-    note: 'Manufacturer course lists an ECG monitoring practical video. Limit use to monitor setup, signal acquisition and device workflow; clinical rhythm interpretation, alarm limits and response remain separately governed. Check current model/software and local telemetry policy. Confirm reuse rights.'
-  },
-  {
-    id: 'stryker-lifepak15-invasive-pressure-a031',
-    title: 'LIFEPAK 15 — Monitoring Invasive Pressure',
-    publisher: 'Stryker',
-    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
-    procedureId: 'A-031',
-    track: 'Advanced',
-    population: 'LIFEPAK 15 invasive pressure monitoring module',
-    status: 'editorial_review_required',
-    note: 'Manufacturer course lists a short invasive-pressure monitoring module. This is monitor-side training only; it does not establish arterial-line setup, transducer leveling/zeroing, waveform validation or nursing authorization. Match exact transducer/monitor IFUs and facility arterial-line policy; confirm reuse rights.'
-  },
+  
+  
+  
+  
   {
     id: 'critical-rn-skills-cvp-monitoring-a032',
     title: 'Central Venous Pressure (CVP) Reading — Practical Demonstration',
@@ -1088,8 +782,8 @@ export const videoResourceCandidates = [
     title: 'Female Catheterisation — Practical OSCE Demonstration',
     publisher: 'Geeky Medics',
     url: 'https://www.youtube.com/watch?v=fGCwMWod3BM',
-    procedureId: 'A-033',
-    track: 'Advanced',
+    procedureId: 'B-122',
+    track: 'Basic',
     population: 'Adult female urethral catheterisation simulation',
     status: 'editorial_review_required',
     note: 'Verified 2025 practical OSCE demonstration with equipment, preparation, insertion and completion chapters. Review sterile/aseptic technique, consent, anatomy, local scope and catheter kit IFUs; OSCE simulation is not supervised clinical competency or authority to perform.'
@@ -1099,8 +793,8 @@ export const videoResourceCandidates = [
     title: 'Male Foley Catheter Insertion Nursing Skill',
     publisher: 'RegisteredNurseRN',
     url: 'https://www.youtube.com/watch?v=5WSdQ0M_xQc',
-    procedureId: 'A-033',
-    track: 'Advanced',
+    procedureId: 'B-122',
+    track: 'Basic',
     population: 'Adult male urethral catheterisation; BARD kit demonstration',
     status: 'editorial_review_required',
     note: 'Practical demonstration published March 2024 using a BARD kit. Review exact kit/device instructions, anatomy, contraindication screening, asepsis and local scope. The publisher states facility protocols and equipment may vary; no reuse rights assumed.'
@@ -1109,46 +803,27 @@ export const videoResourceCandidates = [
     id: 'leveluprn-female-catheter-insertion-removal-a033-a034',
     title: 'Indwelling Urinary Catheter Insertion and Removal (Female) — Insertion Segment',
     publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
-    procedureId: 'A-033',
-    track: 'Advanced',
-    population: 'Adult female catheter insertion demonstration; removal segment is mapped separately under A-034',
+    url: 'https://player.vimeo.com/video/679374950',
+    embedUrl: 'https://player.vimeo.com/video/679374950',
+    procedureId: 'B-122',
+    track: 'Basic',
+    population: 'Adult female catheter insertion demonstration; removal segment is mapped separately under B-123',
     status: 'editorial_review_required',
-    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. This mapping is for the insertion portion under A-033 only. The removal segment is mapped separately under A-034; do not treat the insertion portion as evidence for removal. Verify both segments, local policy, exact catheter IFU and permissions.'
+    note: 'Clinical-skills video updated September 2025 includes insertion and a distinct removal segment. This mapping is for the insertion portion under B-122 only. The removal segment is mapped separately under B-123; do not treat the insertion portion as evidence for removal. Verify both segments, local policy, exact catheter IFU and permissions.'
   },
-  {
-    id: 'leveluprn-female-catheter-removal-a034',
-    title: 'Indwelling Urinary Catheter Removal (Female) — Practical Video Segment',
-    publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
-    procedureId: 'A-034',
-    track: 'Advanced',
-    population: 'Adult female catheter removal segment; insertion is mapped separately under A-033',
-    status: 'editorial_review_required',
-    note: 'The source video includes a distinct catheter-removal segment. This separate mapping is for A-034 only; review the complete removal segment against the exact catheter IFU and local post-removal pathway. Do not infer that the insertion portion teaches removal. External link only; rights and full footage remain to be checked.'
-  },
+  
   {
     id: 'leveluprn-male-catheter-removal-a034',
     title: 'Male Indwelling Catheter Insertion — Includes Removal Segment',
     publisher: 'Level Up RN',
     url: 'https://www.youtube.com/watch?v=OsVL10klh8w',
-    procedureId: 'A-034',
-    track: 'Advanced',
+    procedureId: 'B-123',
+    track: 'Basic',
     population: 'Adult male catheter demonstration; removal segment requires separate review',
     status: 'editorial_review_required',
     note: 'A university resource list identifies this Level Up RN male catheter video as including catheter removal. The same video may be indexed under insertion; use only the independently reviewed removal segment for A-034. Confirm current source, exact device, local authorization and post-removal pathway.'
   },
-  {
-    id: 'aci-nsw-continuous-bladder-irrigation-a035',
-    title: 'Continuous Bladder Irrigation Toolkit and Competency Checklist (No video located)',
-    publisher: 'NSW Agency for Clinical Innovation',
-    url: 'https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous',
-    procedureId: 'A-035',
-    track: 'Advanced',
-    population: 'Adult continuous bladder irrigation; Australian state health service resource',
-    status: 'editorial_review_required',
-    note: 'Authoritative practical written procedure, equipment setup images and competency checklist; this research pass did not locate a sufficiently reviewed practical video. Do not substitute generic catheter irrigation footage. Commission a urology-reviewed Nursepro demonstration only after protocol, system and indications are fixed.'
-  },
+  
   {
     id: 'nursing-school-explained-ng-insertion-a036',
     title: 'Nasogastric NG Tube Insertion — Practical Demonstration',
@@ -1160,35 +835,16 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: '2021 educational video describes equipment and demonstrates NG insertion. Lower-confidence independent educational source; verify adult patient/model, presenter credentials, contraindications, device IFU and current local procedure. Do not use its verification advice as A-037 approval.'
   },
-  {
-    id: 'open-university-ng-insertion-animation-a036',
-    title: 'Nasogastric Tube Insertion — Healthcare Learning Animation',
-    publisher: 'The Open University',
-    url: 'https://www.open.edu/openlearn/health-sports-psychology/tricky-topics-nursing',
-    procedureId: 'A-036',
-    track: 'Advanced',
-    population: 'Healthcare professional learning; animated explanation',
-    status: 'editorial_review_required',
-    note: 'Open University page updated December 2024 includes an NG insertion animation and explicitly says it is informational, not a standalone practical qualification. Supplementary learning only; it does not satisfy the requested hands-on demonstration requirement.'
-  },
-  {
-    id: 'nsw-adult-ng-position-policy-a037',
-    title: 'Adult NG Tube Position Verification — NSW Health Guideline (No video approved)',
-    publisher: 'NSW Health',
-    url: 'https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/GL2023_001.pdf',
-    procedureId: 'A-037',
-    track: 'Advanced',
-    population: 'Adult nasogastric/orogastric tube placement verification; NSW jurisdiction',
-    status: 'editorial_review_required',
-    note: 'Current adult guideline source for jurisdiction-specific verification policy, not a practical video. This research pass found no video candidate safe enough to recommend: one older indexed video explicitly demonstrates the unreliable air-auscultation whoosh test and is rejected. A-037 requires a Nursepro-owned specialist-reviewed verification simulation mapped to the adopted local policy.'
-  },
+  
+  
   {
     id: 'leveluprn-enteral-tube-feeding-a038',
     title: 'Enteral Tube Feeding — Pump and Open/Gravity System Demonstration',
     publisher: 'Level Up RN',
-    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/11-enteral-tube-feeding',
-    procedureId: 'A-038',
-    track: 'Advanced',
+    url: 'https://player.vimeo.com/video/680204201',
+    embedUrl: 'https://player.vimeo.com/video/680204201',
+    procedureId: 'B-124',
+    track: 'Basic',
     population: 'Adult nursing education; pump and gravity feeding demonstration',
     status: 'editorial_review_required',
     note: 'Practical pump and gravity feeding demonstration, updated September 2025. Separate nutrition feeding from medication administration; verify tube position/access, prescribed plan, formula and pump IFUs, local residual/flush/position policy and rights. No generic rates or volumes approved.'
@@ -1198,34 +854,14 @@ export const videoResourceCandidates = [
     title: 'PEG Tube Care and Balloon Check — PEG and Button Demonstration',
     publisher: 'Zorg-Wijs',
     url: 'https://www.youtube.com/watch?v=aGPd9dqxTq0',
-    procedureId: 'A-039',
-    track: 'Advanced',
+    procedureId: 'B-125',
+    track: 'Basic',
     population: 'PEG and balloon-retained gastrostomy/button device training; professional education provider',
     status: 'editorial_review_required',
     note: 'Practical professional-training video published November 2025, with chapters on site cleaning, fixation device, balloon check and button extension. Dutch-language resource; assess translation/captions and exact tube design. Rotation, advancement and balloon checks are not universal—only teach when the exact device IFU and mature-tract specialist plan authorize them.'
   },
-  {
-    id: 'smith-nephew-renasys-edge-npwt-a040',
-    title: 'RENASYS EDGE — Foam and Gauze Dressing Application Videos',
-    publisher: 'Smith+Nephew',
-    url: 'https://www.smith-nephew.com/en/health-care-professionals/products/advanced-wound-management/renasys-edge-negative-pressure-wound-therapy-system',
-    procedureId: 'A-040',
-    track: 'Advanced',
-    population: 'RENASYS EDGE device-specific adult NPWT system and dressing training',
-    status: 'editorial_review_required',
-    note: 'Manufacturer page provides separate practical foam and gauze dressing application videos plus system operation resources. Exact RENASYS model, dressing, wound eligibility, prescribed settings and IFU must match. Not transferable to other NPWT systems; confirm access and reuse rights.'
-  },
-  {
-    id: 'dbth-renasys-gauze-application-a040',
-    title: 'RENASYS Gauze Dressing Application — NHS Practical Guide and Video',
-    publisher: 'Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust',
-    url: 'https://www.dbth.nhs.uk/wp-content/uploads/2024/08/RENASYS-Application-Guide-GAUZE-2024-2027.pdf',
-    procedureId: 'A-040',
-    track: 'Advanced',
-    population: 'RENASYS gauze dressing; NHS device-specific guide',
-    status: 'editorial_review_required',
-    note: '2024–2027 NHS application guide includes an accompanying practical video link. Review the full linked demonstration and exact RENASYS model/consumables; prescribed therapy settings and wound-specific suitability remain specialist decisions. The guide includes escalation cautions that must be checked against current local policy.'
-  },
+  
+  
 
 
   {
@@ -1239,17 +875,7 @@ export const videoResourceCandidates = [
     status: 'editorial_review_required',
     note: 'External research lead only. Video description includes gastric aspirate/pH checking within a broader insertion/removal demonstration. Published 2022; not a standalone current NG position-verification competency. Review full footage against each jurisdiction policy; do not adopt its pH threshold or technique universally. No embedding, rehosting or learner approval; rights clearance required.'
   },
-  {
-    id: 'chss-ng-position-confirmation-safety-video-a037',
-    title: 'Nasogastric tube misplacement: continuing risk of death and severe harm',
-    publisher: 'NHS Improvement / CHSS eLearning',
-    url: 'https://www.chsselearning.org.uk/advancing-modules/feeding-hydration-and-nutrition-following-stroke/case-2-bill/confirmation-of-position-of-ng-tube/',
-    procedureId: 'A-037',
-    track: 'Advanced',
-    population: 'Adult stroke-care learning context; full video suitability unverified',
-    status: 'editorial_review_required',
-    note: 'External safety-learning resource linked from a stroke-care eLearning module. Useful for the confirmation safety gate and misplacement risk, but not yet verified as a hands-on demonstration. Review the full video and underlying NHS alert; do not treat legacy pH wording as universal. Link-only pending clinical and rights review.'
-  },
+  
 
   {
     id: 'ctmf-continuous-bladder-irrigation-a035',
@@ -1286,17 +912,7 @@ export const videoResourceCandidates = [
     note: 'Fourteen-minute practical alarm-assessment resource covering apnea, high-pressure, low-pressure/low-minute-ventilation and suction-related troubleshooting. Review full video against current ventilator models, patient-first assessment, local RN/RT/provider responsibilities and escalation. Published 2021; alarm limits and ventilator settings must not be copied as universal values. Link-only; no reuse rights established.'
   },
 
-  {
-    id: 'clarius-ultrasound-guided-iv-placement-a002',
-    title: 'Ultrasound-Guided IV Placement',
-    publisher: 'Clarius Classroom; demonstration by Dr. Tatiana Havryliuk',
-    url: 'https://clarius.com/classroom/ultrasound-guided-iv-placement/',
-    procedureId: 'A-002',
-    track: 'Advanced',
-    population: 'Clinical demonstration; adult patient population not explicitly confirmed and requires editorial verification',
-    status: 'editorial_review_required',
-    note: 'The page provides a full transcript of a practical out-of-plane ultrasound-guided IV demonstration: vein selection, compressibility/pulsatility assessment, trajectory, sterile probe cover/gel, needle-tip visualization, catheter advancement and securement/flush discussion. Demonstrator is an emergency physician, not a nurse; this does not establish nurse scope or competency. Manufacturer-hosted educational content; verify complete video, exact device/consumable IFUs, adult context, local credentialing, captions and reuse/embedding rights. Link-only, not approved.'
-  },
+  
   {
     id: 'practical-anesthesia-us-guided-iv-out-of-plane-a002',
     title: 'Ultrasound-Guided Intravenous Line Insertion — Out-of-Plane Bevel-Guided Technique',
@@ -1372,58 +988,19 @@ export const videoResourceCandidates = [
     id: 'nnuh-clinical-skills-arterial-blood-gas-a007',
     title: 'Clinical Skills — Arterial Blood Gas (ABG)',
     publisher: 'Norfolk and Norwich University Hospitals NHS Foundation Trust — Postgraduate Medical Education',
-    url: 'https://pgme.nnuh.nhs.uk/training/useful-skills-videos/',
+    url: 'https://player.vimeo.com/video/417746506',
+    embedUrl: 'https://player.vimeo.com/video/417746506',
     procedureId: 'A-007',
     track: 'Advanced',
     population: 'Clinical skills training; intended professional learner population and adult-only scope require confirmation',
     status: 'editorial_review_required',
-    note: 'NHS Trust training page lists a 5:40 practical ABG skills video. Direct video is hosted on Vimeo (player ID 417743104). The public page does not describe the exact sampling route or full contents; review the entire video before deciding whether it covers direct arterial puncture, sampling from an existing arterial line, or both. Verify current local policy, adult scope, captions and rights. External link only.'
+    note: 'NHS Trust training page lists a 5:40 practical ABG skills video. Direct video is hosted on Vimeo (player ID 417743104). The public page does not describe the exact sampling route or full contents; review the entire video before deciding whether it covers direct arterial puncture, sampling from an existing arterial line, or both. Verify current local policy, adult scope, captions and rights. Direct player URL; verified from publisher page.'
   },
-  {
-    id: 'siemens-arterial-puncture-blood-gas-a007',
-    title: 'Blood Gas: Sample Collection and Proper Handling — Arterial Puncture',
-    publisher: 'Siemens Healthineers Academy',
-    url: 'https://academy.siemens-healthineers.com/_/en-us/general-laboratory-blood-gas-sample-collection-and-proper-handling-arterial-puncture/',
-    procedureId: 'A-007',
-    track: 'Advanced',
-    population: 'Clinical blood-gas sampling education; includes radial arterial puncture and patient specimen handling',
-    status: 'editorial_review_required',
-    note: 'Manufacturer Academy instructional video with a practical transcript describing identity check, modified Allen assessment, radial artery identification, site preparation, arterial puncture, safety needle disposal, sample mixing/labeling and transport. Product and analyzer context are Siemens-specific. Transcript contains numerical technique/sample-handling recommendations and antiseptic cautions; do not copy these into Nursepro without current laboratory guidance, exact syringe IFU and local policy. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
-  },
-  {
-    id: 'siemens-arterial-line-blood-gas-sample-a007',
-    title: 'Blood Gas: Sample Collection and Proper Handling — Arterial Line From the Radial Artery Using a Syringe',
-    publisher: 'Siemens Healthineers Academy',
-    url: 'https://academy.siemens-healthineers.com/_/en-us/general-laboratory-blood-gas-sample-collection-and-proper-handling-arterial-line-from-the-radial-artery-using-a-syringe/',
-    procedureId: 'A-007',
-    track: 'Advanced',
-    population: 'Clinical blood-gas sampling education; sample collection through an existing radial arterial line',
-    status: 'editorial_review_required',
-    note: 'Manufacturer Academy instructional video and transcript for collecting/handling an ABG specimen from an existing arterial line, including waste-volume concept, sample port handling, sample mixing/labeling and analyzer workflow. Do not generalize waste volume, timing, anticoagulant, mixing or analyzer steps; exact arterial circuit, syringe IFU, laboratory method and local policy govern. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
-  },
+  
+  
 
-  {
-    id: 'nnuh-clinical-skills-blood-cultures-a008',
-    title: 'Clinical Skills — Blood Cultures',
-    publisher: 'Norfolk and Norwich University Hospitals NHS Foundation Trust — Postgraduate Medical Education',
-    url: 'https://pgme.nnuh.nhs.uk/training/useful-skills-videos/',
-    procedureId: 'A-008',
-    track: 'Advanced',
-    population: 'Clinical skills training; adult-only scope and collection method require full-video verification',
-    status: 'editorial_review_required',
-    note: 'NHS Trust PGME page lists an 8:06 clinical skills video on blood culture collection hosted on Vimeo (player ID 417744467). Strong practical skills candidate, but the public page does not specify the exact collection method, blood-culture bottle system, adult population, technique or current policy. Watch full video and confirm aseptic steps, bottle preparation, site antisepsis, collection route, volume, labeling and transport. External link only; rights and accessibility unverified.'
-  },
-  {
-    id: 'uct-african-health-oer-blood-culture-a008',
-    title: 'African Health OER Network: Blood Culture Procedure',
-    publisher: 'University of Cape Town — Clinical Skills Laboratory',
-    url: 'https://open.umich.edu/find/open-educational-resources/global-health/african-health-oer-network-blood-culture-procedure',
-    procedureId: 'A-008',
-    track: 'Advanced',
-    population: 'Medical-student clinical skills demonstration; adult population and collection route require verification',
-    status: 'editorial_review_required',
-    note: 'Published 2012. The University of Michigan OER page describes a practical blood culture procedure video created by the University of Cape Town Clinical Skills Laboratory, emphasizing sterile gloving, aseptic technique and procedural steps to reduce compromised samples. Valuable African educational context, but dated and not a current nursing protocol. Review complete footage, device/bottle system, patient population, asepsis, contamination prevention, sample volume and local laboratory rules. Page-level CC BY 4.0 statement does not establish that the externally linked third-party video itself is licensed for reuse; link-only pending explicit rights verification.'
-  },
+  
+  
 
   {
     id: 'lecturio-clean-catch-urine-b026',
@@ -1511,6 +1088,835 @@ export const videoResourceCandidates = [
     note: 'Public 10:14 hands-on respiratory-care demonstration uploaded 2020-10-20. Transcript includes patient identification, explanation, positioning, baseline checks, preparation of an albuterol treatment, mask application and administration. Medication, dose, driving gas and flow are specific to the demonstration and must not be copied; use the exact prescription and nebulizer IFU. Firecrawl confirmed the public embed endpoint returned HTTP 200 on 2026-12-19. Technical embedding does not grant reuse rights or establish clinical approval.'
   },
 
+  {
+    id: 'ntsp-tracheostomy-dressing-ties-a021',
+    title: 'Tracheostomy dressing and ties change',
+    publisher: 'National Tracheostomy Safety Project',
+    sourcePageUrl: 'https://tracheostomy.org.uk/resources/videos',
+    url: 'https://www.youtube.com/watch?v=rXW2MPSxFrU',
+    embedUrl: 'https://www.youtube.com/embed/rXW2MPSxFrU',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-021',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'NTSP tracheostomy dressing and securing-ties demonstration. Check the exact tube/tie system, patient-specific plan and local competency requirements before clinical use.'
+  },
+  {
+    id: 'leveluprn-intermittent-catheter-female-b120',
+    title: 'Straight Catheter Insertion on Female — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=UcNH7ub6iOQ',
+    procedureId: 'B-120',
+    track: 'Basic',
+    population: 'Adult nursing skills demonstration; female anatomy',
+    status: 'editorial_review_required',
+    note: 'Direct practical demonstration of intermittent/straight urinary catheter insertion and removal in a patient with female anatomy. Review full technique against current local catheter policy, selected catheter system, infection-prevention requirements and patient-specific risks. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-intermittent-catheter-male-b120',
+    title: 'Straight Catheter Insertion on Male — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=NBEsPkoDgZk',
+    procedureId: 'B-120',
+    track: 'Basic',
+    population: 'Adult nursing skills demonstration; male anatomy',
+    status: 'editorial_review_required',
+    note: 'Direct practical demonstration of intermittent/straight urinary catheter insertion and removal in a patient with male anatomy. Review full technique against current local catheter policy, selected catheter system, infection-prevention requirements and patient-specific risks. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-ng-tube-removal-a056',
+    title: 'NG Tube Insertion and Removal — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=ypFP_vW5cNg',
+    procedureId: 'A-056',
+    track: 'Advanced',
+    population: 'Adult nursing skills demonstration',
+    status: 'editorial_review_required',
+    note: 'Video includes a dedicated removal segment beginning at approximately 7:03 as well as insertion and pH-placement content. Use only the removal segment for this procedure; the insertion/placement portions are supplementary to A-036/A-037. Review against current local policy and tube IFU. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-iv-piggyback-a011',
+    title: 'IV Piggyback (Secondary) — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WEsGT370Iv0',
+    procedureId: 'A-011',
+    track: 'Advanced',
+    population: 'Nursing clinical-skills demonstration; specific infusion device and medication compatibility require local verification',
+    status: 'editorial_review_required',
+    note: 'Practical secondary-line setup demonstration including spiking, priming, connection to an infusion pump and programming sequence. This is not a universal medication-administration protocol. Verify compatibility, exact medication instructions, pump model, independent checks and local policy before learner use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'lecturio-chest-tube-assessment-a041',
+    title: 'How to Assess and Manage a Chest Tube for Nurses',
+    publisher: 'Lecturio Nursing',
+    url: 'https://www.youtube.com/watch?v=gegJV4_vtO0',
+    procedureId: 'A-041',
+    track: 'Advanced',
+    population: 'Adult nursing education; wet and dry suction chest drainage systems',
+    status: 'editorial_review_required',
+    note: 'Focused nursing demonstration of wet/dry suction systems, drainage chamber assessment, insertion-site dressing and air-leak assessment. Review the complete video against the exact drainage device IFU and local chest-drain policy; it does not replace supervised competency or cover every emergency. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'registerednurserern-priming-iv-tubing-b121',
+    title: 'How to Prime IV Tubing and Spike an IV Bag',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=4ntqS_R1r70',
+    procedureId: 'B-121',
+    track: 'Basic',
+    population: 'Nursing skills demonstration; IV administration-set preparation',
+    status: 'editorial_review_required',
+    note: 'Referenced in the Nursing Skills IV Therapy Management chapter as a demonstration of priming IV tubing and spiking an IV bag. Review the complete video against the exact administration-set IFU, local aseptic technique, air-removal requirements and facility policy. External link only; rights and captions not cleared.'
+  }
+
+
+  ,
+  {
+    id: 'leveluprn-bed-bath-basic-b031',
+    title: 'Bed Baths, Bed Making and Oral Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-031',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; bed bath and oral-care segments',
+    status: 'editorial_review_required',
+    note: 'Practical fundamentals video with a bed-bath segment from 0:26 and oral-care segment from 2:02. Use the relevant segment only; review against patient-specific mobility, skin, infection-prevention and oral-care needs. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-oral-care-basic-b032',
+    title: 'Bed Baths, Bed Making and Oral Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-032',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; oral and denture care segment',
+    status: 'editorial_review_required',
+    note: 'Practical oral-care segment begins at approximately 2:02, followed by denture care. Review for conscious and dependent patients and supplement with a dedicated unconscious-patient oral-care demonstration where required. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'registerednurserern-perineal-care-b033',
+    title: 'Perineal Care and Foley Catheter Care (Female)',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=--gKQCFWs9Q',
+    procedureId: 'B-033',
+    track: 'Basic',
+    population: 'Adult female patient; perineal and indwelling-catheter care',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of female perineal hygiene and catheter care. Review the complete sequence against local infection-prevention and catheter-care policy; the creator notes that facility sequences and supplies vary. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-wound-drain-suture-irrigation-b061',
+    title: 'Wound Care and Diabetic Foot Care — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-061',
+    track: 'Basic',
+    population: 'Adult nursing education; wound drainage and Jackson-Pratt drain-care segment',
+    status: 'editorial_review_required',
+    note: 'The video includes wound-care and drain-care segments; the drain segment begins at approximately 4:40 and demonstrates a Jackson-Pratt drain. It is not a complete guide to every surgical drain or removal. Match the exact drain device IFU and local policy. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-suture-staple-removal-b062',
+    title: 'Wound Care and Diabetic Foot Care — Suture and Staple Removal',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-062',
+    track: 'Basic',
+    population: 'Adult nursing education; suture and staple removal segment',
+    status: 'editorial_review_required',
+    note: 'The video includes a focused suture/staple removal segment beginning at approximately 3:10. Confirm wound healing, removal authorization, exact device and local protocol; do not generalize timing or removal pattern. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-wound-culture-b095',
+    title: 'Wound Care and Diabetic Foot Care — Wound Culture Segment',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-095',
+    track: 'Basic',
+    population: 'Adult nursing education; wound culture segment',
+    status: 'editorial_review_required',
+    note: 'The video includes a wound-culture segment beginning at approximately 0:21. Review specimen type, wound preparation, collection technique and laboratory requirements against current local microbiology guidance. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-wound-irrigation-b111',
+    title: 'Wound Care and Diabetic Foot Care — Wound Irrigation Segment',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-111',
+    track: 'Basic',
+    population: 'Adult nursing education; wound irrigation segment',
+    status: 'editorial_review_required',
+    note: 'The video includes a wound-irrigation segment beginning at approximately 0:56. Review solution choice, pressure, volume, wound type, protective equipment and local policy; this short segment is not a universal irrigation protocol. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'openrn-peripheral-iv-removal-b059',
+    title: 'Removing an IV — Nursing Clinical Skills',
+    publisher: 'Chippewa Valley Technical College / Open RN',
+    url: 'https://www.youtube.com/watch?v=-FOvDjZkIv4',
+    procedureId: 'B-059',
+    track: 'Basic',
+    population: 'Nursing clinical-skills demonstration; peripheral IV removal',
+    status: 'editorial_review_required',
+    note: 'Cited by the Open RN Nursing Skills IV-therapy chapter as an instructor demonstration of peripheral IV removal and identified there as CC BY 4.0. Review the complete demonstration and current local policy, including post-removal bleeding control, catheter integrity and documentation. Verify attribution and licence conditions before any reuse beyond linking.'
+  }
+
+
+  ,
+  {
+    id: 'zorgwijs-suprapubic-catheter-care-b126',
+    title: 'Suprapubic Catheter Care — Urological Nursing',
+    publisher: 'Zorg-Wijs',
+    url: 'https://www.youtube.com/watch?v=P9_RgvrQi4Q',
+    procedureId: 'B-126',
+    track: 'Basic',
+    population: 'Professional nursing education; suprapubic catheter site and device care',
+    status: 'editorial_review_required',
+    note: 'Practical video covers fixation, site cleaning, dressing and device-specific maintenance. It also demonstrates catheter rotation and balloon checks; those actions are not universal and must not be copied unless the exact device IFU and an authorized plan require them. Use only the relevant routine site-care segment. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'uab-condom-catheter-application-b127',
+    title: 'Male Condom Catheter Application Demonstration',
+    publisher: 'University of Alabama at Birmingham Spinal Cord Injury Model System',
+    url: 'https://www.youtube.com/watch?v=VzlNeIvSW08',
+    embedUrl: 'https://www.youtube.com/embed/VzlNeIvSW08',
+    procedureId: 'B-127',
+    track: 'Basic',
+    population: 'Adult male external urinary catheter application; spinal cord injury model-system education',
+    status: 'editorial_review_required',
+    note: 'Official UAB Spinal Cord Injury Model System page embeds this practical application demonstration. Review fit, skin assessment, securement and drainage against the selected product IFU and local policy. External player link; reuse rights not inferred.'
+  },
+  {
+    id: 'cna-antiembolism-stocking-application-b128',
+    title: 'How to Apply Anti-Embolism Stockings',
+    publisher: 'CNA Classes',
+    url: 'https://www.youtube.com/watch?v=W2LqyAh5GEw',
+    procedureId: 'B-128',
+    track: 'Basic',
+    population: 'Nursing assistant skill demonstration; anti-embolism stocking application',
+    status: 'editorial_review_required',
+    note: 'Demonstration of applying anti-embolism/TED stockings. The associated source is older; review sizing, contraindication screening, vascular assessment, skin checks and current stocking IFU/local VTE policy before use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'chippewa-valley-rom-hip-knee-b129',
+    title: 'Range of Motion Exercises for the Hip and Knee',
+    publisher: 'Chippewa Valley Technical College / Open RN',
+    url: 'https://www.youtube.com/watch?v=ynmFa68Rv7w',
+    procedureId: 'B-129',
+    track: 'Basic',
+    population: 'Nursing skills demonstration; hip and knee range-of-motion exercises',
+    status: 'editorial_review_required',
+    note: 'Referenced in the Open RN Nursing Skills chapter on mobility as a demonstration of hip and knee range-of-motion exercises. Review the prescribed movement limits and patient-specific restrictions before use. External link only; source reference identifies CC BY 4.0, verify attribution conditions before reuse.'
+  },
+  {
+    id: 'tx-cna-rom-shoulder-b129',
+    title: 'Passive Range of Motion Exercises to One Shoulder',
+    publisher: 'TX CNA Skills',
+    url: 'https://www.youtube.com/watch?v=YiM0_Va9AMM',
+    procedureId: 'B-129',
+    track: 'Basic',
+    population: 'Nursing assistant skills demonstration; shoulder passive range-of-motion exercises',
+    status: 'editorial_review_required',
+    note: 'Step-by-step shoulder passive range-of-motion demonstration. Use only when consistent with the individualized rehabilitation plan and restrictions; stop for pain or resistance. External link only; rights and captions not cleared.'
+  }
+
+
+  ,
+  {
+    id: 'tru-oropharyngeal-suctioning-a057',
+    title: 'Performing Oropharyngeal Suctioning',
+    publisher: 'Thompson Rivers University — Open Learning',
+    url: 'https://www.youtube.com/watch?v=SwoLb3z25fc',
+    procedureId: 'A-057',
+    track: 'Advanced',
+    population: 'Adult nursing skills demonstration; oropharyngeal suctioning',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Referenced by the Registered Nurses’ Association of Ontario and the Thompson Rivers University Clinical Procedures for Safer Patient Care resources. Review the full demonstration against current local airway policy, suction equipment IFU, patient risk and competency requirements. External link only; verify attribution and licence before reuse.'
+  },
+  {
+    id: 'weberstate-cvad-blood-draw-a058',
+    title: 'How To Central Line Blood Draw',
+    publisher: 'Weber State University',
+    url: 'https://www.youtube.com/watch?v=Qf-4OuXltfU',
+    procedureId: 'A-058',
+    track: 'Advanced',
+    population: 'Nursing education; blood sampling from a central venous access device',
+    status: 'editorial_review_required',
+    note: 'University nursing-program demonstration of blood sampling from a central line. Review the full method against the exact CVAD, connector, laboratory requirements and local sampling protocol; discard and flush volumes must not be generalized. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'midyorkspicc-removal-a059',
+    title: 'Removal of a PICC Line',
+    publisher: 'Mid Yorkshire Hospitals NHS Trust — Medical Education & Simulation Hub',
+    url: 'https://www.youtube.com/watch?v=gakXznKrQVE',
+    procedureId: 'A-059',
+    track: 'Advanced',
+    population: 'PICC removal skills demonstration by an NHS hospital education team',
+    status: 'editorial_review_required',
+    note: 'Part of a four-video PICC-care series jointly created by Interventional Radiology, Fluoroscopy, Cardiology and the Medical Education & Simulation Hub. Confirm the current PICC and securement-device IFU, operator competency, bleeding risk and local air-embolism prevention pathway before learner use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'tru-wound-irrigation-packing-a060',
+    title: 'Wound Irrigation and Wound Packing',
+    publisher: 'Thompson Rivers University — Open Learning',
+    url: 'https://barabus.tru.ca/nursing/wound_irrigation_packing.html',
+    procedureId: 'A-060',
+    track: 'Advanced',
+    population: 'Adult wound-care education; irrigation and cavity packing',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_video_player_page_cc_by_4_0_book',
+    note: 'Dedicated video page linked from the openly licensed Clinical Procedures for Safer Patient Care textbook (CC BY 4.0 except where otherwise noted). The page is not a direct YouTube URL; open in the in-app browser if the embedded player is not supported. Review the exact wound plan, packing product, irrigation method and local policy. Do not treat the page licence as a blanket licence for the embedded video.'
+  }
+
+
+  ,
+  {
+    id: 'leveluprn-canes-walkers-crutches-b039',
+    title: 'Canes, Walkers, and Crutches — Fundamentals of Nursing',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WZ4eujiQ5To',
+    procedureId: 'B-039',
+    track: 'Basic',
+    population: 'Adult nursing education; mobility aid selection and teaching',
+    status: 'editorial_review_required',
+    note: 'Practical overview of canes, walkers and crutches with demonstration segments. Use only after the patient has an individualized mobility assessment and device plan; confirm fit, weight-bearing status and physiotherapy instructions. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-walker-use-b040',
+    title: 'Canes, Walkers, and Crutches — Walker Demonstration',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WZ4eujiQ5To',
+    procedureId: 'B-040',
+    track: 'Basic',
+    population: 'Adult nursing education; walker use segment',
+    status: 'editorial_review_required',
+    note: 'Walker segment begins at approximately 1:40. Confirm prescribed device, fit, patient strength/balance and weight-bearing restrictions before use. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-crutch-use-b041',
+    title: 'Canes, Walkers, and Crutches — Crutch Demonstration',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=WZ4eujiQ5To',
+    procedureId: 'B-041',
+    track: 'Basic',
+    population: 'Adult nursing education; crutch use and gait segments',
+    status: 'editorial_review_required',
+    note: 'Crutch-use segment begins at approximately 2:34 and gait/stairs segments follow. Confirm prescribed weight-bearing status, device fit and patient competency; do not use as a substitute for physiotherapy assessment. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-pressure-injury-prevention-b064',
+    title: 'Pressure Injuries — Risk Factors, Prevention, and Staging',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=UHfZL5W9FEc',
+    procedureId: 'B-064',
+    track: 'Basic',
+    population: 'Adult nursing education; pressure injury prevention and skin care',
+    status: 'editorial_review_required',
+    note: 'Video includes pressure-injury prevention, pressure redistribution, heel elevation and staging. Use as a supplementary prevention resource; apply individual risk assessment, repositioning plan and local wound-care policy. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-subcutaneous-injection-b055',
+    title: 'Intradermal, Subcutaneous, and Intramuscular Injections — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=mHeETNVXeoY',
+    procedureId: 'B-055',
+    track: 'Basic',
+    population: 'Nursing education; subcutaneous injection segment',
+    status: 'editorial_review_required',
+    note: 'Video covers intradermal, subcutaneous and intramuscular injection techniques. Use only the subcutaneous segment for this procedure and follow the medication-specific prescription, device instructions, site selection and local medication policy. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-bedmaking-unoccupied-b083',
+    title: 'Bed Baths, Bed Making, Oral and Denture Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-083',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; bed-making segment',
+    status: 'editorial_review_required',
+    note: 'Bed-making segment begins at approximately 1:32. Review against local bed-making and infection-prevention procedures; the short segment may not show every variation. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-bedmaking-occupied-b084',
+    title: 'Bed Baths, Bed Making, Oral and Denture Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-084',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; bed-making segment',
+    status: 'editorial_review_required',
+    note: 'Bed-making segment begins at approximately 1:32. Use as an overview only and confirm the specific occupied-bed sequence, patient safety and local policy. External link only; rights and captions not cleared.'
+  }
+
+,
+{
+    id: 'leveluprn-peripheral-iv-cannulation-a001',
+    title: 'Peripheral IV Insertion (Venipuncture) — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=ZLImaClqezE',
+    embedUrl: 'https://www.youtube.com/embed/ZLImaClqezE',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19',
+    procedureId: 'B-115',
+    track: 'Basic',
+    population: 'Adult nursing education; US educational context',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration with preparation, site assessment, insertion, dressing and securement. Review the full video against current local ANTT policy and exact catheter/extension-set IFUs. YouTube availability does not grant rehosting or embedding rights; link-only pending rights review.'
+  },
+{
+    id: 'clarius-ultrasound-guided-iv-placement-a002',
+    title: 'Ultrasound-Guided IV Placement',
+    publisher: 'Clarius Classroom; demonstration by Dr. Tatiana Havryliuk',
+    url: 'https://clarius.com/classroom/ultrasound-guided-iv-placement/',
+    procedureId: 'A-002',
+    track: 'Advanced',
+    population: 'Clinical demonstration; adult patient population not explicitly confirmed and requires editorial verification',
+    status: 'editorial_review_required',
+    note: 'The page provides a full transcript of a practical out-of-plane ultrasound-guided IV demonstration: vein selection, compressibility/pulsatility assessment, trajectory, sterile probe cover/gel, needle-tip visualization, catheter advancement and securement/flush discussion. Demonstrator is an emergency physician, not a nurse; this does not establish nurse scope or competency. Manufacturer-hosted educational content; verify complete video, exact device/consumable IFUs, adult context, local credentialing, captions and reuse/embedding rights. Link-only, not approved.'
+  },
+{
+    id: 'jove-cvad-dressing-change-a003',
+    title: 'Central Venous Access Device Dressing Change',
+    publisher: 'JoVE Science Education — University of Utah College of Nursing contributors',
+    url: 'https://www.jove.com/v/10311/central-venous-access-device-dressing-change',
+    procedureId: 'A-003',
+    track: 'Advanced',
+    population: 'Adult nursing education; US institutional context',
+    status: 'editorial_review_required',
+    note: 'Detailed hands-on CVAD dressing-change demonstration (11:56). Full video requires a JoVE subscription. The depicted products, antiseptic, securement and dressing workflow must be checked against the actual catheter, product IFUs and facility policy; no universal sequence is approved. Confirm institutional access and commercial/linking rights before use.'
+  },
+{
+    id: 'siemens-arterial-puncture-blood-gas-a007',
+    title: 'Blood Gas: Sample Collection and Proper Handling — Arterial Puncture',
+    publisher: 'Siemens Healthineers Academy',
+    url: 'https://academy.siemens-healthineers.com/_/en-us/general-laboratory-blood-gas-sample-collection-and-proper-handling-arterial-puncture/',
+    procedureId: 'A-007',
+    track: 'Advanced',
+    population: 'Clinical blood-gas sampling education; includes radial arterial puncture and patient specimen handling',
+    status: 'editorial_review_required',
+    note: 'Manufacturer Academy instructional video with a practical transcript describing identity check, modified Allen assessment, radial artery identification, site preparation, arterial puncture, safety needle disposal, sample mixing/labeling and transport. Product and analyzer context are Siemens-specific. Transcript contains numerical technique/sample-handling recommendations and antiseptic cautions; do not copy these into Nursepro without current laboratory guidance, exact syringe IFU and local policy. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
+  },
+{
+    id: 'siemens-arterial-line-blood-gas-sample-a007',
+    title: 'Blood Gas: Sample Collection and Proper Handling — Arterial Line From the Radial Artery Using a Syringe',
+    publisher: 'Siemens Healthineers Academy',
+    url: 'https://academy.siemens-healthineers.com/_/en-us/general-laboratory-blood-gas-sample-collection-and-proper-handling-arterial-line-from-the-radial-artery-using-a-syringe/',
+    procedureId: 'A-007',
+    track: 'Advanced',
+    population: 'Clinical blood-gas sampling education; sample collection through an existing radial arterial line',
+    status: 'editorial_review_required',
+    note: 'Manufacturer Academy instructional video and transcript for collecting/handling an ABG specimen from an existing arterial line, including waste-volume concept, sample port handling, sample mixing/labeling and analyzer workflow. Do not generalize waste volume, timing, anticoagulant, mixing or analyzer steps; exact arterial circuit, syringe IFU, laboratory method and local policy govern. Siemens states reproduction/distribution requires express written authority; external link only, no embed/rehost.'
+  },
+{
+    id: 'nnuh-clinical-skills-blood-cultures-a008',
+    title: 'Clinical Skills — Blood Cultures',
+    publisher: 'Norfolk and Norwich University Hospitals NHS Foundation Trust — Postgraduate Medical Education',
+    url: 'https://pgme.nnuh.nhs.uk/training/useful-skills-videos/',
+    procedureId: 'A-008',
+    track: 'Advanced',
+    population: 'Clinical skills training; adult-only scope and collection method require full-video verification',
+    status: 'editorial_review_required',
+    note: 'NHS Trust PGME page lists an 8:06 clinical skills video on blood culture collection hosted on Vimeo (player ID 417744467). Strong practical skills candidate, but the public page does not specify the exact collection method, blood-culture bottle system, adult population, technique or current policy. Watch full video and confirm aseptic steps, bottle preparation, site antisepsis, collection route, volume, labeling and transport. External link only; rights and accessibility unverified.'
+  },
+{
+    id: 'uct-african-health-oer-blood-culture-a008',
+    title: 'African Health OER Network: Blood Culture Procedure',
+    publisher: 'University of Cape Town — Clinical Skills Laboratory',
+    url: 'https://open.umich.edu/find/open-educational-resources/global-health/african-health-oer-network-blood-culture-procedure',
+    procedureId: 'A-008',
+    track: 'Advanced',
+    population: 'Medical-student clinical skills demonstration; adult population and collection route require verification',
+    status: 'editorial_review_required',
+    note: 'Published 2012. The University of Michigan OER page describes a practical blood culture procedure video created by the University of Cape Town Clinical Skills Laboratory, emphasizing sterile gloving, aseptic technique and procedural steps to reduce compromised samples. Valuable African educational context, but dated and not a current nursing protocol. Review complete footage, device/bottle system, patient population, asepsis, contamination prevention, sample volume and local laboratory rules. Page-level CC BY 4.0 statement does not establish that the externally linked third-party video itself is licensed for reuse; link-only pending explicit rights verification.'
+  },
+{
+    id: 'uct-oer-bvm-a016',
+    title: 'Procedures in Emergency Medicine: Bag-Valve-Mask Ventilation',
+    publisher: 'University of Cape Town — Division of Emergency Medicine',
+    url: 'https://open.uct.ac.za/items/9e85c34f-7452-431d-9957-f662d6787d1b',
+    procedureId: 'A-016',
+    track: 'Advanced',
+    population: 'Adult emergency medicine simulation; South African academic resource',
+    status: 'editorial_review_required',
+    note: 'Simulated practical BVM demonstration created by Cape Town Emergency Medicine consultants/registrars. OpenUCT lists CC BY-NC-SA 4.0; non-commercial terms may not permit Nursepro commercial reuse. Link externally unless separate permission is obtained; review 2013 content for current guideline/device match.'
+  },
+{
+    id: 'dvids-bvm-apneic-adult-a016',
+    title: 'BVM of an Apneic Adult Patient',
+    publisher: 'Defense Visual Information Distribution Service / Medical Education Training Campus',
+    url: 'https://www.dvidshub.net/video/543532/bvm-apneic-adult-patient',
+    procedureId: 'A-016',
+    track: 'Advanced',
+    population: 'Adult manikin simulation; US military training context',
+    status: 'editorial_review_required',
+    note: 'Short practical adult-manikin demonstration combining airway opening, suction, OPA and BVM ventilation. DVIDS labels the work public domain subject to item-specific restrictions; verify notice and current clinical equivalence before reuse.'
+  },
+{
+    id: 'intersurgical-igel-training-a017',
+    title: 'i-gel Training and Guidance',
+    publisher: 'Intersurgical',
+    url: 'https://www.intersurgical.com/products/airway-management/i-gel-supraglottic-airway',
+    procedureId: 'A-017',
+    track: 'Advanced',
+    population: 'Device-specific adult i-gel training; manufacturer resource',
+    status: 'editorial_review_required',
+    note: 'Manufacturer product page provides an i-gel training video and adult device information. It applies to the i-gel design only; verify current IFU, local authorization and exact video content. Manufacturer rights/embedding permission not established.'
+  },
+{
+    id:'litfl-supraglottic-airway-demonstration-a017',
+    title:'Airway — Laryngeal Mask / Supraglottic Airway',
+    publisher:'Life in the Fast Lane (LITFL)',
+    url:'https://litfl.com/airway-laryngeal-mask/',
+    procedureId:'A-017', track:'Advanced',
+    population:'Adult emergency airway skills; covers i-gel and Supreme LMA insertion techniques',
+    status:'editorial_review_required',
+    note:'Practical emergency airway demonstration and written procedure covering i-gel and Supreme LMA. Review each device segment separately against the current manufacturer IFU and local airway algorithm; confirm captions, clinical currency and rights before learner use. External link only.'
+  },
+{
+    id: 'stryker-lifepak15-synchronized-cardioversion-a028',
+    title: 'LIFEPAK 15 — Synchronized Cardioversion Training Video',
+    publisher: 'Stryker Emergency Care Learning Center',
+    url: 'https://ec.stryker-learning.com/resources/lifepak-15-synchronized-cardioversion',
+    procedureId: 'A-028',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 device-specific training',
+    status: 'editorial_review_required',
+    note: 'Manufacturer learning-center practical video for synchronized cardioversion on LIFEPAK 15. Match exact installed device/software, current IFU, sedation governance and facility cardioversion policy. Does not authorize independent indication, energy or sedation decisions. Confirm access and reuse terms.'
+  },
+{
+    id: 'stryker-lifepak15-pacing-a029',
+    title: 'LIFEPAK 15 Monitor/Defibrillator — Noninvasive Pacing Training',
+    publisher: 'Stryker',
+    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
+    procedureId: 'A-029',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 device-specific noninvasive pacing training',
+    status: 'editorial_review_required',
+    note: 'Manufacturer training page lists a practical noninvasive pacing module. Review the exact module and installed device IFU; local policy governs initiation, adjustment, capture confirmation, analgesia/sedation and escalation. Not transvenous or implanted pacing training; confirm reuse rights.'
+  },
+{
+    id: 'stryker-lifepak15-ecg-monitoring-a030',
+    title: 'LIFEPAK 15 — Monitoring the ECG',
+    publisher: 'Stryker',
+    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
+    procedureId: 'A-030',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 device-specific ECG monitoring',
+    status: 'editorial_review_required',
+    note: 'Manufacturer course lists an ECG monitoring practical video. Limit use to monitor setup, signal acquisition and device workflow; clinical rhythm interpretation, alarm limits and response remain separately governed. Check current model/software and local telemetry policy. Confirm reuse rights.'
+  },
+{
+    id: 'stryker-lifepak15-invasive-pressure-a031',
+    title: 'LIFEPAK 15 — Monitoring Invasive Pressure',
+    publisher: 'Stryker',
+    url: 'https://www.stryker.com/us/en/training-and-education/medical-and-surgical-equipment--/emergency-care/emergency-care/lifepak-15-training.html',
+    procedureId: 'A-031',
+    track: 'Advanced',
+    population: 'LIFEPAK 15 invasive pressure monitoring module',
+    status: 'editorial_review_required',
+    note: 'Manufacturer course lists a short invasive-pressure monitoring module. This is monitor-side training only; it does not establish arterial-line setup, transducer leveling/zeroing, waveform validation or nursing authorization. Match exact transducer/monitor IFUs and facility arterial-line policy; confirm reuse rights.'
+  },
+{
+    id: 'leveluprn-female-catheter-removal-a034',
+    title: 'Indwelling Urinary Catheter Removal (Female) — Practical Video Segment',
+    publisher: 'Level Up RN',
+    url: 'https://leveluprn.com/blogs/clinical-nursing-skills/12-female-indwelling-urinary-catheter-insertion',
+    procedureId: 'B-123',
+    track: 'Basic',
+    population: 'Adult female catheter removal segment; insertion is mapped separately under A-033',
+    status: 'editorial_review_required',
+    note: 'The source video includes a distinct catheter-removal segment. This separate mapping is for A-034 only; review the complete removal segment against the exact catheter IFU and local post-removal pathway. Do not infer that the insertion portion teaches removal. External link only; rights and full footage remain to be checked.'
+  },
+{
+    id: 'chss-ng-position-confirmation-safety-video-a037',
+    title: 'Nasogastric tube misplacement: continuing risk of death and severe harm',
+    publisher: 'NHS Improvement / CHSS eLearning',
+    url: 'https://www.chsselearning.org.uk/advancing-modules/feeding-hydration-and-nutrition-following-stroke/case-2-bill/confirmation-of-position-of-ng-tube/',
+    procedureId: 'A-037',
+    track: 'Advanced',
+    population: 'Adult stroke-care learning context; full video suitability unverified',
+    status: 'editorial_review_required',
+    note: 'External safety-learning resource linked from a stroke-care eLearning module. Useful for the confirmation safety gate and misplacement risk, but not yet verified as a hands-on demonstration. Review the full video and underlying NHS alert; do not treat legacy pH wording as universal. Link-only pending clinical and rights review.'
+  },
+{
+    id: 'smith-nephew-renasys-edge-npwt-a040',
+    title: 'RENASYS EDGE — Foam and Gauze Dressing Application Videos',
+    publisher: 'Smith+Nephew',
+    url: 'https://www.smith-nephew.com/en/health-care-professionals/products/advanced-wound-management/renasys-edge-negative-pressure-wound-therapy-system',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    population: 'RENASYS EDGE device-specific adult NPWT system and dressing training',
+    status: 'editorial_review_required',
+    note: 'Manufacturer page provides separate practical foam and gauze dressing application videos plus system operation resources. Exact RENASYS model, dressing, wound eligibility, prescribed settings and IFU must match. Not transferable to other NPWT systems; confirm access and reuse rights.'
+  },
+{
+    id: 'dbth-renasys-gauze-application-a040',
+    title: 'RENASYS Gauze Dressing Application — NHS Practical Guide and Video',
+    publisher: 'Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust',
+    url: 'https://www.dbth.nhs.uk/wp-content/uploads/2024/08/RENASYS-Application-Guide-GAUZE-2024-2027.pdf',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    population: 'RENASYS gauze dressing; NHS device-specific guide',
+    status: 'editorial_review_required',
+    note: '2024–2027 NHS application guide includes an accompanying practical video link. Review the full linked demonstration and exact RENASYS model/consumables; prescribed therapy settings and wound-specific suitability remain specialist decisions. The guide includes escalation cautions that must be checked against current local policy.'
+  },
+{ id:"a041-chest-drain-management-video", title:"Managing a chest tube system", publisher:"Chippewa Valley Technical College / Open RN", url:"https://youtu.be/dDMzp3yOGjo", procedureId:"A-041", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Adult chest-drain system demonstration; compare exact drainage device and local protocol. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"a042-hypodermoclysis-video", title:"How to Perform a Hypodermoclysis", publisher:"Enfermagem Protagonista", url:"https://www.youtube.com/watch?v=VVXDQzPAQNc", procedureId:"A-042", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Practical subcutaneous infusion demonstration; language, solution, device and jurisdiction require review. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"a043-ng-decompression-video", title:"Clinical Skills — NG Tube Insertion and Removal", publisher:"Level Up RN", url:"https://leveluprn.com/blogs/clinical-nursing-skills/10-ng-tube-insertion-removal", procedureId:"A-043", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes connecting and disconnecting suction; position confirmation and decompression management require separate local review. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"a044-restraint-care-video", title:"Fall Prevention and Restraints", publisher:"Level Up RN", url:"https://leveluprn.com/blogs/fundamentals-of-nursing/skills-11-fall-prevention-restraints", procedureId:"A-044", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes restraint alternatives, order requirements and nursing care; not a standalone authorization or application competency. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{
+    id: 'who-handwashing-demonstration-b001',
+    title: 'WHO: How to handwash? With soap and water',
+    publisher: 'World Health Organization',
+    url: 'https://www.who.int/europe/multi-media/item/who-how-to-handwash-with-soap-and-water',
+    procedureId: 'B-001',
+    track: 'Basic',
+    population: 'General demonstration; healthcare adaptation requires review',
+    status: 'editorial_review_required',
+    note: 'Official WHO practical handwashing demonstration. Review the full video against the approved healthcare hand-hygiene method; it covers soap-and-water technique and does not replace handrub technique or the healthcare 5 Moments.'
+  },
+{
+    id: 'dvids-ppe-donning-doffing-simulation-b002-b003',
+    title: 'The proper donning and doffing of PPE',
+    publisher: 'Defense Visual Information Distribution Service (DVIDS)',
+    url: 'https://www.dvidshub.net/video/743796/proper-doffing-ppe',
+    procedureId: 'B-002',
+    procedureIds: ['B-002', 'B-003'],
+    track: 'Basic',
+    population: 'Simulated healthcare setting; COVID-19 response context',
+    status: 'editorial_review_required',
+    note: 'Demonstration by a physician assistant and clinician in a simulated healthcare setting. DVIDS labels the work public domain, but the exact rights notice, PPE ensemble, 2020 response sequence and current local equivalence still require review before reuse or approval.'
+  },
+{
+    id: 'uab-vital-signs-b010',
+    title: 'Vital Signs Assessment — UAB School of Nursing',
+    publisher: 'University of Alabama at Birmingham School of Nursing',
+    url: 'https://www.uab.edu/nursing/home/health-network/basic-nursing-care',
+    procedureId: 'B-010',
+    track: 'Basic',
+    population: 'Pre-licensure nursing education; US context',
+    status: 'editorial_review_required',
+    note: 'Faculty demonstration includes pulse and respiratory rate assessment and BP equipment. Review exact segment, adult applicability and local observation policy.'
+  },
+{
+    id: 'nottingham-manual-bp-video-b011',
+    title: 'Manual Blood Pressure Overview',
+    publisher: 'University of Nottingham School of Nursing',
+    url: 'https://www.nottingham.ac.uk/nursing/practice/clinicalskills/resources/procedures/bloodpressure/index.php',
+    procedureId: 'B-011',
+    track: 'Basic',
+    population: 'Nursing clinical-skills education; UK university resource',
+    status: 'editorial_review_required',
+    note: 'University resource links to a manual BP demonstration. Confirm current technique, cuff selection and local measurement standard.'
+  },
+{
+    id: 'who-pulse-oximeter-setup-b012',
+    title: 'WHO Respiratory Care Expert Panel — Pulse Oximeter Setup',
+    publisher: 'World Health Organization',
+    url: 'https://www.who.int/publications/m/item/who-respiratory-care-expert-panel',
+    procedureId: 'B-012',
+    track: 'Basic',
+    population: 'Healthcare providers; fingertip, handheld and tabletop devices',
+    status: 'editorial_review_required',
+    note: 'WHO training resource includes a practical setup/function-check demonstration. Verify the exact released video and device version; pulse oximeter readings require clinical context and awareness of accuracy limitations.'
+  },
+{
+    id: 'glasgow-coma-scale-assessment-b014',
+    title: 'The Glasgow Structured Approach to Assessment of the GCS',
+    publisher: 'Glasgow Coma Scale',
+    url: 'https://www.glasgowcomascale.org/',
+    procedureId: 'B-014',
+    track: 'Basic',
+    population: 'Adult neurological assessment education',
+    status: 'editorial_review_required',
+    note: 'Official structured GCS assessment video and recording guidance. GCS is not the only consciousness tool; local pathway may require AVPU/ACVPU or another chart. Video completion does not prove competency.'
+  },
+{ id: 'b015-pivc-flushing-video', title: 'IV Flush: How to Flush an IV Line (Cannula, Catheter) Saline Lock Nursing Skill', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=6qe9DIA9bjM', procedureId: 'B-015', track: 'Basic', population: 'Adult peripheral IV maintenance education', status: 'editorial_review_required', note: 'Practical peripheral IV flush demonstration. The video includes a particular saline flush approach and example volume; do not copy numeric parameters, connector sequence or frequency without the exact catheter IFU and local policy. External link only.' },
+{ id: 'b016-pivc-dressing-change-video', title: 'IV Site Dressing Changes — Clinical Procedures for Safer Patient Care', publisher: 'BCcampus / Thompson Rivers University', url: 'https://opentextbc.ca/clinicalprocedures/chapter/8-10-iv-site-dressing-changes/', procedureId: 'B-016', track: 'Basic', population: 'Nursing learners; peripheral IV dressing demonstration', status: 'editorial_review_required', note: 'Open nursing procedure page with an embedded peripheral IV dressing-change video and checklist. Reconcile dressing products, aseptic technique and securement with current local policy and the exact device IFU. External link only.' },
+{
+    id: 'medbridge-peripheral-edema-b019',
+    title: 'Lower Extremity Peripheral Edema Assessment',
+    publisher: 'Medbridge',
+    url: 'https://www.medbridge.com/educate/courses/lower-extremity-peripheral-edema-assessment-amanda-fay',
+    procedureId: 'B-019',
+    track: 'Basic',
+    population: 'Clinical staff; lower-extremity assessment',
+    status: 'editorial_review_required',
+    note: 'Subscription course includes a practical video demonstration and RN/PhD review. Confirm access and reuse licence; select the local edema grading/documentation framework.'
+  },
+{
+    id: 'geekymedics-peripheral-edema-b019',
+    title: 'Cardiovascular Examination — Peripheral Oedema Assessment',
+    publisher: 'Geeky Medics',
+    url: 'https://ndl.iitkgp.ac.in/ch_document/geeky_medics/geeky_medics/rqdqv2m60ec',
+    procedureId: 'B-019',
+    track: 'Basic',
+    population: 'Adult OSCE cardiovascular assessment',
+    status: 'editorial_review_required',
+    note: 'Practical video includes peripheral oedema assessment within a broader cardiovascular examination. Review the full segment and do not generalize one grading scale or use it as diagnostic instruction.'
+  },
+{
+    id: 'osmosis-intake-output-b020',
+    title: 'Monitoring Fluid Intake and Output',
+    publisher: 'Osmosis',
+    url: 'https://www.osmosis.org/learn/GIGU%3A_Monitoring_fluid_intake_and_output',
+    procedureId: 'B-020',
+    track: 'Basic',
+    population: 'Nursing assistant/clinical skills education',
+    status: 'editorial_review_required',
+    note: 'Practical I&O monitoring teaching. Review chart categories, units, patient role and local policy; subscription and reuse rights apply.'
+  },
+{
+    id: 'osmosis-indwelling-catheter-care',
+    title: 'Urinary catheters and routine indwelling catheter care',
+    publisher: 'Osmosis',
+    url: 'https://www.osmosis.org/learn/Urinary_catheters_and_routine_indwelling_catheter_care%3A_Clinical_skills_notes',
+    procedureId: 'B-024',
+    track: 'Basic',
+    population: 'Adult content requires full verification',
+    status: 'editorial_review_required',
+    note: 'The resource includes practical catheter care and drainage-bag emptying, but its written instructions include placing the graduate on the floor and a fixed end-of-shift emptying frequency. These details must not be copied into Nursepro; independently verify the complete video against current IPC guidance, closed-system principles, local policy and the exact device IFU. Candidate only; no approval or reuse rights assumed.'
+  },
+{
+    id: 'rcgp-target-msu-adult-b026',
+    title: 'How to Collect a Midstream Urine Sample — Adult Male/Female Guidance',
+    publisher: 'Royal College of General Practitioners / UKHSA TARGET',
+    url: 'https://elearning.rcgp.org.uk/mod/book/tool/print/index.php?id=12647',
+    procedureId: 'B-026',
+    track: 'Basic',
+    population: 'Older children and adults; patient-facing male/female variants',
+    status: 'editorial_review_required',
+    note: 'Current July 2026 patient-facing male/female MSU video and leaflet variants for older children and adults with a male or female urinary system; developed with clinicians and patients under UKHSA TARGET/RCGP. Appropriate for supporting patient explanation and self-collection only. Not a nurse-performed or dependent-adult assistance competency; UK guidance and UTI scope must be localized.'
+  },
+{
+    id: 'osmosis-stool-specimen-b027',
+    title: 'Collecting a Stool Specimen — Nursing Assistant Training',
+    publisher: 'Osmosis',
+    url: 'https://www.osmosis.org/video/Gastrointestinal%3A_Collecting_a_stool_specimen_%28for_nursing_assistant_training%29',
+    procedureId: 'B-027',
+    track: 'Basic',
+    population: 'Nursing assistant training; specimen collection',
+    status: 'editorial_review_required',
+    note: 'Practical specimen-collection demonstration aimed at nursing assistants, not established as an RN competency or universal method. Full review must verify the requested assay, adult inpatient setting, collection receptacle, avoidance of urine/toilet-water contamination, correct kit/preservative, PPE, labeling and receiving-laboratory instructions. Subscription and reuse rights apply; candidate only.'
+  },
+{
+    id: 'anhi-diverse-skin-tone-assessment-b028',
+    title: 'Skin in the Game — Hands-on Skin/Tissue Assessment Across Diverse Skin Tones',
+    publisher: 'American Nurses Health Institute',
+    url: 'https://www.anhi.org/education/course-catalog/course/F4895912B6D647199590C0A6FAAF106D',
+    procedureId: 'B-028',
+    track: 'Basic',
+    population: 'Adult clinical staff; diverse skin tones',
+    status: 'editorial_review_required',
+    note: 'Best-fit current hands-on candidate: ANHI lists Kathleen Vollman, RN, and a 21 May 2026 demonstration covering systematic skin/tissue assessment across diverse skin tones using visual inspection, palpation and emerging technologies. Public page confirms objectives, not the complete recording; verify full lesson, adult bedside technique, access/subscription, territorial availability, captioning and commercial embedding/reuse rights before any learner use.'
+  },
+{
+    id: 'sage-skin-assessment-b028',
+    title: 'Fundamental Skin Assessment — Clinical Skills Video',
+    publisher: 'SAGE Student Resources',
+    url: 'https://study.sagepub.com/rowberry/student-resources/videos/chapter-6-hygiene-and-skin-integrity/video-62',
+    procedureId: 'B-028',
+    track: 'Basic',
+    population: 'Nursing student clinical skills',
+    status: 'editorial_review_required',
+    note: 'SAGE identifies this as a fundamental nursing-student skin assessment and high-risk anatomical-area demonstration. Useful as a general inspection sequence only; public description does not establish comprehensive diverse-skin-tone assessment, tactile technique, device/fold coverage or current adult inpatient applicability. Supplement, do not use as the sole B-028 practical.'
+  },
+{
+    id: 'ahrq-pressure-injury-risk-assessment-b029',
+    title: 'Best Practices in Pressure Injury Prevention — Skin and Risk Assessment',
+    publisher: 'Agency for Healthcare Research and Quality',
+    url: 'https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureinjury/workshop/guide3.html',
+    procedureId: 'B-029',
+    track: 'Basic',
+    population: 'US hospital pressure-injury prevention program',
+    status: 'editorial_review_required',
+    note: 'AHRQ US hospital implementation module combines skin assessment, risk-factor assessment, videos, case study and individualized care planning. It explicitly tells instructors to replace Braden/Norton teaching with the tool adopted by the hospital. Strong implementation/training companion, but its example scales, thresholds, timing and US hospital workflow are not universal or a substitute for current local policy.'
+  },
+{
+    id: 'ttsh-bed-mobility-b030',
+    title: 'Bed Mobility — One- and Two-Person Practical Demonstrations',
+    publisher: 'Tan Tock Seng Hospital, Singapore',
+    url: 'https://www.nhghealth.com.sg/find-care/HealthLibrary/ttsh-hl-bed-mobility',
+    procedureId: 'B-030',
+    track: 'Basic',
+    population: 'Adult bed mobility and slide-sheet demonstrations',
+    status: 'editorial_review_required',
+    note: '2026 Singapore hospital resource covers one- and two-person bed mobility, slide sheets and positioning. Strong practical candidate for equipment-aware technique review; staffing, competency, patient weight/condition and equipment authorization remain facility-specific.'
+  },
+{ id: 'wistech-full-bed-bath-b031', title: 'Full Bed Bath — Nursing Assistant Skills Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College / Open RN', url: 'https://www.youtube.com/watch?v=j5GYMOvjjtk', procedureId: 'B-031', track: 'Basic', population: 'Adult full bed bath; nursing assistant educational demonstration', status: 'editorial_review_required', note: 'Instructor demonstration accompanying the Open RN nursing assistant OER. Published 2023-01-14 and explicitly licensed CC BY 4.0 with attribution. Useful full-bed-bath practical candidate; verify the complete recording against registered-nurse scope, local IPC, patient-specific assessment and product/linen policy before use.' },
+{ id: 'wistech-modified-bed-bath-b031', title: 'Modified Bed Bath — Nursing Assistant Skills Demonstration', publisher: 'WisTech Open / Lakeshore College', url: 'https://www.youtube.com/watch?v=2R4uOPdMnrc', procedureId: 'B-031', track: 'Basic', population: 'Adult modified bed bath; educational skills demonstration', status: 'editorial_review_required', note: '2026 practical demonstration. Hosting channel states Lakeshore College owns copyright and shared with permission; confirm permission for intended distribution, adult relevance and local bath policy.' },
+{ id: 'wistech-openrn-oral-care-b032', title: 'Oral Care — Nursing Skills Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN', url: 'https://www.youtube.com/watch?v=SQEjgHODEz0',
+    embedUrl: 'https://www.youtube.com/embed/SQEjgHODEz0',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19', procedureId: 'B-032', track: 'Basic', population: 'Nursing learners; broad oral-care demonstration; dependent/unconscious and ventilated pathways require separate review', status: 'editorial_review_required', note: 'Published 2023-01-14. Publisher description identifies this as an instructor demonstration and explicitly states CC BY 4.0 reuse with attribution: Chippewa Valley Technical College. (2022, December). Oral Care. [Video]. YouTube. Licensed CC BY 4.0. Strong broad practical resource candidate, but verify the complete recording for adult scope, denture handling, aspiration precautions, current products, captions and any steps that need local adaptation. It does not replace a separate unconscious/aspiration-risk or ventilated-patient demonstration.' },
+{ id: 'sweta-unconscious-mouth-care-b032', title: 'Mouth Care for Unconscious Patient — Oral Care Demonstration', publisher: 'Sweta Parikh Nursing Academy', url: 'https://www.youtube.com/watch?v=0kvwliMiEWQ', procedureId: 'B-032', track: 'Basic', population: 'Nursing learners; unconscious-patient mouth-care demonstration', status: 'editorial_review_required', note: 'Published 2024-02-18. The public listing identifies this as a practical demonstration specifically for mouth care of an unconscious patient. Review the complete video for safe side-lying positioning, controlled product use, suction method, airway protection, equipment and current practice. Copyright/reuse permission is not established; link-only until permission and clinical review are confirmed.' },
+{ id: 'umanitoba-dependent-mouthcare-series-b032', title: 'Mouth Care Demonstration Videos for Dependent Adults', publisher: 'University of Manitoba — Centre for Community Oral Health', url: 'https://www.umanitoba.ca/dentistry/community-and-partners/centre-community-oral-health', procedureId: 'B-032', track: 'Basic', population: 'Caregivers and nursing learners supporting dependent adults', status: 'editorial_review_required', note: 'The University’s caregiver-training collection includes bedside demonstrations for positioning the patient and caregiver, brushing another person’s teeth, mouth rests and denture/oral-care techniques. The University states the video clips are available for use with formal recognition of origin and authors. Review each exact clip, authorship/attribution requirements, adult ward relevance, captions and the intended reuse method before embedding or redistribution.' },
+{ id: 'harmon-mouthcare-partial-bath-b031-b032', title: 'Mouth Care and Partial Bath — Staff Orientation Video Library', publisher: 'Harmon Home Healthcare', url: 'https://www.harmonhomehealthcare.com/orientation-training', procedureId: 'B-032', track: 'Basic', population: 'Care staff orientation; mouth care and partial bath videos', status: 'editorial_review_required', note: 'Index page lists mouthcare and partial bath clips; obtain and review each exact video, verify adult applicability, aspiration safeguards and reuse rights before use.' },
+{ id: 'wistech-openrn-perineal-female-b033', title: 'Perineal Care — Female', publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN', url: 'https://www.youtube.com/watch?v=6Xu2Sgk1y80', procedureId: 'B-033', track: 'Basic', population: 'Nursing learners; external perineal care for patients with vulval anatomy', status: 'editorial_review_required', note: 'Instructor demonstration published 2023-01-14. Public description explicitly states CC BY 4.0 reuse with attribution: Chippewa Valley Technical College. (2022, December). Perineal Care - Female. [Video]. YouTube. Licensed CC BY 4.0. Strong anatomy-specific practical candidate; verify full technique, dignity, consent, cross-contamination prevention, local products and adult RN-scope fit. Does not teach catheter insertion or internal vaginal cleansing.' },
+{ id: 'wistech-openrn-perineal-male-b033', title: 'Perineal Care — Male', publisher: 'WisTech Open / Chippewa Valley Technical College — Open RN', url: 'https://www.youtube.com/watch?v=n3Ed36YSz9w', procedureId: 'B-033', track: 'Basic', population: 'Nursing learners; external perineal care for patients with penile/scrotal anatomy', status: 'editorial_review_required', note: 'Instructor demonstration published 2023-01-14. Public description explicitly states CC BY 4.0 reuse with attribution: Chippewa Valley Technical College. (2022, December). Perineal Care - Male. [Video]. YouTube. Licensed CC BY 4.0. Strong anatomy-specific practical candidate; verify full technique, consent, gentle foreskin handling and immediate replacement, cross-contamination prevention, local products and adult RN-scope fit.' },
+{ id: 'cal-ace-perineal-care-female-b033', title: 'Perineal Care for Female — Skills Demonstration', publisher: 'CAL ACE Nursing', url: 'https://vimeo.com/1103841618', procedureId: 'B-033', track: 'Basic', population: 'Female perineal hygiene; practical skills checklist demonstration', status: 'editorial_review_required', note: 'Practical female-specific demonstration. Review dignity, anatomy, consent, contamination prevention, inclusive care and local product/IPC policy; no reuse rights assumed.' },
+{ id: 'leveluprn-sterile-dressing-change-b035', title: 'Clinical Skills — Sterile Wound Dressing Change', publisher: 'Level Up RN', url: 'https://leveluprn.com/blogs/clinical-nursing-skills/7-sterile-wound-dressing-change',
+    embedUrl: 'https://www.youtube.com/embed/0vRFW2bsKpM',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19', procedureId: 'B-035', track: 'Basic', population: 'Nursing student practical demonstration; adult applicability and wound type require reviewer confirmation', status: 'editorial_review_required', note: 'Updated 2025-09-12; chaptered demonstration covers preparation, old dressing removal, wound assessment, sterile field/gloving, cleansing, drying and covering. It also demonstrates packing at 6:28; packing/cavity care is explicitly outside B-035 and that segment must be excluded. Review full video against the exact locally approved simple-wound scope, aseptic approach, cleansing product and dressing IFU. External link only; no reuse/embedding rights assumed.' },
+{ id: 'sage-anttt-dressing-pack-b034-b035', title: 'Aseptic Non-Touch Technique — Opening a Simple Dressing Pack', publisher: 'SAGE Student Resources', url: 'https://study.sagepub.com/rowberry/student-resources/videos/chapter-11-preventing-and-managing-infection/video-113', procedureId: 'B-035', track: 'Basic', population: 'Nursing student ANTT demonstration; simple dressing-pack opening', status: 'editorial_review_required', note: 'Step-by-step ANTT pack-opening demonstration. It is not a complete wound assessment or dressing-change competency video; local ANTT standard governs.' },
+{ id: 'ttsh-bed-mobility-b037', title: 'Bed Mobility — One- and Two-Person Assistance and Slide Sheets', publisher: 'Tan Tock Seng Hospital, Singapore', url: 'https://www.nhghealth.com.sg/find-care/HealthLibrary/ttsh-hl-bed-mobility', procedureId: 'B-037', track: 'Basic', population: 'Adult bed mobility; one/two-person assistance and slide-sheet videos', status: 'editorial_review_required', note: 'Current practical video set updated 2026. Review exact local equipment, staffing and patient risk; no blanket one-person authorization.' },
+{ id: 'wistech-bed-chair-gaitbelt-b038', title: 'Transfer From Bed to Chair With a Gait Belt', publisher: 'WisTech Open / Chippewa Valley Technical College', url: 'https://www.youtube.com/watch?v=pyoHSHef90c', procedureId: 'B-038', track: 'Basic', population: 'Adult bed-to-chair transfer; instructor demonstration', status: 'editorial_review_required', note: 'Open RN/WisTech instructor demonstration, CC BY 4.0 as stated by publisher. Attribute correctly; gait-belt use, patient selection and staffing must match local policy.' },
+{ id: 'qualitycare-walker-ambulation-b039', title: 'STNA/CNA Skill Demo: Ambulation with a Walker Using a Gait Belt', publisher: 'Quality Care Academy and Staffing', url: 'https://www.youtube.com/watch?v=qaSs_GLWH5Y', procedureId: 'B-039', track: 'Basic', population: 'RN-led practical demonstration of assisted walker ambulation using a gait belt', status: 'editorial_review_required', note: 'RN instructor demonstration. Review the entire recording for patient selection, belt contraindications, device fit and safe ambulation technique. A single gait-belt demonstration is not a universal technique; reuse rights are not established.' },
+{ id: 'martlets-mobility-aid-b039', title: 'Mobility Aid and Sit-to-Stand — Rehabilitation Video Library', publisher: 'Martlets Rehabilitation Team', url: 'https://hub.martlets.org.uk/support-from-our-rehabilitation-team/', procedureId: 'B-039', track: 'Basic', population: 'Rehabilitation team demonstrations for sit-to-stand and mobility aids', status: 'editorial_review_required', note: 'Subtitled rehabilitation videos; patient/carer material is supplementary and not a substitute for supervised nursing competency. Review the exact clip and device technique before learner release; reuse rights must be confirmed.' },
+{ id: 'southtees-walking-frame-b040', title: 'How to Use a Walking Frame or Wheeled Walking Frame', publisher: 'South Tees Hospitals NHS Foundation Trust', url: 'https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/', procedureId: 'B-040', track: 'Basic', population: 'Walking frame and wheeled frame use; physiotherapy patient instruction', status: 'editorial_review_required', note: 'Practical written/video resource page. Check embedded media and exact frame model; frame fitting and gait sequence must follow local physiotherapy plan.' },
+{ id: 'openrn-crutches-gait-b041', title: 'How to Use Crutches — Gait Patterns and Stairs', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=ElZkPye4WtA', procedureId: 'B-041', track: 'Basic', population: 'Crutch gait patterns, fit and stairs; nursing education demonstration', status: 'editorial_review_required', note: '2019 demonstration covers several gait patterns. Must be selected only after prescribed weight-bearing status and exact gait pattern are confirmed; not universal patient advice. Reuse rights are not established.' },
+{ id: 'nhs-crutches-video-b041', title: 'How to Use Crutches — Walking, Stairs and Transfers', publisher: 'Torbay and South Devon NHS Foundation Trust', url: 'https://www.torbayandsouthdevon.nhs.uk/services/physiotherapy/support-videos/how-to-use-crutches/', procedureId: 'B-041', track: 'Basic', population: 'Crutch walking, stairs and sit-to-stand patient videos', status: 'editorial_review_required', note: 'NHS physiotherapy video set. Use only the exact prescribed weight-bearing pattern and local transfer instructions. Review the exact clip, patient population and reuse terms before learner release.' },
+{ id: 'cec-post-fall-management-adult-b042', title: 'Post Fall Management', publisher: 'Clinical Excellence Commission, NSW Health', url: 'https://www.youtube.com/watch?v=oD6Z1t-ZUzg', procedureId: 'B-042', track: 'Basic', population: 'Adult inpatient post-fall response and management; includes post-fall huddles', status: 'editorial_review_required', note: 'Official Clinical Excellence Commission educational video. Review in full against current local post-fall pathway, especially movement decisions, observation schedules and escalation. Candidate only; reuse rights and accessibility need confirmation.' },
+{ id: 'ahrq-fall-tips-care-planning-b043', title: 'Patient-Centered Fall Prevention Care Planning: AHRQ Toolkit for Preventing Falls in Hospitals', publisher: 'AHRQ Patient Safety / Fall TIPS', url: 'https://www.youtube.com/watch?v=Y8Ax51afTK4', procedureId: 'B-043', track: 'Basic', population: 'Adult inpatient patient-centered falls-prevention care planning', status: 'editorial_review_required', note: 'AHRQ webinar explains tailoring interventions and engaging patients/families. It is not a bedside demonstration; review against current local assessment tools, workflow and privacy requirements. Candidate only; reuse rights and accessibility require confirmation.' },
+{ id: 'doctor-aliya-oxygen-therapy-b044-b045', title: 'Oxygen Therapy — Nasal Cannula and Simple Mask Setup', publisher: 'DOCTOR ALIYA', url: 'https://www.youtube.com/watch?v=fQBuETHDGBU', procedureId: 'B-044', track: 'Basic', population: 'Adult oxygen device setup, cannula and simple face mask demonstration', status: 'editorial_review_required', note: 'Published November 2026 by an independent educator. Candidate only; review the nasal-cannula segment separately from the simple-mask segment, check every setting against local prescription and exact device IFU, and exclude any unsupported technique. No rights clearance assumed.' },
+{ id: 'doctor-aliya-simple-mask-oxygen-b045', title: 'Oxygen Therapy — Simple Face Mask Setup', publisher: 'DOCTOR ALIYA', url: 'https://www.youtube.com/watch?v=fQBuETHDGBU', procedureId: 'B-045', track: 'Basic', population: 'Adult standard simple face-mask oxygen setup demonstration', status: 'editorial_review_required', note: 'Published November 2026 by an independent educator. Candidate only; review the simple-mask segment separately from the nasal-cannula segment, verify the exact mask minimum operating flow and all settings against local prescription and device IFU, and exclude unsupported techniques. No rights clearance assumed.' },
+{ id: 'euforea-peak-flow-b048', title: 'How to Measure Your Peak Flow Correctly', publisher: 'EUFOREA', url: 'https://www.euforea.org/news/how-to-measure-your-peak-flow-correctly-step-by-step-guide/', procedureId: 'B-048', track: 'Basic', population: 'Healthcare professional demonstrates adult peak-flow meter technique', status: 'editorial_review_required', note: 'Practical demonstration with device preparation, measurement and recording. Confirm local meter and action plan; no universal threshold.' },
+{ id: 'wistech-12lead-ecg-b049', title: 'Obtaining a 12-Lead ECG — Instructor Demonstration', publisher: 'WisTech Open / Chippewa Valley Technical College', url: 'https://www.youtube.com/watch?v=Ud6nr-hxA80', embedUrl: 'https://www.youtube.com/embed/Ud6nr-hxA80', embedVerified: true, embedCheckedAt: '2026-12-19', procedureId: 'B-049', track: 'Basic', population: 'Adult 12-lead ECG acquisition and electrode placement', status: 'editorial_review_required', note: 'Public 7:11 instructor demonstration by WisTech Open/Open RN, published 2023-01-13, with a descriptive transcript. The publisher states CC BY 4.0; attribute as required. Acquisition only; verify placement and machine workflow against current facility standards. Technical embed endpoint checked 2026-12-19.' },
+{ id: 'leveluprn-12lead-electrode-b049', title: 'Applying Electrodes for a 12-Lead EKG', publisher: 'Level Up RN', url: 'https://leveluprn.com/blogs/clinical-nursing-skills/19-applying-electrodes-for-a-12-lead-ekg', procedureId: 'B-049', track: 'Basic', population: 'Nursing skill video for 12-lead electrode placement', status: 'editorial_review_required', note: 'Updated September 2025; practical placement demonstration. Review local placement reference and avoid using it to teach interpretation.' },
+{ id: 'foamfrat-12lead-ecg-b049', title: 'How to Acquire a Clean 12-Lead ECG', publisher: 'FOAMfrat', url: 'https://www.youtube.com/watch?v=nUFijcs6oU0', procedureId: 'B-049', track: 'Basic', population: '12-lead electrode placement and artifact reduction', status: 'editorial_review_required', note: '2026 placement tutorial for EMS/clinical learners. Validate limb/precordial placement against facility standard; no reuse rights assumed.' },
+{ id: 'cdc-npin-sputum-collection-b050', title: 'Collecting Your Sputum Sample', publisher: 'County of San Diego Health and Human Services Agency / CDC NPIN', url: 'https://npin.cdc.gov/publication/collecting-your-sputum-sample-video', procedureId: 'B-050', track: 'Basic', population: 'Patient-facing sputum collection guidance for TB specimen', status: 'editorial_review_required', note: '2018 patient instruction video. Supplement only; match current TB assay, local lab requirements and respiratory isolation policy.' },
+{ id: 'registerednurserern-medication-administration-b051', title: 'Medication Administration — Oral Medication Skills Demonstration', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE', procedureId: 'B-051', track: 'Basic', population: 'Adult nursing medication administration including oral liquid medications', status: 'editorial_review_required', note: '2026 compilation with oral liquid section. Review the exact segment and local medication policy; not a substitute for product information.' },
+{ id: 'registerednurserern-topical-medication-b052', title: 'Medication Administration — Topical Ointment and Patch Examples', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE', procedureId: 'B-052', track: 'Basic', population: 'Nursing demonstration includes topical ointment and transdermal patch examples', status: 'editorial_review_required', note: '2026 compilation. Topical and transdermal routes are distinct; use only a clinically reviewed relevant segment and product-specific instructions.' },
+{ id: 'registerednurserern-eye-drops-b053', title: 'Eye Drop Administration — Nursing Skills Demonstration', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=jy4IUSt2XEE', procedureId: 'B-053', track: 'Basic', population: 'Adult eye-drop preparation and administration segment', status: 'editorial_review_required', note: '2026 compilation includes eye-drop demonstration. Verify product-specific technique, adult context and local policy.' },
+{ id: 'leveluprn-injections-b055-b056', title: 'Subcutaneous and Intramuscular Injections — Clinical Nursing Skills', publisher: 'Level Up RN', url: 'https://www.medicalvideos.com/watch/intradermal-subcutaneous-and-intramuscular-injections-clinical-nursing-skills-leveluprn_CC9QOy7nhHhlc2J.html',
+    embedUrl: 'https://www.youtube.com/embed/mHeETNVXeoY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-19', procedureId: 'B-055', track: 'Basic', population: 'Nursing student SC injection demonstration', status: 'editorial_review_required', note: 'Video mirror of Level Up RN tutorial. Prefer original publisher source where available; confirm reuse rights and product-specific technique.' },
+{ id: 'doctor-education-im-injection-b056', title: 'Intramuscular Injection Demonstration — Nursing Practical Skill', publisher: 'Doctor Education Life', url: 'https://www.youtube.com/watch?v=E0B0D11QqG0', procedureId: 'B-056', track: 'Basic', population: 'Adult IM injection educational demonstration', status: 'editorial_review_required', note: '2026 independent practical video. Clinical review required for site, device, product and local injection policy; no reuse rights assumed.' },
+{ id: 'cec-adult-venepuncture-b057', title: 'Adult Venepuncture — Competency Learning and Video Demonstration', publisher: 'Northern Ireland Clinical Education Centre', url: 'https://ceceducation.hscni.net/Course/Details/3615', procedureId: 'B-057', track: 'Basic', population: 'Adult venepuncture course with video demonstration and supervised practice', status: 'editorial_review_required', note: 'Adult professional course requires subsequent supervised practice. Verify current access, local competency framework and laboratory requirements.' },
+{ id: 'openrn-piv-removal-b059', title: 'Peripheral IV Removal — Clinical Nursing Skills Reference', publisher: 'Open RN / NCBI Bookshelf', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK594499/', procedureId: 'B-059', track: 'Basic', population: 'Peripheral IV removal checklist with referenced instructor demonstration', status: 'editorial_review_required', note: 'Use only after confirming the exact linked video and current local ANTT/removal policy. Reference text is not automatically an approved local procedure.' },
+{ id: 'rcuk-adult-bls-cpr-animation-b060', title: 'Adult CPR and AED animation — 2025 Resuscitation Guidelines', publisher: 'Resuscitation Council UK', url: 'https://www.resus.org.uk/about-us/news-and-events/rcuk-launches-new-cpr-animation-make-lifesaving-skills-more', procedureId: 'B-060', track: 'Basic', population: 'Adult BLS/AED learning resource', status: 'editorial_review_required', note: 'Official RCUK animation announcement and video resource aligned to the 2025 Resuscitation Guidelines. Confirm the linked animation remains accessible and matches the guideline edition adopted by the local facility. External link only.' }
+,
+{
+    id: 'royal-marsden-catheter-care',
+    title: 'Catheter care patient information and videos',
+    publisher: 'The Royal Marsden NHS Foundation Trust',
+    url: 'https://patientinfolibrary.royalmarsden.nhs.uk/catheter-care',
+    procedureId: 'urinary-catheter',
+    track: 'Basic',
+    population: 'Patient-facing resource; learner suitability not established',
+    status: 'editorial_review_required',
+    note: 'The collection includes different catheter-related topics. Screen each item individually; exclude suprapubic catheter changes and ureteric-stent procedures from routine adult catheter maintenance.'
+  },
+{
+    id: 'aha-2025-bls-provider-practice-videos-b060',
+    title: 'BLS Provider Course Videos: Digital & Streaming (2025 Guidelines)',
+    publisher: 'American Heart Association',
+    url: 'https://shopcpr.heart.org/bls-digital-video',
+    procedureId: 'B-060',
+    track: 'Basic',
+    population: 'Healthcare professionals; instructor-led in-hospital or out-of-hospital track',
+    status: 'editorial_review_required',
+    note: 'Official AHA instructor course video resource uses Practice-While-Watching skills modeling and supports adult healthcare-provider BLS, CPR and AED skills. Instructor/course access is restricted and commercial reuse/learner playback rights are not established. Confirm 2025 edition, selected in-hospital track, exact content, captions, access and rights; link-only, not approved.'
+  },
+{ id:"b061-surgical-drain-care-video", title:"Wound Care and Diabetic Foot Care — drain-care segment", publisher:"Level Up RN", url:"https://www.youtube.com/watch?v=A6kbT4BCNAk", procedureId:"B-061", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes surgical drain care and Jackson-Pratt drain segment; verify exact reservoir model and local technique. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"b062-suture-staple-removal-video", title:"Wound Care and Diabetic Foot Care — suture and staple removal segment", publisher:"Level Up RN", url:"https://www.youtube.com/watch?v=A6kbT4BCNAk", procedureId:"B-062", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes suture/staple removal segment; authorization and wound-closure assessment must be locally reviewed. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"b063-surgical-skin-preparation-video", title:"Preoperative surgical site skin preparation", publisher:"World Health Organization", url:"https://www.youtube.com/watch?v=9E1t7AHW3i8", procedureId:"B-063", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"WHO surgical skin-preparation training video; review current antiseptic and product instructions. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"b064-pressure-area-care-video", title:"Pressure Injury Prevention — Repositioning", publisher:"Western NSW Local Health District", url:"https://www.youtube.com/watch?v=mF1cVJJIS4Q", procedureId:"B-064", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Practical repositioning demonstration; adapt frequency and equipment to individualized plan. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"b065-iv-fluid-monitoring-video", title:"Clinical Skills Repository — Intravenous Infusion", publisher:"Sheffield Hallam University Clinical Skills Repository", url:"https://sites.google.com/my.shu.ac.uk/clinicalskillsrepository/intravenous-infusion", procedureId:"B-065", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Shows infusion setup and pump examples; exact local pump model and prescribed rates must govern. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
+{ id:"b066-cast-traction-care-video", title:"Med-Surg — Immobilization Devices", publisher:"Level Up RN", url:"https://leveluprn.com/blogs/medical-surgical-nursing/musculoskeletal-8-immobilization-devices", procedureId:"B-066", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Covers cast and traction nursing care; use adult-specific review and local orthopaedic plan. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." }
 ];
 
 videoResourceCandidates.push(
@@ -1550,60 +1956,7 @@ videoResourceCandidates.push(
     status: 'editorial_review_required',
     note: 'Published 2026-08-04. Public description identifies a practical healthcare-staff training video covering airway opening, jaw thrust, suction and BVM seal/ventilation; chapter list identifies BVM technique at 02:23. Strong practical candidate from an NHS provider. Full footage, adult applicability, one- versus two-person method, ventilation context (pulse versus cardiac arrest), device setup, oxygen/filter configuration, rate/volume, complications, captions and reuse rights require clinical review. External link only.'
   },
-  {
-    id: 'msd-professional-bvm-video-a016',
-    title: 'How To Do Bag-Valve-Mask Ventilation',
-    publisher: 'MSD Manual Professional Edition / Einstein Center for Clinical Competence',
-    url: 'https://www.msdmanuals.com/professional/multimedia/video/how-to-do-bag-valve-mask-ventilation',
-    procedureId: 'A-016', track: 'Advanced',
-    population: 'Adult clinical skills demonstration; verify exact technique and context in full footage',
-    status: 'editorial_review_required',
-    note: 'Professional procedural video filmed with the Einstein Center for Clinical Competence. Strong adult BVM practical lead. Full footage, current guideline alignment, equipment configuration, ventilation context, two-person technique, contraindications, captions and reuse rights require review. External link only; do not embed or reproduce without permission.'
-  }
-);
-
-
-videoResourceCandidates.push(
-  {
-    id:'litfl-supraglottic-airway-demonstration-a017',
-    title:'Airway — Laryngeal Mask / Supraglottic Airway',
-    publisher:'Life in the Fast Lane (LITFL)',
-    url:'https://litfl.com/airway-laryngeal-mask/',
-    procedureId:'A-017', track:'Advanced',
-    population:'Adult emergency airway skills; covers i-gel and Supreme LMA insertion techniques',
-    status:'editorial_review_required',
-    note:'Practical emergency airway demonstration and written procedure covering i-gel and Supreme LMA. Review each device segment separately against the current manufacturer IFU and local airway algorithm; confirm captions, clinical currency and rights before learner use. External link only.'
-  }
-,
-
-  // New practical-video leads for B-061–B-066 and A-041–A-044; editorial review only.
-  { id:"a041-chest-drain-management-video", title:"Managing a chest tube system", publisher:"Chippewa Valley Technical College / Open RN", url:"https://youtu.be/dDMzp3yOGjo", procedureId:"A-041", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Adult chest-drain system demonstration; compare exact drainage device and local protocol. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"b061-surgical-drain-care-video", title:"Wound Care and Diabetic Foot Care — drain-care segment", publisher:"Level Up RN", url:"https://www.youtube.com/watch?v=A6kbT4BCNAk", procedureId:"B-061", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes surgical drain care and Jackson-Pratt drain segment; verify exact reservoir model and local technique. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"b062-suture-staple-removal-video", title:"Wound Care and Diabetic Foot Care — suture and staple removal segment", publisher:"Level Up RN", url:"https://www.youtube.com/watch?v=A6kbT4BCNAk", procedureId:"B-062", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes suture/staple removal segment; authorization and wound-closure assessment must be locally reviewed. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"b063-surgical-skin-preparation-video", title:"Preoperative surgical site skin preparation", publisher:"World Health Organization", url:"https://www.youtube.com/watch?v=9E1t7AHW3i8", procedureId:"B-063", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"WHO surgical skin-preparation training video; review current antiseptic and product instructions. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"a042-hypodermoclysis-video", title:"How to Perform a Hypodermoclysis", publisher:"Enfermagem Protagonista", url:"https://www.youtube.com/watch?v=VVXDQzPAQNc", procedureId:"A-042", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Practical subcutaneous infusion demonstration; language, solution, device and jurisdiction require review. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"a043-ng-decompression-video", title:"Clinical Skills — NG Tube Insertion and Removal", publisher:"Level Up RN", url:"https://leveluprn.com/blogs/clinical-nursing-skills/10-ng-tube-insertion-removal", procedureId:"A-043", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes connecting and disconnecting suction; position confirmation and decompression management require separate local review. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"b064-pressure-area-care-video", title:"Pressure Injury Prevention — Repositioning", publisher:"Western NSW Local Health District", url:"https://www.youtube.com/watch?v=mF1cVJJIS4Q", procedureId:"B-064", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Practical repositioning demonstration; adapt frequency and equipment to individualized plan. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"b065-iv-fluid-monitoring-video", title:"Clinical Skills Repository — Intravenous Infusion", publisher:"Sheffield Hallam University Clinical Skills Repository", url:"https://sites.google.com/my.shu.ac.uk/clinicalskillsrepository/intravenous-infusion", procedureId:"B-065", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Shows infusion setup and pump examples; exact local pump model and prescribed rates must govern. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"b066-cast-traction-care-video", title:"Med-Surg — Immobilization Devices", publisher:"Level Up RN", url:"https://leveluprn.com/blogs/medical-surgical-nursing/musculoskeletal-8-immobilization-devices", procedureId:"B-066", track:"Basic", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Covers cast and traction nursing care; use adult-specific review and local orthopaedic plan. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." },
-  { id:"a044-restraint-care-video", title:"Fall Prevention and Restraints", publisher:"Level Up RN", url:"https://leveluprn.com/blogs/fundamentals-of-nursing/skills-11-fall-prevention-restraints", procedureId:"A-044", track:"Advanced", population:"Adult nursing learners; exact applicability requires clinical review", status:"editorial_review_required", note:"Includes restraint alternatives, order requirements and nursing care; not a standalone authorization or application competency. External link only. Full footage, clinical currency, accessibility, exact product/device applicability and reuse rights must be checked before use. A video does not confer competence or authorization." }
-,
-
-  { id: 'b015-pivc-flushing-video', title: 'IV Flush: How to Flush an IV Line (Cannula, Catheter) Saline Lock Nursing Skill', publisher: 'RegisteredNurseRN', url: 'https://www.youtube.com/watch?v=6qe9DIA9bjM', procedureId: 'B-015', track: 'Basic', population: 'Adult peripheral IV maintenance education', status: 'editorial_review_required', note: 'Practical peripheral IV flush demonstration. The video includes a particular saline flush approach and example volume; do not copy numeric parameters, connector sequence or frequency without the exact catheter IFU and local policy. External link only.' },
-  { id: 'b016-pivc-dressing-change-video', title: 'IV Site Dressing Changes — Clinical Procedures for Safer Patient Care', publisher: 'BCcampus / Thompson Rivers University', url: 'https://opentextbc.ca/clinicalprocedures/chapter/8-10-iv-site-dressing-changes/', procedureId: 'B-016', track: 'Basic', population: 'Nursing learners; peripheral IV dressing demonstration', status: 'editorial_review_required', note: 'Open nursing procedure page with an embedded peripheral IV dressing-change video and checklist. Reconcile dressing products, aseptic technique and securement with current local policy and the exact device IFU. External link only.' },
-  { id: 'rcuk-adult-bls-cpr-animation-b060', title: 'Adult CPR and AED animation — 2025 Resuscitation Guidelines', publisher: 'Resuscitation Council UK', url: 'https://www.resus.org.uk/about-us/news-and-events/rcuk-launches-new-cpr-animation-make-lifesaving-skills-more', procedureId: 'B-060', track: 'Basic', population: 'Adult BLS/AED learning resource', status: 'editorial_review_required', note: 'Official RCUK animation announcement and video resource aligned to the 2025 Resuscitation Guidelines. Confirm the linked animation remains accessible and matches the guideline edition adopted by the local facility. External link only.' },
-
-  {
-    id: 'fortis-patient-fall-prevention-education-b043',
-    title: 'Patient Fall Prevention Education',
-    publisher: 'Fortis Hospital, Bannerghatta Road',
-    url: 'https://www.youtube.com/watch?v=MFyZ_T-z6G4',
-    procedureId: 'B-043',
-    track: 'Basic',
-    population: 'Adult hospital patients and caregivers; supporting patient-education segment only',
-    status: 'editorial_review_required',
-    note: 'Published 2026-06-09. Demonstrates patient-facing education on calling for assistance before getting up, keeping the call bell within reach, appropriate footwear, lighting, grab bars and wet-floor awareness. This is a supplementary patient-education resource, not a complete nursing demonstration of individualized falls assessment, intervention selection, care-plan documentation or reassessment. Review the full video against the patient-specific plan and local policy; verify captions, accessibility and reuse rights. External link only.'
-  },
+  
   {
     id: 'registerednurserern-hand-hygiene-b001',
     title: 'Hand Hygiene for Healthcare Workers — Soap and Water Technique',
@@ -1840,30 +2193,6 @@ videoResourceCandidates.push(...[
     "url": "https://www.youtube.com/watch?v=eNIbpEAVk4g",
     "embedVerified": false,
     "procedureId": "B-072",
-    "track": "Basic",
-    "population": "RGN nursing procedure demonstration",
-    "status": "editorial_review_required",
-    "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
-  },
-  {
-    "id": "component-task-rgn-013",
-    "title": "DISCHARGE PLANNING — RGN practical demonstration",
-    "publisher": "Component Task RGN procedure library",
-    "url": "https://my.clevelandclinic.org/podcasts/nurse-essentials/planning-for-safe-patient-discharges",
-    "embedVerified": false,
-    "procedureId": "B-073",
-    "track": "Basic",
-    "population": "RGN nursing procedure demonstration",
-    "status": "editorial_review_required",
-    "note": "Imported from the user's Component Task RGN procedure library. Verify the skill match and currency before clinical use."
-  },
-  {
-    "id": "component-task-rgn-014",
-    "title": "DISCHARGE OF A PATIENT — RGN practical demonstration",
-    "publisher": "Component Task RGN procedure library",
-    "url": "https://www.osmosis.org/learn/Hospital_discharges%3A_Role_of_the_nurse",
-    "embedVerified": false,
-    "procedureId": "B-074",
     "track": "Basic",
     "population": "RGN nursing procedure demonstration",
     "status": "editorial_review_required",
@@ -2210,8 +2539,8 @@ videoResourceCandidates.push(...[
     url: 'https://vimeo.com/10504779',
     embedUrl: 'https://player.vimeo.com/video/10504779',
     embedAttempt: true,
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Added for an in-app Vimeo player trial. The owner may restrict embedding or playback by domain/account. Use only the official Vimeo player; do not download, copy or re-host. Embedding does not establish a licence to reproduce the video, clinical approval, or permission to bypass owner settings. Check the publisher attribution and video availability in Nursepro.'
@@ -2262,7 +2591,7 @@ videoResourceCandidates.push(...[
     url: 'https://vimeo.com/1030158966',
     embedUrl: 'https://player.vimeo.com/video/1030158966',
     embedAttempt: true,
-    procedureId: 'A-033',
+    procedureId: 'B-122',
     track: 'Advanced',
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
@@ -2289,7 +2618,7 @@ videoResourceCandidates.push(...[
     url: 'https://vimeo.com/434716317',
     embedUrl: 'https://player.vimeo.com/video/434716317',
     embedAttempt: true,
-    procedureId: 'A-033',
+    procedureId: 'B-122',
     track: 'Advanced',
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
@@ -2302,8 +2631,8 @@ videoResourceCandidates.push(...[
     url: 'https://vimeo.com/188140164',
     embedUrl: 'https://player.vimeo.com/video/188140164',
     embedAttempt: true,
-    procedureId: 'A-001',
-    track: 'Advanced',
+    procedureId: 'B-115',
+    track: 'Basic',
     status: 'editorial_review_required',
     rightsStatus: 'platform_embed_only_no_rehosting',
     note: 'Two-scenario demonstration contrasting ANTT breaches with a correct IV cannulation technique. Vimeo metadata reports public embedding and a BY-NC-ND licence; do not modify, adapt, download or re-host. Use the official Vimeo player only. Review the complete second scenario, patient context, device, local ANTT policy and clinical currency before use.'
@@ -2361,3 +2690,462 @@ videoResourceCandidates.push(...[
     note: 'Medline product-specific demonstration for transparent film dressing on partial/full-thickness wounds with minimal drainage and skin tears. Captions are available. This is not a complete general wound dressing procedure; follow the exact dressing IFU, wound assessment and local policy. Vimeo metadata reports public embedding but no reuse licence. Use the official player only.'
   },
 ]);
+
+ 
+// External-only video leads found during the December 2026 procedure catalogue audit.
+// These links open at their original publisher; they are not copied, re-hosted or
+// represented as clinically approved. Use the publisher's current instructions and
+// local policy when reviewing any demonstration.
+videoResourceCandidates.push(...[
+  {
+    id: 'stanford-abi-b101',
+    title: 'Ankle Brachial Index (ABI) Test: How to Perform',
+    publisher: 'Stanford Medicine 25',
+    url: 'https://www.youtube.com/watch?v=KnJDrmfIXGw',
+    embedUrl: 'https://www.youtube.com/embed/KnJDrmfIXGw',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-101',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Bedside ABI demonstration using a handheld Doppler and blood pressure cuff. Open the original Stanford Medicine 25 video; clinical use requires local assessment standards.'
+  },
+  {
+    id: 'doctor-odonovan-ear-washout-b103',
+    title: 'How to Perform an Ear Washout (Irrigation)',
+    publisher: 'Doctor O’Donovan',
+    url: 'https://www.youtube.com/watch?v=4NDW8lLYFpQ',
+    embedUrl: 'https://www.youtube.com/embed/4NDW8lLYFpQ',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-103',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'ENT skills demonstration. Review contraindications, patient selection and local ear-irrigation policy before practice.'
+  },
+  {
+    id: 'leveluprn-enema-b104',
+    title: 'Enema Administration: Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    sourcePageUrl: 'https://leveluprn.com/blogs/clinical-nursing-skills/16-enema-administration',
+    url: 'https://www.youtube.com/watch?v=8w-3h50E17Q',
+    embedUrl: 'https://www.youtube.com/embed/8w-3h50E17Q',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-104',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Publisher page contains the enema administration video and supporting explanation. Access and playback may depend on publisher availability.'
+  },
+  {
+    id: 'singhealth-mdi-b106',
+    title: 'Metered Dose Inhaler Administration',
+    publisher: 'SingHealth / Singapore National Asthma Programme',
+    url: 'https://www.youtube.com/watch?v=0lJUu0Wn7Ak',
+    embedUrl: 'https://www.youtube.com/embed/0lJUu0Wn7Ak',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-106',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Patient education video from the Singapore National Asthma Programme. Use the correct device instructions and patient-specific teaching plan.'
+  },
+  {
+    id: 'ucsd-nasal-rinse-b107',
+    title: 'Saline Nasal Rinse How To',
+    publisher: 'UC San Diego Health',
+    url: 'https://www.youtube.com/watch?v=dpPAfbPjjc0',
+    embedUrl: 'https://www.youtube.com/embed/dpPAfbPjjc0',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-107',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Nurse practitioner-led patient education demonstration of saline nasal irrigation. Confirm appropriate solution preparation and safe-water guidance.'
+  },
+  
+  
+  
+  {
+    id: 'registerednurserern-ztrack-b113',
+    title: 'Intramuscular Injection in Deltoid Muscle with Z-Track Technique',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=DBHnd3N-5Ns',
+    embedUrl: 'https://www.youtube.com/embed/DBHnd3N-5Ns',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-113',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Practical Z-track intramuscular injection demonstration. Verify medication-specific instructions and current injection policy.'
+  }
+]);
+
+videoResourceCandidates.push(...[
+  {
+    id: 'appskep-pressure-dressing-b109',
+    title: 'Nursing Practice Video: Pressure Dressing Application',
+    publisher: 'APPSKEP',
+    url: 'https://www.youtube.com/watch?v=3IZbIs48FcU',
+    embedVerified: false,
+    procedureId: 'B-109',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Practical pressure-dressing demonstration. Check wound type, bleeding control priorities and local emergency wound-care protocol.'
+  },
+  
+  {
+    id: 'nursing-com-thoracentesis-a051',
+    title: 'Nursing Care Plan: Thoracentesis Procedure',
+    publisher: 'NURSING.com',
+    url: 'https://player.vimeo.com/video/656354837?h=067f8dde68',
+    embedUrl: 'https://player.vimeo.com/video/656354837?h=067f8dde68',
+    embedVerified: false,
+    procedureId: 'A-051',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Thoracentesis lesson page includes a procedure video preview and nursing care context. Full access may require an account; this is not a substitute for supervised procedural training.'
+  },
+  {
+    id: 'vumc-paracentesis-a052',
+    title: 'Paracentesis Procedure Video Guide',
+    publisher: 'Vanderbilt University Medical Center',
+    url: 'https://www.youtube.com/watch?v=pQSsb9705LE&t=160s',
+    embedVerified: false,
+    procedureId: 'A-052',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'VUMC Procedure Service video referenced by its residency handbook. The linked material demonstrates the procedure; nursing preparation, monitoring and post-procedure care remain governed by local policy.'
+  },
+  {
+    id: 'ebmt-bone-marrow-aspiration-a053',
+    title: 'How to Bone Marrow Aspirate and Trephine',
+    publisher: 'European Society for Blood and Marrow Transplantation Nurses Group',
+    url: 'https://www.youtube.com/watch?v=9VH9MqGXSSw',
+    embedUrl: 'https://www.youtube.com/embed/9VH9MqGXSSw',
+    embedVerified: false,
+    procedureId: 'A-053',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Expert-led practical video page covering bone marrow aspiration and trephine biopsy, including patient preparation, pain management, sample handling and post-procedure care.'
+  },
+  {
+    id: 'chest-tube-insertion-a054',
+    title: 'Chest Tube Insertion Demonstration',
+    publisher: 'Nursing skills laboratory teaching resource',
+    url: 'https://youtu.be/ctLwNIeWWnI',
+    embedVerified: false,
+    procedureId: 'A-054',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'External chest-tube insertion teaching video referenced by a nursing skills laboratory manual. Use as a supplementary visual only; insertion is performed by an appropriately credentialed clinician.'
+  }
+]);
+
+
+// Direct video matches recovered for procedure resources removed in the external-page audit.
+// External destinations are actual YouTube/Vimeo players, direct MP4 assets, or a dedicated
+// RCUK video lesson player page; no generic publisher information pages are linked.
+videoResourceCandidates.push(...[
+  {
+    id: 'rcuk-casdemo-adult-als-a026',
+    title: 'Cardiac Arrest Simulation Demonstration (CASDemo)',
+    publisher: 'Resuscitation Council UK',
+    url: 'https://lms.resus.org.uk/modules/m25-v2-als-algorithm/10346/m25/t15/content/m25_t15_005.htm',
+    procedureId: 'A-026',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Dedicated video-player lesson page, not a general information page. It presents an adult ALS cardiac-arrest manikin simulation covering ABCDE assessment, arrest recognition, safe defibrillation, teamwork and leadership. The player is hosted by Resuscitation Council UK and could not be extracted as a direct YouTube/Vimeo URL, so this is an external-player fallback only. Content is from 2011 and must be checked against current resuscitation guidance before use.'
+  },
+  {
+    id: 'intersurgical-igel-training-a017-direct',
+    title: 'i-gel Supraglottic Airway: Training and Guidance',
+    publisher: 'Intersurgical',
+    url: 'https://www.youtube.com/watch?v=Z0962B8axAY',
+    embedUrl: 'https://www.youtube.com/embed/Z0962B8axAY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-017',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct official Intersurgical YouTube video demonstrating the i-gel supraglottic airway and device features. Device-specific training only; verify current manufacturer IFU, sizing, insertion technique, contraindications and local airway authorization.'
+  },
+  {
+    id: 'glasgow-gcs-assessment-vimeo-b014',
+    title: 'Glasgow Coma Scale: A Structured Approach to Assessment',
+    publisher: 'Glasgow Coma Scale / Edinburgh Film Company',
+    url: 'https://player.vimeo.com/video/103033497',
+    embedUrl: 'https://player.vimeo.com/video/103033497',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-014',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Vimeo player for the official Glasgow Coma Scale structured assessment video. Review the complete three-component assessment, stimulation sequence and documentation approach; report eye, verbal and motor components separately in line with current GCS guidance.'
+  },
+  {
+    id: 'leveluprn-cvc-dressing-change-a003',
+    title: 'Central Venous Catheter Dressing Change — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=XX7hhKuGS34',
+    embedUrl: 'https://www.youtube.com/embed/XX7hhKuGS34',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-003',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Level Up RN video showing CVC dressing preparation, removal, hand hygiene, sterile gloving, site antisepsis and dressing application. Review antiseptic contact/drying time, CHG patch use, dressing products, hub care and local central-line bundle before clinical use.'
+  },
+  {
+    id: 'smith-nephew-renasys-foam-a040',
+    title: 'RENASYS TOUCH: Negative Pressure Wound Therapy Foam Dressing Application',
+    publisher: 'Smith+Nephew',
+    url: 'https://www.youtube.com/watch?v=HSbaN0HkbQI',
+    embedUrl: 'https://www.youtube.com/embed/HSbaN0HkbQI',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Smith+Nephew manufacturer video showing RENASYS TOUCH foam dressing kit application and connection to the pump. Device-specific; follow current IFU, wound assessment, prescribed settings and local NPWT policy.'
+  },
+  {
+    id: 'smith-nephew-renasys-gauze-a040',
+    title: 'RENASYS TOUCH: Negative Pressure Wound Therapy Gauze Dressing Application',
+    publisher: 'Smith+Nephew',
+    url: 'https://www.youtube.com/watch?v=q6i3_gJpfmE',
+    embedUrl: 'https://www.youtube.com/embed/q6i3_gJpfmE',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-040',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Smith+Nephew manufacturer video showing RENASYS TOUCH gauze dressing kit application and pump connection. Device-specific; follow current IFU, wound assessment, prescribed settings and local NPWT policy.'
+  },
+  {
+    id: 'geekymedics-blood-culture-a008',
+    title: 'Blood Culture Collection — OSCE Guide',
+    publisher: 'Geeky Medics',
+    url: 'https://www.youtube.com/watch?v=SHx_P08m3_Y',
+    embedUrl: 'https://www.youtube.com/embed/SHx_P08m3_Y',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-008',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Geeky Medics video demonstrating blood culture collection, including preparation, site selection/cleaning, venepuncture, aerobic/anaerobic bottles and completion. Verify local bottle system, antiseptic, blood volume, order of draw and contamination-prevention policy.'
+  },
+  {
+    id: 'fortis-fall-prevention-education-b043',
+    title: 'Patient Fall Prevention Education',
+    publisher: 'Fortis Hospital, Bannerghatta Road',
+    url: 'https://www.youtube.com/watch?v=MFyZ_T-z6G4',
+    embedUrl: 'https://www.youtube.com/embed/MFyZ_T-z6G4',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-043',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Fortis Hospital patient-education video covering call-bell access, asking for assistance, footwear, lighting, grab bars and wet-floor awareness. This is a supplementary patient-education resource only; it is not a complete nursing falls-risk assessment, individualized intervention, documentation or reassessment demonstration.'
+  },
+  {
+    id: 'stryker-lifepak15-cardioversion-a028-direct',
+    title: 'LIFEPAK 15 — Synchronized Cardioversion',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifepak-15-synchronized-cardioversion.mp4',
+    procedureId: 'A-028',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates synchronized cardioversion on the LIFEPAK 15 monitor/defibrillator. Device-specific training; follow current manufacturer instructions, clinical indications, team safety checks and local ACLS protocol. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'stryker-lifepak15-pacing-a029-direct',
+    title: 'LIFEPAK 15 — Noninvasive Pacing',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifenet-15-noninvasive-pacing.mp4',
+    procedureId: 'A-029',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates noninvasive pacing on the LIFEPAK 15 monitor/defibrillator. Device-specific training; follow current manufacturer instructions, indications, capture confirmation, monitoring and local protocol. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'stryker-lifepak15-ecg-a030-direct',
+    title: 'LIFEPAK 15 — Monitoring the ECG',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifepak-15-monitoring-the-ecg.mp4',
+    procedureId: 'A-030',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates ECG monitoring using the LIFEPAK 15. Device-specific; follow current manufacturer instructions and local ECG monitoring policy. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'stryker-lifepak15-invasive-pressure-a031-direct',
+    title: 'LIFEPAK 15 — Monitoring Invasive Pressure',
+    publisher: 'Stryker Emergency Care',
+    url: 'https://www.stryker.com/content/dam/stryker/ems/videos/training-and-tutorials-products/lifepak-15-monitoring-invasive-pressure.mp4',
+    procedureId: 'A-031',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct MP4 video hosted by Stryker\'s official site. Demonstrates invasive pressure monitoring using the LIFEPAK 15. Device-specific; follow current manufacturer instructions, transducer setup/zeroing and local invasive pressure monitoring policy. Opens in the external media player if the in-app player cannot handle the MP4.'
+  },
+  {
+    id: 'leveluprn-pitting-edema-b019',
+    title: 'Pitting Edema: Assessment and Grading',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=4AIX7KTT4sE',
+    embedUrl: 'https://www.youtube.com/embed/4AIX7KTT4sE',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-019',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Level Up RN nursing assessment video explaining how to assess and document pitting edema, including the 1+ to 4+ grading scale. This is a short focused teaching clip, not a complete lower-limb vascular assessment; use the facility\'s documentation standard.'
+  }
+]);
+
+
+// Direct YouTube resources found for discharge and practical component-task procedures.
+videoResourceCandidates.push(...[
+  {
+    id: 'nursing-hospital-discharge-b074',
+    title: 'Hospital Admission and Discharge Procedure: Nursing Responsibilities',
+    publisher: 'SUBODH: Infinite Education',
+    url: 'https://www.youtube.com/watch?v=pHyvzxyhoKo',
+    embedUrl: 'https://www.youtube.com/embed/pHyvzxyhoKo',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-074',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube nursing-foundation lesson covering discharge types, nurse responsibilities, discharge procedure and documentation. It is a teaching lecture rather than a bedside role-play; compare details with current facility discharge policy and local Ghanaian workflow.'
+  },
+  {
+    id: 'hanmak-patient-discharge-hmis-b074',
+    title: 'How to Discharge a Patient: Seamless Transition',
+    publisher: 'Hanmak Technologies',
+    url: 'https://www.youtube.com/watch?v=W8PzNWedJj8',
+    embedUrl: 'https://www.youtube.com/embed/W8PzNWedJj8',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-074',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube walkthrough of patient discharge documentation in the MedicentreV3 hospital information system, including discharge instructions, follow-up, medications and discharge summary. Software-specific supplementary demonstration, not a substitute for bedside nursing discharge steps.'
+  },
+  {
+    id: 'pragueicu-cvc-sterile-trolley-b101',
+    title: 'Scrub Up and Setting Up a Sterile Trolley for CVC Insertion',
+    publisher: 'Michal Pazderník / Prague ICU',
+    url: 'https://www.youtube.com/watch?v=Ib5CPcjr62I',
+    embedUrl: 'https://www.youtube.com/embed/Ib5CPcjr62I',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-116',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube video specifically demonstrating scrub-up and sterile trolley setup for CVC insertion. Nursing role is preparation and assistance only unless separately credentialed; check the current local central-line bundle and exact catheter IFU.'
+  },
+  {
+    id: 'kinetec-skin-traction-thomas-splint-a048',
+    title: 'Applying Skin Traction for Thomas Splint',
+    publisher: 'Kinetec Official with Oxford University Hospitals NHS Foundation Trust educator',
+    url: 'https://www.youtube.com/watch?v=MkmH07CY_5c',
+    embedUrl: 'https://www.youtube.com/embed/MkmH07CY_5c',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-055',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Kinetec YouTube demonstration of skin traction application for a Thomas splint, presented with an Oxford University Hospitals educator. Application is restricted to staff trained and authorized for the device; follow the prescribed traction plan, IFU and neurovascular monitoring policy.'
+  },
+  {
+    id: 'kinetec-thomas-splint-skin-traction-a048',
+    title: 'Kinetec Thomas Splint and Skin Traction Application',
+    publisher: 'Kinetec Official with Oxford University Hospitals NHS Foundation Trust educator',
+    url: 'https://www.youtube.com/watch?v=7BEZTVqUBe0',
+    embedUrl: 'https://www.youtube.com/embed/7BEZTVqUBe0',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'A-055',
+    track: 'Advanced',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Kinetec YouTube demonstration covering Thomas splint sizing/assembly and skin traction application. Device-specific teaching; use only with the prescribed plan and trained/authorized staff. Reassess distal neurovascular status and skin according to local protocol.'
+  },
+  {
+    id: 'sam-medical-splinting-b102',
+    title: 'SAM Splint Training: Arm Splint Demonstration',
+    publisher: 'SAM Medical',
+    url: 'https://www.youtube.com/watch?v=DPjiuDalBEI',
+    embedUrl: 'https://www.youtube.com/embed/DPjiuDalBEI',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-117',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct video linked from SAM Medical\'s official splint-training page. Demonstrates SAM splint use; device-specific and not a universal plaster/backslab technique. Follow the SAM IFU, injury pathway and pre/post neurovascular checks.'
+  },
+  {
+    id: 'bappi-mondol-dressing-trolley-b103',
+    title: 'What\'s in a Surgery Ward Dressing Trolley? Dressing Trolley Items',
+    publisher: 'Bappi Mondol',
+    url: 'https://www.youtube.com/watch?v=g3bFmHDEVAk',
+    embedUrl: 'https://www.youtube.com/embed/g3bFmHDEVAk',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-118',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct YouTube demonstration of dressing trolley contents and their purpose, including sterile/non-sterile supplies and preparation. Check all items against the prescribed wound plan and local infection-prevention policy.'
+  },
+  {
+    id: 'leveluprn-intradermal-injection-b089',
+    title: 'Intradermal, Subcutaneous, and Intramuscular Injections: Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=mHeETNVXeoY',
+    embedUrl: 'https://www.youtube.com/embed/mHeETNVXeoY',
+    embedVerified: true,
+    embedCheckedAt: '2026-12-21',
+    procedureId: 'B-089',
+    track: 'Basic',
+    status: 'editorial_review_required',
+    rightsStatus: 'external_link_only',
+    note: 'Direct Level Up RN video demonstrating intradermal, subcutaneous and intramuscular injection techniques. For B-089, use only the intradermal section; medication, indication, dose, site, needle and local immunization/TB policy must be checked independently.'
+  }
+]);
+
+
+// Defensive cleanup: sparse entries are not valid video candidates and can break consumers that inspect .id.
+for (let index = videoResourceCandidates.length - 1; index >= 0; index -= 1) {
+  if (!videoResourceCandidates[index]) videoResourceCandidates.splice(index, 1);
+}

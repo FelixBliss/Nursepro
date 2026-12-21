@@ -6,7 +6,7 @@
   --nav-bg:#ffffff;
   --nav-border:#e5e7eb;
   --nav-muted:#667085;
-  --nav-active:#287a45;
+  --nav-active:#28437a;
   background:#fff;
   color:#111827;
 }
@@ -17,7 +17,7 @@
 .app-shell.theme-light .mobile-nav button,
 .app-shell.theme-system .mobile-nav button { color:#111827; }
 .app-shell.theme-light .mobile-nav button svg,
-.app-shell.theme-system .mobile-nav button svg { color:#287a45; }
+.app-shell.theme-system .mobile-nav button svg { color:#28437a; }
 .app-shell.theme-light .mobile-nav button.active,
 .app-shell.theme-light .mobile-nav button.active svg,
 .app-shell.theme-light .mobile-nav .nav-search-button.active,
@@ -25,7 +25,7 @@
 .app-shell.theme-system .mobile-nav button.active,
 .app-shell.theme-system .mobile-nav button.active svg,
 .app-shell.theme-system .mobile-nav .nav-search-button.active,
-.app-shell.theme-system .mobile-nav .nav-search-button.active svg { color:#287a45; }
+.app-shell.theme-system .mobile-nav .nav-search-button.active svg { color:#28437a; }
 .app-shell.theme-dark {
   --app-bg:#000000;
   --app-text:#ffffff;
@@ -77,7 +77,7 @@
 .app-shell.theme-dark .level-card,
 .app-shell.theme-dark .track-switch button,
 .app-shell.theme-dark .category-strip button { background:#111; color:#fff; border-color:#3a3a3a; }
-.app-shell.theme-dark .quiz-options button.correct { background:#17271c; border-color:#507a67; }
+.app-shell.theme-dark .quiz-options button.correct { background:#171c27; border-color:#505e7a; }
 .app-shell.theme-dark .quiz-options button.incorrect { background:#2a1b19; border-color:#a36b61; }
 .app-shell.theme-dark .track-switch button.active,
 .app-shell.theme-dark .category-strip button.chosen { background:#252525; color:#fff; }
@@ -138,26 +138,26 @@
   .app-shell.theme-system .support-form textarea { background:#111; color:#fff; border-color:#444; }
 }
 .video-action-rail { position:absolute; z-index:4; right:12px; top:14px; display:flex; flex-direction:column; gap:10px; }
-.video-action-rail button { width:42px; height:42px; display:grid; place-items:center; border:1px solid #ffffff55; border-radius:50%; background:#101515d9; color:#fff; }
-.video-swipe-hint { position:absolute; z-index:5; left:12px; right:64px; bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #ffffff40; border-radius:12px; background:#101515ed; color:#fff; box-shadow:0 8px 28px #0005; }
+.video-action-rail button { width:42px; height:42px; display:grid; place-items:center; border:1px solid #ffffff55; border-radius:50%; background:#101215d9; color:#fff; }
+.video-swipe-hint { position:absolute; z-index:5; left:12px; right:64px; bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #ffffff40; border-radius:12px; background:#101215ed; color:#fff; box-shadow:0 8px 28px #0005; }
 .video-swipe-hint div { display:grid; gap:4px; min-width:0; }
 .video-swipe-hint strong { font-size:13px; }
 .video-swipe-hint span { font-size:11px; color:#e2e8e5; }
-.video-swipe-hint button { flex:none; border:0; border-radius:7px; padding:8px 10px; background:#fff; color:#18231e; font-size:12px; font-weight:700; }
+.video-swipe-hint button { flex:none; border:0; border-radius:7px; padding:8px 10px; background:#fff; color:#181c23; font-size:12px; font-weight:700; }
 .embedded-video-footer small { color:var(--muted); white-space:nowrap; }
 .video-search-page { min-height:calc(100dvh - 68px); padding:24px 18px 90px; background:#fff; color:#111827; }
 .video-search-heading { display:flex; align-items:center; gap:12px; margin-bottom:22px; }
 .video-search-heading button { width:40px; height:40px; border:0; border-radius:50%; background:transparent; color:inherit; display:grid; place-items:center; }
 .video-search-heading h1 { margin:0; font-size:25px; }
-.video-search-input { height:54px; display:flex; align-items:center; gap:11px; padding:0 15px; border:1px solid #d8ded9; border-radius:12px; background:#f8faf9; color:#456d68; }
+.video-search-input { height:54px; display:flex; align-items:center; gap:11px; padding:0 15px; border:1px solid #d8ded9; border-radius:12px; background:#f8f9fa; color:#45526d; }
 .video-search-input input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:inherit; font:inherit; }
 .video-search-input button { border:0; background:transparent; color:inherit; display:grid; place-items:center; }
 .video-search-results { margin-top:14px; display:grid; gap:7px; }
-.video-search-results>button { width:100%; display:flex; align-items:center; gap:12px; padding:13px 10px; border:1px solid #e7ece8; border-radius:10px; background:#fff; color:#17231c; text-align:left; }
+.video-search-results>button { width:100%; display:flex; align-items:center; gap:12px; padding:13px 10px; border:1px solid #e7ece8; border-radius:10px; background:#fff; color:#171b23; text-align:left; }
 .video-search-results>button>span:nth-child(2) { flex:1; min-width:0; display:grid; gap:4px; }
 .video-search-results strong { font-size:14px; line-height:1.35; }
 .video-search-results small { color:#65716b; font-size:11px; line-height:1.35; }
-.video-search-result-icon { width:34px; height:34px; flex:none; display:grid; place-items:center; border-radius:50%; background:#eaf2ec; color:#287a45; }
+.video-search-result-icon { width:34px; height:34px; flex:none; display:grid; place-items:center; border-radius:50%; background:#eaedf2; color:#28437a; }
 .video-search-empty { padding:18px 4px; color:#667085; font-size:14px; }
 .video-history button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:13px 0; text-align:left; }
 .video-history button>span { display:grid; gap:4px; }
@@ -170,7 +170,7 @@
   .app-shell.theme-system .level-card,
   .app-shell.theme-system .track-switch button,
   .app-shell.theme-system .category-strip button { background:#111; color:#fff; border-color:#3a3a3a; }
-  .app-shell.theme-system .quiz-options button.correct { background:#17271c; border-color:#507a67; }
+  .app-shell.theme-system .quiz-options button.correct { background:#171c27; border-color:#505e7a; }
   .app-shell.theme-system .quiz-options button.incorrect { background:#2a1b19; border-color:#a36b61; }
   .app-shell.theme-system .track-switch button.active,
   .app-shell.theme-system .category-strip button.chosen { background:#252525; color:#fff; }
@@ -221,7 +221,7 @@
   place-items:center;
   border:1px solid #ffffff70;
   border-radius:50%;
-  background:#101515e8;
+  background:#101215e8;
   color:#fff;
   box-shadow:0 2px 8px #0005;
 }
@@ -240,20 +240,20 @@
   gap:7px;
   min-height:38px;
   padding:8px 15px;
-  border:1px solid #d8e3db;
+  border:1px solid #d8dce3;
   border-radius:9px;
   background:#fff;
   color:#202929;
   font-size:13px;
   font-weight:650;
 }
-.video-library-controls .video-search-tab svg { color:#287a45; }
+.video-library-controls .video-search-tab svg { color:#28437a; }
 .app-shell.theme-light .content-area,
 .app-shell.theme-system .content-area { background:#fff; color:#111827; }
 .app-shell.theme-light .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small),
 .app-shell.theme-system .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small) { color:#111827; }
 .app-shell.theme-light .content-area svg,
-.app-shell.theme-system .content-area svg { color:#287a45; }
+.app-shell.theme-system .content-area svg { color:#28437a; }
 .app-shell.theme-light .embedded-video-stage svg,
 .app-shell.theme-system .embedded-video-stage svg,
 .app-shell.theme-light .video-action-rail svg,
@@ -267,13 +267,13 @@
 .app-shell.theme-light .content-area :is(button,input,select,textarea),
 .app-shell.theme-system .content-area :is(button,input,select,textarea) { color:#111827; }
 .app-shell.theme-light .video-library-controls .video-search-tab,
-.app-shell.theme-system .video-library-controls .video-search-tab { background:#fff; color:#111827; border-color:#d8e3db; }
+.app-shell.theme-system .video-library-controls .video-search-tab { background:#fff; color:#111827; border-color:#d8dce3; }
 .app-shell.theme-light .video-library-controls .video-search-tab svg,
-.app-shell.theme-system .video-library-controls .video-search-tab svg { color:#287a45; }
+.app-shell.theme-system .video-library-controls .video-search-tab svg { color:#28437a; }
 .app-shell.theme-light .track-switch,
-.app-shell.theme-system .track-switch { background:#edf3ef; }
+.app-shell.theme-system .track-switch { background:#edeff3; }
 .app-shell.theme-light .track-switch button.active,
-.app-shell.theme-system .track-switch button.active { background:#fff; color:#287a45; }
+.app-shell.theme-system .track-switch button.active { background:#fff; color:#28437a; }
 .app-shell.theme-dark .content-area { background:#000; color:#fff; }
 .app-shell.theme-dark .content-area :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,dt,dd,legend),
 .app-shell.theme-dark .content-area :is(button,a) { color:#fff; }
@@ -293,7 +293,7 @@
 .app-shell.theme-dark .track-switch { background:#171717; }
 .app-shell.theme-dark .track-switch button { color:#fff; }
 .app-shell.theme-dark .track-switch button.active { background:#303030; color:#fff; }
-.app-shell.theme-dark .embedded-video-footer { background:#090d0d; color:#fff; }
+.app-shell.theme-dark .embedded-video-footer { background:#090a0d; color:#fff; }
 .app-shell.theme-dark .embedded-video-footer small { color:#d5d5d5; }
 @media (prefers-color-scheme:dark) {
   .app-shell.theme-system .content-area { background:#000; color:#fff; }
@@ -315,7 +315,7 @@
   .app-shell.theme-system .track-switch { background:#171717; }
   .app-shell.theme-system .track-switch button { color:#fff; }
   .app-shell.theme-system .track-switch button.active { background:#303030; color:#fff; }
-  .app-shell.theme-system .embedded-video-footer { background:#090d0d; color:#fff; }
+  .app-shell.theme-system .embedded-video-footer { background:#090a0d; color:#fff; }
   .app-shell.theme-system .embedded-video-footer small { color:#d5d5d5; }
 }
 @media(max-width:480px) {
@@ -349,7 +349,7 @@
   min-height:44px;
   padding:8px 4px;
   margin:0;
-  border:1px solid #d8e3db;
+  border:1px solid #d8dce3;
   border-radius:9px;
   background:#fff;
   color:#17212b;
@@ -360,28 +360,28 @@
 }
 .app-shell .video-library-controls > button svg { width:19px; height:19px; flex:none; }
 .app-shell .video-library-controls > button.active {
-  background:#287a45;
-  border-color:#287a45;
+  background:#28437a;
+  border-color:#28437a;
   color:#fff;
 }
 .app-shell .video-library-controls > button.active svg { color:#fff; }
 .app-shell .video-library-controls .video-search-tab { padding:8px 0; }
 .app-shell.theme-light .video-library-controls > button,
-.app-shell.theme-system .video-library-controls > button { background:#fff; color:#17212b; border-color:#d8e3db; }
+.app-shell.theme-system .video-library-controls > button { background:#fff; color:#17212b; border-color:#d8dce3; }
 .app-shell.theme-light .video-library-controls > button svg,
-.app-shell.theme-system .video-library-controls > button svg { color:#287a45; }
+.app-shell.theme-system .video-library-controls > button svg { color:#28437a; }
 .app-shell.theme-light .video-library-controls > button.active,
-.app-shell.theme-system .video-library-controls > button.active { background:#287a45; color:#fff; border-color:#287a45; }
+.app-shell.theme-system .video-library-controls > button.active { background:#28437a; color:#fff; border-color:#28437a; }
 .app-shell.theme-light .video-library-controls > button.active svg,
 .app-shell.theme-system .video-library-controls > button.active svg { color:#fff; }
 .app-shell.theme-dark .video-library-controls > button { background:#111; color:#fff; border-color:#444; }
 .app-shell.theme-dark .video-library-controls > button svg { color:#fff; }
-.app-shell.theme-dark .video-library-controls > button.active { background:#287a45; border-color:#287a45; color:#fff; }
+.app-shell.theme-dark .video-library-controls > button.active { background:#28437a; border-color:#28437a; color:#fff; }
 .app-shell.theme-dark .video-library-controls > button.active svg { color:#fff; }
 @media (prefers-color-scheme:dark) {
   .app-shell.theme-system .video-library-controls > button { background:#111; color:#fff; border-color:#444; }
   .app-shell.theme-system .video-library-controls > button svg { color:#fff; }
-  .app-shell.theme-system .video-library-controls > button.active { background:#287a45; border-color:#287a45; color:#fff; }
+  .app-shell.theme-system .video-library-controls > button.active { background:#28437a; border-color:#28437a; color:#fff; }
   .app-shell.theme-system .video-library-controls > button.active svg { color:#fff; }
 }
 
@@ -393,9 +393,9 @@
   border-color:#e2e8e4;
 }
 .app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,button) { color:#17212b; }
-.app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) svg { color:#287a45; }
+.app-shell.theme-light .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) svg { color:#28437a; }
 .app-shell.theme-light .content-area .quiz-summary,
-.app-shell.theme-system .content-area .quiz-summary { background:linear-gradient(115deg,#104b47,#087f76); color:#fff; }
+.app-shell.theme-system .content-area .quiz-summary { background:linear-gradient(115deg,#10244b,#08307f); color:#fff; }
 .app-shell.theme-light .content-area .quiz-summary :is(h2,p,strong,span),
 .app-shell.theme-system .content-area .quiz-summary :is(h2,p,strong,span),
 .app-shell.theme-light .content-area .quiz-summary svg,
@@ -408,7 +408,7 @@
 .app-shell.theme-dark .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) :is(h1,h2,h3,h4,p,label,li,strong,b,small,span,button) { color:#fff; }
 .app-shell.theme-dark .content-area :is(.procedure-card,.content-panel,.detail-hero,.level-card,.more-list,.more-row>button,.more-detail-panel,.support-panel,.settings-panel,.saved-library,.quiz-session,.quiz-options button,.external-video-card,.video-search-results>button,.search-field,.category-strip button) svg { color:#fff; }
 .app-shell.theme-dark .content-area .quiz-summary,
-.app-shell.theme-system .content-area .quiz-summary { background:linear-gradient(115deg,#104b47,#087f76); color:#fff; }
+.app-shell.theme-system .content-area .quiz-summary { background:linear-gradient(115deg,#10244b,#08307f); color:#fff; }
 .app-shell.theme-dark .content-area .quiz-summary :is(h2,p,strong,span),
 .app-shell.theme-system .content-area .quiz-summary :is(h2,p,strong,span),
 .app-shell.theme-dark .content-area .quiz-summary svg,

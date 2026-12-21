@@ -45,7 +45,7 @@ test('handles empty and stop-word-only queries safely', () => {
 });
 
 test('matches the expanded 168-guide corpus by exact procedure titles', () => {
-  assert.equal(learningProcedures.length, 168);
+  assert.equal(learningProcedures.length, 183);
   for (const procedure of learningProcedures) {
     const results = searchLearningContent(learningProcedures, procedure.title, 1);
     assert.equal(results[0]?.procedure.id, procedure.id, procedure.title);

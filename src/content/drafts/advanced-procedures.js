@@ -747,7 +747,7 @@ export const advancedDraftProcedures = [
     videos:['critical-rn-skills-cvp-monitoring-a032'],reviewer:'Critical-care specialist'
   }),
   makeDraft({
-    id:'A-033',title:'Adult indwelling urinary catheter insertion',
+    id:'B-122',title:'Adult indwelling urinary catheter insertion',
     outcomes:['Confirm indication, alternatives, consent, privacy, allergies and patient-specific risk.', 'Distinguish adult female and male pathways and exact catheter/device requirements.', 'Demonstrate aseptic insertion separately on appropriate task trainers.', 'Recognize resistance, pain, bleeding, suspected injury and infection risk.'],
     claims:['Adult catheter insertion requires indication review, aseptic practice and device-specific selection.','Female and male insertion pathways require separate demonstration and assessment; local scope and product IFU govern practice.'],
     conflict:{topic:'Indication, anatomy-specific technique, catheter selection and authorization',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Use adult urology/continence guidance and local policy; do not substitute paediatric RCH guidance or patient-facing videos for nurse competency.'},
@@ -755,7 +755,7 @@ export const advancedDraftProcedures = [
     videos:['geekymedics-female-catheterisation-a033','registerednurserern-male-foley-a033','leveluprn-female-catheter-insertion-removal-a033-a034'],reviewer:'Urology/continence specialist educator'
   }),
   makeDraft({
-    id:'A-034',title:'Adult indwelling urinary catheter removal',
+    id:'B-123',title:'Adult indwelling urinary catheter removal',
     outcomes:['Confirm removal authorization, catheter type and any specialist plan.', 'Identify the exact balloon system and follow its IFU.', 'Demonstrate supervised removal and post-removal assessment.', 'Recognize resistance, pain, incomplete balloon deflation, bleeding and catheter damage.'],
     claims:['Catheter removal is a distinct competency with device-specific balloon management and stop criteria.','Post-removal voiding/retention assessment must follow the local adult pathway.'],
     conflict:{topic:'Balloon design, removal authorization and post-removal pathway',sourceIds:['eaun-indwelling-catheterisation-adults-2024','nice-qs61-urinary-catheter-quality-standard'],resolution:'Review insertion and removal video segments separately; do not assume a video that shows insertion adequately teaches removal.'},
@@ -789,7 +789,7 @@ export const advancedDraftProcedures = [
     reviewer:'Enteral specialist and radiology governance lead'
   }),
   makeDraft({
-    id:'A-038',title:'Adult enteral feeding through an established and verified tube',
+    id:'B-124',title:'Adult enteral feeding through an established and verified tube',
     outcomes:['Confirm prescription, patient, formula, route, tube identity and verified position.', 'Distinguish pump, gravity and bolus delivery systems.', 'Demonstrate approved setup, handling, administration and monitoring for the exact system.', 'Recognize intolerance, aspiration concern, displacement, obstruction and device failure.'],
     claims:['Enteral feeding requires a verified tube, current prescription and device/formula-specific workflow.','Pump, gravity and bolus methods and flush plans are distinct and governed by local nutrition policy.'],
     conflict:{topic:'Formula, pump model, delivery method and flush plan',sourceIds:['bapen-enteral-feed-monitoring','rch-enteral-feeding-medication'],resolution:'Use adult nutrition guidance and local prescription; RCH is paediatric and only a comparison source. Do not generalize rates, formula or flush volumes.'},
@@ -797,7 +797,7 @@ export const advancedDraftProcedures = [
     videos:['leveluprn-enteral-tube-feeding-a038'],reviewer:'Nutrition/enteral specialist'
   }),
   makeDraft({
-    id:'A-039',title:'Adult gastrostomy tube site and device care',
+    id:'B-125',title:'Adult gastrostomy tube site and device care',
     outcomes:['Identify PEG, balloon-retained tube, button, RIG or jejunal extension and insertion/tract maturity details.', 'Assess stoma, skin, leakage, fixation and patient comfort.', 'Demonstrate only routine care approved for the exact device and tract stage.', 'Recognize displacement, blockage, bleeding, peritonism and infection.'],
     claims:['Gastrostomy care must distinguish device type and tract maturity; rotation, advancement and balloon checks are not universal.','Device manipulation and replacement require exact IFU and specialist authorization.'],
     conflict:{topic:'PEG/button/RIG/PEG-J design, tract maturity and model-specific actions',sourceIds:['asge-gastrostomy-tube-guideline-2025','eaun-indwelling-catheterisation-adults-2024'],resolution:'Review exact device and specialist instructions; translate non-English candidates and verify terminology before use. No generic tube-care video is sufficient.'},
@@ -948,7 +948,7 @@ attachWorkingDraft('A-032', {
   videoCandidateIds:['critical-rn-skills-cvp-monitoring-a032']
 });
 
-attachWorkingDraft('A-033', {
+attachWorkingDraft('B-122', {
   purpose:'To support safe adult indwelling urinary catheter insertion by an appropriately trained and authorized clinician when a valid indication exists and alternatives are unsuitable. Female and male pathways require separate supervised competency and device-specific technique.',
   indications:['A documented clinical indication exists, such as acute retention/obstruction management, accurate output monitoring in a critical-care context, selected perioperative use or another indication accepted by local policy.','The responsible clinician has considered alternatives, duration and a removal plan; insertion is authorized within the practitioner’s scope.','A supervised simulation is conducted separately for the relevant adult anatomy and catheter/device model.'],
   equipment:['Documented indication/order, consent information, allergy status and local urinary catheter policy.','Appropriate adult catheter type, material, size and balloon design selected by an authorized clinician for the individual patient and exact IFU.','Sterile catheterization pack, sterile gloves, drapes, approved antiseptic/cleaning solution and sterile lubricant.','Closed sterile drainage system, securement device, collection bag and suitable support.','PPE, lighting, waste disposal and privacy/dignity supplies.','Equipment for escalation if urethral injury, difficult catheterization or unexpected resistance is encountered.'],
@@ -958,7 +958,7 @@ attachWorkingDraft('A-033', {
   videoCandidateIds:['geekymedics-female-catheterisation-a033','registerednurserern-male-foley-a033','leveluprn-female-catheter-insertion-removal-a033-a034']
 });
 
-attachWorkingDraft('A-034', {
+attachWorkingDraft('B-123', {
   purpose:'To support safe removal of an adult indwelling urinary catheter when discontinuation is authorized, with device-specific balloon management, post-removal monitoring and escalation for complications.',
   indications:['The catheter is no longer required or a documented trial-without-catheter/removal plan has been authorized.','The responsible team has reviewed any urological, perioperative or retention-related restrictions and the post-removal monitoring pathway.','A supervised skills session uses the exact catheter model and balloon system.'],
   equipment:['Removal order/plan, catheter record, relevant urology instructions and local post-removal pathway.','PPE, hand hygiene supplies, clean gloves and appropriate waste receptacle.','Manufacturer-approved balloon-port equipment, if specified, and exact catheter IFU.','Urinal/commode/toilet access, privacy supplies and bladder-scan equipment if available and authorized by local protocol.','Documentation and escalation resources for pain, bleeding, retention or failed removal.'],
@@ -999,7 +999,7 @@ attachWorkingDraft('A-037', {
   videoCandidateIds:['leveluprn-ng-tube-pH-placement-check-a037','chss-ng-position-confirmation-safety-video-a037']
 });
 
-attachWorkingDraft('A-038', {
+attachWorkingDraft('B-124', {
   purpose:'To support safe administration and monitoring of prescribed enteral nutrition through an established tube whose position has been verified and documented. Formula, route, delivery method, rate and flush plan remain prescription-, device- and policy-specific.',
   indications:['An adult has a current enteral nutrition prescription and a suitable established feeding tube with documented position verification.','The assigned clinician is trained and authorized for the exact pump, gravity or bolus system and local nutrition pathway.','A supervised skills session uses the exact feeding set, pump model and prescribed formula workflow.'],
   equipment:['Current nutrition prescription including formula, route, delivery method, rate/volume, schedule, water/flush plan and monitoring instructions.','Verified tube identity and documented position status, with external marking and local re-verification requirements.','Prescribed formula, expiry/storage details and compatible giving set, connector and feeding pump where ordered.','Clean preparation area, hand hygiene/PPE and formula handling/storage materials per infection-prevention policy.','Prescribed flush supplies, enteral-only syringes/connectors and water type as specified by local policy.','Patient positioning/support, monitoring chart, intake/output record and escalation resources for intolerance/aspiration.'],
@@ -1009,7 +1009,7 @@ attachWorkingDraft('A-038', {
   videoCandidateIds:['leveluprn-enteral-tube-feeding-a038']
 });
 
-attachWorkingDraft('A-039', {
+attachWorkingDraft('B-125', {
   purpose:'To support routine adult gastrostomy stoma, skin and device care while distinguishing PEG, balloon-retained tube, low-profile button, radiologically inserted gastrostomy and jejunal-extension systems. Tract maturity and exact device instructions determine what care or manipulation is permitted.',
   indications:['An adult has an established gastrostomy or gastrojejunal device requiring routine site, skin, fixation and device surveillance under a documented care plan.','The assigned clinician is trained for the exact device type and authorized routine care; any manipulation/replacement is separately authorized.','A supervised simulation uses the same device family and manufacturer instructions as the patient’s tube.'],
   equipment:['Current enteral/gastrostomy care plan, insertion date, tract maturity information, device make/model and exact IFU.','PPE, hand hygiene supplies, clean gloves, approved cleansing solution, gauze and skin-care products specified by local policy.','Device-specific securement, extension set, connector or dressing supplies as indicated by the exact model and plan.','Enteral-only syringes and prescribed flush materials only when flushing is ordered and authorized.','Documentation and escalation resources for displacement, leakage, infection, bleeding, blockage or peritonism.'],

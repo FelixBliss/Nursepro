@@ -69,13 +69,15 @@ test('tabs are text with an indicator: no background or border on the tab button
 
 test('the swipe-hint "Got it" button uses fixed, contrasting colours in both themes', () => {
   const buttonRule = blockFor(refresh, '.app-shell:is(.theme-light, .theme-dark, .theme-system) .video-swipe-hint button');
-  assert.ok(buttonRule.includes('background: #74d4c6;'));
-  assert.ok(buttonRule.includes('color: #04201c;'));
-  assert.ok(contrast('#04201c', '#74d4c6') >= 4.5);
+  assert.ok(buttonRule.includes('background: #7494d4;'));
+  assert.ok(buttonRule.includes('color: #040d20;'));
+  assert.ok(contrast('#040d20', '#7494d4') >= 4.5);
 });
 
 test('learning procedures render as a flat list without expandable category groups or category chips', () => {
-  assert.ok(app.includes('filtered.map(item => <ProcedureCard'));
+  assert.ok(app.includes('filtered.map(item => {'));
+  assert.ok(app.includes('className="procedures-card-list"'));
+  assert.ok(app.includes('className="procedure-list-card"'));
   assert.ok(!app.includes('function CategoryGroup('));
   assert.ok(!app.includes('<details className="category-group"'));
   assert.ok(!app.includes('category-strip'));
@@ -88,7 +90,7 @@ test('procedure detail item sections are expandable while step-by-step stays vis
 });
 
 test('Ask control no longer advertises AI and learning typography uses a professional system stack', () => {
-  assert.ok(app.includes('<span>Ask</span>'));
+  assert.ok(app.includes('aria-label="Ask Nursepro"'));
   assert.ok(!app.includes('<span>Ask AI</span>'));
   assert.ok(refresh.includes('font-family: Inter, Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;'));
 });

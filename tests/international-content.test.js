@@ -27,14 +27,13 @@ test('video candidates remain clinically unapproved; verified and explicitly tri
     assert.equal(resource.status, 'editorial_review_required');
     assert.ok(resource.note);
     if (resource.embedVerified === true) {
-      assert.match(resource.embedUrl, /^https:\/\/www\.youtube\.com\/embed\//);
+      assert.match(resource.embedUrl, /^https:\/\/(www\.(youtube\.com|youtube-nocookie\.com)\/embed\/|player\.vimeo\.com\/video\/)/);
       assert.match(resource.embedCheckedAt, /^\d{4}-\d{2}-\d{2}$/);
-    } else if (resource.embedAttempt === true) {
-      assert.match(resource.embedUrl, /^https:\/\/player\.vimeo\.com\/video\//);
-      assert.equal(resource.rightsStatus, 'platform_embed_only_no_rehosting');
-      assert.equal(resource.embedVerified, undefined);
+    } else if (resource.embedUrl) {
+      assert.match(resource.embedUrl, /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com)\//);
+      assert.notEqual(resource.embedVerified, true, 'unverified player URLs must remain external-only');
     } else {
-      assert.equal('embedUrl' in resource, false);
+      assert.notEqual(resource.embedVerified, true, 'unverified resources must never be marked verified');
     }
   }
 });

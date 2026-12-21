@@ -37,6 +37,7 @@ test('Android preparation enforces API 36 and minimum SDK 24 without committing 
 
 test('Android CI builds and uploads a debug APK after tests, lint and unit tests', async () => {
   const workflow = await read('.github/workflows/android-build.yml');
+  assert.match(workflow, /if: github.event_name == 'workflow_dispatch'/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run android:prepare/);
   assert.match(workflow, /lintDebug testDebugUnitTest assembleDebug/);
@@ -46,11 +47,11 @@ test('Android CI builds and uploads a debug APK after tests, lint and unit tests
 });
 
 test('external video players provide a visible original-link fallback', async () => {
-  const app = await read('src/App.jsx');
+  const player = await read('src/VideoScreen.jsx');
   const launcher = await read('src/platform/open-external-link.js');
-  assert.match(app, /function ExternalVideoPlayer/);
-  assert.match(app, /Open original video/);
-  assert.match(app, /onOpenExternal\(current\.url\)/);
+  assert.match(player, /function ExternalCard/);
+  assert.match(player, /Open original video/);
+  assert.match(player, /onOpenExternal\(video\.url\)/);
   assert.match(launcher, /Browser\.open\(\{ url:/);
   assert.match(launcher, /AppLauncher\.openUrl\(\{ url:/);
 });

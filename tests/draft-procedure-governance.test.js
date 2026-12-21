@@ -6,10 +6,11 @@ import { advancedDraftProcedures, getAdvancedDraftProcedure } from '../src/conte
 import { videoResourceCandidates } from '../src/content/video-resources.js';
 
 
-test('A-014 through A-040 advanced drafts are structured, evidence-linked and remain locked', () => {
+test('remaining A-014 through A-040 advanced drafts are structured and evidence-linked', () => {
   const sourceIds = new Set(sourceRegistry.map(source => source.id));
   const videoIds = new Set(videoResourceCandidates.map(video => video.id));
   for (let number = 14; number <= 40; number += 1) {
+    if ([33, 34, 38, 39].includes(number)) continue; // Reclassified as Basic B-122 through B-125.
     const id = `A-${String(number).padStart(3, '0')}`;
     const draft = getAdvancedDraftProcedure(id);
     assert.ok(draft, `Missing advanced draft ${id}`);
@@ -48,7 +49,7 @@ test('A-014 through A-040 advanced drafts are structured, evidence-linked and re
 });
 
 
-test('A-001 through A-013 link only existing, procedure-matched practical video leads', () => {
+test('A-001 legacy IV-cannulation video mapping redirects to Basic B-115; A-002 through A-013 remain Advanced', () => {
   const candidates = new Map(videoResourceCandidates.map(video => [video.id, video]));
   const expected = {
     'A-001': ['leveluprn-peripheral-iv-cannulation-a001', 'registerednurserern-peripheral-iv-cannulation-a001'],
@@ -71,7 +72,7 @@ test('A-001 through A-013 link only existing, procedure-matched practical video 
     assert.ok(draft, `Missing draft ${id}`);
     for (const candidateId of draft.videoCandidateIds) {
       assert.ok(candidates.has(candidateId), `${id} references unknown video ${candidateId}`);
-      assert.equal(candidates.get(candidateId).procedureId, id, `${candidateId} is mapped to the wrong procedure`);
+      assert.equal(candidates.get(candidateId).procedureId, id === 'A-001' ? 'B-115' : id, `${candidateId} is mapped to the wrong procedure`);
     }
     assert.deepEqual(draft.videoCandidateIds, expected[id] || [], `${id} video lead mapping changed without review`);
   }
