@@ -1172,6 +1172,97 @@ export const videoResourceCandidates = [
     note: 'Referenced in the Nursing Skills IV Therapy Management chapter as a demonstration of priming IV tubing and spiking an IV bag. Review the complete video against the exact administration-set IFU, local aseptic technique, air-removal requirements and facility policy. External link only; rights and captions not cleared.'
   }
 
+
+  ,
+  {
+    id: 'leveluprn-bed-bath-basic-b031',
+    title: 'Bed Baths, Bed Making and Oral Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-031',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; bed bath and oral-care segments',
+    status: 'editorial_review_required',
+    note: 'Practical fundamentals video with a bed-bath segment from 0:26 and oral-care segment from 2:02. Use the relevant segment only; review against patient-specific mobility, skin, infection-prevention and oral-care needs. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-oral-care-basic-b032',
+    title: 'Bed Baths, Bed Making and Oral Care — Fundamentals',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=cSolGdIQyQc',
+    procedureId: 'B-032',
+    track: 'Basic',
+    population: 'Adult nursing fundamentals; oral and denture care segment',
+    status: 'editorial_review_required',
+    note: 'Practical oral-care segment begins at approximately 2:02, followed by denture care. Review for conscious and dependent patients and supplement with a dedicated unconscious-patient oral-care demonstration where required. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'registerednurserern-perineal-care-b033',
+    title: 'Perineal Care and Foley Catheter Care (Female)',
+    publisher: 'RegisteredNurseRN',
+    url: 'https://www.youtube.com/watch?v=--gKQCFWs9Q',
+    procedureId: 'B-033',
+    track: 'Basic',
+    population: 'Adult female patient; perineal and indwelling-catheter care',
+    status: 'editorial_review_required',
+    note: 'Practical demonstration of female perineal hygiene and catheter care. Review the complete sequence against local infection-prevention and catheter-care policy; the creator notes that facility sequences and supplies vary. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-wound-drain-suture-irrigation-b061',
+    title: 'Wound Care and Diabetic Foot Care — Clinical Nursing Skills',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-061',
+    track: 'Basic',
+    population: 'Adult nursing education; wound drainage and Jackson-Pratt drain-care segment',
+    status: 'editorial_review_required',
+    note: 'The video includes wound-care and drain-care segments; the drain segment begins at approximately 4:40 and demonstrates a Jackson-Pratt drain. It is not a complete guide to every surgical drain or removal. Match the exact drain device IFU and local policy. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-suture-staple-removal-b062',
+    title: 'Wound Care and Diabetic Foot Care — Suture and Staple Removal',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-062',
+    track: 'Basic',
+    population: 'Adult nursing education; suture and staple removal segment',
+    status: 'editorial_review_required',
+    note: 'The video includes a focused suture/staple removal segment beginning at approximately 3:10. Confirm wound healing, removal authorization, exact device and local protocol; do not generalize timing or removal pattern. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-wound-culture-b095',
+    title: 'Wound Care and Diabetic Foot Care — Wound Culture Segment',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-095',
+    track: 'Basic',
+    population: 'Adult nursing education; wound culture segment',
+    status: 'editorial_review_required',
+    note: 'The video includes a wound-culture segment beginning at approximately 0:21. Review specimen type, wound preparation, collection technique and laboratory requirements against current local microbiology guidance. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'leveluprn-wound-irrigation-b111',
+    title: 'Wound Care and Diabetic Foot Care — Wound Irrigation Segment',
+    publisher: 'Level Up RN',
+    url: 'https://www.youtube.com/watch?v=A6kbT4BCNAk',
+    procedureId: 'B-111',
+    track: 'Basic',
+    population: 'Adult nursing education; wound irrigation segment',
+    status: 'editorial_review_required',
+    note: 'The video includes a wound-irrigation segment beginning at approximately 0:56. Review solution choice, pressure, volume, wound type, protective equipment and local policy; this short segment is not a universal irrigation protocol. External link only; rights and captions not cleared.'
+  },
+  {
+    id: 'openrn-peripheral-iv-removal-b059',
+    title: 'Removing an IV — Nursing Clinical Skills',
+    publisher: 'Chippewa Valley Technical College / Open RN',
+    url: 'https://www.youtube.com/watch?v=-FOvDjZkIv4',
+    procedureId: 'B-059',
+    track: 'Basic',
+    population: 'Nursing clinical-skills demonstration; peripheral IV removal',
+    status: 'editorial_review_required',
+    note: 'Cited by the Open RN Nursing Skills IV-therapy chapter as an instructor demonstration of peripheral IV removal and identified there as CC BY 4.0. Review the complete demonstration and current local policy, including post-removal bleeding control, catheter integrity and documentation. Verify attribution and licence conditions before any reuse beyond linking.'
+  }
+
 ];
 
 videoResourceCandidates.push(
