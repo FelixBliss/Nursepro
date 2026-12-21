@@ -5,7 +5,7 @@ import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
 import { getVideoEmbedUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -16,7 +16,7 @@ import { flattenContentItems, formatContentItem, splitProcedureSteps } from './p
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
-  { id: 'read', label: 'Learning', icon: BookOpen },
+  { id: 'read', label: 'Procedures', icon: BookOpen },
   { id: 'quiz', label: 'Quiz', icon: CircleHelp },
   { id: 'more', label: 'More', icon: Menu }
 ];
@@ -92,17 +92,58 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
 }
 function ReadScreen({ level, setLevel, onOpenProcedure, saved, onSave }) {
   const [query, setQuery] = useState('');
-  const filtered = useMemo(() => filterProcedures(readCatalogue, { level, query }), [level, query]);
-  return <div className="read-screen"><div className="page-top"><h1>Learning</h1></div>
-    <TrackSwitch value={level} onChange={setLevel}/>
-    <div className="search-field"><Search size={18}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedure topics..." aria-label="Search procedure topics"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</div>
-    <div className="results-heading"><strong>{filtered.length} procedures</strong><span>Procedure topics</span></div>
-    <div className="procedure-groups">{filtered.map(item => <ProcedureCard key={item.id} item={item} onOpen={onOpenProcedure} saved={saved.includes(item.id)} onSave={onSave}/>)}</div>
-    {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try a different search term.</p><button className="text-btn" onClick={() => setQuery('')}>Clear search</button></div>}
-    <div className="content-availability"><Info size={17}/><span>All 110 procedure topics have structured guides and linked source/video resources. Review the material against current local policy, patient-specific orders, device instructions and professional scope.</span></div>
+  const [track, setTrack] = useState('All');
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const filtered = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    return readCatalogue.filter(item => {
+      const matchesTrack = track === 'All' || item.level === track;
+      const matchesQuery = !normalized || [item.title, item.category, item.level, item.id].join(' ').toLowerCase().includes(normalized);
+      const matchesSaved = !showSavedOnly || saved.includes(item.id);
+      return matchesTrack && matchesQuery && matchesSaved;
+    });
+  }, [track, query, showSavedOnly, saved]);
+  return <div className="procedures-screen">
+    <header className="procedures-hero">
+      <div className="procedures-greeting"><span>YOUR LEARNING SPACE</span><h1>Hello, Alex <span aria-hidden="true">👋</span></h1></div>
+      <div className="procedures-header-actions">
+        <button className="procedures-header-icon" aria-label="Notifications" aria-expanded={noticeOpen} onClick={() => { setNoticeOpen(value => !value); setProfileOpen(false); }}><Bell size={19}/><i/></button>
+        <button className="procedures-avatar" aria-label="Profile" aria-expanded={profileOpen} onClick={() => { setProfileOpen(value => !value); setNoticeOpen(false); }}>A</button>
+      </div>
+      {noticeOpen && <div className="procedures-popover"><strong>You're all caught up</strong><span>No new notifications.</span></div>}
+      {profileOpen && <div className="procedures-popover profile-popover"><strong>Alex</strong><span>Nursepro learner profile</span></div>}
+    </header>
+    <div className="procedures-search-row">
+      <label className="procedures-search"><Search size={19}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search procedures" aria-label="Search procedures"/>{query && <button onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}</label>
+      <button className={'procedures-filter-toggle ' + (showSavedOnly ? 'active' : '')} aria-label={showSavedOnly ? 'Show all procedures' : 'Show saved procedures'} aria-pressed={showSavedOnly} onClick={() => setShowSavedOnly(value => !value)}><SlidersHorizontal size={19}/></button>
+    </div>
+    <section className="procedures-list-section">
+      <div className="procedures-section-heading"><div><span>LEARN & PRACTISE</span><h2>Procedures</h2></div><small>{filtered.length} topics</small></div>
+      <div className="procedures-filter-pills" role="tablist" aria-label="Procedure category">
+        {['All', 'Basic', 'Advanced'].map(value => <button key={value} role="tab" aria-selected={track === value} className={track === value ? 'active' : ''} onClick={() => { setTrack(value); setLevel(value === 'Advanced' ? 'Advanced' : 'Basic'); }}>{value}</button>)}
+      </div>
+      <div className="procedures-card-list">
+        {filtered.map((item, index) => <article className="procedure-list-card" key={item.id}>
+          <button className="procedure-list-main" onClick={() => onOpenProcedure(item)} aria-label={'Open ' + item.title}>
+            <span className="procedure-video-thumb"><Play size={15} fill="currentColor"/></span>
+            <span className="procedure-list-copy">
+              <strong><span className="procedure-number">{String(index + 1).padStart(2, '0')}.</span> {item.title}</strong>
+              <span className="procedure-list-meta">{item.level} <i/> {item.category}</span>
+              <span className="procedure-progress-track"><i className={item.contentReady ? 'ready' : ''}/></span>
+              <span className="procedure-status">{item.contentReady ? 'Guide available' : 'Guide in progress'}</span>
+            </span>
+            <span className="procedure-list-state" aria-label={item.contentReady ? 'Guide available' : 'Bookmark procedure'}>{item.contentReady ? <CheckCircle2 size={18}/> : <Bookmark size={18}/>}</span>
+            <ChevronRight className="procedure-list-chevron" size={19}/>
+          </button>
+          <button className={'procedure-card-bookmark ' + (saved.includes(item.id) ? 'saved' : '')} aria-label={saved.includes(item.id) ? 'Remove bookmark' : 'Bookmark procedure'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved.includes(item.id) ? 'currentColor' : 'none'}/></button>
+        </article>)}
+      </div>
+      {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try another search or change the filters.</p><button className="text-btn" onClick={() => { setQuery(''); setTrack('All'); setShowSavedOnly(false); }}>Clear filters</button></div>}
+    </section>
   </div>;
 }
-
 function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
   const [progress, setProgress] = useState(() => normalizeQuizProgress(readStorage('nursepro:quiz-progress', {})));
   const [session, setSession] = useState(null);
