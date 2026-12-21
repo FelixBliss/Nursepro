@@ -16,9 +16,10 @@ const relatedProcedures = (video, procedures) => {
 
 function ExternalCard({ video, procedures, onOpenProcedure, onOpenExternal }) {
   const [thumbnailFailed, setThumbnailFailed] = useState(false);
-  const youtubeId = video.url?.match(/[?&]v=([^&]+)/)?.[1]
-    || video.url?.match(/youtu\.be\/([^?&/]+)/)?.[1]
-    || video.url?.match(/youtube\.com\/(?:embed|shorts|live)\/([^?&/]+)/)?.[1] || '';
+  const thumbnailSource = video.embedUrl || video.url || '';
+  const youtubeId = thumbnailSource.match(/[?&]v=([^&]+)/)?.[1]
+    || thumbnailSource.match(/youtu\.be\/([^?&/]+)/)?.[1]
+    || thumbnailSource.match(/youtube(?:-nocookie)?\.com\/(?:embed|shorts|live)\/([^?&/]+)/)?.[1] || '';
   const thumbnail = video.thumbnailUrl || video.thumbnail || (youtubeId ? 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg' : '');
   const videoUrl = video.embedUrl || video.url;
   return <article className="external-video-card">
