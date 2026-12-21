@@ -36,7 +36,7 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => video.embedVerified === true && getVideoEmbedUrl(video)) || videos[0] || null; };
+const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => video.embedVerified !== false && getVideoEmbedUrl(video)) || videos[0] || null; };
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
@@ -122,7 +122,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   const playProcedureVideo = video => {
     if (!video) return;
     const url = video.url || video.externalUrl || video.link;
-    if (video.embedVerified === true && getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (video.embedVerified !== false && getVideoEmbedUrl(video)) onOpenVideo(video);
     else if (url) onOpenExternal(url);
   };
   return <div className="procedures-screen">
@@ -358,7 +358,7 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={video => video.embedVerified === true && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.url)} onBack={() => setVideoSearch(false)}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={video => video.embedVerified !== false && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.url)} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} onOpenExternal={openExternal} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
