@@ -1,6 +1,6 @@
 // External learning-resource leads. Technical embed verification only confirms that a player endpoint is available;
 // it does not approve clinical equivalence, rights, captions or use as a procedure instruction.
-// Items without embedVerified remain external-only.
+// Explicit embedVerified:false records remain external-only; legacy records without the flag retain provider-derived playback.
 export const videoResourceCandidates = [
   {
     id: 'registerednurserern-incentive-spirometry-b047',
