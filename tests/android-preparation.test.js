@@ -37,6 +37,7 @@ test('Android preparation enforces API 36 and minimum SDK 24 without committing 
 
 test('Android CI builds and uploads a debug APK after tests, lint and unit tests', async () => {
   const workflow = await read('.github/workflows/android-build.yml');
+  assert.match(workflow, /if: github.event_name == 'workflow_dispatch'/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run android:prepare/);
   assert.match(workflow, /lintDebug testDebugUnitTest assembleDebug/);
