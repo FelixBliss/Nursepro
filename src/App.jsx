@@ -17,7 +17,7 @@ import { flattenContentItems, formatContentItem, splitProcedureSteps } from './p
 
 const navItems = [
   { id: 'video', label: 'Video', icon: Video },
-  { id: 'read', label: 'Procedures', icon: BookOpen },
+  { id: 'read', label: 'Learning', icon: BookOpen },
   { id: 'quiz', label: 'Quiz', icon: CircleHelp },
   { id: 'more', label: 'More', icon: Menu }
 ];
@@ -34,7 +34,7 @@ const readCatalogue = learningProcedures;
 const sentenceCaseProcedureTitle = value => {
   const title = String(value || '').trim().toLowerCase();
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
-  return sentence.replace(/\\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\\b/gi, token => token.toUpperCase());
+  return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
 const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => getVideoEmbedUrl(video)) || videos.find(video => video.embedVerified) || videos[0] || null; };
 const procedureVideoThumbnail = video => {
@@ -157,7 +157,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
             </article>;
           })}
         </div>
-        {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try another search or change the filters.</p><button className="text-btn" onClick={() => { setQuery(''); setTrack('All'); setShowSavedOnly(false); }}>Clear filters</button></div>}
+        {!filtered.length && <div className="empty-state"><Search size={24}/><h3>No matching procedures</h3><p>Try another search or change the filters.</p><button className="text-btn" onClick={() => { setQuery(''); setTrack('All'); }}>Clear filters</button></div>}
       </div>
   </div>;
 }
