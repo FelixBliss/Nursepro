@@ -24,9 +24,9 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('supported video endpoints are attempted in-app even when legacy records were marked external-only', () => {
-  assert.ok(app.includes('videoResourceCandidates.filter(video => video).map(video => ({ ...video, category: video.track }))'));
-  assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
+test('only clinically approved resources are attempted in-app, preserving provider fallback for approved legacy records', () => {
+  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }))"));
+  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
   assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
   assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
   assert.ok(videoScreen.includes('<Grid3X3 size={17}/>'));
