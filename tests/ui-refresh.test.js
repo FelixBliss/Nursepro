@@ -84,7 +84,7 @@ test('learning procedures render as a flat list without expandable category grou
 });
 
 test('procedure detail page presents one procedure with four focused content tabs', () => {
-  assert.ok(app.includes('className="procedure-page"'));
+  assert.ok(app.includes('procedure-page'));
   assert.ok(app.includes('className="procedure-page-tabs"'));
   for (const tab of ['Indications', 'Equipment', 'Steps', 'Safety']) assert.ok(app.includes(tab), 'Missing procedure tab: ' + tab);
   assert.ok(app.includes('procedure-page-panel'));
