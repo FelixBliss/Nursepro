@@ -24,21 +24,21 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('only clinically approved resources are attempted in-app, preserving provider fallback for approved legacy records', () => {
-  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }))"));
-  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
-  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
-  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
+test('reviewed library videos are selected by supported in-app player, not editorial status or embedVerified flag', () => {
+  assert.ok(app.includes('(getVideoEmbedUrl(video) || getDirectVideoUrl(video))'));
+  assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video) || getDirectVideoUrl(video))'));
+  assert.ok(!app.includes("video.status === 'approved'"));
+  assert.ok(!videoScreen.includes('embedVerified !== false'));
   assert.ok(videoScreen.includes('<Grid3X3 size={17}/>'));
   assert.ok(videoScreen.includes("category === 'All'"));
   assert.ok(videoScreen.includes('<span>All</span>'));
 });
 
-test('video search includes only actual video resources and routes external-only resources to their player URL', () => {
-  assert.ok(app.includes('videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure:'));
-  assert.ok(app.includes('getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)'));
-  assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
+test('video search opens supported video resources only inside the app', () => {
+  assert.ok(app.includes('videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video) || getDirectVideoUrl(video))'));
+  assert.ok(app.includes('onSelect={openVideo}'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
+  assert.ok(!videoScreen.includes('onOpenExternal'));
 });
 
 test('first-use swipe guidance explains vertical navigation and is remembered', () => {
@@ -69,14 +69,11 @@ test('light and dark themes keep the video player stage matched to the app theme
   assert.ok(theme.includes('--app-bg:#ffffff'));
 });
 
-test('External tab contains only resources that actually fail in-app playback', () => {
-  assert.ok(videoScreen.includes('const externalVideos = useMemo'));
-  assert.ok(videoScreen.includes('externalVideos.map(video => <ExternalCard'));
-  assert.ok(videoScreen.includes('relatedProcedures(video, approvedProceduresForLocation)'));
-  assert.ok(videoScreen.includes('Open video'));
-  assert.ok(!videoScreen.includes('Open original video'));
-  assert.ok(!videoScreen.includes('video.embedVerified === false || failures.has(video.id)'));
-  assert.ok(videoScreen.includes('onOpenExternal(videoUrl)'));
+test('video library never sends learners to an external video website', () => {
+  assert.ok(!videoScreen.includes('External</span>'));
+  assert.ok(!videoScreen.includes('Open video'));
+  assert.ok(!videoScreen.includes('onOpenExternal'));
+  assert.ok(videoScreen.includes('Retry in app'));
 });
 
 test('fall-prevention patient education video is clearly identified as supplementary', () => {
@@ -110,4 +107,10 @@ test('preserves an explicitly supplied official provider embed URL', () => {
 test('rejects unsupported providers and unsafe schemes', () => {
   assert.equal(getVideoEmbedUrl({ url: 'javascript:alert(1)' }), null);
   assert.equal(getVideoEmbedUrl({ url: 'https://example.org/video' }), null);
+});
+
+test('direct HTTPS media files are supported by the in-app video element', () => {
+  assert.ok(app.includes('getDirectVideoUrl(video)'));
+  assert.ok(videoScreen.includes('<video key={current.id'));
+  assert.ok(videoScreen.includes('playsInline'));
 });
