@@ -28,7 +28,8 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }));
+// Playback eligibility is a technical property, not clinical/editorial approval. Keep resources explicitly verified for embedding visible even while their content remains marked for editorial review.
+const embeddableVideos = videoResourceCandidates.filter(video => video && video.embedVerified === true && getVideoEmbedUrl(video)).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 const sentenceCaseProcedureTitle = value => {
@@ -36,7 +37,7 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => (item.videoResources || []).find(video => video && video.status === 'approved' && getVideoEmbedUrl(video)) || null;
+const procedureVideoFor = item => (item.videoResources || []).find(video => video && video.embedVerified === true && getVideoEmbedUrl(video)) || null;
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
@@ -153,7 +154,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   }, [track, query]);
   const playProcedureVideo = video => {
     if (!video) return;
-    if (video?.status === 'approved' && getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (video?.embedVerified === true && getVideoEmbedUrl(video)) onOpenVideo(video);
   };
   return <div className="procedures-screen">
     <header className="procedures-hero">
