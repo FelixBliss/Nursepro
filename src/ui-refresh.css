@@ -1344,3 +1344,24 @@ body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
 .app-shell .help-contact-card>p{color:var(--muted);font-size:11px;line-height:1.6}
 .app-shell .help-contact-card>a,.app-shell .help-faq-link{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:750;text-decoration:none}
 .app-shell .help-faq-link{border:0;background:var(--surface-2);color:var(--text)}
+
+
+/* Keep More inside the app's active theme; never paint the whole app white. */
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .content-area:has(> .more-screen) {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-screen {
+  width:100%;
+  min-height:100vh;
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  color-scheme:inherit;
+}
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-screen .more-menu-group,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-screen .more-detail-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-screen .settings-panel,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-screen .saved-library,
+.app-shell:is(.theme-light,.theme-dark,.theme-system) .more-screen .video-history {
+  color:var(--text);
+}
