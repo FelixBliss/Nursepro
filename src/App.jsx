@@ -65,6 +65,7 @@ function ProcedureCard({ item, onOpen, saved, onSave }) {
 
 function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation, onOpenVideo, onNavigate }) {
   const [activeSection, setActiveSection] = useState('indications');
+  useEffect(() => setActiveSection('indications'), [item.id]);
   const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id) || item;
   const content = approved?.content;
   const video = procedureVideoFor(approved);
@@ -83,10 +84,10 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
   const values = activeSection === 'steps' ? splitProcedureSteps(current.values) : flattenContentItems(current.values);
   const List = activeSection === 'steps' ? 'ol' : 'ul';
   const shareProcedure = async () => {
-    const shareData = { title: item.title, text: 'Nursepro procedure: ' + item.title, url: window.location.href };
+    const shareData = { title: item.title, text: 'Nursepro procedure: ' + item.title + '\\n' + (item.summary || '') };
     try {
       if (navigator.share) await navigator.share(shareData);
-      else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareData.url);
+      else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareData.text);
     } catch { /* Sharing may be cancelled or unavailable on the current device. */ }
   };
   return <div className="detail-view procedure-page">
