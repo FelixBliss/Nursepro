@@ -193,32 +193,48 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
 }
 function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
   const [progress, setProgress] = useState(() => normalizeQuizProgress(readStorage('nursepro:quiz-progress', {})));
+  const [dailyResult, setDailyResult] = useState(() => readStorage('nursepro:daily-challenge', {}));
   const [session, setSession] = useState(null);
   const [selected, setSelected] = useState(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const [query, setQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState('all');
+  const todayKey = new Date().toISOString().slice(0, 10);
   const questionsForTrack = approvedQuestionsForLocation.filter(question => question.track === level);
   const completed = progress[level] || {};
   const getLevelQuestions = levelNumber => questionsForTrack.filter(question => question.level === levelNumber).slice(0, 10);
-  const { completedCount, percent, unlockedLevel } = getQuizTrackStats(progress, level);
+  const { completedCount, percent, unlockedLevel, score, total } = getQuizTrackStats(progress, level);
+  const dailyChallengeQuestions = useMemo(() => {
+    const basic = approvedQuestionsForLocation.filter(question => question.track === 'Basic');
+    const advanced = approvedQuestionsForLocation.filter(question => question.track === 'Advanced');
+    const seed = Number(todayKey.replace(/-/g, ''));
+    const takeRotated = (items, count, offset) => {
+      if (!items.length) return [];
+      const startAt = offset % items.length;
+      return Array.from({ length: Math.min(count, items.length) }, (_, index) => items[(startAt + index) % items.length]);
+    };
+    return [
+      ...takeRotated(basic, 5, seed),
+      ...takeRotated(advanced, 5, seed * 3)
+    ];
+  }, [approvedQuestionsForLocation, todayKey]);
   const levels = Array.from({ length: 10 }, (_, index) => {
     const number = index + 1;
     const questions = getLevelQuestions(number);
     const result = completed[number];
     const unlocked = number <= unlockedLevel;
-    const status = result ? 'completed' : unlocked && questions.length === 10 ? 'current' : 'locked';
+    const linkedTopics = [...new Set(questions.map(question =>
+      approvedProceduresForLocation.find(procedure => procedure.id === question.procedureId)?.title
+    ).filter(Boolean))];
     return {
       id: number,
-      title: 'Level ' + number + ' · ' + (level === 'Basic' ? 'Foundations' : 'Advanced practice'),
-      subtitle: level === 'Basic'
-        ? 'Core nursing knowledge and practical skills'
-        : 'Complex nursing care and clinical decision-making',
+      title: 'Level ' + number,
+      subtitle: linkedTopics.slice(0, 3).map(sentenceCaseProcedureTitle).join(' · ') || (level === 'Basic' ? 'Core nursing knowledge and practical skills' : 'Advanced nursing practice and clinical decisions'),
       questions: questions.length,
       difficulty: level,
-      status,
+      status: result ? 'completed' : unlocked && questions.length === 10 ? 'current' : 'locked',
       scorePercent: result ? Math.round((result.score / result.total) * 100) : null,
-      scoreFraction: result ? result.score + '/' + result.total : '',
+      scoreFraction: result ? result.score + '/' + result.total : ''
     };
   });
   const filteredLevels = levels.filter(item => {
@@ -233,7 +249,12 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
   const startLevel = levelNumber => {
     const questions = getLevelQuestions(levelNumber);
     if (levelNumber > unlockedLevel || questions.length !== 10) return;
-    setSession({ level: levelNumber, questions, index: 0, score: 0, answers: [] });
+    setSession({ level: levelNumber, track: level, mode: 'level', questions, index: 0, score: 0, answers: [] });
+    setSelected(null); setShowExplanation(false);
+  };
+  const startDailyChallenge = () => {
+    if (dailyChallengeQuestions.length !== 10) return;
+    setSession({ level: 'Daily', track: 'Mixed', mode: 'daily', questions: dailyChallengeQuestions, index: 0, score: 0, answers: [] });
     setSelected(null); setShowExplanation(false);
   };
   const answer = optionId => {
@@ -248,8 +269,14 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
     if (!session) return;
     if (session.index === session.questions.length - 1) {
       const result = { score: session.score, total: session.questions.length, completedAt: new Date().toISOString() };
-      const updated = recordQuizLevelResult(progress, level, session.level, result);
-      setProgress(updated); writeStorage('nursepro:quiz-progress', updated); setSession(null); setSelected(null); setShowExplanation(false);
+      if (session.mode === 'daily') {
+        const saved = { ...result, date: todayKey };
+        setDailyResult(saved); writeStorage('nursepro:daily-challenge', saved);
+      } else {
+        const updated = recordQuizLevelResult(progress, session.track, session.level, result);
+        setProgress(updated); writeStorage('nursepro:quiz-progress', updated);
+      }
+      setSession(null); setSelected(null); setShowExplanation(false);
     } else { setSession(old => ({ ...old, index: old.index + 1 })); setSelected(null); setShowExplanation(false); }
   };
   const resetTrack = () => {
@@ -257,10 +284,11 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
     setProgress(updated); writeStorage('nursepro:quiz-progress', updated);
     setSession(null); setSelected(null); setShowExplanation(false);
   };
+  const dailyCompletedToday = dailyResult.date === todayKey;
   return <div className="quiz-home">
     {session ? <section className="quiz-session">
-      <div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>LEVEL {session.level} · QUESTION {session.index + 1}/10</span></div>
-      <div className="quiz-progress-track" role="progressbar" aria-label="Quiz question progress" aria-valuemin={1} aria-valuemax={10} aria-valuenow={session.index + 1}><span style={{ width: ((session.index + 1) / 10 * 100) + '%' }}/></div>
+      <div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>{session.mode === 'daily' ? 'DAILY CHALLENGE' : 'LEVEL ' + session.level} · QUESTION {session.index + 1}/{session.questions.length}</span></div>
+      <div className="quiz-progress-track" role="progressbar" aria-label="Quiz question progress" aria-valuemin={1} aria-valuemax={session.questions.length} aria-valuenow={session.index + 1}><span style={{ width: ((session.index + 1) / session.questions.length * 100) + '%' }}/></div>
       <h2>{session.questions[session.index].stem}</h2>
       <div className="quiz-options">{session.questions[session.index].options.map(option => {
         const correct = option.id === session.questions[session.index].correctOptionId;
@@ -268,32 +296,34 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
         return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>;
       })}</div>
       {showExplanation && <div className="quiz-explanation" role="status" aria-live="polite"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p></div>}
-      <button className="primary-btn" disabled={!selected} onClick={next}>{session.index === 9 ? 'Finish level' : 'Next question'} <ArrowRight size={16}/></button>
+      <button className="primary-btn" disabled={!selected} onClick={next}>{session.index === session.questions.length - 1 ? 'Finish challenge' : 'Next question'} <ArrowRight size={16}/></button>
     </section> : <>
       <header className="quiz-hero">
         <div className="quiz-hero-heading"><div><span className="quiz-kicker">NURSING KNOWLEDGE CHECK</span><h1>Quizzes</h1></div><span className="quiz-hero-mark"><Sparkles size={21}/></span></div>
         <div className="quiz-track-switch"><TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/></div>
         <div className="quiz-progress-summary">
-          <div><span className="quiz-summary-label">YOUR PROGRESS</span><strong>{completedCount} of 10 levels completed</strong><small>{percent}% average score across completed questions</small></div>
-          <div className="quiz-progress-ring" aria-label={percent + ' percent score'}><strong>{percent}%</strong></div>
+          <div><span className="quiz-summary-label">YOUR PROGRESS</span><strong>{completedCount} / 10 levels completed</strong><small>{percent}% accuracy · {score}/{total} correct answers recorded</small></div>
+          <div className="quiz-progress-ring" aria-label={percent + ' percent accuracy'}><strong>{percent}%</strong></div>
         </div>
       </header>
       <section className="quiz-level-browser">
-        <div className="quiz-level-heading"><div><h2>Learning levels</h2><p>Complete each level to unlock the next.</p></div><span>{completedCount}/10</span></div>
         <div className="quiz-level-tools">
-          <label className="quiz-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search quiz levels..." aria-label="Search quiz levels"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
+          <label className="quiz-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search quiz levels and nursing topics..." aria-label="Search quiz levels"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
           <label className="quiz-filter" aria-label="Filter quiz levels"><SlidersHorizontal size={16}/><select value={levelFilter} onChange={event => setLevelFilter(event.target.value)} aria-label="Filter levels"><option value="all">All</option><option value="available">Available</option><option value="completed">Completed</option><option value="locked">Locked</option></select></label>
         </div>
+        <article className="quiz-daily-challenge">
+          <div className="quiz-daily-icon"><Sparkles size={21}/></div>
+          <div className="quiz-daily-copy"><span>DAILY CHALLENGE</span><h2>Clinical Knowledge Mix</h2><p>10 source-mapped questions from Basic and Advanced nursing topics.</p><small>{dailyCompletedToday ? 'Completed today · ' + dailyResult.score + '/' + dailyResult.total + ' correct' : 'A fresh set of questions each day'}</small></div>
+          <button type="button" disabled={dailyChallengeQuestions.length !== 10} onClick={startDailyChallenge}>{dailyCompletedToday ? 'Replay' : 'Take Challenge'} <ArrowRight size={15}/></button>
+        </article>
+        <div className="quiz-level-heading"><div><h2>Levels</h2><p>Complete each level to unlock the next.</p></div><span>{completedCount} / 10 completed</span></div>
         <div className="quiz-level-list">
           {filteredLevels.map(item => {
             const isCompleted = item.status === 'completed';
             const isCurrent = item.status === 'current';
-            const isLocked = item.status === 'locked';
             return <article key={item.id} className={'quiz-level-card ' + (isCompleted ? 'is-completed' : isCurrent ? 'is-current' : 'is-locked')}>
               <div className="quiz-level-status-icon">{isCompleted ? <CheckCircle2 size={20}/> : isCurrent ? <Sparkles size={19}/> : <LockKeyhole size={17}/>}</div>
-              <div className="quiz-level-copy"><h3>{item.title}</h3><p>{item.subtitle}</p><small>{item.questions} Questions · {item.difficulty}</small>
-                <span className="quiz-level-state">{isCompleted ? 'Completed' : isCurrent ? 'Ready to start' : 'Locked'}</span>
-              </div>
+              <div className="quiz-level-copy"><h3>{item.title}</h3><p>{item.subtitle}</p><small>{item.questions} Questions · {item.difficulty}</small><span className="quiz-level-state">{isCompleted ? 'Completed' : isCurrent ? 'Ready to start' : 'Locked'}</span></div>
               <div className="quiz-level-action">
                 {isCompleted ? <><small>Score</small><strong>{item.scorePercent}%</strong><small>({item.scoreFraction})</small><button type="button" onClick={() => startLevel(item.id)}><RotateCcw size={13}/> Replay</button></> :
                   isCurrent ? <button type="button" onClick={() => startLevel(item.id)}><Play size={14} fill="currentColor"/> Start</button> :
@@ -304,7 +334,7 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
           {!filteredLevels.length && <div className="quiz-level-empty"><Search size={22}/><strong>No matching levels</strong><span>Try another search or filter.</span><button type="button" onClick={() => { setQuery(''); setLevelFilter('all'); }}>Clear filters</button></div>}
         </div>
         {completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}
-        <p className="quiz-content-note">Each level contains 10 questions. Quiz content is for learning and revision; follow current clinical guidance, local policy and supervised competency requirements.</p>
+        <p className="quiz-content-note">Each level contains 10 questions. Questions are drawn from the Nursepro nursing learning bank; follow current clinical guidance, local policy and supervised competency requirements.</p>
       </section>
     </>}
   </div>;
