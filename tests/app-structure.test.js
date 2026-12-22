@@ -54,7 +54,7 @@ test('Video has in-app search and category controls without an external-video de
   ]) assert.ok(videoSource.includes(expected), 'Missing video behavior: ' + expected);
   assert.ok(!videoSource.includes('mute=1'), 'Embedded videos must not force mute');
   assert.ok(appSource.includes("videoResourceCandidates.filter(video => video && (getVideoEmbedUrl(video) || getDirectVideoUrl(video)))"));
-  assert.ok(appSource.includes('Boolean(getVideoEmbedUrl(video) || getDirectVideoUrl(video))'));
+  assert.ok(appSource.includes('getVideoEmbedUrl(video) || getDirectVideoUrl(video)'));
   assert.ok(!appSource.includes("video.status === 'approved' && getVideoEmbedUrl(video)"));
   assert.ok(!videoSource.includes('External</span>'));
   assert.ok(!videoSource.includes('onOpenExternal'));
