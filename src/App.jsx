@@ -4,7 +4,7 @@ import SplashScreen from './SplashScreen.jsx';
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
-import { getVideoEmbedUrl } from './platform/video-links.js';
+import { getVideoEmbedUrl, getDirectVideoUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
 import { filterProcedures } from './catalogue';
@@ -28,7 +28,8 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }));
+// Keep reviewed library entries available; playback eligibility depends on a supported in-app player, not the editorial metadata field.
+const embeddableVideos = videoResourceCandidates.filter(video => video && (getVideoEmbedUrl(video) || getDirectVideoUrl(video))).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 const sentenceCaseProcedureTitle = value => {
@@ -36,7 +37,7 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => (item.videoResources || []).find(video => video && video.status === 'approved' && getVideoEmbedUrl(video)) || null;
+const procedureVideoFor = item => (item.videoResources || []).find(video => video && (getVideoEmbedUrl(video) || getDirectVideoUrl(video))) || null;
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
@@ -140,7 +141,7 @@ function VideoSearchScreen({ videos, onSelect, onBack }) {
     </div>}
   </section>;
 }
-function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExternal, saved, onSave, onOpenAsk }) {
+function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, saved, onSave, onOpenAsk }) {
   const [query, setQuery] = useState('');
   const [track, setTrack] = useState('All');
   const filtered = useMemo(() => {
@@ -153,7 +154,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   }, [track, query]);
   const playProcedureVideo = video => {
     if (!video) return;
-    if (video?.status === 'approved' && getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (getVideoEmbedUrl(video) || getDirectVideoUrl(video)) onOpenVideo(video);
   };
   return <div className="procedures-screen">
     <header className="procedures-hero">
@@ -193,17 +194,68 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
 }
 function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedProceduresForLocation }) {
   const [progress, setProgress] = useState(() => normalizeQuizProgress(readStorage('nursepro:quiz-progress', {})));
+  const [dailyResult, setDailyResult] = useState(() => readStorage('nursepro:daily-challenge', {}));
   const [session, setSession] = useState(null);
   const [selected, setSelected] = useState(null);
   const [showExplanation, setShowExplanation] = useState(false);
+  const [query, setQuery] = useState('');
+  const [levelFilter, setLevelFilter] = useState('all');
+  const todayKey = new Date().toISOString().slice(0, 10);
   const questionsForTrack = approvedQuestionsForLocation.filter(question => question.track === level);
   const completed = progress[level] || {};
   const getLevelQuestions = levelNumber => questionsForTrack.filter(question => question.level === levelNumber).slice(0, 10);
-  const { completedCount, percent, unlockedLevel } = getQuizTrackStats(progress, level);
+  const { completedCount, percent, unlockedLevel, score, total } = getQuizTrackStats(progress, level);
+  const dailyChallengeQuestions = useMemo(() => {
+    const basic = approvedQuestionsForLocation.filter(question => question.track === 'Basic');
+    const advanced = approvedQuestionsForLocation.filter(question => question.track === 'Advanced');
+    const seed = Number(todayKey.replace(/-/g, ''));
+    const takeRotated = (items, count, offset) => {
+      if (!items.length) return [];
+      const startAt = offset % items.length;
+      return Array.from({ length: Math.min(count, items.length) }, (_, index) => items[(startAt + index) % items.length]);
+    };
+    return [
+      ...takeRotated(basic, 5, seed),
+      ...takeRotated(advanced, 5, seed * 3)
+    ];
+  }, [approvedQuestionsForLocation, todayKey]);
+  const levels = Array.from({ length: 10 }, (_, index) => {
+    const number = index + 1;
+    const questions = getLevelQuestions(number);
+    const result = completed[number];
+    const unlocked = number <= unlockedLevel;
+    const linkedTopics = [...new Set(questions.map(question =>
+      approvedProceduresForLocation.find(procedure => procedure.id === question.procedureId)?.title
+    ).filter(Boolean))];
+    return {
+      id: number,
+      title: 'Level ' + number,
+      subtitle: linkedTopics.slice(0, 3).map(sentenceCaseProcedureTitle).join(' · ') || (level === 'Basic' ? 'Core nursing knowledge and practical skills' : 'Advanced nursing practice and clinical decisions'),
+      questions: questions.length,
+      difficulty: level,
+      status: result ? 'completed' : unlocked && questions.length === 10 ? 'current' : 'locked',
+      scorePercent: result ? Math.round((result.score / result.total) * 100) : null,
+      scoreFraction: result ? result.score + '/' + result.total : ''
+    };
+  });
+  const filteredLevels = levels.filter(item => {
+    const haystack = [item.title, item.subtitle, item.difficulty, 'level ' + item.id].join(' ').toLowerCase();
+    const matchesQuery = !query.trim() || haystack.includes(query.trim().toLowerCase());
+    const matchesFilter = levelFilter === 'all' ||
+      (levelFilter === 'completed' && item.status === 'completed') ||
+      (levelFilter === 'available' && item.status === 'current') ||
+      (levelFilter === 'locked' && item.status === 'locked');
+    return matchesQuery && matchesFilter;
+  });
   const startLevel = levelNumber => {
     const questions = getLevelQuestions(levelNumber);
     if (levelNumber > unlockedLevel || questions.length !== 10) return;
-    setSession({ level: levelNumber, questions, index: 0, score: 0, answers: [] });
+    setSession({ level: levelNumber, track: level, mode: 'level', questions, index: 0, score: 0, answers: [] });
+    setSelected(null); setShowExplanation(false);
+  };
+  const startDailyChallenge = () => {
+    if (dailyChallengeQuestions.length !== 10) return;
+    setSession({ level: 'Daily', track: 'Mixed', mode: 'daily', questions: dailyChallengeQuestions, index: 0, score: 0, answers: [] });
     setSelected(null); setShowExplanation(false);
   };
   const answer = optionId => {
@@ -218,15 +270,74 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
     if (!session) return;
     if (session.index === session.questions.length - 1) {
       const result = { score: session.score, total: session.questions.length, completedAt: new Date().toISOString() };
-      const updated = recordQuizLevelResult(progress, level, session.level, result);
-      setProgress(updated); writeStorage('nursepro:quiz-progress', updated); setSession(null); setSelected(null); setShowExplanation(false);
+      if (session.mode === 'daily') {
+        const saved = { ...result, date: todayKey };
+        setDailyResult(saved); writeStorage('nursepro:daily-challenge', saved);
+      } else {
+        const updated = recordQuizLevelResult(progress, session.track, session.level, result);
+        setProgress(updated); writeStorage('nursepro:quiz-progress', updated);
+      }
+      setSession(null); setSelected(null); setShowExplanation(false);
     } else { setSession(old => ({ ...old, index: old.index + 1 })); setSelected(null); setShowExplanation(false); }
   };
-  const resetTrack = () => { const updated = resetQuizTrack(progress, level); setProgress(updated); writeStorage('nursepro:quiz-progress', updated); };
-  return <div><div className="page-top"><h1>Quiz</h1></div>
-    <TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/>
-    <div className="quiz-summary"><div><h2>{level}</h2><p>{percent}% complete</p></div><div className="progress-ring"><strong>{percent}%</strong></div></div>
-    {session ? <section className="quiz-session"><div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>LEVEL {session.level} · QUESTION {session.index + 1}/10</span></div><div className="quiz-progress-track" role="progressbar" aria-label="Quiz question progress" aria-valuemin={1} aria-valuemax={10} aria-valuenow={session.index + 1}><span style={{ width: ((session.index + 1) / 10 * 100) + '%' }}/></div><h2>{session.questions[session.index].stem}</h2><div className="quiz-options">{session.questions[session.index].options.map(option => { const correct = option.id === session.questions[session.index].correctOptionId; const chosen = selected === option.id; return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>; })}</div>{showExplanation && <div className="quiz-explanation" role="status" aria-live="polite"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p></div>}<button className="primary-btn" disabled={!selected} onClick={next}>{session.index === 9 ? 'Finish level' : 'Next question'} <ArrowRight size={16}/></button></section> : <><div className="section-heading level-heading"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Choose a level</h2></div><span className="muted">{completedCount} / 10 complete</span></div><div className="level-grid">{Array.from({ length: 10 }, (_, index) => { const number = index + 1; const result = completed[number]; const unlocked = number <= unlockedLevel; const hasQuestions = getLevelQuestions(number).length === 10; return <button key={number} className={'level-card ' + (result ? 'level-complete' : unlocked && hasQuestions ? 'level-open' : 'level-locked')} disabled={!unlocked || !hasQuestions} onClick={() => startLevel(number)}><span className="level-number">{String(number).padStart(2, '0')}</span><span className="level-name">Level {number}</span><span className="level-status">{result ? result.score + '/10 correct' : !unlocked ? 'Locked' : hasQuestions ? 'Ready to begin' : 'Questions not loaded'}</span>{result ? <Check size={16}/> : unlocked && hasQuestions ? <ArrowRight size={16}/> : <LockKeyhole size={15}/>}</button>; })}</div>{completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}</>}
+  const resetTrack = () => {
+    const updated = resetQuizTrack(progress, level);
+    setProgress(updated); writeStorage('nursepro:quiz-progress', updated);
+    setSession(null); setSelected(null); setShowExplanation(false);
+  };
+  const dailyCompletedToday = dailyResult.date === todayKey;
+  return <div className="quiz-home">
+    {session ? <section className="quiz-session">
+      <div className="quiz-session-top"><button className="back-link" onClick={() => setSession(null)}><ArrowLeft size={15}/> Exit quiz</button><span>{session.mode === 'daily' ? 'DAILY CHALLENGE' : 'LEVEL ' + session.level} · QUESTION {session.index + 1}/{session.questions.length}</span></div>
+      <div className="quiz-progress-track" role="progressbar" aria-label="Quiz question progress" aria-valuemin={1} aria-valuemax={session.questions.length} aria-valuenow={session.index + 1}><span style={{ width: ((session.index + 1) / session.questions.length * 100) + '%' }}/></div>
+      <h2>{session.questions[session.index].stem}</h2>
+      <div className="quiz-options">{session.questions[session.index].options.map(option => {
+        const correct = option.id === session.questions[session.index].correctOptionId;
+        const chosen = selected === option.id;
+        return <button key={option.id} disabled={!!selected} className={showExplanation && correct ? 'correct' : showExplanation && chosen ? 'incorrect' : ''} onClick={() => answer(option.id)}><span>{option.id.toUpperCase()}</span>{option.text}{showExplanation && correct && <CheckCircle2 size={18}/>}</button>;
+      })}</div>
+      {showExplanation && <div className="quiz-explanation" role="status" aria-live="polite"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p></div>}
+      <button className="primary-btn" disabled={!selected} onClick={next}>{session.index === session.questions.length - 1 ? 'Finish challenge' : 'Next question'} <ArrowRight size={16}/></button>
+    </section> : <>
+      <header className="quiz-hero">
+        <div className="quiz-hero-heading"><div><span className="quiz-kicker">NURSING KNOWLEDGE CHECK</span><h1>Quizzes</h1></div><span className="quiz-hero-mark"><Sparkles size={21}/></span></div>
+        <div className="quiz-track-switch"><TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/></div>
+        <div className="quiz-progress-summary">
+          <div><span className="quiz-summary-label">YOUR PROGRESS</span><strong>{completedCount} / 10 levels completed</strong><small>{percent}% accuracy · {score}/{total} correct answers recorded</small></div>
+          <div className="quiz-progress-ring" aria-label={percent + ' percent accuracy'}><strong>{percent}%</strong></div>
+        </div>
+      </header>
+      <section className="quiz-level-browser">
+        <div className="quiz-level-tools">
+          <label className="quiz-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search quiz levels and nursing topics..." aria-label="Search quiz levels"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
+          <label className="quiz-filter" aria-label="Filter quiz levels"><SlidersHorizontal size={16}/><select value={levelFilter} onChange={event => setLevelFilter(event.target.value)} aria-label="Filter levels"><option value="all">All</option><option value="available">Available</option><option value="completed">Completed</option><option value="locked">Locked</option></select></label>
+        </div>
+        <article className="quiz-daily-challenge">
+          <div className="quiz-daily-icon"><Sparkles size={21}/></div>
+          <div className="quiz-daily-copy"><span>DAILY CHALLENGE</span><h2>Clinical Knowledge Mix</h2><p>10 source-mapped questions from Basic and Advanced nursing topics.</p><small>{dailyCompletedToday ? 'Completed today · ' + dailyResult.score + '/' + dailyResult.total + ' correct' : 'A fresh set of questions each day'}</small></div>
+          <button type="button" disabled={dailyChallengeQuestions.length !== 10} onClick={startDailyChallenge}>{dailyCompletedToday ? 'Replay' : 'Take Challenge'} <ArrowRight size={15}/></button>
+        </article>
+        <div className="quiz-level-heading"><div><h2>Levels</h2><p>Complete each level to unlock the next.</p></div><span>{completedCount} / 10 completed</span></div>
+        <div className="quiz-level-list">
+          {filteredLevels.map(item => {
+            const isCompleted = item.status === 'completed';
+            const isCurrent = item.status === 'current';
+            return <article key={item.id} className={'quiz-level-card ' + (isCompleted ? 'is-completed' : isCurrent ? 'is-current' : 'is-locked')}>
+              <div className="quiz-level-status-icon">{isCompleted ? <CheckCircle2 size={20}/> : isCurrent ? <Sparkles size={19}/> : <LockKeyhole size={17}/>}</div>
+              <div className="quiz-level-copy"><h3>{item.title}</h3><p>{item.subtitle}</p><small>{item.questions} Questions · {item.difficulty}</small><span className="quiz-level-state">{isCompleted ? 'Completed' : isCurrent ? 'Ready to start' : 'Locked'}</span></div>
+              <div className="quiz-level-action">
+                {isCompleted ? <><small>Score</small><strong>{item.scorePercent}%</strong><small>({item.scoreFraction})</small><button type="button" onClick={() => startLevel(item.id)}><RotateCcw size={13}/> Replay</button></> :
+                  isCurrent ? <button type="button" onClick={() => startLevel(item.id)}><Play size={14} fill="currentColor"/> Start</button> :
+                  <span className="quiz-locked-label"><LockKeyhole size={13}/> Locked</span>}
+              </div>
+            </article>;
+          })}
+          {!filteredLevels.length && <div className="quiz-level-empty"><Search size={22}/><strong>No matching levels</strong><span>Try another search or filter.</span><button type="button" onClick={() => { setQuery(''); setLevelFilter('all'); }}>Clear filters</button></div>}
+        </div>
+        {completedCount > 0 && <button className="text-btn reset-progress" onClick={resetTrack}><RotateCcw size={14}/> Reset {level.toLowerCase()} progress</button>}
+        <p className="quiz-content-note">Each level contains 10 questions. Questions are drawn from the Nursepro nursing learning bank; follow current clinical guidance, local policy and supervised competency requirements.</p>
+      </section>
+    </>}
   </div>;
 }
 
@@ -388,10 +499,10 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={video => getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)} onBack={() => setVideoSearch(false)}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video) || getDirectVideoUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} onOpenVideo={openVideo} onNavigate={openProcedure}/> :
-          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
-          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} onOpenExternal={openExternal} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
+          tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
+          tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
           : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
           <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/>}
       </main>

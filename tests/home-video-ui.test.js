@@ -9,12 +9,13 @@ const feed = await readFile(new URL('../src/video-feed-overrides.css', import.me
 const refresh = await readFile(new URL('../src/ui-refresh.css', import.meta.url), 'utf8');
 const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
-test('video search is a fourth control beside Basic, Advanced and External', () => {
+test('video search is a fourth control beside All, Basic and Advanced', () => {
   assert.ok(video.includes('className="video-search-tab"'));
   assert.ok(video.includes('aria-label="Search videos"'));
   assert.ok(video.includes("setCategoryAndTrack('Basic')"));
   assert.ok(video.includes("setCategoryAndTrack('Advanced')"));
-  assert.ok(video.includes("setCategoryAndTrack('External')"));
+  assert.ok(!video.includes("setCategoryAndTrack('External')"));
+  assert.ok(!video.includes('onOpenExternal'));
   assert.ok(app.includes('onSearch={() => setVideoSearch(true)}'));
 });
 

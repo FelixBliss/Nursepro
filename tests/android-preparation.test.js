@@ -46,14 +46,14 @@ test('Android CI builds and uploads a debug APK after tests, lint and unit tests
   assert.match(pkg.scripts['android:apk'], /assembleDebug/);
 });
 
-test('external video players open the actual video endpoint', async () => {
+test('video playback stays inside Nursepro and uses provider embeds or direct media', async () => {
   const player = await read('src/VideoScreen.jsx');
-  const launcher = await read('src/platform/open-external-link.js');
-  assert.match(player, /function ExternalCard/);
-  assert.match(player, /Open video/);
-  assert.match(player, /onOpenExternal\(videoUrl\)/);
-  assert.match(launcher, /Browser\.open\(\{ url:/);
-  assert.match(launcher, /AppLauncher\.openUrl\(\{ url:/);
+  const links = await read('src/platform/video-links.js');
+  assert.doesNotMatch(player, /function ExternalCard/);
+  assert.doesNotMatch(player, /onOpenExternal/);
+  assert.match(player, /Retry in app/);
+  assert.match(player, /<video key=\{current.id/);
+  assert.match(links, /export function getDirectVideoUrl/);
 });
 
 test('public privacy and terms webpages are present for Play Console declarations', async () => {

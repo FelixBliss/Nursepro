@@ -1,40 +1,26 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ExternalLink, Info, Search, Video, X, FileText, SlidersHorizontal, ChevronUp, ChevronDown, Grid3X3 } from 'lucide-react';
-import { getVideoEmbedUrl, buildVideoPlayerUrl } from './platform/video-links.js';
+import { BookOpen, Info, Search, X, FileText, SlidersHorizontal, ChevronUp, ChevronDown, Grid3X3, RefreshCw } from 'lucide-react';
+import { getVideoEmbedUrl, getDirectVideoUrl, buildVideoPlayerUrl } from './platform/video-links.js';
 
-const FAILURE_KEY = 'nursepro:video-playback-failures:v2';
-const readFailures = () => {
-  try { return JSON.parse(localStorage.getItem(FAILURE_KEY) || '[]'); } catch { return []; }
+const youtubeThumbnailFor = video => {
+  if (video?.thumbnailUrl || video?.thumbnail) return video.thumbnailUrl || video.thumbnail;
+  try {
+    const source = new URL(video?.embedUrl || video?.url || '');
+    const host = source.hostname.toLowerCase();
+    const parts = source.pathname.split('/').filter(Boolean);
+    const id = source.searchParams.get('v') ||
+      (host.includes('youtu.be') ? parts[0] : ['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : '');
+    return id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+  } catch { return ''; }
 };
-const saveFailures = values => {
-  try { localStorage.setItem(FAILURE_KEY, JSON.stringify([...values])); } catch { /* Storage may be unavailable. */ }
-};
+
 const relatedProcedures = (video, procedures) => {
   const ids = [...new Set([...(video.procedureIds || []), video.procedureId].filter(Boolean))];
   return ids.map(id => procedures.find(procedure => procedure.id === id)).filter(Boolean);
 };
 
-function ExternalCard({ video, procedures, onOpenProcedure, onOpenExternal }) {
-  const [thumbnailFailed, setThumbnailFailed] = useState(false);
-  const thumbnailSource = video.embedUrl || video.url || '';
-  const youtubeId = thumbnailSource.match(/[?&]v=([^&]+)/)?.[1]
-    || thumbnailSource.match(/youtu\.be\/([^?&/]+)/)?.[1]
-    || thumbnailSource.match(/youtube(?:-nocookie)?\.com\/(?:embed|shorts|live)\/([^?&/]+)/)?.[1] || '';
-  const thumbnail = video.thumbnailUrl || video.thumbnail || (youtubeId ? 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg' : '');
-  const videoUrl = video.embedUrl || video.url;
-  return <article className="external-video-card">
-    <button type="button" className="external-video-thumb" onClick={() => onOpenExternal(videoUrl)} aria-label={'Open ' + (video.title || 'video')}>
-      {thumbnail && !thumbnailFailed ? <img src={thumbnail} alt="" loading="lazy" onError={() => setThumbnailFailed(true)}/> : <span className="external-thumb-fallback"><Video size={30}/><small>Preview unavailable</small></span>}
-      <span className="external-play"><ExternalLink size={20}/></span>
-    </button>
-    <div className="external-video-title"><div><strong>{video.title || 'Nursing procedure video'}</strong><small>{video.publisher || 'External resource'} · {procedures.length ? procedures.map(p => p.title).join(' · ') : video.track || 'Procedure resource'}</small></div></div>
-    {procedures.length > 0 && <div className="external-video-procedure-links">{procedures.map(procedure => <button key={procedure.id} type="button" onClick={() => onOpenProcedure(procedure)}><BookOpen size={14}/>{procedure.title}</button>)}</div>}
-    <button type="button" className="external-video-watch" onClick={() => onOpenExternal(videoUrl)}><ExternalLink size={15}/> Open video</button>
-  </article>;
-}
-
 export default function VideoScreen({
-  level, setLevel, onOpenProcedure, onOpenExternal, onSearch,
+  level, setLevel, onOpenProcedure, onSearch,
   embeddableVideosForLocation = [], approvedProceduresForLocation = [],
   completedVideos = {}, onVideoComplete, onVideoProgress,
   videoRequestId, onVideoRequestConsumed, resumePositions = {}, theme = 'system'
@@ -43,7 +29,9 @@ export default function VideoScreen({
   const [replayVideoId, setReplayVideoId] = useState(null);
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
-  const [failures, setFailures] = useState(() => new Set(readFailures()));
+  const [playerError, setPlayerError] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [showExternalSwipeHint, setShowExternalSwipeHint] = useState(() => {
     try { return localStorage.getItem('nursepro:external-swipe-hint-seen') !== 'true'; }
     catch { return true; }
@@ -62,8 +50,7 @@ export default function VideoScreen({
   handlers.current = { onVideoComplete, onVideoProgress };
 
   const resources = embeddableVideosForLocation;
-  const playableCandidates = useMemo(() => resources.filter(video => video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
-  const externalVideos = useMemo(() => resources.filter(video => getVideoEmbedUrl(video) && failures.has(video.id)), [resources, failures]);
+  const playableCandidates = useMemo(() => resources.filter(video => Boolean(getVideoEmbedUrl(video) || getDirectVideoUrl(video))), [resources]);
   const visibleVideos = useMemo(() => {
     const trackVideos = category === 'Basic' || category === 'Advanced'
       ? playableCandidates.filter(video => {
@@ -71,12 +58,15 @@ export default function VideoScreen({
           return linked.some(procedure => procedure.level === category) || (!linked.length && video.track === category);
         })
       : playableCandidates;
-    return trackVideos.filter(video => !completedVideos[video.id] || video.id === replayVideoId);
+    const pending = trackVideos.filter(video => !completedVideos[video.id] || video.id === replayVideoId);
+    return pending.length ? pending : trackVideos;
   }, [category, playableCandidates, approvedProceduresForLocation, completedVideos, replayVideoId]);
   const current = visibleVideos[Math.min(active, Math.max(visibleVideos.length - 1, 0))] || null;
   const currentProcedures = current ? relatedProcedures(current, approvedProceduresForLocation) : [];
   const description = currentProcedures.map(procedure => procedure.content ? [procedure.content.purpose, procedure.content.indications].filter(Boolean).join(' ') : '').filter(Boolean).join('\n\n') || 'No procedure description is available.';
-  const playerUrl = current ? (() => {
+  const directVideoUrl = current ? getDirectVideoUrl(current) : null;
+  const thumbnailUrl = current ? youtubeThumbnailFor(current) : '';
+  const playerUrl = current && !directVideoUrl ? (() => {
     const url = buildVideoPlayerUrl(current);
     if (!url) return '';
     const parsed = new URL(url);
@@ -113,17 +103,14 @@ export default function VideoScreen({
   }, [videoRequestId, playableCandidates, approvedProceduresForLocation]);
 
   useEffect(() => {
-    if (!current || !playerRef.current) return undefined;
+    if (!current || directVideoUrl || !playerRef.current) return undefined;
     let player;
-    const markFailed = () => setFailures(previous => {
-      const next = new Set(previous).add(current.id);
-      saveFailures(next);
-      return next;
-    });
+    const markPlayerError = () => setPlayerError(true);
     try {
       if (window.YT?.Player && new URL(playerUrl).hostname.includes('youtube')) {
         player = new window.YT.Player(playerRef.current, {
           events: {
+            onReady: () => setPlayerReady(true),
             onStateChange: event => {
               if (event.data === window.YT.PlayerState.PAUSED) {
                 const seconds = event.target?.getCurrentTime?.() || 0;
@@ -134,21 +121,24 @@ export default function VideoScreen({
                 setReplayVideoId(null);
               }
             },
-            onError: markFailed
+            onError: markPlayerError
           }
         });
       } else if (window.Vimeo?.Player && new URL(playerUrl).hostname === 'player.vimeo.com') {
         player = new window.Vimeo.Player(playerRef.current);
+        player.ready().then(() => setPlayerReady(true)).catch(() => setPlayerError(true));
         player.on('pause', data => handlers.current.onVideoProgress?.(current.id, data?.seconds || 0, data?.duration || 0));
         player.on('ended', () => { handlers.current.onVideoComplete?.(current.id); setReplayVideoId(null); });
-        player.on('error', markFailed);
+        player.on('error', markPlayerError);
       }
-    } catch { /* Keep the original-provider fallback available. */ }
+    } catch { setPlayerError(true); }
     return () => { try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ } };
-  }, [current?.id, apiReady, playerTheme]);
+  }, [current?.id, apiReady, playerTheme, directVideoUrl]);
+
+  useEffect(() => { setPlayerError(false); setPlayerReady(false); }, [current?.id]);
 
   useEffect(() => {
-    if (!current) return undefined;
+    if (!current || directVideoUrl) return undefined;
     let cancelled = false;
     if (playerUrl && new URL(playerUrl).hostname.includes('youtube') && !window.YT?.Player) {
       const previous = window.onYouTubeIframeAPIReady;
@@ -178,7 +168,7 @@ export default function VideoScreen({
       }
     }
     return () => { cancelled = true; };
-  }, [current?.id]);
+  }, [current?.id, directVideoUrl]);
 
   useEffect(() => { if (window.YT?.Player) setApiReady(true); }, []);
   useEffect(() => {
@@ -222,14 +212,6 @@ export default function VideoScreen({
     setActive(0);
     setDescriptionOpen(false);
   };
-  const failCurrent = () => {
-    if (!current) return;
-    setFailures(previous => {
-      const next = new Set(previous).add(current.id);
-      saveFailures(next);
-      return next;
-    });
-  };
 
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
@@ -237,14 +219,15 @@ export default function VideoScreen({
       <button type="button" role="tab" aria-selected={category === 'All'} className={category === 'All' ? 'active' : ''} onClick={() => setCategoryAndTrack('All')}><Grid3X3 size={17}/><span>All</span></button>
       <button type="button" role="tab" aria-selected={category === 'Basic'} className={category === 'Basic' ? 'active' : ''} onClick={() => setCategoryAndTrack('Basic')}><FileText size={17}/><span>Basic</span></button>
       <button type="button" role="tab" aria-selected={category === 'Advanced'} className={category === 'Advanced' ? 'active' : ''} onClick={() => setCategoryAndTrack('Advanced')}><SlidersHorizontal size={17}/><span>Advanced</span></button>
-      <button type="button" role="tab" aria-selected={category === 'External'} className={category === 'External' ? 'active' : ''} onClick={() => setCategoryAndTrack('External')}><ExternalLink size={16}/><span>External</span></button>
     </div>
-    {category !== 'External' ? current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
+    {current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
       {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe up for the next video</strong><strong>Swipe down for the previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
       <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
         <div className="video-swipe-edge video-swipe-edge-left" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
         <div className="video-swipe-edge video-swipe-edge-right" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
-        {playerUrl ? <iframe key={current.id + ':' + playerTheme} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player.</div>}
+        {directVideoUrl ? <video key={current.id + ':' + reloadKey} poster={thumbnailUrl || undefined} controls autoPlay playsInline preload="metadata" onEnded={() => { onVideoComplete?.(current.id); setReplayVideoId(null); }} onPause={event => onVideoProgress?.(current.id, event.currentTarget.currentTime, event.currentTarget.duration)} onError={() => setPlayerError(true)}><source src={directVideoUrl}/></video> : playerUrl ? <iframe key={current.id + ':' + playerTheme + ':' + reloadKey} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onLoad={() => setPlayerReady(true)} onError={() => setPlayerError(true)}/> : <div className="video-empty-state">This video has no supported in-app player.</div>}
+        {thumbnailUrl && !playerReady && !directVideoUrl && <img className="video-player-poster" src={thumbnailUrl} alt="" loading="eager"/>}
+        {playerError && <div className="video-player-error" role="alert"><strong>Video could not load inside Nursepro.</strong><button type="button" onClick={() => { setPlayerError(false); setReloadKey(value => value + 1); }}><RefreshCw size={15}/> Retry in app</button></div>}
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedures.map(procedure => <button key={procedure.id} className="video-procedure-button" onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={19}/></button>)}
@@ -255,9 +238,6 @@ export default function VideoScreen({
         </div>
       </div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedures[0]?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}
-    </section> : <div className="video-empty-state">No playable videos in this category yet. Check External for videos that require the original link.</div>
-    : <section className="external-video-page" aria-label="External procedure videos">
-      <div className="external-video-grid">{externalVideos.map(video => <ExternalCard key={video.id} video={video} procedures={relatedProcedures(video, approvedProceduresForLocation)} onOpenProcedure={onOpenProcedure} onOpenExternal={onOpenExternal}/>)}{!externalVideos.length && <div className="video-empty-state">No external videos available.</div>}</div>
-    </section>}
+    </section> : <div className="video-empty-state">No in-app videos are available in this category yet.</div>}
   </div>;
 }

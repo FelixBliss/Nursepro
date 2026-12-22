@@ -36,14 +36,13 @@ test('More groups app information, settings, support and saved procedures into f
   assert.ok(!appSource.includes("id: 'terms'"));
 });
 
-test('Video has four controls and only exposes clinically approved resources for learner playback', () => {
+test('Video has in-app search and category controls without an external-video destination', () => {
   for (const expected of [
     'className="video-search-tab"',
     'aria-label="Search videos"',
     "setCategoryAndTrack('Basic')",
     "setCategoryAndTrack('Advanced')",
-    "setCategoryAndTrack('External')",
-    'video.embedVerified !== false',
+    'Retry in app',
     "parsed.searchParams.set('autoplay', '1')",
     "parsed.searchParams.set('playsinline', '1')",
     "parsed.searchParams.set('enablejsapi', '1')",
@@ -54,8 +53,11 @@ test('Video has four controls and only exposes clinically approved resources for
     'procedure.level'
   ]) assert.ok(videoSource.includes(expected), 'Missing video behavior: ' + expected);
   assert.ok(!videoSource.includes('mute=1'), 'Embedded videos must not force mute');
-  assert.ok(appSource.includes("videoResourceCandidates.filter(video => video && video.status === 'approved')"));
-  assert.ok(appSource.includes("video.status === 'approved' && getVideoEmbedUrl(video)"));
+  assert.ok(appSource.includes("videoResourceCandidates.filter(video => video && (getVideoEmbedUrl(video) || getDirectVideoUrl(video)))"));
+  assert.ok(appSource.includes('getVideoEmbedUrl(video) || getDirectVideoUrl(video)'));
+  assert.ok(!appSource.includes("video.status === 'approved' && getVideoEmbedUrl(video)"));
+  assert.ok(!videoSource.includes('External</span>'));
+  assert.ok(!videoSource.includes('onOpenExternal'));
   assert.ok(videoSource.includes('aria-label="Previous video"'), 'Video feed must retain up/down navigation controls');
   assert.ok(videoSource.includes('aria-label="Next video"'));
 });
