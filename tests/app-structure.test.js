@@ -24,7 +24,7 @@ test('clinical references remain internal and are not exposed as an app destinat
   }
 });
 
-test('More menu routes every supplied destination to a working screen or existing feature', () => {
+test('More menu routes privacy, help, FAQ and feedback without notifications or account actions', () => {
   for (const expected of [
     "heading: 'ABOUT & SETTINGS'",
     "heading: 'LEARNING TOOLS'",
@@ -35,25 +35,27 @@ test('More menu routes every supplied destination to a working screen or existin
     "id: 'certificates', icon: Award, title: 'Certificates & Achievements'",
     "id: 'reminders', icon: CalendarClock, title: 'Study Reminders'",
     "id: 'history', icon: Clock3, title: 'Watch History'",
-    "id: 'help', icon: CircleHelp, title: 'Help Center & FAQ'",
-    "id: 'feedback', icon: MessageCircle, title: 'Send Feedback'",
     "id: 'privacy', icon: ShieldCheck, title: 'Privacy Policy & Terms'",
-    "id: 'account', icon: Info, title: 'Account & Sign Out'",
+    "id: 'help', icon: CircleHelp, title: 'Help Center'",
+    "id: 'faq', icon: MessageCircle, title: 'Frequently Asked Questions'",
+    "id: 'feedback', icon: Send, title: 'Send Feedback'",
     "expanded === 'certificates'",
     "expanded === 'reminders'",
     "expanded === 'history'",
     "expanded === 'help'",
+    "expanded === 'faq'",
     "expanded === 'feedback'",
     "expanded === 'privacy'",
-    "expanded === 'account'",
     "window.print()",
     "nursepro:study-reminder",
-    "videoHistoryItems"
+    "videoHistoryItems",
+    "mailto:felixbliss1@gmail.com?subject=Nursepro%20Support%20Request"
   ]) assert.ok(appSource.includes(expected), 'Missing More destination or screen: ' + expected);
   assert.ok(appSource.includes("onOpenProcedure(item)"));
   assert.ok(appSource.includes("onOpenVideo(video)"));
   assert.ok(appSource.includes("mailto:felixbliss1@gmail.com"));
-  assert.ok(appSource.includes("Nursepro currently runs without user accounts or sign-in"));
+  assert.ok(!appSource.includes("Account & Sign Out"));
+  assert.ok(!appSource.includes("aria-label=\"Study reminders\""));
 });
 
 test('Video has in-app search and category controls without an external-video destination', () => {
