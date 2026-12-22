@@ -689,3 +689,6 @@
 .app-shell.theme-light .video-vertical-stage,
 .app-shell.theme-system .video-vertical-stage { color-scheme:light; }
 .app-shell.theme-dark .video-vertical-stage { color-scheme:dark; }
+
+
+.video-player-error{position:absolute;z-index:8;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#050505d9;color:#fff;text-align:center}.video-player-error strong{font-size:14px}.video-player-error button{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;color:#fff;font-weight:700}
