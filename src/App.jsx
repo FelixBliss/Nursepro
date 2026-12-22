@@ -6,7 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
 import { getVideoEmbedUrl, getDirectVideoUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal, Trophy, Award } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal, Trophy, Award } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -357,68 +357,119 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
   </div>;
 }
 
-function MoreScreen({ saved, onOpenProcedure, completedVideoItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange, initialSection = '' }) {
+function MoreScreen({ saved, onOpenProcedure, videoHistoryItems, onOpenVideo, preferences, onPreferenceChange, theme, onThemeChange, initialSection = '' }) {
   const [expanded, setExpanded] = useState(initialSection);
   useEffect(() => { if (initialSection) setExpanded(initialSection); }, [initialSection]);
   const [aboutDetail, setAboutDetail] = useState('');
+  const [faqOpen, setFaqOpen] = useState(0);
   const [reportType, setReportType] = useState('App error');
   const [reportDetails, setReportDetails] = useState('');
   const [reportEmail, setReportEmail] = useState('');
   const [reportNotice, setReportNotice] = useState('');
-  const privacyText = 'The current preview stores bookmarks, accessibility preferences, quiz progress and video watch history locally on this device. It does not require an account. Support reports are prepared in your email app; nothing is sent until you choose to send the message. Clearing app data may remove locally stored progress.';
+  const [reminder, setReminder] = useState(() => {
+    const storedValue = readStorage('nursepro:study-reminder', {});
+    const stored = storedValue && typeof storedValue === 'object' && !Array.isArray(storedValue) ? storedValue : {};
+    return { enabled: Boolean(stored.enabled), time: /^([01]\\d|2[0-3]):[0-5]\\d$/.test(stored.time || '') ? stored.time : '20:00', lastShown: stored.lastShown || '' };
+  });
+  const [reminderNotice, setReminderNotice] = useState('');
+  const [showCertificate, setShowCertificate] = useState('');
+  const privacyText = 'Nursepro stores bookmarks, accessibility preferences, quiz progress, study reminder preferences and video watch history locally on this device. The current app does not require an account. Support reports are prepared in your email app; nothing is sent until you choose to send the message. Clearing app data may remove locally stored progress.';
   const termsText = 'Use Nursepro for education and revision only. Follow applicable local laws, nursing-regulator requirements, institutional policies and supervision arrangements. Do not use app content as the sole basis for patient care, diagnosis, prescribing or independent performance of a procedure. Always confirm current clinical guidance, local policy, patient-specific orders, device instructions and professional scope before practice.';
+  const quizProgress = normalizeQuizProgress(readStorage('nursepro:quiz-progress', {}));
+  const basicStats = getQuizTrackStats(quizProgress, 'Basic');
+  const advancedStats = getQuizTrackStats(quizProgress, 'Advanced');
+  const savedItems = readCatalogue.filter(item => saved.includes(item.id));
   const sections = [
-    { id: 'about', icon: Info, title: 'About Nursepro' },
-    { id: 'settings', icon: Settings, title: 'Settings' },
-    { id: 'support', icon: CircleHelp, title: 'Support & app reports' },
-    { id: 'saved', icon: Bookmark, title: 'Saved procedures' },
-    { id: 'history', icon: Clock3, title: 'Watch history' }
-  ];
-  const toggle = id => setExpanded(current => current === id ? '' : id);
+    { heading: 'ABOUT & SETTINGS', items: [
+      { id: 'about', icon: Info, title: 'About App', subtitle: 'Developer and app information' },
+      { id: 'settings', icon: Settings, title: 'App Settings', subtitle: 'Theme, display and accessibility' }
+    ]},
+    { heading: 'LEARNING TOOLS', items: [
+      { id: 'saved', icon: Bookmark, title: 'Bookmarks & Saved', subtitle: saved.length + ' saved procedures' },
+      { id: 'certificates', icon: Award, title: 'Certificates & Achievements', subtitle: (basicStats.completedCount + advancedStats.completedCount) + ' of 20 quiz levels completed' },
+      { id: 'reminders', icon: CalendarClock, title: 'Study Reminders', subtitle: reminder.enabled ? 'Daily reminder · ' + reminder.time : 'Set a daily study reminder' },
+      { id: 'history', icon: Clock3, title: 'Watch History', subtitle: videoHistoryItems.length + ' videos in your history' }
+    ]},
+    { heading: 'SUPPORT', items: [
+      { id: 'privacy', icon: ShieldCheck, title: 'Privacy Policy & Terms', subtitle: 'Privacy, data handling and terms of use' },
+      { id: 'help', icon: CircleHelp, title: 'Help Center', subtitle: 'Contact support for assistance' },
+      { id: 'faq', icon: MessageCircle, title: 'Frequently Asked Questions', subtitle: 'Answers to common questions' },
+      { id: 'feedback', icon: Send, title: 'Send Feedback', subtitle: 'Report an issue or suggest an improvement' }
+    ]}
+  ];  const toggle = id => { setExpanded(current => current === id ? '' : id); setAboutDetail(''); setShowCertificate(''); };
   const submitReport = event => {
     event.preventDefault();
     const details = reportDetails.trim();
     if (!details) { setReportNotice('Please describe the issue or feedback before continuing.'); return; }
     const subject = encodeURIComponent(`Nursepro ${reportType}`);
-    const body = encodeURIComponent(`Report type: ${reportType}\nReply email: ${reportEmail.trim() || 'Not provided'}\nApp version: 0.1.0 Preview\n\nDetails:\n${details}\n\nPlease do not include patient-identifiable or confidential clinical information.`);
+    const body = encodeURIComponent(`Report type: ${reportType}\\nReply email: ${reportEmail.trim() || 'Not provided'}\\nApp version: 0.1.0\\n\\nDetails:\\n${details}\\n\\nPlease do not include patient-identifiable or confidential clinical information.`);
     void openExternalLink(`mailto:felixbliss1@gmail.com?subject=${subject}&body=${body}`);
     setReportNotice('Your email app should open with the report prepared. Review it and press Send to submit it to Bliss Innovation.');
   };
-  const savedItems = readCatalogue.filter(item => saved.includes(item.id));
-  return <div><div className="page-top"><span className="eyebrow">YOUR APP</span><h1>{expanded ? (sections.find(section => section.id === expanded)?.title || "More") : "More"}</h1><p>{expanded ? "Manage this section." : "App information, preferences and support."}</p></div>
-    {expanded && <button className="more-back-button" onClick={() => { setExpanded(""); setAboutDetail(""); }}><ArrowLeft size={17}/> Back to More</button>}
-    {!expanded && <div className="more-list">{sections.map(section => { const Icon = section.icon; return <section className="more-row" key={section.id}><button onClick={() => toggle(section.id)} aria-expanded={expanded === section.id}><span className="more-icon"><Icon size={19}/></span><strong>{section.title}</strong>{expanded === section.id ? <ChevronDown size={17}/> : <ChevronRight size={17}/>}</button></section>; })}</div>}
-    {expanded === 'about' && <section className="more-detail-panel about-panel">
-      <p>Nursepro is a practical nursing-procedure learning companion designed to support structured revision and skills development. It is an educational resource, not a substitute for supervised practice, clinical judgment or institutional policy.</p>
-      <div className="about-meta"><span>Developer</span><strong>Bliss Innovation</strong></div>
-      <div className="about-meta"><span>App version</span><strong>0.1.0 · Preview</strong></div>
-      <div className="about-legal-links">
-        <button type="button" onClick={() => setAboutDetail(current => current === 'privacy' ? '' : 'privacy')} aria-expanded={aboutDetail === 'privacy'}>Privacy & data <ChevronRight size={15}/></button>
-        {aboutDetail === 'privacy' && <p>{privacyText} <a href="/privacy.html">Read the full privacy policy</a>.</p>}
-        <button type="button" onClick={() => setAboutDetail(current => current === 'terms' ? '' : 'terms')} aria-expanded={aboutDetail === 'terms'}>Terms of use <ChevronRight size={15}/></button>
-        {aboutDetail === 'terms' && <p>{termsText} <a href="/terms.html">Read the full terms of use</a>.</p>}
-      </div>
-    </section>}
+  const saveReminder = next => {
+    setReminder(next);
+    writeStorage('nursepro:study-reminder', next);
+  };
+  const enableReminder = async () => {
+    if (!reminder.enabled && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
+      try {
+        const permission = await Notification.requestPermission();
+        setReminderNotice(permission === 'granted' ? 'Notifications allowed. Your reminder is active while Nursepro is open.' : 'Notification permission was not granted. Your reminder preference is still saved.');
+      } catch { setReminderNotice('This device did not allow notification permission. Your reminder preference is still saved.'); }
+    } else {
+      setReminderNotice('Reminder preference saved. Notifications can appear while Nursepro is open; background alerts depend on device support.');
+    }
+    saveReminder({ ...reminder, enabled: !reminder.enabled });
+  };
+  useEffect(() => {
+    if (!reminder.enabled) return undefined;
+    const checkReminder = () => {
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const current = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      if (current !== reminder.time || reminder.lastShown === today) return;
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try { new Notification('Nursepro study reminder', { body: 'A few minutes of nursing revision today can keep your knowledge fresh.' }); } catch { /* Notification display is device-controlled. */ }
+      }
+      const next = { ...reminder, lastShown: today };
+      setReminder(next);
+      writeStorage('nursepro:study-reminder', next);
+    };
+    const timer = window.setInterval(checkReminder, 30000);
+    checkReminder();
+    return () => window.clearInterval(timer);
+  }, [reminder.enabled, reminder.time, reminder.lastShown]);
+  const faqs = [
+    { q: 'How do I play the nursing videos?', a: 'Open the Video tab and swipe up or down to move between available videos. YouTube videos play inside Nursepro. If a video is interrupted, return to it from Watch History when playback progress has been saved.' },
+    { q: 'Where are my saved procedures?', a: 'Open More → Bookmarks & Saved. You can also bookmark or remove a procedure from its detail page in Learning.' },
+    { q: 'How does quiz progress work?', a: 'Basic and Advanced quizzes each have 10 levels. Complete the available level to record your score and unlock the next level. Progress is stored on this device.' },
+    { q: 'Where can I find videos I watched?', a: 'Open More → Watch History. Videos with saved playback progress and completed videos are listed there. Select one to resume or replay it.' },
+    { q: 'Can I use Nursepro as a clinical protocol?', a: 'No. Nursepro is an educational revision resource. Always follow current institutional policy, professional scope, patient-specific orders and supervised clinical practice.' },
+    { q: 'How do I report a problem or suggest a feature?', a: 'Open More → Send Feedback, complete the form and choose Prepare email report. Your email app opens; review the message and send it yourself.' }
+  ];
+  const certificates = [
+    { track: 'Basic', stats: basicStats, title: 'Basic Nursing Knowledge Certificate' },
+    { track: 'Advanced', stats: advancedStats, title: 'Advanced Nursing Knowledge Certificate' }
+  ];
+  return <div className="more-screen">
+    <div className="more-reference-header">
+      <div className="more-reference-heading"><div><span className="eyebrow">NURSEPRO</span><h1>{expanded ? (sections.flatMap(section => section.items).find(item => item.id === expanded)?.title || 'More') : 'More'}</h1><p>{expanded ? 'Manage this part of the app.' : 'Your app, learning tools and support.'}</p></div></div>
+    </div>
+    {expanded && <button className="more-back-button" type="button" onClick={() => { setExpanded(''); setAboutDetail(''); setShowCertificate(''); }}><ArrowLeft size={17}/> Back to More</button>}
+    {!expanded && <div className="more-menu-groups">{sections.map(section => <section className="more-menu-group" key={section.heading}><h2>{section.heading}</h2><div className="more-menu-card">{section.items.map(item => { const Icon = item.icon; return <button className="more-menu-item" type="button" key={item.id} onClick={() => toggle(item.id)}><span className="more-menu-icon"><Icon size={19}/></span><span className="more-menu-copy"><strong>{item.title}</strong>{item.subtitle && <small>{item.subtitle}</small>}</span><ChevronRight size={18} className="more-menu-chevron"/></button>; })}</div></section>)}</div>}
+    {expanded === 'about' && <section className="more-detail-panel about-panel"><p>Nursepro is a practical nursing-procedure learning companion designed to support structured revision and skills development. It is an educational resource, not a substitute for supervised practice, clinical judgment or institutional policy.</p><div className="about-meta"><span>Developer</span><strong>Bliss Innovation</strong></div><div className="about-meta"><span>App version</span><strong>0.1.0</strong></div><div className="about-meta"><span>Support</span><strong>felixbliss1@gmail.com</strong></div><div className="about-legal-links"><button type="button" onClick={() => setAboutDetail(current => current === 'privacy' ? '' : 'privacy')} aria-expanded={aboutDetail === 'privacy'}>Privacy & data <ChevronRight size={15}/></button>{aboutDetail === 'privacy' && <p>{privacyText} <a href="/privacy.html">Read the full privacy policy</a>.</p>}<button type="button" onClick={() => setAboutDetail(current => current === 'terms' ? '' : 'terms')} aria-expanded={aboutDetail === 'terms'}>Terms of use <ChevronRight size={15}/></button>{aboutDetail === 'terms' && <p>{termsText} <a href="/terms.html">Read the full terms of use</a>.</p>}</div></section>}
     {expanded === 'settings' && <div className="settings-panel"><label className="setting-row"><span><strong>Theme</strong><small>Follow device, or choose light/dark mode</small></span><select value={theme} onChange={event => onThemeChange(event.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label className="setting-row"><span><strong>Large text</strong><small>Increase reading size across the app</small></span><input type="checkbox" checked={preferences.largeText} onChange={event => onPreferenceChange('largeText', event.target.checked)}/></label><label className="setting-row"><span><strong>Reduce motion</strong><small>Limit non-essential interface movement</small></span><input type="checkbox" checked={preferences.reduceMotion} onChange={event => onPreferenceChange('reduceMotion', event.target.checked)}/></label><label className="setting-row"><span><strong>High contrast</strong><small>Strengthen text and interface contrast</small></span><input type="checkbox" checked={preferences.highContrast} onChange={event => onPreferenceChange('highContrast', event.target.checked)}/></label></div>}
-    {expanded === 'support' && <section className="support-panel">
-      <div className="section-heading"><div><span className="eyebrow">BLISS INNOVATION</span><h2>Support & app reports</h2></div></div>
-      <p>Report an app error, suggest an improvement or ask for help. Your email app will open with the report prepared; it is only sent when you press Send.</p>
-      <form className="support-form" onSubmit={submitReport}>
-        <label>What would you like to report?<select value={reportType} onChange={event => setReportType(event.target.value)}><option>App error</option><option>Content correction</option><option>Suggestion</option><option>General support</option></select></label>
-        <label>Your email (optional)<input type="email" value={reportEmail} onChange={event => setReportEmail(event.target.value)} placeholder="Where we can reply"/></label>
-        <label>Describe the issue or feedback<textarea value={reportDetails} onChange={event => { setReportDetails(event.target.value); setReportNotice(''); }} rows={4} required placeholder="Tell us what happened, what you expected, and the steps to reproduce it..."/></label>
-        <p className="support-privacy">Do not include patient names, hospital numbers, photographs or other confidential clinical information.</p>
-        <button className="primary-btn" type="submit"><Send size={15}/> Prepare email report</button>
-        {reportNotice && <p className="support-notice" role="status">{reportNotice}</p>}
-      </form>
-      <p className="support-email">Email: <a href="mailto:felixbliss1@gmail.com">felixbliss1@gmail.com</a></p>
-    </section>}
-    {expanded === 'saved' && <section className="saved-library"><div className="section-heading"><div><span className="eyebrow">YOUR LIBRARY</span><h2>Saved procedures</h2></div><span className="muted">{saved.length} saved</span></div>{savedItems.length ? savedItems.map(item => <button key={item.id} onClick={() => onOpenProcedure(item)}>{item.title}<ChevronRight size={15}/></button>) : <p>Use the bookmark icon in Learning to keep procedures here for quick access.</p>}</section>}
-    {expanded === 'history' && <section className="saved-library video-history"><div className="section-heading"><div><span className="eyebrow">YOUR LEARNING</span><h2>Completed videos</h2></div><span className="muted">{completedVideoItems.length} watched</span></div>{completedVideoItems.length ? completedVideoItems.map(video => <button key={video.id} onClick={() => onOpenVideo(video)}><span>{video.procedure?.title || video.title}<small>{video.track} · Completed</small></span><ChevronRight size={15}/></button>) : <p>Videos you watch to the end will appear here. You can replay them from History at any time.</p>}</section>}
+    {expanded === 'saved' && <section className="saved-library"><div className="section-heading"><div><span className="eyebrow">YOUR LIBRARY</span><h2>Bookmarks & Saved</h2></div><span className="muted">{saved.length} saved</span></div>{savedItems.length ? savedItems.map(item => <button type="button" key={item.id} onClick={() => onOpenProcedure(item)}><span>{sentenceCaseProcedureTitle(item.title)}</span><ChevronRight size={15}/></button>) : <p>Tap the bookmark icon on any procedure in Learning to save it here.</p>}</section>}
+    {expanded === 'certificates' && <section className="more-detail-panel achievement-panel"><div className="achievement-overview"><Award size={28}/><div><strong>{basicStats.completedCount + advancedStats.completedCount} / 20</strong><span>quiz levels completed</span></div></div>{certificates.map(certificate => <article className="certificate-track" key={certificate.track}><div><strong>{certificate.track} track</strong><small>{certificate.stats.completedCount}/10 levels · {certificate.stats.percent}% accuracy</small></div>{certificate.stats.completedCount === 10 ? <button type="button" onClick={() => setShowCertificate(certificate.track)}>View certificate</button> : <span>{10 - certificate.stats.completedCount} levels remaining</span>}</article>)}{showCertificate && <div className="certificate-print-area"><div className="certificate-paper"><span> NURSEPRO · BLISS INNOVATION </span><Award size={38}/><h2>Certificate of Completion</h2><p>This certifies successful completion of the</p><h3>{showCertificate} Nursing Knowledge Track</h3><p>All 10 quiz levels completed</p><small>Issued locally by Nursepro · {new Date().toLocaleDateString()}</small></div><button type="button" className="primary-btn" onClick={() => window.print()}>Print / Save as PDF</button><button type="button" className="text-action" onClick={() => setShowCertificate('')}>Close certificate</button></div>}</section>}
+    {expanded === 'reminders' && <section className="more-detail-panel reminder-panel"><div className="reminder-toggle-row"><span><strong>Daily study reminder</strong><small>Choose a time to prompt your revision.</small></span><input type="checkbox" checked={reminder.enabled} onChange={enableReminder}/></div><label className="setting-row"><span><strong>Reminder time</strong><small>Uses this device's local time</small></span><input type="time" value={reminder.time} onChange={event => { const next = { ...reminder, time: event.target.value }; saveReminder(next); }}/></label><p className="support-privacy">Reminder preferences are saved on this device. While Nursepro is open, the app can show a notification if this device grants permission. Background notifications when the app is closed require native notification support.</p>{reminderNotice && <p className="support-notice" role="status">{reminderNotice}</p>}</section>}
+    {expanded === 'history' && <section className="saved-library video-history"><div className="section-heading"><div><span className="eyebrow">YOUR LEARNING</span><h2>Watch History</h2></div><span className="muted">{videoHistoryItems.length} videos</span></div>{videoHistoryItems.length ? videoHistoryItems.map(video => <button type="button" key={video.id} onClick={() => onOpenVideo(video)}><span>{video.procedure?.title || video.title}<small>{video.completed ? 'Completed' : 'In progress' + (video.progressLabel ? ' · ' + video.progressLabel : '')} · {video.track}</small></span><ChevronRight size={15}/></button>) : <p>Videos you watch or start will appear here. Select a video to resume it inside Nursepro.</p>}</section>}
+    {expanded === 'help' && <section className="more-detail-panel help-center-panel"><h2>Help Center</h2><p>Need help using Nursepro? Browse the Frequently Asked Questions or contact our support team by email.</p><div className="help-contact-card"><strong>Contact Nursepro Support</strong><p>Describe what you need help with and include your device model if relevant. Please do not send patient-identifiable or confidential clinical information.</p><a href="mailto:felixbliss1@gmail.com?subject=Nursepro%20Support%20Request"><Send size={16}/> Email felixbliss1@gmail.com</a></div><button type="button" className="help-faq-link" onClick={() => setExpanded('faq')}>Open Frequently Asked Questions <ChevronRight size={16}/></button></section>}
+    {expanded === 'faq' && <section className="more-detail-panel faq-panel"><h2>Frequently Asked Questions</h2><p>Quick answers about using Nursepro.</p>{faqs.map((faq,index) => <article className="faq-item" key={faq.q}><button type="button" aria-expanded={faqOpen === index} onClick={() => setFaqOpen(current => current === index ? -1 : index)}><strong>{faq.q}</strong><ChevronDown size={17}/></button>{faqOpen === index && <p>{faq.a}</p>}</article>)}<p className="support-email">Still need help? <a href="mailto:felixbliss1@gmail.com?subject=Nursepro%20FAQ%20Enquiry">Contact Nursepro Support</a>.</p></section>}
+    {expanded === 'feedback' && <section className="support-panel"><div className="section-heading"><div><span className="eyebrow">BLISS INNOVATION</span><h2>Send Feedback</h2></div></div><p>Report an app error, suggest an improvement or ask for help. Your email app opens with the report prepared; it is only sent when you press Send.</p><form className="support-form" onSubmit={submitReport}><label>What would you like to report?<select value={reportType} onChange={event => setReportType(event.target.value)}><option>App error</option><option>Content correction</option><option>Suggestion</option><option>General support</option></select></label><label>Your email (optional)<input type="email" value={reportEmail} onChange={event => setReportEmail(event.target.value)} placeholder="Where we can reply"/></label><label>Describe the issue or feedback<textarea value={reportDetails} onChange={event => { setReportDetails(event.target.value); setReportNotice(''); }} rows={4} required placeholder="Tell us what happened, what you expected, and the steps to reproduce it..."/></label><p className="support-privacy">Do not include patient names, hospital numbers, photographs or other confidential clinical information.</p><button className="primary-btn" type="submit"><Send size={15}/> Prepare email report</button>{reportNotice && <p className="support-notice" role="status">{reportNotice}</p>}</form><p className="support-email">Email: <a href="mailto:felixbliss1@gmail.com">felixbliss1@gmail.com</a></p></section>}
+    {expanded === 'privacy' && <section className="more-detail-panel about-panel"><h2>Privacy Policy & Terms</h2><h3>Privacy & data</h3><p>{privacyText}</p><p><a href="/privacy.html">Open full privacy policy</a></p><h3>Terms of use</h3><p>{termsText}</p><p><a href="/terms.html">Open full terms of use</a></p></section>}
     <div className="footer-brand"><Brand/><small>Bliss Innovation</small></div>
   </div>;
 }
-
 function Assistant({ onClose, onOpenProcedure, approvedProceduresForLocation }) {
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState(null);
@@ -452,21 +503,33 @@ export default function App() {
   const [videoRequestId, setVideoRequestId] = useState(null);
   const [videoProgress, setVideoProgress] = useState(() => {
     const stored = readStorage('nursepro:video-progress', {});
-    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {}, durations: stored?.durations && typeof stored.durations === 'object' ? stored.durations : {} };
+    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, lastWatched: stored?.lastWatched && typeof stored.lastWatched === 'object' ? stored.lastWatched : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {}, durations: stored?.durations && typeof stored.durations === 'object' ? stored.durations : {} };
   });
   const completedVideoItems = useMemo(() => embeddableVideosForLocation.filter(video => videoProgress.completed[video.id]).map(video => ({
     ...video,
     procedure: approvedProceduresForLocation.find(item => item.id === video.procedureId) || null
   })).sort((a, b) => String(videoProgress.completed[b.id]).localeCompare(String(videoProgress.completed[a.id]))), [videoProgress.completed]);
+  const videoHistoryItems = useMemo(() => embeddableVideosForLocation.filter(video => videoProgress.completed[video.id] || (videoProgress.positions[video.id] > 0)).map(video => {
+    const completed = Boolean(videoProgress.completed[video.id]);
+    const position = Number(videoProgress.positions[video.id] || 0);
+    const duration = Number(videoProgress.durations?.[video.id] || 0);
+    const formatTime = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+    return { ...video, completed, progressLabel: duration > 0 ? formatTime(position) + ' / ' + formatTime(duration) : position > 0 ? formatTime(position) + ' watched' : '', procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null };
+  }).sort((a, b) => {
+    const aTime = videoProgress.completed[a.id] || videoProgress.lastWatched?.[a.id] || '';
+    const bTime = videoProgress.completed[b.id] || videoProgress.lastWatched?.[b.id] || '';
+    return String(bTime).localeCompare(String(aTime));
+  }), [videoProgress, embeddableVideosForLocation, approvedProceduresForLocation]);
   const completeVideo = id => setVideoProgress(old => {
     const positions = { ...old.positions };
     delete positions[id];
     const durations = { ...(old.durations || {}) }; delete durations[id];
-    return { durations, completed: { ...old.completed, [id]: new Date().toISOString() }, positions };
+    const timestamp = new Date().toISOString();
+    return { durations, completed: { ...old.completed, [id]: timestamp }, lastWatched: { ...(old.lastWatched || {}), [id]: timestamp }, positions };
   });
   const saveVideoPosition = (id, seconds, duration) => setVideoProgress(old => {
     if (old.completed[id] || !Number.isFinite(seconds) || seconds < 1) return old;
-    return { ...old, positions: { ...old.positions, [id]: seconds }, durations: { ...(old.durations || {}), ...(Number.isFinite(duration) && duration > 0 ? { [id]: duration } : {}) } };
+    return { ...old, lastWatched: { ...(old.lastWatched || {}), [id]: new Date().toISOString() }, positions: { ...old.positions, [id]: seconds }, durations: { ...(old.durations || {}), ...(Number.isFinite(duration) && duration > 0 ? { [id]: duration } : {}) } };
   });
   const openVideo = video => {
     if (!video) return;
@@ -520,7 +583,8 @@ export default function App() {
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
           : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :
-          <MoreScreen saved={saved} onOpenProcedure={openProcedure} completedVideoItems={completedVideoItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/>}
+          tab === 'more' ? <MoreScreen key="more-screen" saved={saved} onOpenProcedure={openProcedure} videoHistoryItems={videoHistoryItems} onOpenVideo={openVideo} preferences={preferences} onPreferenceChange={updatePreference} theme={theme} onThemeChange={setTheme} initialSection={aboutOpen ? 'about' : ''}/> :
+          <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/>}
       </main>
     </main>
     <nav className="mobile-nav" aria-label="Main navigation">{navItems.map(item => { const Icon = item.icon; return <button key={item.id} className={tab === item.id && !videoSearch ? 'active' : ''} aria-current={tab === item.id && !videoSearch ? 'page' : undefined} onClick={() => { setVideoSearch(false); setAboutOpen(false); changeTab(item.id); }}><Icon size={20}/><span>{item.label}</span></button>; })}</nav>

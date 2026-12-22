@@ -24,16 +24,40 @@ test('clinical references remain internal and are not exposed as an app destinat
   }
 });
 
-test('More groups app information, settings, support and saved procedures into four sections', () => {
+test('More menu routes privacy, help, FAQ and feedback without notifications or account actions', () => {
+  assert.match(appSource, /tab === 'more' \? <MoreScreen key="more-screen"/);
+  assert.ok(appSource.includes("storedValue && typeof storedValue === 'object' && !Array.isArray(storedValue)"), 'More must tolerate invalid saved reminder data');
   for (const expected of [
-    "id: 'about', icon: Info, title: 'About Nursepro'",
-    "id: 'settings', icon: Settings, title: 'Settings'",
-    "id: 'support', icon: CircleHelp, title: 'Support & app reports'",
-    "id: 'saved', icon: Bookmark, title: 'Saved procedures'",
-    'Developer','Bliss Innovation','Privacy & data','Terms of use','felixbliss1@gmail.com'
-  ]) assert.ok(appSource.includes(expected), 'Missing More section content: ' + expected);
-  assert.ok(!appSource.includes("id: 'privacy'"));
-  assert.ok(!appSource.includes("id: 'terms'"));
+    "heading: 'ABOUT & SETTINGS'",
+    "heading: 'LEARNING TOOLS'",
+    "heading: 'SUPPORT'",
+    "id: 'about', icon: Info, title: 'About App'",
+    "id: 'settings', icon: Settings, title: 'App Settings'",
+    "id: 'saved', icon: Bookmark, title: 'Bookmarks & Saved'",
+    "id: 'certificates', icon: Award, title: 'Certificates & Achievements'",
+    "id: 'reminders', icon: CalendarClock, title: 'Study Reminders'",
+    "id: 'history', icon: Clock3, title: 'Watch History'",
+    "id: 'privacy', icon: ShieldCheck, title: 'Privacy Policy & Terms'",
+    "id: 'help', icon: CircleHelp, title: 'Help Center'",
+    "id: 'faq', icon: MessageCircle, title: 'Frequently Asked Questions'",
+    "id: 'feedback', icon: Send, title: 'Send Feedback'",
+    "expanded === 'certificates'",
+    "expanded === 'reminders'",
+    "expanded === 'history'",
+    "expanded === 'help'",
+    "expanded === 'faq'",
+    "expanded === 'feedback'",
+    "expanded === 'privacy'",
+    "window.print()",
+    "nursepro:study-reminder",
+    "videoHistoryItems",
+    "mailto:felixbliss1@gmail.com?subject=Nursepro%20Support%20Request"
+  ]) assert.ok(appSource.includes(expected), 'Missing More destination or screen: ' + expected);
+  assert.ok(appSource.includes("onOpenProcedure(item)"));
+  assert.ok(appSource.includes("onOpenVideo(video)"));
+  assert.ok(appSource.includes("mailto:felixbliss1@gmail.com"));
+  assert.ok(!appSource.includes("Account & Sign Out"));
+  assert.ok(!appSource.includes("aria-label=\"Study reminders\""));
 });
 
 test('Video has in-app search and category controls without an external-video destination', () => {

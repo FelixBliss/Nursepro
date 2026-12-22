@@ -19,7 +19,10 @@ test('video player requests autoplay, inline mobile playback and the YouTube com
 
 test('completed videos are persisted and excluded from automatic playback, with explicit replay support', () => {
   assert.ok(app.includes("writeStorage('nursepro:video-progress', videoProgress)"));
-  assert.ok(app.includes('completed: { ...old.completed, [id]: new Date().toISOString() }'));
+  assert.ok(app.includes('const timestamp = new Date().toISOString()'));
+  assert.ok(app.includes('completed: { ...old.completed, [id]: timestamp }'));
+  assert.ok(app.includes('lastWatched: { ...(old.lastWatched || {}), [id]: timestamp }'));
+  assert.ok(app.includes('videoProgress.positions[video.id] > 0'));
   assert.ok(videoScreen.includes('!completedVideos[video.id] || video.id === replayVideoId'));
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
