@@ -84,3 +84,22 @@ test('the RGN and reference imports are retained in the expanded learner catalog
   assert.ok(learningProcedures.some(item => item.id === 'B-129'));
   assert.ok(learningProcedures.some(item => item.id === 'B-115'));
 });
+
+test('the four flagged procedure video links match the correct skills', () => {
+  const byId = new Map(learningProcedures.map(item => [item.id, item]));
+  const videoById = id => videoResourceCandidates.find(item => item.id === id);
+  const gastrostomy = byId.get('B-125');
+  const suprapubic = byId.get('B-126');
+  const condom = byId.get('B-127');
+  const stockings = byId.get('B-128');
+
+  assert.ok(gastrostomy && condom && stockings && suprapubic);
+  assert.ok(gastrostomy.videoResources.some(video => video.id === 'zorgwijs-peg-button-care-a039'));
+  assert.ok(getVideoEmbedUrl(videoById('zorgwijs-peg-button-care-a039')));
+  assert.equal(suprapubic.videoResources.length, 0, 'No unsuitable suprapubic video should be linked');
+  assert.ok(condom.videoResources.some(video => video.id === 'uab-condom-catheter-application-b127'));
+  assert.ok(getVideoEmbedUrl(videoById('uab-condom-catheter-application-b127')));
+  assert.ok(stockings.videoResources.some(video => video.id === 'cna-antiembolism-stocking-application-b128'));
+  assert.ok(getVideoEmbedUrl(videoById('cna-antiembolism-stocking-application-b128')));
+  assert.equal(videoById('zorgwijs-suprapubic-catheter-care-b126').url, null);
+});
