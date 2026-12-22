@@ -367,7 +367,8 @@ function MoreScreen({ saved, onOpenProcedure, videoHistoryItems, onOpenVideo, pr
   const [reportEmail, setReportEmail] = useState('');
   const [reportNotice, setReportNotice] = useState('');
   const [reminder, setReminder] = useState(() => {
-    const stored = readStorage('nursepro:study-reminder', {});
+    const storedValue = readStorage('nursepro:study-reminder', {});
+    const stored = storedValue && typeof storedValue === 'object' && !Array.isArray(storedValue) ? storedValue : {};
     return { enabled: Boolean(stored.enabled), time: /^([01]\\d|2[0-3]):[0-5]\\d$/.test(stored.time || '') ? stored.time : '20:00', lastShown: stored.lastShown || '' };
   });
   const [reminderNotice, setReminderNotice] = useState('');
