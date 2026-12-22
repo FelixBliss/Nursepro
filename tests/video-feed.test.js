@@ -26,9 +26,9 @@ test('completed videos are persisted and excluded from automatic playback, with 
 
 test('video candidates retain legacy in-app playback unless explicitly marked external-only', () => {
   assert.ok(app.includes('videoResourceCandidates.filter(video => video).map(video => ({ ...video, category: video.track }))'));
-  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
-  assert.ok(videoScreen.includes('video.embedVerified === false || failures.has(video.id)'));
-  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && (video.embedVerified === false || failures.has(video.id))'));
+  assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
+  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
+  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
   assert.ok(videoScreen.includes('<Grid3X3 size={17}/>'));
   assert.ok(videoScreen.includes("category === 'All'"));
   assert.ok(videoScreen.includes('<span>All</span>'));
@@ -36,8 +36,8 @@ test('video candidates retain legacy in-app playback unless explicitly marked ex
 
 test('video search includes only actual video resources and routes external-only resources to their player URL', () => {
   assert.ok(app.includes('videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure:'));
-  assert.ok(app.includes('video.embedVerified !== false && getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)'));
-  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video))'));
+  assert.ok(app.includes('getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)'));
+  assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
 });
 
@@ -69,13 +69,13 @@ test('light and dark themes keep the video player stage matched to the app theme
   assert.ok(theme.includes('--app-bg:#ffffff'));
 });
 
-test('external tab lists all non-verified resources with a visible original-link fallback', () => {
+test('External tab contains only resources that actually fail in-app playback', () => {
   assert.ok(videoScreen.includes('const externalVideos = useMemo'));
   assert.ok(videoScreen.includes('externalVideos.map(video => <ExternalCard'));
   assert.ok(videoScreen.includes('relatedProcedures(video, approvedProceduresForLocation)'));
   assert.ok(videoScreen.includes('Open video'));
   assert.ok(!videoScreen.includes('Open original video'));
-  assert.ok(!videoScreen.includes('video.url && (video.embedVerified === false || !getVideoEmbedUrl(video)'));
+  assert.ok(!videoScreen.includes('video.embedVerified === false || failures.has(video.id)'));
   assert.ok(videoScreen.includes('onOpenExternal(videoUrl)'));
 });
 
