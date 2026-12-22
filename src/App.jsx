@@ -503,7 +503,7 @@ export default function App() {
   const [videoRequestId, setVideoRequestId] = useState(null);
   const [videoProgress, setVideoProgress] = useState(() => {
     const stored = readStorage('nursepro:video-progress', {});
-    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {}, durations: stored?.durations && typeof stored.durations === 'object' ? stored.durations : {} };
+    return { completed: stored?.completed && typeof stored.completed === 'object' ? stored.completed : {}, lastWatched: stored?.lastWatched && typeof stored.lastWatched === 'object' ? stored.lastWatched : {}, positions: stored?.positions && typeof stored.positions === 'object' ? stored.positions : {}, durations: stored?.durations && typeof stored.durations === 'object' ? stored.durations : {} };
   });
   const completedVideoItems = useMemo(() => embeddableVideosForLocation.filter(video => videoProgress.completed[video.id]).map(video => ({
     ...video,
