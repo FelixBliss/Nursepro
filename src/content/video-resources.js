@@ -1265,17 +1265,6 @@ export const videoResourceCandidates = [
 
   ,
   {
-    id: 'zorgwijs-suprapubic-catheter-care-b126',
-    title: 'Suprapubic Catheter Care — Urological Nursing',
-    publisher: 'Zorg-Wijs',
-    url: null,
-    procedureId: 'B-126',
-    track: 'Basic',
-    population: 'Professional nursing education; suprapubic catheter site and device care',
-    status: 'editorial_review_required',
-    note: 'No verified video is currently assigned. The previously linked demonstration included catheter rotation and balloon checks that are not appropriate as universal routine suprapubic site/device care. Keep the procedure without a video until a suitable routine-care demonstration is verified.'
-  },
-  {
     id: 'uab-condom-catheter-application-b127',
     title: 'Male Condom Catheter Application Demonstration',
     publisher: 'University of Alabama at Birmingham Spinal Cord Injury Model System',
