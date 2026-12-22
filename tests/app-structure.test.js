@@ -36,7 +36,7 @@ test('More groups app information, settings, support and saved procedures into f
   assert.ok(!appSource.includes("id: 'terms'"));
 });
 
-test('Video has four controls and preserves legacy provider-supported in-app playback', () => {
+test('Video has four controls and only exposes clinically approved resources for learner playback', () => {
   for (const expected of [
     'className="video-search-tab"',
     'aria-label="Search videos"',
@@ -54,6 +54,8 @@ test('Video has four controls and preserves legacy provider-supported in-app pla
     'procedure.level'
   ]) assert.ok(videoSource.includes(expected), 'Missing video behavior: ' + expected);
   assert.ok(!videoSource.includes('mute=1'), 'Embedded videos must not force mute');
+  assert.ok(appSource.includes("videoResourceCandidates.filter(video => video && video.status === 'approved')"));
+  assert.ok(appSource.includes("video.status === 'approved' && getVideoEmbedUrl(video)"));
   assert.ok(videoSource.includes('aria-label="Previous video"'), 'Video feed must retain up/down navigation controls');
   assert.ok(videoSource.includes('aria-label="Next video"'));
 });
