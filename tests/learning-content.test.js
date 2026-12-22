@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { learningProcedures, learningQuestions, learningContentCoverage, quizBankCoverage } from '../src/content/learning-content.js';
+import { videoResourceCandidates } from '../src/content/video-resources.js';
+import { getVideoEmbedUrl } from '../src/platform/video-links.js';
 
 test('the app content adapter exposes the complete 183-record Basic and Advanced catalogue', () => {
   assert.equal(learningContentCoverage.procedureCount, 183);
@@ -101,5 +103,5 @@ test('the four flagged procedure video links match the correct skills', () => {
   assert.ok(getVideoEmbedUrl(videoById('uab-condom-catheter-application-b127')));
   assert.ok(stockings.videoResources.some(video => video.id === 'cna-antiembolism-stocking-application-b128'));
   assert.ok(getVideoEmbedUrl(videoById('cna-antiembolism-stocking-application-b128')));
-  assert.equal(videoById('zorgwijs-suprapubic-catheter-care-b126').url, null);
+  assert.equal(videoById('zorgwijs-suprapubic-catheter-care-b126'), undefined, 'Unsuitable candidate must not remain in the learner video catalogue');
 });
