@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ExternalLink, Info, Search, Video, X, FileText, SlidersHorizontal } from 'lucide-react';
+import { BookOpen, ExternalLink, Info, Search, Video, X, FileText, SlidersHorizontal, ChevronUp, ChevronDown, Grid3X3 } from 'lucide-react';
 import { getVideoEmbedUrl, buildVideoPlayerUrl } from './platform/video-links.js';
 
-const FAILURE_KEY = 'nursepro:video-playback-failures';
+const FAILURE_KEY = 'nursepro:video-playback-failures:v2';
 const readFailures = () => {
   try { return JSON.parse(localStorage.getItem(FAILURE_KEY) || '[]'); } catch { return []; }
 };
@@ -16,18 +16,20 @@ const relatedProcedures = (video, procedures) => {
 
 function ExternalCard({ video, procedures, onOpenProcedure, onOpenExternal }) {
   const [thumbnailFailed, setThumbnailFailed] = useState(false);
-  const youtubeId = video.url?.match(/[?&]v=([^&]+)/)?.[1]
-    || video.url?.match(/youtu\.be\/([^?&/]+)/)?.[1]
-    || video.url?.match(/youtube\.com\/(?:embed|shorts|live)\/([^?&/]+)/)?.[1] || '';
+  const thumbnailSource = video.embedUrl || video.url || '';
+  const youtubeId = thumbnailSource.match(/[?&]v=([^&]+)/)?.[1]
+    || thumbnailSource.match(/youtu\.be\/([^?&/]+)/)?.[1]
+    || thumbnailSource.match(/youtube(?:-nocookie)?\.com\/(?:embed|shorts|live)\/([^?&/]+)/)?.[1] || '';
   const thumbnail = video.thumbnailUrl || video.thumbnail || (youtubeId ? 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg' : '');
+  const videoUrl = video.embedUrl || video.url;
   return <article className="external-video-card">
-    <button type="button" className="external-video-thumb" onClick={() => onOpenExternal(video.url)} aria-label={'Open ' + (video.title || 'video')}>
+    <button type="button" className="external-video-thumb" onClick={() => onOpenExternal(videoUrl)} aria-label={'Open ' + (video.title || 'video')}>
       {thumbnail && !thumbnailFailed ? <img src={thumbnail} alt="" loading="lazy" onError={() => setThumbnailFailed(true)}/> : <span className="external-thumb-fallback"><Video size={30}/><small>Preview unavailable</small></span>}
       <span className="external-play"><ExternalLink size={20}/></span>
     </button>
     <div className="external-video-title"><div><strong>{video.title || 'Nursing procedure video'}</strong><small>{video.publisher || 'External resource'} · {procedures.length ? procedures.map(p => p.title).join(' · ') : video.track || 'Procedure resource'}</small></div></div>
     {procedures.length > 0 && <div className="external-video-procedure-links">{procedures.map(procedure => <button key={procedure.id} type="button" onClick={() => onOpenProcedure(procedure)}><BookOpen size={14}/>{procedure.title}</button>)}</div>}
-    <button type="button" className="external-video-watch" onClick={() => onOpenExternal(video.url)}><ExternalLink size={15}/> Open original video</button>
+    <button type="button" className="external-video-watch" onClick={() => onOpenExternal(videoUrl)}><ExternalLink size={15}/> Open video</button>
   </article>;
 }
 
@@ -37,7 +39,7 @@ export default function VideoScreen({
   completedVideos = {}, onVideoComplete, onVideoProgress,
   videoRequestId, onVideoRequestConsumed, resumePositions = {}, theme = 'system'
 }) {
-  const [category, setCategory] = useState(level === 'Advanced' ? 'Advanced' : 'Basic');
+  const [category, setCategory] = useState('All');
   const [replayVideoId, setReplayVideoId] = useState(null);
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
@@ -51,6 +53,8 @@ export default function VideoScreen({
     try { localStorage.setItem('nursepro:external-swipe-hint-seen', 'true'); } catch { /* Storage may be unavailable. */ }
   };
   const [apiReady, setApiReady] = useState(Boolean(typeof window !== 'undefined' && window.YT?.Player));
+  const [systemTheme, setSystemTheme] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const playerTheme = theme === 'system' ? systemTheme : theme;
   const touchStart = useRef(null);
   const playerRef = useRef(null);
   const gestureLock = useRef(false);
@@ -58,8 +62,8 @@ export default function VideoScreen({
   handlers.current = { onVideoComplete, onVideoProgress };
 
   const resources = embeddableVideosForLocation;
-  const playableCandidates = useMemo(() => resources.filter(video => video.embedVerified === true && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
-  const externalVideos = useMemo(() => resources.filter(video => video.url && (video.embedVerified !== true || !getVideoEmbedUrl(video) || failures.has(video.id))), [resources, failures]);
+  const playableCandidates = useMemo(() => resources.filter(video => video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
+  const externalVideos = useMemo(() => resources.filter(video => getVideoEmbedUrl(video) && failures.has(video.id)), [resources, failures]);
   const visibleVideos = useMemo(() => {
     const trackVideos = category === 'Basic' || category === 'Advanced'
       ? playableCandidates.filter(video => {
@@ -80,9 +84,9 @@ export default function VideoScreen({
     parsed.searchParams.set('origin', window.location.origin);
     parsed.searchParams.set('autoplay', '1');
     parsed.searchParams.set('playsinline', '1');
-    const isLight = theme === 'light';
+    const isLight = playerTheme === 'light';
     if (parsed.hostname.includes('youtube')) {
-      parsed.searchParams.set('theme', isLight ? 'light' : 'dark');
+      // YouTube deprecated the theme parameter; its embedded HTML5 controls are always dark.
       parsed.searchParams.set('color', isLight ? 'red' : 'white');
     } else if (parsed.hostname === 'player.vimeo.com') {
       parsed.searchParams.set('color', isLight ? '1e40af' : '60a5fa');
@@ -141,7 +145,7 @@ export default function VideoScreen({
       }
     } catch { /* Keep the original-provider fallback available. */ }
     return () => { try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ } };
-  }, [current?.id, apiReady]);
+  }, [current?.id, apiReady, playerTheme]);
 
   useEffect(() => {
     if (!current) return undefined;
@@ -177,6 +181,14 @@ export default function VideoScreen({
   }, [current?.id]);
 
   useEffect(() => { if (window.YT?.Player) setApiReady(true); }, []);
+  useEffect(() => {
+    if (theme !== 'system' || !window.matchMedia) return undefined;
+    const media = window.matchMedia('(prefers-color-scheme: light)');
+    const sync = () => setSystemTheme(media.matches ? 'light' : 'dark');
+    sync();
+    media.addEventListener?.('change', sync);
+    return () => media.removeEventListener?.('change', sync);
+  }, [theme]);
   const move = direction => {
     setActive(index => Math.max(0, Math.min(visibleVideos.length - 1, index + direction)));
     setDescriptionOpen(false);
@@ -193,8 +205,8 @@ export default function VideoScreen({
     const dx = point.clientX - touchStart.current.x;
     const dy = point.clientY - touchStart.current.y;
     touchStart.current = null;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      move(dx < 0 ? 1 : -1);
+    if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+      move(dy < 0 ? 1 : -1);
     }
   };
   const onWheel = event => {
@@ -222,20 +234,24 @@ export default function VideoScreen({
   return <div className="video-screen video-library">
     <div className="video-library-controls" role="tablist" aria-label="Video categories">
       <button type="button" className="video-search-tab" onClick={onSearch} aria-label="Search videos" title="Search videos"><Search size={18}/></button>
+      <button type="button" role="tab" aria-selected={category === 'All'} className={category === 'All' ? 'active' : ''} onClick={() => setCategoryAndTrack('All')}><Grid3X3 size={17}/><span>All</span></button>
       <button type="button" role="tab" aria-selected={category === 'Basic'} className={category === 'Basic' ? 'active' : ''} onClick={() => setCategoryAndTrack('Basic')}><FileText size={17}/><span>Basic</span></button>
       <button type="button" role="tab" aria-selected={category === 'Advanced'} className={category === 'Advanced' ? 'active' : ''} onClick={() => setCategoryAndTrack('Advanced')}><SlidersHorizontal size={17}/><span>Advanced</span></button>
       <button type="button" role="tab" aria-selected={category === 'External'} className={category === 'External' ? 'active' : ''} onClick={() => setCategoryAndTrack('External')}><ExternalLink size={16}/><span>External</span></button>
     </div>
     {category !== 'External' ? current ? <section className="embedded-video-feed" aria-label={category + ' playable nursing videos'}>
-      {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe left for the next video</strong><strong>Swipe right for the previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
+      {showExternalSwipeHint && visibleVideos.length > 1 && <div className="external-swipe-first-use video-swipe-first-use" role="note"><span aria-hidden="true">←</span><strong>Swipe up for the next video</strong><strong>Swipe down for the previous video</strong><span aria-hidden="true">→</span><button type="button" onClick={dismissExternalSwipeHint} aria-label="Dismiss swipe instructions">×</button></div>}
       <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
         <div className="video-swipe-edge video-swipe-edge-left" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
         <div className="video-swipe-edge video-swipe-edge-right" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
-        {playerUrl ? <iframe key={current.id} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player. <button onClick={() => { failCurrent(); onOpenExternal(current.url); }}>Open original video</button></div>}
+        {playerUrl ? <iframe key={current.id + ':' + playerTheme} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={failCurrent}/> : <div className="video-empty-state">This video has no supported in-app player.</div>}
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
           {currentProcedures.map(procedure => <button key={procedure.id} className="video-procedure-button" onClick={() => onOpenProcedure(procedure)} aria-label={'Open ' + procedure.title + ' procedure'}><BookOpen size={19}/></button>)}
-          <button className="video-external-button" onClick={() => onOpenExternal(current.url)} aria-label="Open original video externally"><ExternalLink size={18}/></button>
+          <div className="video-vertical-nav" aria-label="Video navigation">
+            <button type="button" onClick={() => move(-1)} disabled={active <= 0} aria-label="Previous video"><ChevronUp size={21}/></button>
+            <button type="button" onClick={() => move(1)} disabled={active >= visibleVideos.length - 1} aria-label="Next video"><ChevronDown size={21}/></button>
+          </div>
         </div>
       </div>
       {descriptionOpen && <div className="video-description-backdrop" role="presentation" onClick={() => setDescriptionOpen(false)}><section className="video-description-dialog" role="dialog" aria-modal="true" aria-label="Video description" onClick={event => event.stopPropagation()}><button className="video-description-close" onClick={() => setDescriptionOpen(false)} aria-label="Close description"><X size={19}/></button><h2>{currentProcedures[0]?.title || current.title || 'Video description'}</h2><p>{description}</p></section></div>}

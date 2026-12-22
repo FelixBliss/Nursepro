@@ -1,12 +1,10 @@
 const EMBED_HOSTS = new Set(['www.youtube.com', 'youtube.com', 'youtu.be', 'www.youtu.be', 'player.vimeo.com', 'vimeo.com', 'www.vimeo.com']);
 
 export function getVideoEmbedUrl(item) {
-  if (!item?.url) return null;
-  let source;
-  try { source = new URL(item.url); } catch { return null; }
+  if (!item) return null;
 
-  // Some trusted publishers host their lesson page while embedding the actual YouTube/Vimeo player.
-  // Prefer that verified player URL before deciding that the publisher page is external-only.
+  // Prefer an explicit provider player URL. The publisher page URL is metadata only;
+  // it must never be opened as an External video destination.
   if (item.embedUrl) {
     try {
       const embed = new URL(item.embedUrl);
@@ -14,6 +12,9 @@ export function getVideoEmbedUrl(item) {
     } catch { /* Fall through to a provider-derived official embed URL. */ }
   }
 
+  if (!item.url) return null;
+  let source;
+  try { source = new URL(item.url); } catch { return null; }
   if (!['https:', 'http:'].includes(source.protocol) || !EMBED_HOSTS.has(source.hostname.toLowerCase())) return null;
 
   const host = source.hostname.toLowerCase();

@@ -665,3 +665,27 @@
 .app-shell.theme-dark .video-vertical-stage{background:#050505;border-color:#303030}
 @media(prefers-color-scheme:light){.app-shell.theme-system .video-vertical-stage{background:#fff;border-color:#dbe3ef}}
 @media(prefers-color-scheme:dark){.app-shell.theme-system .video-vertical-stage{background:#050505;border-color:#303030}}
+
+
+/* Capture vertical feed gestures from narrow side gutters without blocking player controls. */
+.video-vertical-stage { touch-action: pan-x !important; }
+.video-vertical-stage .video-swipe-edge-left,
+.video-vertical-stage .video-swipe-edge-right {
+  position:absolute; top:0; bottom:0; width:12%; z-index:4;
+  background:transparent; touch-action:pan-x; pointer-events:auto;
+}
+.video-vertical-stage .video-swipe-edge-left { left:0; }
+.video-vertical-stage .video-swipe-edge-right { right:0; }
+.video-vertical-stage .video-action-rail { z-index:6; }
+.video-vertical-stage .video-vertical-nav { z-index:7; }
+
+
+/* Provider iframe cannot be recolored across origins; keep Nursepro's player stage theme-aware. */
+.app-shell.theme-light .video-vertical-stage { background:#fff!important; }
+.app-shell.theme-dark .video-vertical-stage { background:#050505!important; }
+@media(prefers-color-scheme:light) { .app-shell.theme-system .video-vertical-stage { background:#fff!important; } }
+@media(prefers-color-scheme:dark) { .app-shell.theme-system .video-vertical-stage { background:#050505!important; } }
+
+.app-shell.theme-light .video-vertical-stage,
+.app-shell.theme-system .video-vertical-stage { color-scheme:light; }
+.app-shell.theme-dark .video-vertical-stage { color-scheme:dark; }

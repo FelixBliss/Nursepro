@@ -24,23 +24,33 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('editorial-review-required video candidates stay out of the learner feed and procedure catalogue', () => {
-  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status !== 'editorial_review_required')"));
-  assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+test('only clinically approved resources are attempted in-app, preserving provider fallback for approved legacy records', () => {
+  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }))"));
+  assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
+  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
+  assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
+  assert.ok(videoScreen.includes('<Grid3X3 size={17}/>'));
+  assert.ok(videoScreen.includes("category === 'All'"));
+  assert.ok(videoScreen.includes('<span>All</span>'));
 });
 
-test('video search suggestions come only from verified embeddable catalogue entries', () => {
-  assert.ok(app.includes('filter(video => video.embedVerified === true && getVideoEmbedUrl(video))'));
-  assert.ok(videoScreen.includes('video.embedVerified === true && Boolean(getVideoEmbedUrl(video))'));
+test('video search includes only actual video resources and routes external-only resources to their player URL', () => {
+  assert.ok(app.includes('videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure:'));
+  assert.ok(app.includes('getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)'));
+  assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
   assert.ok(videoScreen.includes('className="video-search-tab"'));
 });
 
-test('first-use swipe guidance explains both horizontal directions and is remembered', () => {
-  assert.ok(videoScreen.includes('Swipe left for the next video'));
-  assert.ok(videoScreen.includes('Swipe right for the previous video'));
+test('first-use swipe guidance explains vertical navigation and is remembered', () => {
+  assert.ok(videoScreen.includes('Swipe up for the next video'));
+  assert.ok(videoScreen.includes('Swipe down for the previous video'));
   assert.ok(videoScreen.includes("'nursepro:external-swipe-hint-seen'"));
   assert.ok(videoScreen.includes("localStorage.setItem('nursepro:external-swipe-hint-seen', 'true')"));
-  assert.ok(videoScreen.includes('Math.abs(dx) > 55'));
+  assert.ok(videoScreen.includes('Math.abs(dy) > 55'));
+  assert.ok(videoScreen.includes('move(dy < 0 ? 1 : -1)'));
+  assert.ok(videoScreen.includes('video-vertical-nav'));
+  assert.ok(videoScreen.includes('ChevronUp'));
+  assert.ok(videoScreen.includes('ChevronDown'));
 });
 
 test('description and procedure actions are stacked in a vertical rail', () => {
@@ -53,16 +63,20 @@ test('description and procedure actions are stacked in a vertical rail', () => {
 test('light and dark themes keep the video player stage matched to the app theme', () => {
   assert.ok(feed.includes('.app-shell.theme-light .video-vertical-stage{background:#fff'));
   assert.ok(feed.includes('.app-shell.theme-dark .video-vertical-stage{background:#050505'));
+  assert.ok(videoScreen.includes("window.matchMedia('(prefers-color-scheme: light)')"));
+  assert.ok(videoScreen.includes('const isLight = playerTheme === \'light\';'));
   assert.ok(theme.includes('--app-bg:#000000'));
   assert.ok(theme.includes('--app-bg:#ffffff'));
 });
 
-test('external tab lists all non-verified resources with a visible original-link fallback', () => {
+test('External tab contains only resources that actually fail in-app playback', () => {
   assert.ok(videoScreen.includes('const externalVideos = useMemo'));
   assert.ok(videoScreen.includes('externalVideos.map(video => <ExternalCard'));
   assert.ok(videoScreen.includes('relatedProcedures(video, approvedProceduresForLocation)'));
-  assert.ok(videoScreen.includes('Open original video'));
-  assert.ok(videoScreen.includes('onOpenExternal(video.url)'));
+  assert.ok(videoScreen.includes('Open video'));
+  assert.ok(!videoScreen.includes('Open original video'));
+  assert.ok(!videoScreen.includes('video.embedVerified === false || failures.has(video.id)'));
+  assert.ok(videoScreen.includes('onOpenExternal(videoUrl)'));
 });
 
 test('fall-prevention patient education video is clearly identified as supplementary', () => {
@@ -90,6 +104,7 @@ test('uses an official YouTube privacy-enhanced player for watch links', () => {
 
 test('preserves an explicitly supplied official provider embed URL', () => {
   assert.equal(getVideoEmbedUrl({ url: 'https://example.org/lesson', embedUrl: 'https://www.youtube.com/embed/abc123' }), 'https://www.youtube.com/embed/abc123');
+  assert.equal(getVideoEmbedUrl({ embedUrl: 'https://www.youtube.com/embed/abc123' }), 'https://www.youtube.com/embed/abc123');
 });
 
 test('rejects unsupported providers and unsafe schemes', () => {

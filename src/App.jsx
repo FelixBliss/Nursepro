@@ -6,7 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
 import { getVideoEmbedUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -28,7 +28,7 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.filter(video => video && video.status !== 'editorial_review_required').map(video => ({ ...video, category: video.track }));
+const embeddableVideos = videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 const sentenceCaseProcedureTitle = value => {
@@ -36,13 +36,13 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => { const videos = (item.videoResources || []).filter(video => video && (video.url || video.externalUrl || video.link)); return videos.find(video => video.embedVerified === true && getVideoEmbedUrl(video)) || videos[0] || null; };
+const procedureVideoFor = item => (item.videoResources || []).find(video => video && video.status === 'approved' && getVideoEmbedUrl(video)) || null;
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
   try {
-    const parsed = new URL(video.url || video.externalUrl || video.link);
-    const youtubeId = parsed.searchParams.get('v') || (parsed.hostname.includes('youtu.be') ? parsed.pathname.split('/').filter(Boolean)[0] : '');
+    const parsed = new URL(video.embedUrl || video.url || video.externalUrl || video.link);
+    const youtubeId = parsed.searchParams.get('v') || parsed.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] || (parsed.hostname.includes('youtu.be') ? parsed.pathname.split('/').filter(Boolean)[0] : '');
     return youtubeId ? 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg' : '';
   } catch { return ''; }
 };
@@ -63,32 +63,64 @@ function ProcedureCard({ item, onOpen, saved, onSave }) {
   </article>;
 }
 
-function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation }) {
-  const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id);
+function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation, onOpenVideo, onNavigate }) {
+  const [activeSection, setActiveSection] = useState('indications');
+  useEffect(() => setActiveSection('indications'), [item.id]);
+  const approved = approvedProceduresForLocation.find(procedure => procedure.id === item.id) || item;
   const content = approved?.content;
-  const sections = content ? [
-    ['Purpose and indications', [content.purpose, content.indications]],
-    ['Equipment required', content.equipment],
-    ['Step-by-step procedure', content.steps],
-    ['Safety precautions', content.safetyPrecautions]
-  ] : [];
-  return <div className="detail-view">
-    <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Learning</button>
-    <div className="detail-hero"><span className="eyebrow">{item.category} · {item.level}</span><h1>{item.title}</h1><button className={saved ? 'save-detail saved' : 'save-detail'} onClick={() => onSave(item.id)}><Bookmark size={15} fill={saved ? 'currentColor' : 'none'}/>{saved ? 'Saved' : 'Save'}</button></div>
-    {approved?.contentReady ? sections.map(([heading, values]) => {
-      const isSteps = heading === 'Step-by-step procedure';
-      const items = isSteps ? splitProcedureSteps(values) : flattenContentItems(values);
-      const List = isSteps ? 'ol' : 'ul';
-      return isSteps
-        ? <section className="detail-content-section detail-steps-section" key={heading}>
-            <div className="detail-section-heading"><h2>{heading}</h2><span className="category-group-count">{items.length}</span></div>
-            <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
-          </section>
-        : <details className="detail-accordion detail-content-section" key={heading}>
-            <summary><h2>{heading}</h2><span className="category-group-count">{items.length}</span><ChevronDown className="category-group-chevron" size={18}/></summary>
-            <div className="detail-accordion-body"><List>{items.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List></div>
-          </details>;
-    }) : <section className="content-panel"><h2>Procedure guide unavailable</h2></section>}
+  const video = procedureVideoFor(approved);
+  const thumbnail = procedureVideoThumbnail(video);
+  const sections = [
+    { id: 'indications', label: 'Indications', heading: 'Purpose and indications', values: content ? [content.purpose, content.indications] : [] },
+    { id: 'equipment', label: 'Equipment', heading: 'Equipment required', values: content?.equipment || [] },
+    { id: 'steps', label: 'Steps', heading: 'Step-by-step procedure', values: content?.steps || [] },
+    { id: 'safety', label: 'Safety', heading: 'Safety precautions', values: content?.safetyPrecautions || [] }
+  ];
+  const sameLevel = approvedProceduresForLocation.filter(procedure => procedure.level === item.level);
+  const levelIndex = sameLevel.findIndex(procedure => procedure.id === item.id);
+  const previous = levelIndex > 0 ? sameLevel[levelIndex - 1] : null;
+  const next = levelIndex >= 0 && levelIndex < sameLevel.length - 1 ? sameLevel[levelIndex + 1] : null;
+  const current = sections.find(section => section.id === activeSection) || sections[0];
+  const values = activeSection === 'steps' ? splitProcedureSteps(current.values) : flattenContentItems(current.values);
+  const List = activeSection === 'steps' ? 'ol' : 'ul';
+  const shareProcedure = async () => {
+    const shareData = { title: item.title, text: 'Nursepro procedure: ' + item.title + '\\n' + (item.summary || '') };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareData.text);
+    } catch { /* Sharing may be cancelled or unavailable on the current device. */ }
+  };
+  return <div className="detail-view procedure-page">
+    <header className="procedure-page-header">
+      <button className="procedure-page-icon" type="button" aria-label="Back to Learning Procedures" onClick={onBack}><ArrowLeft size={20}/></button>
+      <div className="procedure-page-header-actions">
+        <button className={saved ? 'procedure-page-icon is-saved' : 'procedure-page-icon'} type="button" aria-label="Bookmark procedure" onClick={() => onSave(item.id)}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'}/></button>
+        <button className="procedure-page-icon" type="button" aria-label="Share procedure" onClick={shareProcedure}><Share2 size={19}/></button>
+      </div>
+    </header>
+    <section className="procedure-page-media" aria-label="Procedure media">
+      {video ? <button type="button" className="procedure-page-play" aria-label={'Play procedure video for ' + item.title} onClick={() => onOpenVideo?.(video)}>
+        {thumbnail ? <img src={thumbnail} alt="" loading="lazy"/> : <span className="procedure-page-media-placeholder"><Play size={32} fill="currentColor"/></span>}
+        <span className="procedure-page-play-button"><Play size={22} fill="currentColor"/></span>
+      </button> : <div className="procedure-page-no-video"><FileText size={26}/><span>No practical video available for this procedure yet.</span></div>}
+    </section>
+    <section className="procedure-page-metadata" aria-label="Procedure metadata">
+      <span className="procedure-level-chip">{item.level}</span>
+      <span>{item.category}</span>
+      {item.population && <span>{item.population}</span>}
+    </section>
+    <div className="procedure-page-title"><h1>{item.title}</h1><p>{item.summary}</p></div>
+    <div className="procedure-page-tabs" role="tablist" aria-label="Procedure sections">
+      {sections.map(section => <button key={section.id} type="button" role="tab" id={'procedure-tab-' + section.id} aria-controls="procedure-tab-panel" aria-selected={activeSection === section.id} className={activeSection === section.id ? 'active' : ''} onClick={() => setActiveSection(section.id)}>{section.label}</button>)}
+    </div>
+    <section className="procedure-page-panel" role="tabpanel" id="procedure-tab-panel" aria-labelledby={'procedure-tab-' + activeSection}>
+      <div className="procedure-page-panel-heading"><h2>{current.heading}</h2><span>{values.length}</span></div>
+      {content ? values.length ? <List>{values.map((value, index) => <li key={index}>{formatContentItem(value)}</li>)}</List> : <p className="procedure-page-empty">No content has been added to this section yet.</p> : <p className="procedure-page-empty">The structured guide is not available for this procedure yet.</p>}
+    </section>
+    <footer className="procedure-page-footer">
+      <button type="button" disabled={!previous} onClick={() => previous && onNavigate?.(previous)}><ChevronLeft size={17}/><span>{previous ? 'Previous procedure' : 'First in ' + item.level}</span></button>
+      <button type="button" disabled={!next} onClick={() => next && onNavigate?.(next)}><span>{next ? 'Next procedure' : 'Last in ' + item.level}</span><ChevronRight size={17}/></button>
+    </footer>
   </div>;
 }
 
@@ -121,9 +153,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   }, [track, query]);
   const playProcedureVideo = video => {
     if (!video) return;
-    const url = video.url || video.externalUrl || video.link;
-    if (video.embedVerified === true && getVideoEmbedUrl(video)) onOpenVideo(video);
-    else if (url) onOpenExternal(url);
+    if (video?.status === 'approved' && getVideoEmbedUrl(video)) onOpenVideo(video);
   };
   return <div className="procedures-screen">
     <header className="procedures-hero">
@@ -358,8 +388,8 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => video.embedVerified === true && getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
-          detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={video => getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)} onBack={() => setVideoSearch(false)}/> :
+          detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} onOpenVideo={openVideo} onNavigate={openProcedure}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} onOpenExternal={openExternal} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
           : tab === 'quiz' ? <QuizScreen level={level} setLevel={setLevel} approvedQuestionsForLocation={approvedQuestionsForLocation} approvedProceduresForLocation={approvedProceduresForLocation}/> :

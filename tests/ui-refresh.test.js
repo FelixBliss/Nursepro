@@ -83,10 +83,13 @@ test('learning procedures render as a flat list without expandable category grou
   assert.ok(!app.includes('category-strip'));
 });
 
-test('procedure detail item sections are expandable while step-by-step stays visible', () => {
-  assert.ok(app.includes('<details className="detail-accordion detail-content-section"'));
-  assert.ok(app.includes('<section className="detail-content-section detail-steps-section"'));
-  assert.ok(app.includes("['Step-by-step procedure', content.steps]"));
+test('procedure detail page presents one procedure with four focused content tabs', () => {
+  assert.ok(app.includes('procedure-page'));
+  assert.ok(app.includes('className="procedure-page-tabs"'));
+  for (const tab of ['Indications', 'Equipment', 'Steps', 'Safety']) assert.ok(app.includes(tab), 'Missing procedure tab: ' + tab);
+  assert.ok(app.includes('procedure-page-panel'));
+  assert.ok(app.includes('procedure-page-footer'));
+  assert.ok(!app.includes('detail-accordion detail-content-section'));
 });
 
 test('Ask control no longer advertises AI and learning typography uses a professional system stack', () => {

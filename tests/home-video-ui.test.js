@@ -63,11 +63,11 @@ test('card surfaces use dark text on white and white text on dark', () => {
   assert.ok(theme.includes('.app-shell.theme-light .content-area'));
 });
 
-test('the video feed uses horizontal touch gestures rather than arrow navigation', () => {
-  assert.ok(video.includes('Math.abs(dx) > 55'));
-  assert.ok(video.includes('move(dx < 0 ? 1 : -1)'));
-  assert.ok(!video.includes('aria-label="Previous video"'));
-  assert.ok(!video.includes('aria-label="Next video"'));
+test('the video feed uses vertical touch gestures and retains up/down navigation controls', () => {
+  assert.ok(video.includes('Math.abs(dy) > 55'));
+  assert.ok(video.includes('move(dy < 0 ? 1 : -1)'));
+  assert.ok(video.includes('aria-label="Previous video"'));
+  assert.ok(video.includes('aria-label="Next video"'));
 });
 
 test('legacy absolute description-button positioning does not overlap the action rail', () => {
