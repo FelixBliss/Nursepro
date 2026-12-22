@@ -62,7 +62,7 @@ export default function VideoScreen({
   handlers.current = { onVideoComplete, onVideoProgress };
 
   const resources = embeddableVideosForLocation;
-  const playableCandidates = useMemo(() => resources.filter(video => Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
+  const playableCandidates = useMemo(() => resources.filter(video => video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
   const externalVideos = useMemo(() => resources.filter(video => getVideoEmbedUrl(video) && failures.has(video.id)), [resources, failures]);
   const visibleVideos = useMemo(() => {
     const trackVideos = category === 'Basic' || category === 'Advanced'
