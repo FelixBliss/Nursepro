@@ -6,7 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
 import { getVideoEmbedUrl, getDirectVideoUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal, Trophy, Award } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal, Trophy, Award } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
