@@ -2,6 +2,15 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Info, Search, X, FileText, SlidersHorizontal, ChevronUp, ChevronDown, Grid3X3, RefreshCw } from 'lucide-react';
 import { getVideoEmbedUrl, getDirectVideoUrl, buildVideoPlayerUrl } from './platform/video-links.js';
 
+const youtubeThumbnailFor = video => {
+  if (video?.thumbnailUrl || video?.thumbnail) return video.thumbnailUrl || video.thumbnail;
+  const source = video?.embedUrl || video?.url || '';
+  const id = source.match(/[?&]v=([^&]+)/)?.[1]
+    || source.match(/youtu\\.be\\/([^?&/]+)/)?.[1]
+    || source.match(/youtube(?:-nocookie)?\\.com\\/(?:embed|shorts|live)\\/([^?&/]+)/)?.[1] || '';
+  return id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+};
+
 const relatedProcedures = (video, procedures) => {
   const ids = [...new Set([...(video.procedureIds || []), video.procedureId].filter(Boolean))];
   return ids.map(id => procedures.find(procedure => procedure.id === id)).filter(Boolean);
@@ -18,6 +27,7 @@ export default function VideoScreen({
   const [active, setActive] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [playerError, setPlayerError] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [showExternalSwipeHint, setShowExternalSwipeHint] = useState(() => {
     try { return localStorage.getItem('nursepro:external-swipe-hint-seen') !== 'true'; }
@@ -52,6 +62,7 @@ export default function VideoScreen({
   const currentProcedures = current ? relatedProcedures(current, approvedProceduresForLocation) : [];
   const description = currentProcedures.map(procedure => procedure.content ? [procedure.content.purpose, procedure.content.indications].filter(Boolean).join(' ') : '').filter(Boolean).join('\n\n') || 'No procedure description is available.';
   const directVideoUrl = current ? getDirectVideoUrl(current) : null;
+  const thumbnailUrl = current ? youtubeThumbnailFor(current) : '';
   const playerUrl = current && !directVideoUrl ? (() => {
     const url = buildVideoPlayerUrl(current);
     if (!url) return '';
@@ -96,6 +107,7 @@ export default function VideoScreen({
       if (window.YT?.Player && new URL(playerUrl).hostname.includes('youtube')) {
         player = new window.YT.Player(playerRef.current, {
           events: {
+            onReady: () => setPlayerReady(true),
             onStateChange: event => {
               if (event.data === window.YT.PlayerState.PAUSED) {
                 const seconds = event.target?.getCurrentTime?.() || 0;
@@ -111,6 +123,7 @@ export default function VideoScreen({
         });
       } else if (window.Vimeo?.Player && new URL(playerUrl).hostname === 'player.vimeo.com') {
         player = new window.Vimeo.Player(playerRef.current);
+        player.ready().then(() => setPlayerReady(true)).catch(() => setPlayerError(true));
         player.on('pause', data => handlers.current.onVideoProgress?.(current.id, data?.seconds || 0, data?.duration || 0));
         player.on('ended', () => { handlers.current.onVideoComplete?.(current.id); setReplayVideoId(null); });
         player.on('error', markPlayerError);
@@ -119,7 +132,7 @@ export default function VideoScreen({
     return () => { try { player?.destroy?.(); } catch { /* Ignore player teardown failures. */ } };
   }, [current?.id, apiReady, playerTheme, directVideoUrl]);
 
-  useEffect(() => { setPlayerError(false); }, [current?.id]);
+  useEffect(() => { setPlayerError(false); setPlayerReady(false); }, [current?.id]);
 
   useEffect(() => {
     if (!current || directVideoUrl) return undefined;
@@ -209,7 +222,8 @@ export default function VideoScreen({
       <div className="embedded-video-stage video-vertical-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onWheel={onWheel}>
         <div className="video-swipe-edge video-swipe-edge-left" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
         <div className="video-swipe-edge video-swipe-edge-right" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true"/>
-        {directVideoUrl ? <video key={current.id + ':' + reloadKey} controls autoPlay playsInline preload="metadata" onEnded={() => { onVideoComplete?.(current.id); setReplayVideoId(null); }} onPause={event => onVideoProgress?.(current.id, event.currentTarget.currentTime, event.currentTarget.duration)} onError={() => setPlayerError(true)}><source src={directVideoUrl}/></video> : playerUrl ? <iframe key={current.id + ':' + playerTheme + ':' + reloadKey} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onError={() => setPlayerError(true)}/> : <div className="video-empty-state">This video has no supported in-app player.</div>}
+        {directVideoUrl ? <video key={current.id + ':' + reloadKey} poster={thumbnailUrl || undefined} controls autoPlay playsInline preload="metadata" onEnded={() => { onVideoComplete?.(current.id); setReplayVideoId(null); }} onPause={event => onVideoProgress?.(current.id, event.currentTarget.currentTime, event.currentTarget.duration)} onError={() => setPlayerError(true)}><source src={directVideoUrl}/></video> : playerUrl ? <iframe key={current.id + ':' + playerTheme + ':' + reloadKey} ref={node => { playerRef.current = node; }} title={current.title || 'Nursing procedure video'} src={playerUrl} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen onLoad={() => setPlayerReady(true)} onError={() => setPlayerError(true)}/> : <div className="video-empty-state">This video has no supported in-app player.</div>}
+        {thumbnailUrl && !playerReady && !directVideoUrl && <img className="video-player-poster" src={thumbnailUrl} alt="" loading="eager"/>}
         {playerError && <div className="video-player-error" role="alert"><strong>Video could not load inside Nursepro.</strong><button type="button" onClick={() => { setPlayerError(false); setReloadKey(value => value + 1); }}><RefreshCw size={15}/> Retry in app</button></div>}
         <div className="video-action-rail">
           <button className="video-description-button" onClick={() => setDescriptionOpen(true)} aria-label="Show video description"><Info size={19}/></button>
