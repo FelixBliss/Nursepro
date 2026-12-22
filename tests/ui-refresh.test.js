@@ -103,3 +103,21 @@ test('the learner app still exposes the four primary navigation sections', () =>
     assert.ok(app.includes(label), 'Missing navigation item: ' + label);
   }
 });
+
+test('quiz screen uses the redesigned searchable level browser without fabricated leaderboard or daily challenge data', () => {
+  const start = app.indexOf('function QuizScreen(');
+  const end = app.indexOf('function MoreScreen(', start);
+  const quiz = app.slice(start, end);
+  assert.ok(quiz.includes('className="quiz-hero"'));
+  assert.ok(quiz.includes('className="quiz-progress-summary"'));
+  assert.ok(quiz.includes('className="quiz-level-tools"'));
+  assert.ok(quiz.includes('className="quiz-level-list"'));
+  assert.ok(quiz.includes('className="quiz-level-card"'));
+  assert.ok(quiz.includes("value={levelFilter}"));
+  assert.ok(quiz.includes("question.track === level"));
+  assert.ok(quiz.includes("recordQuizLevelResult(progress, level, session.level, result)"));
+  assert.ok(quiz.includes("writeStorage('nursepro:quiz-progress', updated)"));
+  assert.ok(!quiz.includes('Rank #'));
+  assert.ok(!quiz.includes('Daily Challenge'));
+  assert.ok(!quiz.includes('XP'));
+});
