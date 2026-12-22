@@ -24,16 +24,36 @@ test('clinical references remain internal and are not exposed as an app destinat
   }
 });
 
-test('More groups app information, settings, support and saved procedures into four sections', () => {
+test('More menu routes every supplied destination to a working screen or existing feature', () => {
   for (const expected of [
-    "id: 'about', icon: Info, title: 'About Nursepro'",
-    "id: 'settings', icon: Settings, title: 'Settings'",
-    "id: 'support', icon: CircleHelp, title: 'Support & app reports'",
-    "id: 'saved', icon: Bookmark, title: 'Saved procedures'",
-    'Developer','Bliss Innovation','Privacy & data','Terms of use','felixbliss1@gmail.com'
-  ]) assert.ok(appSource.includes(expected), 'Missing More section content: ' + expected);
-  assert.ok(!appSource.includes("id: 'privacy'"));
-  assert.ok(!appSource.includes("id: 'terms'"));
+    "heading: 'ABOUT & SETTINGS'",
+    "heading: 'LEARNING TOOLS'",
+    "heading: 'SUPPORT'",
+    "id: 'about', icon: Info, title: 'About App'",
+    "id: 'settings', icon: Settings, title: 'App Settings'",
+    "id: 'saved', icon: Bookmark, title: 'Bookmarks & Saved'",
+    "id: 'certificates', icon: Award, title: 'Certificates & Achievements'",
+    "id: 'reminders', icon: CalendarClock, title: 'Study Reminders'",
+    "id: 'history', icon: Clock3, title: 'Watch History'",
+    "id: 'help', icon: CircleHelp, title: 'Help Center & FAQ'",
+    "id: 'feedback', icon: MessageCircle, title: 'Send Feedback'",
+    "id: 'privacy', icon: ShieldCheck, title: 'Privacy Policy & Terms'",
+    "id: 'account', icon: Info, title: 'Account & Sign Out'",
+    "expanded === 'certificates'",
+    "expanded === 'reminders'",
+    "expanded === 'history'",
+    "expanded === 'help'",
+    "expanded === 'feedback'",
+    "expanded === 'privacy'",
+    "expanded === 'account'",
+    "window.print()",
+    "nursepro:study-reminder",
+    "videoHistoryItems"
+  ]) assert.ok(appSource.includes(expected), 'Missing More destination or screen: ' + expected);
+  assert.ok(appSource.includes("onOpenProcedure(item)"));
+  assert.ok(appSource.includes("onOpenVideo(video)"));
+  assert.ok(appSource.includes("mailto:felixbliss1@gmail.com"));
+  assert.ok(appSource.includes("Nursepro currently runs without user accounts or sign-in"));
 });
 
 test('Video has in-app search and category controls without an external-video destination', () => {
