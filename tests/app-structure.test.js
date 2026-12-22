@@ -25,6 +25,7 @@ test('clinical references remain internal and are not exposed as an app destinat
 });
 
 test('More menu routes privacy, help, FAQ and feedback without notifications or account actions', () => {
+  assert.match(appSource, /tab === 'more' \? <MoreScreen key="more-screen"/);
   for (const expected of [
     "heading: 'ABOUT & SETTINGS'",
     "heading: 'LEARNING TOOLS'",
