@@ -4,7 +4,7 @@ import SplashScreen from './SplashScreen.jsx';
 import { App as NativeApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
-import { getVideoEmbedUrl } from './platform/video-links.js';
+import { getVideoEmbedUrl, getDirectVideoUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
 import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
 import { filterProcedures } from './catalogue';
@@ -28,7 +28,8 @@ const readStorage = (key, fallback) => {
 const writeStorage = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable in private or restricted contexts. */ } };
 const approvedProcedures = learningProcedures;
 const approvedQuestions = learningQuestions;
-const embeddableVideos = videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }));
+// Keep reviewed library entries available; playback eligibility depends on a supported in-app player, not the editorial metadata field.
+const embeddableVideos = videoResourceCandidates.filter(video => video && (getVideoEmbedUrl(video) || getDirectVideoUrl(video))).map(video => ({ ...video, category: video.track }));
 const readCatalogue = learningProcedures;
 
 const sentenceCaseProcedureTitle = value => {
@@ -36,7 +37,7 @@ const sentenceCaseProcedureTitle = value => {
   const sentence = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
   return sentence.replace(/\b(iv|im|sc|id|ecg|ng|ngt|peg|picc|cvc|cvp|bp|cpr|aed|gcs|avpu|ppe|rgn|who|bls|als|ct|mri|ett|icu|hdu|nicu|pn|tpn|npa|opa|uti|dvt|pe|abg|vbg|spo2|io|pr|pv|csf|evd|icp)\b/gi, token => token.toUpperCase());
 };
-const procedureVideoFor = item => (item.videoResources || []).find(video => video && video.status === 'approved' && getVideoEmbedUrl(video)) || null;
+const procedureVideoFor = item => (item.videoResources || []).find(video => video && (getVideoEmbedUrl(video) || getDirectVideoUrl(video))) || null;
 const procedureVideoThumbnail = video => {
   if (!video) return '';
   if (video.thumbnailUrl || video.thumbnail) return video.thumbnailUrl || video.thumbnail;
@@ -153,7 +154,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   }, [track, query]);
   const playProcedureVideo = video => {
     if (!video) return;
-    if (video?.status === 'approved' && getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (getVideoEmbedUrl(video) || getDirectVideoUrl(video)) onOpenVideo(video);
   };
   return <div className="procedures-screen">
     <header className="procedures-hero">
@@ -388,7 +389,7 @@ export default function App() {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <main className="main-layout">
       <main className="content-area" id="main-content" tabIndex={-1}>
-        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={video => getVideoEmbedUrl(video) ? openVideo(video) : openExternal(video.embedUrl || video.url)} onBack={() => setVideoSearch(false)}/> :
+        {videoSearch ? <VideoSearchScreen videos={embeddableVideosForLocation.filter(video => getVideoEmbedUrl(video) || getDirectVideoUrl(video)).map(video => ({ ...video, procedure: approvedProceduresForLocation.find(item => item.id === (video.procedureIds?.[0] || video.procedureId)) || null }))} onSelect={openVideo} onBack={() => setVideoSearch(false)}/> :
           detail ? <DetailView item={detail} onBack={() => setDetail(null)} saved={saved.includes(detail.id)} onSave={toggleSave} approvedProceduresForLocation={approvedProceduresForLocation} onOpenVideo={openVideo} onNavigate={openProcedure}/> :
           tab === 'video' ? <VideoScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenExternal={openExternal} onSearch={() => setVideoSearch(true)} embeddableVideosForLocation={embeddableVideosForLocation} approvedProceduresForLocation={approvedProceduresForLocation} completedVideos={videoProgress.completed} onVideoComplete={completeVideo} onVideoProgress={saveVideoPosition} videoRequestId={videoRequestId} onVideoRequestConsumed={() => setVideoRequestId(null)} resumePositions={videoProgress.positions} theme={theme}/> :
           tab === 'read' ? <ReadScreen level={level} setLevel={setLevel} onOpenProcedure={openProcedure} onOpenVideo={openVideo} onOpenExternal={openExternal} saved={saved} onSave={toggleSave} onOpenAsk={() => setAssistant(true)}/> 
