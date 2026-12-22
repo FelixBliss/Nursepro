@@ -111,7 +111,7 @@ test('quiz page follows the supplied header, stats, search, daily challenge and 
   assert.ok(quiz.includes('className="quiz-reference-stats"'));
   assert.ok(quiz.includes('className="quiz-reference-tools"'));
   assert.ok(quiz.includes('className="quiz-reference-daily"'));
-  assert.ok(quiz.includes('className="quiz-reference-level"'));
+  assert.ok(quiz.includes("'quiz-reference-level '"));
   assert.ok(quiz.includes('Clinical Knowledge Mix'));
   assert.ok(quiz.includes("question.track === 'Basic'"));
   assert.ok(quiz.includes("question.track === 'Advanced'"));
