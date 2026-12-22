@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ExternalLink, Info, Search, Video, X, FileText, SlidersHorizontal, ChevronUp, ChevronDown, Grid3X3 } from 'lucide-react';
 import { getVideoEmbedUrl, buildVideoPlayerUrl } from './platform/video-links.js';
 
-const FAILURE_KEY = 'nursepro:video-playback-failures';
+const FAILURE_KEY = 'nursepro:video-playback-failures:v2';
 const readFailures = () => {
   try { return JSON.parse(localStorage.getItem(FAILURE_KEY) || '[]'); } catch { return []; }
 };
@@ -62,8 +62,8 @@ export default function VideoScreen({
   handlers.current = { onVideoComplete, onVideoProgress };
 
   const resources = embeddableVideosForLocation;
-  const playableCandidates = useMemo(() => resources.filter(video => video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
-  const externalVideos = useMemo(() => resources.filter(video => getVideoEmbedUrl(video) && (video.embedVerified === false || failures.has(video.id))), [resources, failures]);
+  const playableCandidates = useMemo(() => resources.filter(video => Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)), [resources, failures]);
+  const externalVideos = useMemo(() => resources.filter(video => getVideoEmbedUrl(video) && failures.has(video.id)), [resources, failures]);
   const visibleVideos = useMemo(() => {
     const trackVideos = category === 'Basic' || category === 'Advanced'
       ? playableCandidates.filter(video => {
