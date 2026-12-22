@@ -49,6 +49,27 @@ test('all mapped video candidates are available on the matching learner procedur
   }
 });
 
+
+test('previously external thumbnail videos are assigned to their matching Basic or Advanced procedures', () => {
+  const expected = [
+    ['appskep-pressure-dressing-b109', 'B-109', 'Basic'],
+    ['nursing-com-thoracentesis-a051', 'A-051', 'Advanced'],
+    ['vumc-paracentesis-a052', 'A-052', 'Advanced'],
+    ['ebmt-bone-marrow-aspiration-a053', 'A-053', 'Advanced'],
+    ['chest-tube-insertion-a054', 'A-054', 'Advanced']
+  ];
+  for (const [videoId, procedureId, track] of expected) {
+    const video = videoResourceCandidates.find(item => item.id === videoId);
+    const procedure = learningProcedures.find(item => item.id === procedureId);
+    assert.ok(video, 'Missing video candidate ' + videoId);
+    assert.ok(procedure, 'Missing procedure ' + procedureId);
+    assert.equal(video.procedureId, procedureId);
+    assert.equal(video.track, track);
+    assert.ok(getVideoEmbedUrl(video), 'Missing supported in-app player endpoint for ' + videoId);
+    assert.ok(procedure.videoResources.some(item => item.id === videoId), 'Video is not linked to ' + procedureId);
+  }
+});
+
 test('the Basic catalogue excludes low-value height and weight measurement topics', () => {
   const byId = new Map(learningProcedures.map(item => [item.id, item]));
   assert.equal(byId.get('B-015')?.title, 'Peripheral IV cannula flushing and patency assessment');
