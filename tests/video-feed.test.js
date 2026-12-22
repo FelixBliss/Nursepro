@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { videoResourceCandidates } from '../src/content/video-resources.js';
-import { getVideoEmbedUrl } from '../src/platform/video-links.js';
+import { getVideoEmbedUrl, getDirectVideoUrl } from '../src/platform/video-links.js';
 
 const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const videoScreen = await readFile(new URL('../src/VideoScreen.jsx', import.meta.url), 'utf8');
@@ -113,4 +113,11 @@ test('direct HTTPS media files are supported by the in-app video element', () =>
   assert.ok(app.includes('getDirectVideoUrl(video)'));
   assert.ok(videoScreen.includes('<video key={current.id'));
   assert.ok(videoScreen.includes('playsInline'));
+});
+
+test('direct HTTPS media URLs are accepted only for supported media extensions', () => {
+  assert.equal(getDirectVideoUrl({ url: 'https://cdn.example.org/lesson.mp4' }), 'https://cdn.example.org/lesson.mp4');
+  assert.equal(getDirectVideoUrl({ url: 'https://cdn.example.org/lesson.webm' }), 'https://cdn.example.org/lesson.webm');
+  assert.equal(getDirectVideoUrl({ url: 'https://example.org/article' }), null);
+  assert.equal(getDirectVideoUrl({ url: 'http://cdn.example.org/lesson.mp4' }), null);
 });
