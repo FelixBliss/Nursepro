@@ -24,8 +24,11 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('only clinically approved resources are attempted in-app, preserving provider fallback for approved legacy records', () => {
-  assert.ok(app.includes("videoResourceCandidates.filter(video => video && video.status === 'approved').map(video => ({ ...video, category: video.track }))"));
+test('verified embed links remain visible in-app regardless of editorial review status', () => {
+  assert.ok(app.includes('video.embedVerified === true && getVideoEmbedUrl(video)'));
+  assert.ok(app.includes('video.embedVerified === true && getVideoEmbedUrl(video)) || null'));
+  assert.ok(videoResourceCandidates.some(video => video.status === 'editorial_review_required' && video.embedVerified === true && getVideoEmbedUrl(video)));
+  assert.ok(!app.includes("video.status === 'approved'"));
   assert.ok(videoScreen.includes('video.embedVerified !== false && Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
   assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
   assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
