@@ -75,7 +75,6 @@ function DetailView({ item, onBack, saved, onSave, approvedProceduresForLocation
     { id: 'steps', label: 'Steps', heading: 'Step-by-step procedure', values: content?.steps || [] },
     { id: 'safety', label: 'Safety', heading: 'Safety precautions', values: content?.safetyPrecautions || [] }
   ];
-  const currentIndex = approvedProceduresForLocation.findIndex(procedure => procedure.id === item.id);
   const sameLevel = approvedProceduresForLocation.filter(procedure => procedure.level === item.level);
   const levelIndex = sameLevel.findIndex(procedure => procedure.id === item.id);
   const previous = levelIndex > 0 ? sameLevel[levelIndex - 1] : null;
