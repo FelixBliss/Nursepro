@@ -4,11 +4,14 @@ import { getVideoEmbedUrl, getDirectVideoUrl, buildVideoPlayerUrl } from './plat
 
 const youtubeThumbnailFor = video => {
   if (video?.thumbnailUrl || video?.thumbnail) return video.thumbnailUrl || video.thumbnail;
-  const source = video?.embedUrl || video?.url || '';
-  const id = source.match(/[?&]v=([^&]+)/)?.[1]
-    || source.match(/youtu\\.be\\/([^?&/]+)/)?.[1]
-    || source.match(/youtube(?:-nocookie)?\\.com\\/(?:embed|shorts|live)\\/([^?&/]+)/)?.[1] || '';
-  return id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+  try {
+    const source = new URL(video?.embedUrl || video?.url || '');
+    const host = source.hostname.toLowerCase();
+    const parts = source.pathname.split('/').filter(Boolean);
+    const id = source.searchParams.get('v') ||
+      (host.includes('youtu.be') ? parts[0] : ['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : '');
+    return id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+  } catch { return ''; }
 };
 
 const relatedProcedures = (video, procedures) => {
