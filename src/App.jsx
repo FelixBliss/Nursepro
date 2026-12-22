@@ -121,7 +121,7 @@ function ReadScreen({ level, setLevel, onOpenProcedure, onOpenVideo, onOpenExter
   }, [track, query]);
   const playProcedureVideo = video => {
     if (!video) return;
-    if (video.embedVerified !== false && getVideoEmbedUrl(video)) onOpenVideo(video);
+    if (getVideoEmbedUrl(video)) onOpenVideo(video);
   };
   return <div className="procedures-screen">
     <header className="procedures-hero">
