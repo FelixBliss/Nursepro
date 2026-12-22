@@ -42,3 +42,16 @@ export function buildVideoPlayerUrl(item) {
   if (url.hostname === 'player.vimeo.com') url.searchParams.set('dnt', '1');
   return url.toString();
 }
+
+
+// Direct media files play in the app's native HTML5 video element.
+export function getDirectVideoUrl(item) {
+  if (!item) return null;
+  const candidate = item.directUrl || item.videoUrl || item.url;
+  if (!candidate) return null;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'https:') return null;
+    return /\\.(?:mp4|m4v|webm|ogv)(?:$|[?#])/i.test(parsed.href) ? parsed.toString() : null;
+  } catch { return null; }
+}
