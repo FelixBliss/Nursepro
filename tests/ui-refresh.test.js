@@ -103,3 +103,19 @@ test('the learner app still exposes the four primary navigation sections', () =>
     assert.ok(app.includes(label), 'Missing navigation item: ' + label);
   }
 });
+
+
+test('quiz page follows the supplied header, stats, search, daily challenge and level-card layout', () => {
+  const quiz = app.slice(app.indexOf('function QuizScreen('), app.indexOf('function MoreScreen('));
+  assert.ok(quiz.includes('className="quiz-reference-header"'));
+  assert.ok(quiz.includes('className="quiz-reference-stats"'));
+  assert.ok(quiz.includes('className="quiz-reference-tools"'));
+  assert.ok(quiz.includes('className="quiz-reference-daily"'));
+  assert.ok(quiz.includes("'quiz-reference-level '"));
+  assert.ok(quiz.includes('Clinical Knowledge Mix'));
+  assert.ok(quiz.includes("question.track === 'Basic'"));
+  assert.ok(quiz.includes("question.track === 'Advanced'"));
+  assert.ok(!quiz.includes('Rank #12'));
+  assert.ok(!quiz.includes('Python Fundamentals'));
+  assert.ok(!quiz.includes('5 Day Streak'));
+});

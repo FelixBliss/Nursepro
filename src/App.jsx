@@ -6,7 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { openExternalLink } from './platform/open-external-link.js';
 import { getVideoEmbedUrl, getDirectVideoUrl } from './platform/video-links.js';
 import VideoScreen from './VideoScreen.jsx';
-import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, Bandage, BookOpen, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, FileText, MessageCircle, HeartPulse, Info, Menu, Play, Search, Send, Settings, Share2, ShieldCheck, Sparkles, Syringe, Video, X, LockKeyhole, ExternalLink, RotateCcw, CheckCircle2, Bell, SlidersHorizontal, Trophy, Award } from 'lucide-react';
 import { filterProcedures } from './catalogue';
 import { getLearningAnswer } from './offline-assistant.js';
 import { videoResourceCandidates } from './content/video-resources.js';
@@ -299,32 +299,48 @@ function QuizScreen({ level, setLevel, approvedQuestionsForLocation, approvedPro
       {showExplanation && <div className="quiz-explanation" role="status" aria-live="polite"><strong>{selected === session.questions[session.index].correctOptionId ? 'Correct answer' : 'Review this answer'}</strong><p>{session.questions[session.index].explanation}</p></div>}
       <button className="primary-btn" disabled={!selected} onClick={next}>{session.index === session.questions.length - 1 ? 'Finish challenge' : 'Next question'} <ArrowRight size={16}/></button>
     </section> : <>
-      <header className="quiz-hero">
-        <div className="quiz-hero-heading"><div><span className="quiz-kicker">NURSING KNOWLEDGE CHECK</span><h1>Quizzes</h1></div><span className="quiz-hero-mark"><Sparkles size={21}/></span></div>
-        <div className="quiz-track-switch"><TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/></div>
-        <div className="quiz-progress-summary">
-          <div><span className="quiz-summary-label">YOUR PROGRESS</span><strong>{completedCount} / 10 levels completed</strong><small>{percent}% accuracy · {score}/{total} correct answers recorded</small></div>
-          <div className="quiz-progress-ring" aria-label={percent + ' percent accuracy'}><strong>{percent}%</strong></div>
+      <header className="quiz-reference-header">
+        <div className="quiz-reference-inner">
+          <div className="quiz-reference-title"><h1>Quizzes</h1></div>
+          <div className="quiz-track-switch"><TrackSwitch value={level} onChange={value => { setLevel(value); setSession(null); setSelected(null); setShowExplanation(false); }}/></div>
+          <div className="quiz-reference-stats" aria-label="Quiz progress summary">
+            <span><Trophy size={14}/> {completedCount}/10 levels</span><i/>
+            <span>{score}/{total} correct</span><i/>
+            <span>{percent}% accuracy</span>
+          </div>
+          <div className="quiz-reference-tools">
+            <label className="quiz-reference-search"><Search size={16}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search quiz levels, topics..." aria-label="Search quiz levels"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={14}/></button>}</label>
+            <label className="quiz-reference-filter" aria-label="Filter levels"><SlidersHorizontal size={17}/><select value={levelFilter} onChange={event => setLevelFilter(event.target.value)} aria-label="Filter levels"><option value="all">All</option><option value="available">Available</option><option value="completed">Completed</option><option value="locked">Locked</option></select></label>
+          </div>
         </div>
       </header>
       <section className="quiz-level-browser">
-        <div className="quiz-level-tools">
-          <label className="quiz-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search quiz levels and nursing topics..." aria-label="Search quiz levels"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
-          <label className="quiz-filter" aria-label="Filter quiz levels"><SlidersHorizontal size={16}/><select value={levelFilter} onChange={event => setLevelFilter(event.target.value)} aria-label="Filter levels"><option value="all">All</option><option value="available">Available</option><option value="completed">Completed</option><option value="locked">Locked</option></select></label>
-        </div>
-        <article className="quiz-daily-challenge">
-          <div className="quiz-daily-icon"><Sparkles size={21}/></div>
-          <div className="quiz-daily-copy"><span>DAILY CHALLENGE</span><h2>Clinical Knowledge Mix</h2><p>10 source-mapped questions from Basic and Advanced nursing topics.</p><small>{dailyCompletedToday ? 'Completed today · ' + dailyResult.score + '/' + dailyResult.total + ' correct' : 'A fresh set of questions each day'}</small></div>
-          <button type="button" disabled={dailyChallengeQuestions.length !== 10} onClick={startDailyChallenge}>{dailyCompletedToday ? 'Replay' : 'Take Challenge'} <ArrowRight size={15}/></button>
+        <article className="quiz-reference-daily">
+          <div className="quiz-reference-daily-copy">
+            <p className="quiz-reference-kicker">DAILY CHALLENGE</p>
+            <h2>Clinical Knowledge Mix</h2>
+            <p>10 nursing questions · 5 Basic · 5 Advanced</p>
+            <div className="quiz-reference-daily-actions">
+              <button type="button" disabled={dailyChallengeQuestions.length !== 10} onClick={startDailyChallenge}>{dailyCompletedToday ? 'Replay challenge' : 'Take Challenge'} <ArrowRight size={14}/></button>
+              <small>{dailyCompletedToday ? 'Completed today · ' + dailyResult.score + '/' + dailyResult.total + ' correct' : 'A new mixed set each day'}</small>
+            </div>
+          </div>
+          <div className="quiz-reference-daily-art"><Award size={38}/></div>
         </article>
         <div className="quiz-level-heading"><div><h2>Levels</h2><p>Complete each level to unlock the next.</p></div><span>{completedCount} / 10 completed</span></div>
         <div className="quiz-level-list">
           {filteredLevels.map(item => {
             const isCompleted = item.status === 'completed';
             const isCurrent = item.status === 'current';
-            return <article key={item.id} className={'quiz-level-card ' + (isCompleted ? 'is-completed' : isCurrent ? 'is-current' : 'is-locked')}>
-              <div className="quiz-level-status-icon">{isCompleted ? <CheckCircle2 size={20}/> : isCurrent ? <Sparkles size={19}/> : <LockKeyhole size={17}/>}</div>
-              <div className="quiz-level-copy"><h3>{item.title}</h3><p>{item.subtitle}</p><small>{item.questions} Questions · {item.difficulty}</small><span className="quiz-level-state">{isCompleted ? 'Completed' : isCurrent ? 'Ready to start' : 'Locked'}</span></div>
+            return <article key={item.id} className={'quiz-reference-level ' + (isCompleted ? 'is-completed' : isCurrent ? 'is-current' : 'is-locked')}>
+              <div className="quiz-reference-level-main">
+                <div className="quiz-level-status-icon">{isCompleted ? <CheckCircle2 size={20}/> : isCurrent ? <Sparkles size={19}/> : <LockKeyhole size={17}/>}</div>
+                <div className="quiz-level-copy">
+                  <h3>{item.title}</h3><p>{item.subtitle}</p>
+                  <small>{item.questions} Questions · {item.difficulty}</small>
+                  <span className="quiz-level-state">{isCompleted ? 'Completed' : isCurrent ? 'In Progress' : 'Locked'}</span>
+                </div>
+              </div>
               <div className="quiz-level-action">
                 {isCompleted ? <><small>Score</small><strong>{item.scorePercent}%</strong><small>({item.scoreFraction})</small><button type="button" onClick={() => startLevel(item.id)}><RotateCcw size={13}/> Replay</button></> :
                   isCurrent ? <button type="button" onClick={() => startLevel(item.id)}><Play size={14} fill="currentColor"/> Start</button> :

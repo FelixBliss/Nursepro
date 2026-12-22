@@ -1217,3 +1217,54 @@ body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
 .app-shell .quiz-daily-challenge>button{display:inline-flex;align-items:center;gap:5px;flex:none;padding:9px 10px;border:0;border-radius:9px;background:#232b6b;color:#fff;font-size:10px;font-weight:800}
 .app-shell .quiz-daily-challenge>button:disabled{opacity:.45}
 @media(max-width:390px){.app-shell .quiz-daily-challenge{gap:8px;padding:10px}.app-shell .quiz-daily-icon{width:34px;height:34px}.app-shell .quiz-daily-challenge>button{padding:8px;font-size:9px}}
+
+
+/* Supplied quiz reference layout, adapted to Nursepro's real progress and content. */
+.app-shell .quiz-reference-header{background:#232b6b;color:#fff;padding:18px 16px 17px;margin:0 -16px 18px}
+.app-shell .quiz-reference-inner{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+.app-shell .quiz-reference-title h1{margin:0;color:#fff;font:800 24px/1.2 Manrope,sans-serif;letter-spacing:-.5px}
+.app-shell .quiz-reference-header .quiz-track-switch{display:flex;justify-content:flex-start}
+.app-shell .quiz-reference-header .track-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #ffffff35;border-radius:10px;background:#ffffff12}
+.app-shell .quiz-reference-header .track-switch button{color:#e3e7ff;padding:7px 15px;border-radius:7px;font-size:12px}
+.app-shell .quiz-reference-header .track-switch button.active{background:#fff;color:#232b6b}
+.app-shell .quiz-reference-stats{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 10px;border:1px solid #ffffff2c;border-radius:11px;background:#ffffff12;color:#fff;font-size:11px;font-weight:700}
+.app-shell .quiz-reference-stats span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.app-shell .quiz-reference-stats svg{color:#f5d17a}
+.app-shell .quiz-reference-stats i{height:12px;width:1px;background:#ffffff55;flex:none}
+.app-shell .quiz-reference-tools{display:flex;align-items:center;gap:9px}
+.app-shell .quiz-reference-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 12px;height:42px;border-radius:11px;background:#fff;color:#64748b}
+.app-shell .quiz-reference-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#0f172a;font-size:12px}
+.app-shell .quiz-reference-search input::placeholder{color:#94a3b8}
+.app-shell .quiz-reference-search button{border:0;background:transparent;color:#64748b;padding:3px}
+.app-shell .quiz-reference-filter{display:flex;align-items:center;justify-content:center;gap:5px;width:44px;height:42px;flex:none;border-radius:11px;background:#fff;color:#232b6b;position:relative}
+.app-shell .quiz-reference-filter select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.app-shell .quiz-reference-daily{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px;padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 2px 8px #0f172a0a;color:var(--text)}
+.app-shell .quiz-reference-daily-copy{min-width:0;flex:1}
+.app-shell .quiz-reference-kicker{margin:0 0 7px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
+.app-shell .quiz-reference-daily h2{margin:0 0 5px;color:var(--text);font:800 16px/1.3 Manrope,sans-serif}
+.app-shell .quiz-reference-daily-copy>p:not(.quiz-reference-kicker){margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+.app-shell .quiz-reference-daily-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.app-shell .quiz-reference-daily-actions button{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-size:11px;font-weight:750}
+.app-shell .quiz-reference-daily-actions button:disabled{opacity:.45}
+.app-shell .quiz-reference-daily-actions small{color:var(--muted);font-size:10px}
+.app-shell .quiz-reference-daily-art{width:76px;height:76px;display:grid;place-items:center;flex:none;border-radius:17px;background:var(--accent-soft);color:var(--accent)}
+.app-shell .quiz-reference-level{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text)}
+.app-shell .quiz-reference-level.is-locked{opacity:.68}
+.app-shell .quiz-reference-level-main{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1}
+.app-shell .quiz-reference-level .quiz-level-status-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;margin-top:2px;border-radius:11px;background:var(--surface-2);color:var(--muted)}
+.app-shell .quiz-reference-level.is-completed .quiz-level-status-icon{background:#e8f7ef;color:#15945b}
+.app-shell .quiz-reference-level.is-current .quiz-level-status-icon{background:#eaf1ff;color:#2563eb}
+.app-shell .quiz-reference-level .quiz-level-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.app-shell .quiz-reference-level .quiz-level-copy h3{margin:0;color:var(--text);font-size:13px;font-weight:800;line-height:1.35}
+.app-shell .quiz-reference-level .quiz-level-copy p{margin:0;color:var(--muted);font-size:10px;line-height:1.45}
+.app-shell .quiz-reference-level .quiz-level-copy small{color:var(--muted);font-size:10px}
+.app-shell .quiz-reference-level .quiz-level-state{display:inline-flex;margin-top:3px;padding:4px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted);font-size:9px;font-weight:750}
+.app-shell .quiz-reference-level.is-completed .quiz-level-state{background:#e8f7ef;color:#087443}
+.app-shell .quiz-reference-level.is-current .quiz-level-state{background:#eaf1ff;color:#1d4ed8}
+.app-shell .quiz-reference-level .quiz-level-action{display:flex;align-items:flex-end;flex-direction:column;gap:2px;flex:none}
+.app-shell .quiz-reference-level .quiz-level-action small{color:var(--muted);font-size:9px}
+.app-shell .quiz-reference-level .quiz-level-action strong{color:#15945b;font-size:17px;line-height:1.2}
+.app-shell .quiz-reference-level .quiz-level-action button{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:10px;font-weight:750}
+.app-shell .quiz-reference-level.is-current .quiz-level-action button{border-color:#2563eb;background:#2563eb;color:#fff}
+.app-shell .quiz-reference-level .quiz-locked-label{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:10px}
+@media(max-width:390px){.app-shell .quiz-reference-header{padding:16px 12px}.app-shell .quiz-reference-stats{gap:7px;font-size:10px}.app-shell .quiz-reference-daily{padding:13px}.app-shell .quiz-reference-daily-art{width:60px;height:60px}.app-shell .quiz-reference-level{padding:11px;gap:7px}.app-shell .quiz-reference-level-main{gap:8px}.app-shell .quiz-reference-level .quiz-level-copy h3{font-size:12px}.app-shell .quiz-reference-level .quiz-level-action button{padding:6px 7px}}
