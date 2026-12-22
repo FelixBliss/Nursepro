@@ -853,12 +853,13 @@ export const videoResourceCandidates = [
     id: 'zorgwijs-peg-button-care-a039',
     title: 'PEG Tube Care and Balloon Check — PEG and Button Demonstration',
     publisher: 'Zorg-Wijs',
-    url: 'https://www.youtube.com/watch?v=aGPd9dqxTq0',
+    url: 'https://www.youtube.com/watch?v=-Mj4pbWDBBI',
+    embedUrl: 'https://www.youtube.com/embed/-Mj4pbWDBBI',
     procedureId: 'B-125',
     track: 'Basic',
     population: 'PEG and balloon-retained gastrostomy/button device training; professional education provider',
     status: 'editorial_review_required',
-    note: 'Practical professional-training video published November 2025, with chapters on site cleaning, fixation device, balloon check and button extension. Dutch-language resource; assess translation/captions and exact tube design. Rotation, advancement and balloon checks are not universal—only teach when the exact device IFU and mature-tract specialist plan authorize them.'
+    note: 'National University Hospital Singapore PEG-site care demonstration. Covers insertion-site checks, early versus established tract care, dressing and escalation signs. It includes rotation advice for a specific early post-insertion context; do not generalize rotation or any manipulation beyond the exact device IFU and specialist plan. Verify captions and reconcile the video with local policy.'
   },
   
   
@@ -1267,18 +1268,18 @@ export const videoResourceCandidates = [
     id: 'zorgwijs-suprapubic-catheter-care-b126',
     title: 'Suprapubic Catheter Care — Urological Nursing',
     publisher: 'Zorg-Wijs',
-    url: 'https://www.youtube.com/watch?v=P9_RgvrQi4Q',
+    url: null,
     procedureId: 'B-126',
     track: 'Basic',
     population: 'Professional nursing education; suprapubic catheter site and device care',
     status: 'editorial_review_required',
-    note: 'Practical video covers fixation, site cleaning, dressing and device-specific maintenance. It also demonstrates catheter rotation and balloon checks; those actions are not universal and must not be copied unless the exact device IFU and an authorized plan require them. Use only the relevant routine site-care segment. External link only; rights and captions not cleared.'
+    note: 'No verified video is currently assigned. The previously linked demonstration included catheter rotation and balloon checks that are not appropriate as universal routine suprapubic site/device care. Keep the procedure without a video until a suitable routine-care demonstration is verified.'
   },
   {
     id: 'uab-condom-catheter-application-b127',
     title: 'Male Condom Catheter Application Demonstration',
     publisher: 'University of Alabama at Birmingham Spinal Cord Injury Model System',
-    url: 'https://www.youtube.com/watch?v=VzlNeIvSW08',
+    url: 'https://www.uab.edu/medicine/sci/?catid=17&id=55&view=article',
     embedUrl: 'https://www.youtube.com/embed/VzlNeIvSW08',
     procedureId: 'B-127',
     track: 'Basic',
@@ -1290,12 +1291,13 @@ export const videoResourceCandidates = [
     id: 'cna-antiembolism-stocking-application-b128',
     title: 'How to Apply Anti-Embolism Stockings',
     publisher: 'CNA Classes',
-    url: 'https://www.youtube.com/watch?v=W2LqyAh5GEw',
+    url: 'https://www.youtube.com/watch?v=pIplpW2UC4Y',
+    embedUrl: 'https://www.youtube.com/embed/pIplpW2UC4Y',
     procedureId: 'B-128',
     track: 'Basic',
     population: 'Nursing assistant skill demonstration; anti-embolism stocking application',
     status: 'editorial_review_required',
-    note: 'Demonstration of applying anti-embolism/TED stockings. The associated source is older; review sizing, contraindication screening, vascular assessment, skin checks and current stocking IFU/local VTE policy before use. External link only; rights and captions not cleared.'
+    note: 'Recent NMC OSCE-focused nursing demonstration covering measurement, application and safety considerations. Use only as a practical visual aid; confirm prescription, contraindication screening, limb assessment, exact stocking IFU and local VTE policy independently.'
   },
   {
     id: 'chippewa-valley-rom-hip-knee-b129',
