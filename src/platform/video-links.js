@@ -52,6 +52,7 @@ export function getDirectVideoUrl(item) {
   try {
     const parsed = new URL(candidate);
     if (parsed.protocol !== 'https:') return null;
-    return /\\.(?:mp4|m4v|webm|ogv)(?:$|[?#])/i.test(parsed.href) ? parsed.toString() : null;
+    const path = parsed.pathname.toLowerCase();
+    return ['.mp4', '.m4v', '.webm', '.ogv'].some(extension => path.endsWith(extension)) ? parsed.toString() : null;
   } catch { return null; }
 }
