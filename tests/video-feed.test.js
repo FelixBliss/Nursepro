@@ -24,7 +24,7 @@ test('completed videos are persisted and excluded from automatic playback, with 
   assert.ok(videoScreen.includes('setReplayVideoId(videoRequestId)'));
 });
 
-test('video candidates retain legacy in-app playback unless explicitly marked external-only', () => {
+test('supported video endpoints are attempted in-app even when legacy records were marked external-only', () => {
   assert.ok(app.includes('videoResourceCandidates.filter(video => video).map(video => ({ ...video, category: video.track }))'));
   assert.ok(videoScreen.includes('Boolean(getVideoEmbedUrl(video)) && !failures.has(video.id)'));
   assert.ok(videoScreen.includes('getVideoEmbedUrl(video) && failures.has(video.id)'));
