@@ -1277,3 +1277,17 @@ body:has(> #root > .app-shell.theme-dark) { background: #050e1f; }
  .app-shell .quiz-level-action{min-width:50px}
  .app-shell .quiz-level-action>button{padding:6px;font-size:9px}
 }
+
+
+/* Quiz screen follows the supplied compact navy-header, challenge-card and level-list layout. */
+.app-shell .quiz-daily-challenge{display:flex;align-items:center;gap:12px;margin:14px 0 20px;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(115deg,#f4f6ff,var(--surface));color:var(--text)}
+.app-shell.theme-dark .quiz-daily-challenge{background:linear-gradient(115deg,#18213f,var(--surface))}
+.app-shell .quiz-daily-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#232b6b;color:#fff}
+.app-shell .quiz-daily-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.app-shell .quiz-daily-copy>span{color:var(--accent);font-size:9px;font-weight:850;letter-spacing:1px}
+.app-shell .quiz-daily-copy h2{margin:0;color:var(--text);font:800 13px/1.3 Manrope,sans-serif}
+.app-shell .quiz-daily-copy p{margin:0;color:var(--muted);font-size:10px;line-height:1.45}
+.app-shell .quiz-daily-copy small{color:var(--muted);font-size:9px}
+.app-shell .quiz-daily-challenge>button{display:inline-flex;align-items:center;gap:5px;flex:none;padding:9px 10px;border:0;border-radius:9px;background:#232b6b;color:#fff;font-size:10px;font-weight:800}
+.app-shell .quiz-daily-challenge>button:disabled{opacity:.45}
+@media(max-width:390px){.app-shell .quiz-daily-challenge{gap:8px;padding:10px}.app-shell .quiz-daily-icon{width:34px;height:34px}.app-shell .quiz-daily-challenge>button{padding:8px;font-size:9px}}
